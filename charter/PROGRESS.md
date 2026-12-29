@@ -2,15 +2,41 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 29, 2026, about 02:30 UTC, by the Claude lead `session_01UQzgBwzPPdjmr5QwDf72tj` (lead picture below; handoff #794). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 29, 2026, about 03:30 UTC, by the Claude lead `session_01UQzgBwzPPdjmr5QwDf72tj` (lead picture below; handoff #794). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `session_01UQzgBwzPPdjmr5QwDf72tj` (started by the outgoing lead; Most capable) | Project 2050: lead | December 25, about 21:35 UTC (handover from `session_01UQzgBxEPmNq4Ejm5XtCp9G`, this PR) |
+| Lead | `session_01UQzgBvzM8taekrbjU8t462` (started by the outgoing lead; Most capable) | Project 2050: lead | December 29, about 03:30 UTC (handover from `session_01UQzgBwzPPdjmr5QwDf72tj`, this PR) |
 | Reviewer | `session_01UQzgBwtrGajpaBzi8E4uS7` | Project 2050: reviewer | December 26, about 03:31 UTC (handover from `session_01UQzgBuPoDymqdvAZZ3MDQ9` at about 620,000 tokens); task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead handoff: December 29, about 03:30 UTC
+
+The outgoing lead `session_01UQzgBwzPPdjmr5QwDf72tj` hands over at about 530,000 tokens. The new lead, `session_01UQzgBvzM8taekrbjU8t462`, takes this note and the 02:30 picture below as its picture.
+
+**Where we are:** stage I (wave two), the climate step's clean-up, with Espen's model work (`DEC-2026-12-25-03` to `-05`). Merged since 02:30: #812 (on Espen's label, 03:26 UTC: `DEC-2026-12-29-01`, the checkpoints at 112.915% and 106.302%, and `goal_cost.py`'s `CHECKPOINTS` with them) and #813 (the county population model, MOD-population 0.1.0, exploratory: it closes the owed item on the population model's code). Booked: **FY2056 debt 102.502%**. The scenario app is at `1798506566-e1f1`.
+
+- **Open PRs and the merge queue, in order:**
+  1. #810 (tier 2, regional grid session): the model comparison's battery correction. Changes were requested at `8f560cd`, because Codex found the solar-value check left out the engine's permitting factor. The fix is committed locally, and the author was told at 03:26 to push it.
+  2. #814 (tier 2, grid simulator session, with Espen's OK): it cites `models/tools/population`, drops the Southeast result as a finding, and adds the Florida check without UVA (11 GW short against 14).
+  3. Next, not yet open: MOD-energy 0.6.0's booking (regional grid session, tier 3). Solar pays for the batteries it builds with; a first run puts FY2056 debt at about 102.35%. It goes from main after #810 and #814, with a debt-account row, `goal_cost.py`'s output at the top, a checkpoint question for Espen, and `CHECKPOINTS` in `goal_cost.py`.
+- **Active sessions:**
+  - the reviewer `session_01UQzgBwtrGajpaBzi8E4uS7` (task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ`). It holds new approvals while a tier-3 PR waits on Espen's label, and now checks `goal_cost.py`'s `CHECKPOINTS` on checkpoint resets.
+  - Espen's own sessions, which coordinate merges with the lead: the regional grid session `session_01UQzgBv5h5KpyDPdK7Ljbza` and the grid simulator `session_01UQzgBt22G3bVFU8Xsrtpev`.
+  - Finished, for Espen to archive: the worker `session_01UQzgBuPPfQcW4CNhc2LtV2` (#804, #807; nothing left in flight).
+- **Scheduled:** the outgoing lead's last safety net `trig_014hmEp4szGSskS7YjoqwNs4` (one-shot, December 29 at 04:00 UTC, into the outgoing session). The new lead arms its own and disables that one. The reviewer's task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ`. The safety net's prompt: list open PRs and what each waits on; `get_session` on active sessions; scenario store full-run requests (artifact `WeraJcj2PJZSpvWSz3qgva`, collection `scenarios`; run `models/tools/budget/scenario-app/full_run.py` on any `full_run.status` "requested"); re-arm about three hours out; the bedtime rule; never delete a task.
+- **Espen's delegation** (December 28, verbatim): "Proceed with everything"; "Take the lead on answering all worker session questions and approvals". The lead answers workers' questions and records each as "lead's call under Espen's delegation". Labels and checkpoint resets stay Espen's.
+- **Waiting on Espen:** nothing now. Next comes the label on MOD-energy 0.6.0's booking, with its checkpoint question.
+- **Notes for the new lead:**
+  - Watch for tier-2 PRs merging under a labeled tier-3 PR. Tell the reviewer to hold before asking for a label, not after.
+  - `update-branch` carries approvals over a merge of main. The reviewer confirms it.
+  - A merge that touches generated site files can leave a tier-3 PR conflicted ("dirty"); its author must merge main.
+  - The rules-in-force page sits at its 1,200-word limit; every new status row needs a trim that keeps each rule's meaning.
+  - After each booking, update the scenario app: read the live page first, and only the data block should differ.
+
+**Owed:** as in the 02:30 list below, item 4 done by #813.
 
 ### Lead picture: December 29, about 02:30 UTC
 
@@ -458,6 +484,7 @@ The page artifacts are owned by Espen's account; a new lead can republish them.
 - `charter/rules-in-force.md` has a 1,200-word limit; keep decision-status notes short.
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Lead `session_01UQzgBwzPPdjmr5QwDf72tj`: December 25-29. It covered #794 to #812: MOD-energy 0.5.0's booking (#798), memo 11 and its decisions (#800, #802, #806; `DEC-2026-12-25-03` to `-05`, `-28-01` to `-03`), the `CLI-11` rebooking (#803, `-29-01`), the climate leftovers worker (#804, #807), the grid simulator 0.6.0 and 0.6.1 (#801, #808, #811, #813), the model comparison (#809), the reviewer handover, and the scenario app's update. It handed over at about 530,000 tokens.
 - Reviewer `session_01UQzgBuPoDymqdvAZZ3MDQ9`: December 24-26, PRs #784 to #798 (handed over December 26 at about 03:31 UTC, at about 620,000 tokens); its task `trig_017ZQjwaJrXxB1TqbZ9g6QoV` is disabled, not deleted. No change requests left open.
 - Lead `session_01UQzgBxEPmNq4Ejm5XtCp9G`: December 24-25. It covered #780 to #792 (option C, `DEC-2026-12-24-05`; Espen's answers, `DEC-2026-12-25-01`, `-02`; the grid simulator #783 and #790; the regional notes #786, #788 and memo 11, #791) and the reviewer handover. It handed over at about 525,000 tokens.
 - Reviewer `session_01UQzgBx2n1nDrKJjmRwkBP9`: December 21-24, PRs to #782; its task `trig_01WTGYupqqRyMqB44iqtGVqB` is disabled, not deleted. No change requests left open.
