@@ -109,7 +109,7 @@
    "models/tools/budget/engine/funds-model.py": "b76d1a7583626c5c23a0b14e031e1dd318d9d5a58efbe37e6d7a1f02394c8fef",
    "models/tools/budget/engine/ledger-build.py": "012d99eb3e353cb183b67ab5ad58bd897d51a3abd93200cbf11c3638dffd88f2",
    "models/tools/budget/engine/window.py": "9b831c5d8c20c7ea3a972260413597a096cf56da3b3abb0ff916c5a22b451cf2",
-   "models/tools/budget/run.py": "a148541b98d0cd6669e2adcb931f8928671da5f69a0f349e6170d9bcbddbe226",
+   "models/tools/budget/run.py": "8e50e03d390cbe4fbe7f44015b0444a4dc2129e2da0b255e060757d27ee97458",
    "models/tools/inputs.py": "b3729bfe51f592a0b9540e0bd9fd2ab42081e439a470ed13ed6e97aa706df96b",
    "models/tools/scenarios.py": "0d174308e273072ca379ffe74b4195b21272e384438c1afa6624c4cf5f96a709",
    "models/tools/transportation/moving_america.py": "cf8ce89fb75b7b3978f65e7b6545e4ab5501feb80673b77b7e5c8ef02d4882aa",
@@ -161,7 +161,7 @@
    "models/data/inputs/decided-revenue.csv": "41483cd4f641041de855b2daec7c009eaea6804018934ea5d3b1d2e8a38c1bb6",
    "models/data/inputs/education-adoption.json": "2b23032616ca20953851909751c0354ee6526347f8a7309b21414313d2ecec72",
    "models/data/inputs/excise-offset.csv": "8cc362a5d923b38517a704cfe767364da99bb14871aec80a30ded64c8b337141",
-   "models/data/inputs/fiscal-after.csv": "5970cf8664204a695fa0990c3dda56e04bdbc177511eacc16b2fdd4c3acdfb38",
+   "models/data/inputs/fiscal-after.csv": "8d7712e33c52d8b3556c8b6919e4918a4a8a018563368360a25ceca11a5801fa",
    "models/data/inputs/fiscal-components.csv": "0fb5b9cd7e7b83e00c3c10ceff6ee407d069a64e4e76c33c782b5f17c9009d22",
    "models/data/inputs/fiscal-fy2029.csv": "0188eb6754d9f01869e3b165f8bc362fe38232866e0e9c146a7458b37e6ec386",
    "models/data/inputs/fiscal-profiles.csv": "9ec6a0c5c41c728c6ec75dbac056ff9dd57d56f94d020db25645c60fa60c5379",
@@ -193,7 +193,7 @@
    "models/tools/budget/reforms/cbo-2024-mandatory-2.json": "5b0508bcbd6813fc558e55e325c52d729cf945af49fe8fe5aac007812794d4c0"
   },
   "model_id": "MOD-budget",
-  "model_version": "0.41.0",
+  "model_version": "0.42.0",
   "price_basis": "nominal dollars",
   "scenarios": [
    "current-law",

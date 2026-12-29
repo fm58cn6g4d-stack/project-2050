@@ -11,11 +11,11 @@ Debt held by the public is 113.0% of GDP in FY2040 and 102.6% in FY2056, countin
 | FY2040, nominal $B | Current law | Booked plan | Plan minus current law |
 | --- | ---: | ---: | ---: |
 | Revenue | 9,678.1 | 16,529.1 | 6,851.0 |
-| Primary spending | 10,806.3 | 16,226.7 | 5,420.4 |
+| Primary spending | 10,806.3 | 16,226.7 | 5,420.3 |
 | Primary balance (+ surplus) | -1,128.2 | 302.5 | 1,430.7 |
 | Net interest | 2,773.0 | 2,380.7 | -392.3 |
-| Total spending | 13,579.3 | 18,607.4 | 5,028.1 |
-| Deficit (+ borrowing) | 3,901.2 | 2,078.2 | -1,822.9 |
+| Total spending | 13,579.3 | 18,607.3 | 5,028.1 |
+| Deficit (+ borrowing) | 3,901.2 | 2,078.2 | -1,823.0 |
 | Public debt | 71,920.4 | 61,186.7 | -10,733.7 |
 
 ## How the primary balance reduces borrowing
@@ -140,13 +140,13 @@ A positive balance is a surplus. Every year is in `models/data/whole-federal-deb
 | 2039 | Booked plan | 15,786.2 | 15,735.3 | 50.8 | 2,290.4 | 18,025.7 | 2,239.5 | 59,108.7 |
 | 2039 | Change | 6,492.2 | 5,326.4 | 1,165.8 | -325.3 | 5,001.1 | -1,491.1 | -8,910.7 |
 | 2040 | Current law | 9,678.1 | 10,806.3 | -1,128.2 | 2,773.0 | 13,579.3 | 3,901.2 | 71,920.4 |
-| 2040 | Booked plan | 16,529.1 | 16,226.7 | 302.5 | 2,380.7 | 18,607.4 | 2,078.2 | 61,186.7 |
-| 2040 | Change | 6,851.0 | 5,420.4 | 1,430.7 | -392.3 | 5,028.1 | -1,822.9 | -10,733.7 |
+| 2040 | Booked plan | 16,529.1 | 16,226.7 | 302.5 | 2,380.7 | 18,607.3 | 2,078.2 | 61,186.7 |
+| 2040 | Change | 6,851.0 | 5,420.3 | 1,430.7 | -392.3 | 5,028.1 | -1,823.0 | -10,733.7 |
 | 2041 | Current law | 10,084.2 | 11,245.4 | -1,161.2 | 2,941.9 | 14,187.3 | 4,103.1 | 76,025.1 |
 | 2041 | Booked plan | 17,243.0 | 16,867.5 | 375.5 | 2,471.7 | 19,339.1 | 2,096.1 | 63,284.4 |
 | 2041 | Change | 7,158.8 | 5,622.0 | 1,536.8 | -470.2 | 5,151.8 | -2,007.0 | -12,740.7 |
 | 2042 | Current law | 10,501.7 | 11,729.7 | -1,228.0 | 3,125.7 | 14,855.4 | 4,353.7 | 80,378.6 |
-| 2042 | Booked plan | 17,979.2 | 17,559.2 | 420.0 | 2,568.2 | 20,127.4 | 2,148.2 | 65,432.4 |
+| 2042 | Booked plan | 17,979.2 | 17,559.2 | 420.0 | 2,568.2 | 20,127.4 | 2,148.2 | 65,432.3 |
 | 2042 | Change | 7,477.5 | 5,829.5 | 1,648.1 | -557.5 | 5,272.0 | -2,205.6 | -14,946.2 |
 | 2043 | Current law | 10,938.0 | 12,202.2 | -1,264.2 | 3,316.9 | 15,519.1 | 4,581.1 | 84,960.4 |
 | 2043 | Booked plan | 18,801.4 | 18,235.6 | 565.8 | 2,662.6 | 20,898.2 | 2,096.8 | 67,529.9 |
@@ -173,10 +173,10 @@ A positive balance is a surplus. Every year is in `models/data/whole-federal-deb
 | 2050 | Booked plan | 24,703.3 | 23,678.6 | 1,024.7 | 3,289.4 | 26,967.9 | 2,264.7 | 82,704.2 |
 | 2050 | Change | 10,398.1 | 7,682.6 | 2,715.5 | -1,623.7 | 6,058.9 | -4,339.2 | -42,031.4 |
 | 2051 | Current law | 14,855.6 | 16,631.3 | -1,775.8 | 5,192.5 | 21,823.8 | 6,968.3 | 131,703.2 |
-| 2051 | Booked plan | 25,637.3 | 24,613.6 | 1,023.6 | 3,384.9 | 27,998.5 | 2,361.2 | 85,064.8 |
+| 2051 | Booked plan | 25,637.3 | 24,613.6 | 1,023.6 | 3,384.9 | 27,998.5 | 2,361.2 | 85,064.7 |
 | 2051 | Change | 10,781.7 | 7,982.3 | 2,799.4 | -1,807.6 | 6,174.7 | -4,607.0 | -46,638.4 |
 | 2052 | Current law | 15,429.1 | 17,301.0 | -1,871.9 | 5,489.1 | 22,790.1 | 7,361.0 | 139,063.8 |
-| 2052 | Booked plan | 26,601.6 | 25,586.8 | 1,014.8 | 3,485.5 | 29,072.3 | 2,470.7 | 87,535.1 |
+| 2052 | Booked plan | 26,601.6 | 25,586.8 | 1,014.8 | 3,485.5 | 29,072.3 | 2,470.7 | 87,535.0 |
 | 2052 | Change | 11,172.5 | 8,285.8 | 2,886.7 | -2,003.6 | 6,282.2 | -4,890.3 | -51,528.7 |
 | 2053 | Current law | 16,013.2 | 17,935.7 | -1,922.4 | 5,798.0 | 23,733.7 | 7,720.4 | 146,786.3 |
 | 2053 | Booked plan | 27,588.8 | 26,534.7 | 1,054.1 | 3,588.3 | 30,123.0 | 2,534.2 | 90,071.3 |
@@ -290,4 +290,4 @@ Use “surplus”, “balanced”, “paid for”, or “closes the gap” only 
 
 `python3 models/tools/whole_federal_report.py` generates this report and `models/data/whole-federal-budget.csv`, `models/data/whole-federal-borrowing-bridge.csv` and `models/data/whole-federal-debt-two-ways.csv` from `models/data/recovery-budget.json`. The common rebuild generates them from the newly rebuilt JSON and checks all four outputs for drift. No fiscal assumption is selected by the reporting command.
 
-Input SHA-256: `35c8bad452957df9de66affc0922cb6b5a4cdcf6361e9911c778ebb0c2c7c215`. The source hash identifies the exact model output; a historical source_commit field inside that output is not a claim that the current report was calculated on that old policy snapshot.
+Input SHA-256: `50a6b4f184c4bf81fbe59ee60a10478c3f5f8d9046023c38a86bef8f72ec5736`. The source hash identifies the exact model output; a historical source_commit field inside that output is not a claim that the current report was calculated on that old policy snapshot.

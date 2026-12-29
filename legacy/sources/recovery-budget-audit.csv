@@ -1493,7 +1493,7 @@ mixed,2040,CLI-13A,0,3.465,3.465
 mixed,2040,CLI-9,0,20.426,20.426
 mixed,2040,CLI-2O,0,0.268,0.268
 mixed,2040,CLI-5H,0,9.9,9.9
-mixed,2040,CLI-11,0,1.67,1.67
+mixed,2040,CLI-11,0,1.66,1.66
 mixed,2040,CLI-4R,0,0.75,0.75
 mixed,2040,LAB-3,0,0.256,0.256
 mixed,2040,LAB-11,0,7.778,7.778
@@ -5304,7 +5304,7 @@ mixed_before_settlement,2040,CLI-13A,0,3.465,3.465
 mixed_before_settlement,2040,CLI-9,0,20.426,20.426
 mixed_before_settlement,2040,CLI-2O,0,0.268,0.268
 mixed_before_settlement,2040,CLI-5H,0,9.9,9.9
-mixed_before_settlement,2040,CLI-11,0,1.67,1.67
+mixed_before_settlement,2040,CLI-11,0,1.66,1.66
 mixed_before_settlement,2040,CLI-4R,0,0.75,0.75
 mixed_before_settlement,2040,LAB-3,0,0.256,0.256
 mixed_before_settlement,2040,LAB-11,0,7.778,7.778
@@ -8881,7 +8881,7 @@ larger_payroll,2040,CLI-13A,0,3.465,3.465
 larger_payroll,2040,CLI-9,0,20.426,20.426
 larger_payroll,2040,CLI-2O,0,0.268,0.268
 larger_payroll,2040,CLI-5H,0,9.9,9.9
-larger_payroll,2040,CLI-11,0,1.67,1.67
+larger_payroll,2040,CLI-11,0,1.66,1.66
 larger_payroll,2040,CLI-4R,0,0.75,0.75
 larger_payroll,2040,LAB-3,0,0.256,0.256
 larger_payroll,2040,LAB-11,0,7.778,7.778
@@ -12815,7 +12815,7 @@ mixed_downside,2040,CLI-13A,0,3.465,3.465
 mixed_downside,2040,CLI-9,0,20.426,20.426
 mixed_downside,2040,CLI-2O,0,0.268,0.268
 mixed_downside,2040,CLI-5H,0,9.9,9.9
-mixed_downside,2040,CLI-11,0,1.67,1.67
+mixed_downside,2040,CLI-11,0,1.66,1.66
 mixed_downside,2040,CLI-4R,0,0.75,0.75
 mixed_downside,2040,LAB-3,0,0.256,0.256
 mixed_downside,2040,LAB-11,0,7.778,7.778
@@ -16756,7 +16756,7 @@ mixed_all_debt_rate_plus1,2040,CLI-13A,0,3.465,3.465
 mixed_all_debt_rate_plus1,2040,CLI-9,0,20.426,20.426
 mixed_all_debt_rate_plus1,2040,CLI-2O,0,0.268,0.268
 mixed_all_debt_rate_plus1,2040,CLI-5H,0,9.9,9.9
-mixed_all_debt_rate_plus1,2040,CLI-11,0,1.67,1.67
+mixed_all_debt_rate_plus1,2040,CLI-11,0,1.66,1.66
 mixed_all_debt_rate_plus1,2040,CLI-4R,0,0.75,0.75
 mixed_all_debt_rate_plus1,2040,LAB-3,0,0.256,0.256
 mixed_all_debt_rate_plus1,2040,LAB-11,0,7.778,7.778
@@ -20680,7 +20680,7 @@ mixed_no_macro_translation,2040,CLI-13A,0,3.465,3.465
 mixed_no_macro_translation,2040,CLI-9,0,20.426,20.426
 mixed_no_macro_translation,2040,CLI-2O,0,0.268,0.268
 mixed_no_macro_translation,2040,CLI-5H,0,9.9,9.9
-mixed_no_macro_translation,2040,CLI-11,0,1.67,1.67
+mixed_no_macro_translation,2040,CLI-11,0,1.66,1.66
 mixed_no_macro_translation,2040,CLI-4R,0,0.75,0.75
 mixed_no_macro_translation,2040,LAB-3,0,0.256,0.256
 mixed_no_macro_translation,2040,LAB-11,0,7.778,7.778
@@ -24604,7 +24604,7 @@ mixed_leave_admin_high,2040,CLI-13A,0,3.465,3.465
 mixed_leave_admin_high,2040,CLI-9,0,20.426,20.426
 mixed_leave_admin_high,2040,CLI-2O,0,0.268,0.268
 mixed_leave_admin_high,2040,CLI-5H,0,9.9,9.9
-mixed_leave_admin_high,2040,CLI-11,0,1.67,1.67
+mixed_leave_admin_high,2040,CLI-11,0,1.66,1.66
 mixed_leave_admin_high,2040,CLI-4R,0,0.75,0.75
 mixed_leave_admin_high,2040,LAB-3,0,0.256,0.256
 mixed_leave_admin_high,2040,LAB-11,0,7.778,7.778
@@ -28527,7 +28527,7 @@ mixed_ssa_medicare_all_hi,2040,CLI-13A,0,3.465,3.465
 mixed_ssa_medicare_all_hi,2040,CLI-9,0,20.426,20.426
 mixed_ssa_medicare_all_hi,2040,CLI-2O,0,0.268,0.268
 mixed_ssa_medicare_all_hi,2040,CLI-5H,0,9.9,9.9
-mixed_ssa_medicare_all_hi,2040,CLI-11,0,1.67,1.67
+mixed_ssa_medicare_all_hi,2040,CLI-11,0,1.66,1.66
 mixed_ssa_medicare_all_hi,2040,CLI-4R,0,0.75,0.75
 mixed_ssa_medicare_all_hi,2040,LAB-3,0,0.256,0.256
 mixed_ssa_medicare_all_hi,2040,LAB-11,0,7.778,7.778
@@ -32451,7 +32451,7 @@ mixed_ssa_medicare_all_smi,2040,CLI-13A,0,3.465,3.465
 mixed_ssa_medicare_all_smi,2040,CLI-9,0,20.426,20.426
 mixed_ssa_medicare_all_smi,2040,CLI-2O,0,0.268,0.268
 mixed_ssa_medicare_all_smi,2040,CLI-5H,0,9.9,9.9
-mixed_ssa_medicare_all_smi,2040,CLI-11,0,1.67,1.67
+mixed_ssa_medicare_all_smi,2040,CLI-11,0,1.66,1.66
 mixed_ssa_medicare_all_smi,2040,CLI-4R,0,0.75,0.75
 mixed_ssa_medicare_all_smi,2040,LAB-3,0,0.256,0.256
 mixed_ssa_medicare_all_smi,2040,LAB-11,0,7.778,7.778
@@ -36375,7 +36375,7 @@ mixed_reserve_corridor,2040,CLI-13A,0,3.465,3.465
 mixed_reserve_corridor,2040,CLI-9,0,20.426,20.426
 mixed_reserve_corridor,2040,CLI-2O,0,0.268,0.268
 mixed_reserve_corridor,2040,CLI-5H,0,9.9,9.9
-mixed_reserve_corridor,2040,CLI-11,0,1.67,1.67
+mixed_reserve_corridor,2040,CLI-11,0,1.66,1.66
 mixed_reserve_corridor,2040,CLI-4R,0,0.75,0.75
 mixed_reserve_corridor,2040,LAB-3,0,0.256,0.256
 mixed_reserve_corridor,2040,LAB-11,0,7.778,7.778
@@ -40309,7 +40309,7 @@ mixed_corridor_downside,2040,CLI-13A,0,3.465,3.465
 mixed_corridor_downside,2040,CLI-9,0,20.426,20.426
 mixed_corridor_downside,2040,CLI-2O,0,0.268,0.268
 mixed_corridor_downside,2040,CLI-5H,0,9.9,9.9
-mixed_corridor_downside,2040,CLI-11,0,1.67,1.67
+mixed_corridor_downside,2040,CLI-11,0,1.66,1.66
 mixed_corridor_downside,2040,CLI-4R,0,0.75,0.75
 mixed_corridor_downside,2040,LAB-3,0,0.256,0.256
 mixed_corridor_downside,2040,LAB-11,0,7.778,7.778
@@ -44250,7 +44250,7 @@ mixed_legacy_education_floor,2040,CLI-13A,0,3.465,3.465
 mixed_legacy_education_floor,2040,CLI-9,0,20.426,20.426
 mixed_legacy_education_floor,2040,CLI-2O,0,0.268,0.268
 mixed_legacy_education_floor,2040,CLI-5H,0,9.9,9.9
-mixed_legacy_education_floor,2040,CLI-11,0,1.67,1.67
+mixed_legacy_education_floor,2040,CLI-11,0,1.66,1.66
 mixed_legacy_education_floor,2040,CLI-4R,0,0.75,0.75
 mixed_legacy_education_floor,2040,LAB-3,0,0.256,0.256
 mixed_legacy_education_floor,2040,LAB-11,0,7.778,7.778
@@ -48061,7 +48061,7 @@ mixed_larger_credit,2040,CLI-13A,0,3.465,3.465
 mixed_larger_credit,2040,CLI-9,0,20.426,20.426
 mixed_larger_credit,2040,CLI-2O,0,0.268,0.268
 mixed_larger_credit,2040,CLI-5H,0,9.9,9.9
-mixed_larger_credit,2040,CLI-11,0,1.67,1.67
+mixed_larger_credit,2040,CLI-11,0,1.66,1.66
 mixed_larger_credit,2040,CLI-4R,0,0.75,0.75
 mixed_larger_credit,2040,LAB-3,0,0.256,0.256
 mixed_larger_credit,2040,LAB-11,0,7.778,7.778

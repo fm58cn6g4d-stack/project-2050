@@ -15,7 +15,7 @@
   }
  },
  "inputs": {
-  "legacy/sources/recovery-budget-audit.csv": "96c4aa0e701225cd59d0be379ce8d6e6097c19964d27dde6b74630feadc0a56b",
+  "legacy/sources/recovery-budget-audit.csv": "73616034698bbf208cfac5b9cb3e01d63007a4aeb11e0d7d1ed5088397cddbbb",
   "models/data/budget/accounts/crosswalk.csv": "7d7ab722f00dc0c4229f7ce104d9dfce81c961c4d93fe60e88516d7f620163af",
   "models/data/budget/accounts/groups.csv": "629dae0601e0e638bd8fd57250366ed92afb7f9d1999308135b2c02c2e9c706e",
   "models/data/budget/accounts/new-accounts.csv": "99d727051557e9de291a88c937695d933a90a218d00eea19d08269723e1e4765",
@@ -26,7 +26,7 @@
   "models/data/budget/post-february.csv": "8a24e0456ad73d0f7f2bf86d9f0f125c33a97a7afa90bf992c7f5b7b8d9c6ae8",
   "models/data/cbo/budget_spending_detail_annual_fy_2026-02.csv": "161e2432d955fe37815a761454299a0b61de06298aff9bf4fcd89bb88939e1db",
   "models/data/fiscal-baseline.csv": "489fc66e8175304758eef322076b04b6a92bc18bb8bf60df70b68ea76e5b5591",
-  "models/data/inputs/fiscal-after.csv": "5970cf8664204a695fa0990c3dda56e04bdbc177511eacc16b2fdd4c3acdfb38",
+  "models/data/inputs/fiscal-after.csv": "8d7712e33c52d8b3556c8b6919e4918a4a8a018563368360a25ceca11a5801fa",
   "models/data/inputs/fiscal-components.csv": "0fb5b9cd7e7b83e00c3c10ceff6ee407d069a64e4e76c33c782b5f17c9009d22",
   "models/data/inputs/fiscal-profiles.csv": "9ec6a0c5c41c728c6ec75dbac056ff9dd57d56f94d020db25645c60fa60c5379",
   "models/data/inputs/fiscal-years.csv": "e0ac016ff38486ad01c36bf898350c14cced6155f0b45fae1deaefe1b5e79394"
@@ -46,7 +46,7 @@
  },
  "model": {
   "id": "MOD-budget",
-  "version": "0.41.0"
+  "version": "0.42.0"
  },
  "unit": "USD_million_nominal",
  "version": "0.3.0",

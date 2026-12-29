@@ -62,8 +62,8 @@ Without the wealth tax, the loss is HS2 net of the stack cap.
 | Risk | Basis | FY2040 | FY2045 | FY2056 | Base-rate points to cover FY2040 |
 | --- | --- | --- | --- | --- | --- |
 | The wage stack yields at the working elasticity (0.25) | stack note part 3: about $140B in FY2040 (rough, unverified) | -350.8 | -627.7 | -1125.7 | +0.00 |
-| Pre-2025-law scores come in 10% low | 1-audit.md item 22 | -352.2 | -631.5 | -1138.1 | +0.00 |
-| Joint yield risk: both of the above | review F-2, without the VAT row | -212.2 | -459.9 | -875.7 | +0.00 |
+| Pre-2025-law scores come in 10% low | 1-audit.md item 22 | -352.3 | -631.5 | -1138.1 | +0.00 |
+| Joint yield risk: both of the above | review F-2, without the VAT row | -212.3 | -459.9 | -875.7 | +0.00 |
 | The avoidance allowance stays at 20% on the base rate | 1-audit.md item 9: the range is 10-25% | -427.8 | -723.7 | -1276.9 | +0.00 |
 | The stack cap at its high end ($55B) | stack note part 4 | -475.8 | -781.3 | -1361.7 | +0.00 |
 | C3A, the clean electricity compliance payments, vanish | 1-audit.md item 43 | -490.8 | -799.3 | -1388.2 | +0.00 |
