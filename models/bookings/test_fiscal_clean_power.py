@@ -113,11 +113,11 @@ class CleanPowerBooking(unittest.TestCase):
         self.assertAlmostEqual(float(bills["cost_mid"]), prov["fy2030_39"] / 1000, delta=0.0006)
         # the ledger books $2.0B (the $2.5B path at the ledger's $0.001T rounding) in the window, and $12B at the high end;
         # $3.0B on the $2.6B path before R07-R17 stage 2 batch 5 (the energy model rerun on the clean-heat step, DEC-2026-12-05-22)
-        self.assertEqual(float(bills["cost_mid"]), 0.002)   # 0.003 before R07-R17 stage 2 batch 5
+        self.assertEqual(float(bills["cost_mid"]), 0.001)   # 0.002 before MOD-energy 0.7.0 (factories grow with orders; solar takes up what wind can't meet); 0.003 before R07-R17 stage 2 batch 5
         self.assertEqual(float(bills["cost_mid"]), round(sum(years) / 1000, 3))
         self.assertEqual(float(bills["cost_lo"]), float(bills["cost_mid"]))     # no lower case is modeled
         self.assertEqual(float(bills["cost_hi"]), round(sum(hi["by_year"][str(y)] for y in range(2030, 2040)) / 1000, 3))   # from the years: fy2030_39 is already rounded
-        self.assertEqual(float(bills["cost_hi"]), 0.011)   # 0.009 before MOD-energy 0.5.0; 0.012 before MOD-energy 0.4.0 (BAAJA in every case; option C)
+        self.assertEqual(float(bills["cost_hi"]), 0.008)   # 0.011 before MOD-energy 0.7.0; 0.009 before MOD-energy 0.5.0; 0.012 before MOD-energy 0.4.0 (BAAJA in every case; option C)
 
     def test_cli5_general_fund_residual_positive(self):
         """CLI-5's general-fund residual (its booked path, after the transition share's financing) is positive in every
@@ -155,7 +155,7 @@ class CleanPowerBooking(unittest.TestCase):
             change[y] = (sum(self.gf(k, y) - self.before[k][y] for k in CHANGED) +
                          sum(self.gf(k, y) for k in NEW))
         window = sum(change[y] for y in W)
-        self.assertEqual(round(t["change_window"] * 1000, 1), 41.1)      # 41.2 before MOD-energy 0.6.0 (solar is charged for the batteries built with it); 43.0 before memo 11 moved the guarantee to the coal closing years
+        self.assertEqual(round(t["change_window"] * 1000, 1), 41.2)      # 41.1 before MOD-energy 0.7.0 (factories grow with orders; solar takes up what wind can't meet); 41.2 before MOD-energy 0.6.0 (solar is charged for the batteries built with it); 43.0 before memo 11 moved the guarantee to the coal closing years
         self.assertEqual(round(t["change_fy2040"], 1), -50.7)               # -50.6 before MOD-energy 0.6.0; -51.6 before memo 11
         # A3 (DEC-2026-12-02-05) adds its own change: CX without FY2030's offset on C1 and CLI-5's lost transition share
         self.assertAlmostEqual(window, 1000 * (t["change_window"] + t["acp_offset_window"] - t["acp_kept_window"] + t["cli4r_ledger_window"] / 1000)

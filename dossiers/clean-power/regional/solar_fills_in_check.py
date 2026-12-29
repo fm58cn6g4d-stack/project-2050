@@ -2,7 +2,7 @@
 
 Role: MOD-energy shares new demand among sources by cost. When turbine supply limits wind, it passes the unmet demand to gas, carbon capture and nuclear (the 'firm options' step), never to solar.
 This runs a temporary copy in which wind that is short costs more until buyers want no more than can be built, so solar and the others compete for the rest at their own cost, and the same for solar.
-Writes nothing and books nothing. Run: python3 dossiers/clean-power/regional/solar_fills_in_check.py [--years]
+Status: a finished check on MOD-energy 0.6.0 (commit a86e82ac), the only version it runs on; 0.7.0 has the rule itself. Writes nothing and books nothing. Run: python3 dossiers/clean-power/regional/solar_fills_in_check.py [--years]
 """
 import os, sys
 

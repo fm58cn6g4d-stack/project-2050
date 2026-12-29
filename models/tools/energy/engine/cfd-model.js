@@ -450,7 +450,7 @@ const CFD = (() => {
       const fMean = FOOT.reduce((a, b) => a + b, 0) / 10, costPc = net * 1000 / pp, divPc = poolD * 1000 / pp;
       rows.push({ year: y, price: P, power, transport, ldv, industry, buildings, energy, process, methane, n2o, hfc: hfcEmis, covered: energy + coveredOther, ghgNet, target,
         below2005: 1 - energy / E2005, ghgBelow2005: 1 - ghgNet / NET2005, rev, gross, net, pool: poolD, transition: net * (1 - pol.dividendShare), perShare, childShare: cs, family4: perShare * (2 + 2 * cs),
-        gen: Object.assign({ nuclear: d.nucE, hydro: w.hydroOther + (S.hyd || 0), wind: d.windE * (1 - d.curt), solar: d.solE * (1 - d.curt) }, d.gen), G, cap: Object.assign({}, S), coalCF: d.coalCF, coalOwners: coalLog && Object.assign({}, coalLog, { open: CU.reduce((a, u) => a + u.mw, 0) / 1000 }),
+        gen: Object.assign({ nuclear: d.nucE, hydro: w.hydroOther + (S.hyd || 0), wind: d.windE * (1 - d.curt), solar: d.solE * (1 - d.curt) }, d.gen), G, cap: Object.assign({}, S, S.mk ? { mk: JSON.parse(JSON.stringify(S.mk)) } : {}), coalCF: d.coalCF, coalOwners: coalLog && Object.assign({}, coalLog, { open: CU.reduce((a, u) => a + u.mw, 0) / 1000 }),
         retroCoal: S.coalR, retroGas: S.gasR, retroCapt, retroQ45, retroStarted, q45Other,
         credits: credCost + credPower, credInd, cleanShare, methanePrice: Pm, cesPrice: S.cesL || 0, cesTarget: cesTgt, cesAcp: cesAcpBn, creditsPower: credPower, build: bld, evShare: evS, evStock: stockEV / stock, trkE, hp, lowT, ccs: Object.assign({}, ccsS), stored, elecLoad, retail: 13.2 + dRes, wholesale: d.price,
         gasoline: 0.0085 * PR, feeGasoline: pol.roadExempt ? 0 : 0.0085 * P, natgas: 0.0551 * PB, feeHeat: PB, elecDelta: dRes, deciles: FOOT.map(f => divPc - costPc * f / fMean), pop: pp, unserved: d.unserved, missed: missedPrev });
@@ -458,7 +458,8 @@ const CFD = (() => {
       // --- investment for next year (uses the expected fee) ---
       const dx = Math.abs(Pe - P) > 0.5 ? dispatch(S, G, Pe, w, y) : d;
       const nn = n + 1;
-      if (tx === null) { tx = w.txBase; PS = w.pipe0.solar; PW = w.pipe0.wind; KS = w.k0.solar; KW = w.k0.wind; }
+      if (tx === null) { tx = w.txBase; PS = w.pipe0.solar; PW = w.pipe0.wind; KS = w.k0.solar; KW = w.k0.wind;
+        if (w.makers) { S.mk = {}; for (const n of ['solar', 'wind', 'windzone']) S.mk[n] = { K: w.makers[n].start / 1000, rent: 0, coming: {}, q: 0 }; [KS, KW] = makersTop(w, S); } }
       // Project 2050 M4: crPhase follows the IRA's phase-out (26 U.S.C. 45Y(d)(3), 48E(e)(3)): once power CO2 falls to the trigger (the
       // applicability year), plants starting the next year get 100%, the second year 75%, the third 50%, then none. false keeps the
       // original engine, which ends the credits the year after the trigger.
@@ -549,8 +550,8 @@ const CFD = (() => {
         dC = w.dispSpeed * dfC * ws[3] / dW, dN = w.dispSpeed * dfN * ws[4] / dW;
       // what investors want to build
       const fadeF = w.floorFade ? 1 - clamp((y + 1 - w.floorFade[0]) / (w.floorFade[1] - w.floorFade[0]), 0, 1) : 1; // 0.5.0: the minimum build (mandates, signed contracts) runs out between these years
-      const wantS = Math.max(nn <= 2 ? w.pipeline.solar : w.floor.solar * fadeF * pmF, (need * ws[0] / wsum + dS) / (w.cf.newSolar * 8.76));
-      const wantW = Math.max(nn <= 2 ? w.pipeline.wind : w.floor.wind * fadeF * pmF, (need * ws[1] / wsum + dWd) / (w.cf.newWind * 8.76));
+      let wantS = Math.max(nn <= 2 ? w.pipeline.solar : w.floor.solar * fadeF * pmF, (need * ws[0] / wsum + dS) / (w.cf.newSolar * 8.76));
+      let wantW = Math.max(nn <= 2 ? w.pipeline.wind : w.floor.wind * fadeF * pmF, (need * ws[1] / wsum + dWd) / (w.cf.newWind * 8.76));
       // what can actually be built: mature projects, industry capacity, grid access
       const gp = pol.grid ? clamp((y + 1 - (pol.gridStart ? pol.gridStart - 1 : 2029)) / 3, 0, 1) : 0; // M4 (BAAJA paths): gridStart, when set, also moves the builder's transmission ramp (default from 2029 over three years)
       // 0.2.1 (gridLines): the year the builder's first new lines carry power (the delivery model's line_arrival). When set, the builder's
@@ -585,21 +586,46 @@ const CFD = (() => {
       const readyS = PS / T * (1 - at) * site, readyW = PW / T * (1 - at) * site;
       const grid = w.gridBase + w.gridPerPt * tx + w.gridRetire * ret + w.gpRecon * gp;
       // scarce grid connections are shared in proportion to the energy each technology would deliver; unused share passes to the other
+      // Project 2050 M4 (0.7.0, fillIn): where wind is short, it gets dearer until buyers want no more than can be built, and solar competes for the rest at its own cost
+      // (and the same for wind where solar is short). Off, unmet demand goes only to the firm options below, as before.
+      const want0 = [wantS, wantW]; // what investors want before anything runs short
+      if (w.fillIn) { const top = [Math.min(readyS, KS), Math.min(readyW, KW)], cf = [w.cf.newSolar, w.cf.newWind], add = [0, 0];
+        const at2 = t => { const k = [Math.exp(-(effS + add[0]) / sc), Math.exp(-(effW + add[1]) / sc), ws[2], ws[3], ws[4]], all = k.reduce((p, q) => p + q, 0);
+          return (need * k[t] / all + w.dispSpeed * disp((t ? effW : effS) + add[t]) * k[t] / (all - k[2])) / (cf[t] * 8.76); };
+        for (let n = 0; n < 12; n++) for (const t of [1, 0]) { add[t] = 0; if (at2(t) > top[t]) { let lo = 0, hi = 400; for (let i = 0; i < 30; i++) { add[t] = (lo + hi) / 2; if (at2(t) > top[t]) lo = add[t]; else hi = add[t]; } } }
+        const free = t => { const x = add[t]; add[t] = 0; const v = at2(t); add[t] = x; return v; }; // what buyers want of this source while the other is short
+        const f = [add[1] > 0 ? free(0) : 0, add[0] > 0 ? free(1) : 0]; wantS = Math.max(wantS, w.fillIn * f[0] + (1 - w.fillIn) * wantS); wantW = Math.max(wantW, w.fillIn * f[1] + (1 - w.fillIn) * wantW); }
       const eW = wantW * w.cf.newWind, eS = wantS * w.cf.newSolar;
       let mW = Math.min(wantW, readyW, KW, grid * eW / (eW + eS)), mS = Math.min(wantS, readyS, KS, grid - mW);
       mW = Math.min(wantW, readyW, KW, grid - mS);
       // M4 (demand response): vreCap, the most wind and solar that can be connected in a year (GW, by year): what equipment supply and the
       // workforce support (demand_response.csv). Both shrink in proportion.
       if (w.vreCap) { const cap = w.vreCap[String(y + 1)]; if (cap != null && mS + mW > cap) { const f = cap / (mS + mW); mS *= f; mW *= f; } }
-      bld = { want: wantS + wantW, ready: readyS + readyW, grid, industry: KS + KW, built: mS + mW, tx, pull: txPull };
+      bld = { want: want0[0] + want0[1], wind: mW, ready: readyS + readyW, grid, industry: KS + KW, built: mS + mW, tx, pull: txPull };
       PS += wantS * 1.2 / (1 - at) - mS / (1 - at) - w.withdraw * PS; PW += wantW * 1.2 / (1 - at) - mW / (1 - at) - w.withdraw * PW;
       PS = Math.max(0, PS); PW = Math.max(0, PW);
       const kg = crNext ? w.crK : 0, busy = u => w.kSmooth ? clamp((u - 0.85) / w.kSmooth + 0.5, 0, 1) : u > 0.85 ? 1 : 0, idle = u => w.kSmooth ? clamp((0.6 - u) / w.kSmooth + 0.5, 0, 1) : u < 0.6 ? 1 : 0, // 0.5.0 (kSmooth): factories and crews expand or shrink by degrees around the same marks, not all at once
         gk = (m, K, g) => K * (1 + (g + kg) * busy(m / K) - w.kShrink * idle(m / K));
-      KS = gk(mS, KS, w.kGrow.solar); KW = gk(mW, KW, w.kGrow.wind);
+      // Project 2050 M4 (0.7.0, makers): factories and wind developers add capacity when buyers would pay for it (makers.py), in place of a fixed growth rate
+      if (w.makers) { const M = w.makers, yb = y + 1; // yb: the year these plants are built; makers decide at its end
+        const wantAt = (t, x) => { const e = [effS, effW]; e[t] += x; const k = [Math.exp(-e[0] / sc), Math.exp(-e[1] / sc), ws[2], ws[3], ws[4]], all = k.reduce((p, q) => p + q, 0); // GW wanted if this source cost x $/MWh more
+          return (need * k[t] / all + w.dispSpeed * disp(e[t]) * k[t] / (all - k[2])) / ((t ? w.cf.newWind : w.cf.newSolar) * 8.76); };
+        const decide = (nm, t, used, vf, cf) => { const T = M[nm], k = S.mk[nm], area = nm === 'windzone', lead = Math.round(area ? T.lead * (1 - 0.5 * phi) : T.lead); // permitting reform halves the time leases and permits take
+          let x = 0; if (wantAt(t, 0) > k.K) { let lo = 0, hi = 400; for (let i = 0; i < 40; i++) { const md = (lo + hi) / 2; if (wantAt(t, md) > k.K) lo = md; else hi = md; } x = hi; } // the extra cost at which buyers want no more than can be made
+          const use = used / k.K, now = use > 0.8 || area ? x * vf * mc * cf * 8.76 / w.fcr * 1000 : 0; k.rent = 0.5 * k.rent + 0.5 * now; // $ a MW, averaged over years
+          const open = Object.values(k.coming).reduce((p, q) => p + q, 0), busyK = area ? clamp(use, 0, 1) : clamp((use - 0.8) / 0.2, 0, 1);
+          const plan = pol.credits && yb >= M.creditFrom && yb <= M.creditTo, law = yb > T.credit_ends ? 0 : ({ 2030: .75, 2031: .5, 2032: .25 }[yb] || 1), cr = (T.credit || 0) * (plan ? 1 : law);
+          const yrs = (pol.credits || pol.ces) && y >= M.expect ? M.yearsLaw : M.yearsMarket, ann = (1 - Math.pow(1 + M.wacc, -yrs)) / M.wacc, left = Math.max(0, k.rent - T.price * T.slope * open / k.K);
+          k.q = (left + cr) * ann / (T.capacity_cost * (1 - (plan && T.credit ? M.grant : 0))); // a plant's worth against its cost
+          const g = busyK * T.response * Math.log(Math.max(1, Math.min(k.q, M.qmax[nm] || Infinity))), have = k.K + open;
+          const up = Math.max(have, Math.min(have * (1 + g), area ? Infinity : Math.max(have, used * T.ahead))), on = yb + Math.max(1, lead); k.coming[on] = (k.coming[on] || 0) + up - have;
+          if (yb >= 2030) k.K = Math.max(k.K * (1 - T.idle_close * Math.max(0, 0.8 - use)), Math.min(k.K, 0.5 * T.start / 1000)); // idle plants close, down to half of today's
+          k.K += k.coming[yb + 1] || 0; delete k.coming[yb + 1]; };
+        decide('solar', 0, mS, vfS, w.cf.newSolar); decide('wind', 1, mW, vfW, w.cf.newWind); decide('windzone', 1, mW, vfW, w.cf.newWind); [KS, KW] = makersTop(w, S); }
+      else { KS = gk(mS, KS, w.kGrow.solar); KW = gk(mW, KW, w.kGrow.wind); }
       const gasK = w.gasK[0] + (w.gasK[1] - w.gasK[0]) * clamp((y + 1 - 2027) / 4, 0, 1);
       // firm options: their first-pass share, plus the wind and solar energy the grid could not connect
-      const wantE = (wantS * w.cf.newSolar + wantW * w.cf.newWind) * 8.76, U = Math.max(0, wantE - (mS * w.cf.newSolar + mW * w.cf.newWind) * 8.76);
+      const wantE = (want0[0] * w.cf.newSolar + want0[1] * w.cf.newWind) * 8.76, U = Math.max(0, wantE - (mS * w.cf.newSolar + mW * w.cf.newWind) * 8.76);
       const needVRE = need * (ws[0] + ws[1]) / wsum, uNeed = U * Math.min(1, needVRE / Math.max(1, wantE)), uDisp = U - uNeed;
       const wf = ws[2] + ws[3] + ws[4], wl = ws[3] + ws[4] || 1e-9;
       const mCC = Math.min(gasK, (need * ws[2] / wsum + uNeed * ws[2] / wf) / (0.6 * 8.76));
@@ -651,6 +677,8 @@ const CFD = (() => {
     rows.ratchetYears = ratchetYears;
     return rows;
   }
+  // the most solar and wind that makers, stretched, can supply in a year; wind is also held by what its developers can take on (GW)
+  function makersTop(w, S) { const M = w.makers, t = n => S.mk[n].K * (1 + M[n].stretch); return [t('solar'), Math.min(t('wind'), t('windzone'))]; }
   function rows0Proc() { return INV.cement + INV.steel + INV.ngCO2 + INV.ammonia + INV.petCO2 + INV.petchem + INV.lime + INV.waste + INV.carbonates + INV.neu; }
   // non-energy covered sources in the base year (for the residual in the economy-wide figure)
   function rows0Other(w) {

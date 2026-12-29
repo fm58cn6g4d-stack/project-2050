@@ -628,12 +628,10 @@ class DemandWorld(unittest.TestCase):
 
     def test_plan_build_is_near_the_goal_ramp(self):
         # DEC-2026-12-04-47's round numbers; the demand world should stay within 10% of them, or the note needs rewriting.
-        # On MOD-energy 0.6.0 (solar is charged for the batteries built with it) 2030 is back inside, at 63 GW against 70 (it was
-        # 11% under on 0.5.0), but 2033 and 2035 are not: 96 GW against 110 and 111 against 140, stated in delivery-demand-world.md
-        # and put to Espen. Those gaps are pinned here, so a further slip or a recovery fails.
+        # On MOD-energy 0.7.0 (factories grow with orders; solar takes up what wind can't meet) all three years are inside again: 71, 108
+        # and 138 GW. On 0.6.0 2033 was 13% under and 2035 21% under.
         gap = {int(y): self.R['wind_solar_gw']['plan'][y] / gw - 1 for y, gw in self.R['goals_gw'].items()}
-        self.assertAlmostEqual(gap.pop(2033), -0.129, delta=0.01)
-        self.assertAlmostEqual(gap.pop(2035), -0.207, delta=0.01)
+        self.assertEqual(sorted(gap), [2030, 2033, 2035])
         for y, g in gap.items():
             self.assertLess(abs(g), 0.10, y)
 

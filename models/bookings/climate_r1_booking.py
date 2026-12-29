@@ -49,11 +49,11 @@ sys.path.insert(0, os.path.join(ROOT, "dossiers", "clean-power", "tools"))
 FIRST_WINTER_BN = 8.0      # CLI-5H1: one winter of the credit's added amount above LIHEAP's base (memo 5 B), FY2030
 # CLI-1R1: the energy model's central case (a quarter of 2029's builds), nominal $B by fiscal year
 # (climate-r1-power-credits-pricing.py; calendar year y paid in FY y+1); FY2038-39 inside the credits' ceiling
-POWER_R1 = {2030: 3.15, 2031: 0.59, 2032: 0.71, 2033: 0.08, 2034: 1.49, 2035: 1.71, 2036: 1.96, 2037: 2.29,
-            2038: 0.0, 2039: 0.0}   # MOD-energy 0.6.0 (building is less often at its ceiling, so an earlier start keeps adding a little); 3.13, 0.61, 0.70, 0.0, 0.07, 0.11, 0.49, 2.98 on 0.5.0; 6.63, 0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.51 on 0.4.0
-POWER_R1_UNCAPPED = {2038: 2.57, 2039: 1.46}   # what the ceiling absorbs (shown, not booked)
+POWER_R1 = {2030: 3.21, 2031: -0.33, 2032: 0.71, 2033: 0.73, 2034: 0.74, 2035: 0.76, 2036: 0.54, 2037: 0.54,
+            2038: 0.0, 2039: 0.0}   # MOD-energy 0.7.0 (factories grow with orders, so an earlier start adds less later); 3.15, 0.59, 0.71, 0.08, 1.49, 1.71, 1.96, 2.29 on 0.6.0; 3.13, 0.61, 0.70, 0.0, 0.07, 0.11, 0.49, 2.98 on 0.5.0; 6.63, 0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.51 on 0.4.0
+POWER_R1_UNCAPPED = {2038: 0.56, 2039: 1.20}   # what the ceiling absorbs (shown, not booked)
 # FY2040 on (calendar 2039 on), the same run: wind's production credit on the wind built early, gone by FY2048
-POWER_R1_AFTER = {2040: 3.36, 2041: 2.14, 2042: 1.96, 2043: 1.80, 2044: 1.49, 2045: 1.10, 2046: 0.82, 2047: 0.46}
+POWER_R1_AFTER = {2040: 0.42, 2041: 0.20, 2042: 0.20, 2043: 0.21, 2044: 0.21, 2045: 0.21, 2046: 0.16, 2047: 0.09}
 COHORT_2029_SHARE = 8 / 12    # closures from R1's enactment (about February 2029) to September 2029: clean_power_path.py's
                               # profile is by fiscal year, so its booked FY2030 cohort already covers October-December 2029 (Codex's P2 on #753)
 ADMIN_FY26_BN = 0.020      # CLI-5HA: HHS's LIHEAP office and the records match, FY2026 dollars
@@ -133,7 +133,7 @@ LEDGER_NOTE = {
                "move to R1 in the clean-up's last step (DEC-2026-12-22-12)",
     "CLI-1R1": "45Y and 48E for wind, solar and storage beginning construction after R1's enactment and finished in "
                "2029 (DEC-2026-12-22-05; on DEC-2026-12-22-15): the energy model's central case, a quarter of 2029's "
-               "builds qualifying (range a quarter to all: about $16-40B before the ceiling; climate-r1-power-credits-pricing.md); "
+               "builds qualifying (range a quarter to all: about $9-37B before the ceiling; climate-r1-power-credits-pricing.md); "
                "FY2038-39 inside the credits' ceiling (DEC-2026-11-25-03); FY2040-47 in fiscal-after.csv",
     "CLI-11R1": "The transition guarantee's 2029 cohort, closures from R1's enactment (DEC-2026-12-22-06; on "
                 "DEC-2026-12-22-15): workers paid over two years and the places' tax replacement over ten, on "
