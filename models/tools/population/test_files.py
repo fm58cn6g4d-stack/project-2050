@@ -27,7 +27,7 @@ class Files(unittest.TestCase):
         self.assertIn("data/states.csv", (HERE / ".gitignore").read_text(encoding="utf-8").splitlines())
 
     def test_results_are_national_only(self):
-        r = json.loads((HERE / "results.json").read_text(encoding="utf-8")); self.assertEqual(set(r), {"header", "people_million", "counties", "placed_differently_from_trend_million", "output_sha256"})
+        r = json.loads((HERE / "results.json").read_text(encoding="utf-8")); self.assertEqual(set(r), {"header", "people_million", "counties", "placed_differently_from_trend_million", "placed_differently_by_immigration_million", "output_sha256"})
 
     def test_every_assumption_has_a_basis_and_range(self):
         for r in rows("parameters.csv"):

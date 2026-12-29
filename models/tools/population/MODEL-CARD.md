@@ -1,6 +1,6 @@
 # County population model: model card
 
-Role: the model card of `MOD-population` (proposed ID), which gives every other Project 2050 model one count of people in each U.S. county from 2024 to 2070. Status: **exploratory** (not reviewed for release). It books nothing: no budget figure or result of record comes from it. Owner: the Project 2050 lead session (Claude Code), through GitHub issues on this repository. Version: 0.1.0, see [`CHANGELOG.md`](CHANGELOG.md). Every output is analysis of the evidence, not an official score or a benefit determination.
+Role: the model card of `MOD-population` (proposed ID), which gives every other Project 2050 model one count of people in each U.S. county from 2024 to 2070. Status: **exploratory** (not reviewed for release). It books nothing: no budget figure or result of record comes from it. Owner: the Project 2050 lead session (Claude Code), through GitHub issues on this repository. Version: 0.2.0, see [`CHANGELOG.md`](CHANGELOG.md). Every output is analysis of the evidence, not an official score or a benefit determination.
 
 License: the code is Apache 2.0, this card and the model's other writing are CC BY 4.0, and its parameter and data files are CC0 (see [`LICENSES.md`](../../../LICENSES.md); `DEC-2026-11-25-33`), except data from others, which keeps the terms in [`DATA-REGISTER.md`](DATA-REGISTER.md). Hauer's county projections are CC BY 4.0 and need credit. UVA's state projections have no license, so they aren't in the repository.
 
@@ -15,7 +15,7 @@ License: the code is Apache 2.0, this card and the model's other writing are CC 
 - What a policy would do. The share of growth that moves is invented, so stations and danger show a direction and a size to test, not a forecast.
 - Where people live inside a county, or which neighborhood is at risk. The page built on this model covers that; this package doesn't.
 - Ages, incomes or race.
-- Whether anyone should move. Only future growth is steered. The lower immigration case breaks this rule slightly (see Known issues).
+- Whether anyone should move. Only future growth is steered; no one who lives in a county today is moved out. The test checks this for every county at every immigration level.
 - The eleven what-ifs on the page (insurance, factories, storms and others). They aren't in this package.
 - It never produces an official score or an individual benefit determination.
 
@@ -49,7 +49,7 @@ Evidence still needed: any study of how much growth a station or a building rule
 1. **National total.** Residents of the states and DC in July 2025, grown at CBO's rate. Held level after 2055.
 2. **States.** Each state's share comes from UVA's Weldon Cooper Center (2026) to 2050. After that, shares keep shifting at half their 2040s pace (assumption).
 3. **Counties.** Inside each state, people are spread by the average of two published county projections: Hauer (2019) and Wear and Prestemon (2019) for the Forest Service. They are averaged because the pair beat EPA's projections and "no change" in the look-back below. Growth already seen by 2024 is taken as four tenths of each source's 2020-30 growth (assumption).
-4. **Steering.** Growth after 2024 leaves some counties and goes where people leaving that state already move (Census survey, 2018-2022). Counties can't take more than a set share of their size.
+4. **Steering.** Growth after 2024 leaves some counties and goes where people leaving that state already move (Census survey, 2018-2022). Counties can't take more than a set share of their size. Each immigration level has its own growth, so its own moves.
 5. **Stations.** Growth leaves every county with no hourly train and no local rail, and goes to counties that have one. A county counts from 2030 if its trains open by 2050. The network is **an early draft and a placeholder**, not a plan.
 6. **Danger.** Growth leaves counties whose FEMA losses per person are at least 1.5 times average. It goes only to counties below average that are off the coast from Texas to North Carolina, outside the top tenth for wildfire, and under 90 days a year above 95F.
 7. **Immigration.** Lower and higher cases follow a Brookings paper (Sheiner and Weil, 2026): net migration settling at 0.5 million or 2 million a year, against about 1.2 million in CBO's projection. Its change in the 2056 population is spread evenly over the years, and among counties by where arrivals from abroad settle now.
@@ -98,7 +98,7 @@ Hauer and the Forest Service were chosen after seeing this test, so it flatters 
 | Hauer | 0.74 | 0.38 |
 | Forest Service | 0.74 | 0.40 |
 
-**Reproduction.** `run.py` gives the published `people.csv` (sha256 `f6283c9d...`) and `grid_inputs.csv` (`bb85bda2...`) byte for byte.
+**Reproduction.** `run.py` gives the published `people.csv` (sha256 `20d818d6...`) and `grid_inputs.csv` (`bb85bda2...`) byte for byte.
 
 **Ranges.** From `test_population.py --sweep`, by 2070 for trend and 2050 for steering at 100%:
 
@@ -117,7 +117,6 @@ Hauer and the Forest Service were chosen after seeing this test, so it flatters 
 
 - `data/` comes from a session's working files. `etl/extract.py` and `etl/session/` record how, but nobody can yet rebuild it from raw downloads with one command. The state file is the exception: `etl/get_states.py` rebuilds it.
 - The model stops if UVA revises or moves its file, because the numbers would no longer match. `--states counties` still runs, with different numbers.
-- **With lower immigration, the tests take a little more than growth.** The amount steered is worked out once, on the expected trend, and used for all three immigration levels. In the lower case, stations leaves about 140 counties below both today's count and their own trend by 2050, by 81,000 people in all; danger does so in 37, by 28,000. By 2070 it is 207,000 and 69,000. The expected and higher cases aren't affected. The fix changes `people.csv`, which other work already uses, so it waits for the next version.
 - `people_per_home.csv` is an input here; its own model isn't in the package.
 - `people.csv` and `grid_inputs.csv` aren't in the repository, because their state totals follow UVA's (see `DATA-REGISTER.md`). Their fingerprints are in `results.json`.
 - Hauer's numbers were checked against the housing study's copy, not against his original file.
