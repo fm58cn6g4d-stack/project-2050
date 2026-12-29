@@ -1,0 +1,1231 @@
+{
+"dollars": 2026,
+"cases": {
+"plan~crews=path": {
+"workers_before": 0.07,
+"workers_with_plan": 0.12,
+"plan_from": 2030,
+"others_held": true
+},
+"plan~crews=early": {
+"workers_before": 0.07,
+"workers_with_plan": 0.12,
+"plan_from": 2029,
+"others_held": true
+},
+"plan~crews=low": {
+"workers_before": 0.03,
+"workers_with_plan": 0.07,
+"plan_from": 2030,
+"others_held": true
+},
+"plan~crews=free": {
+"workers_before": 0.07,
+"workers_with_plan": 0.12,
+"plan_from": 2030,
+"others_held": false
+}
+},
+"runs": {
+"plan": {
+"2027": {
+"clean": 44.71,
+"co2": 1483.9,
+"cost": 105.4,
+"built_gw": {
+"wind": 5.0,
+"solar": 30.4,
+"offwind": 4.2
+},
+"crews": 79.3,
+"used": {
+"crew": 0.96,
+"equip": 0.82,
+"wind": 0.33,
+"solar": 0.61
+},
+"regions_full": 0
+},
+"2028": {
+"clean": 44.49,
+"co2": 1523.9,
+"cost": 119.9,
+"built_gw": {
+"wind": 1.2,
+"solar": 18.7,
+"offwind": 0.0
+},
+"crews": 81.7,
+"used": {
+"crew": 0.63,
+"equip": 0.58,
+"wind": 0.08,
+"solar": 0.37
+},
+"regions_full": 0
+},
+"2029": {
+"clean": 46.5,
+"co2": 1525.0,
+"cost": 141.7,
+"built_gw": {
+"wind": 1.4,
+"solar": 57.8,
+"offwind": 0.0
+},
+"crews": 84.1,
+"used": {
+"crew": 1.15,
+"equip": 0.99,
+"wind": 0.09,
+"solar": 1.16
+},
+"regions_full": 9
+},
+"2030": {
+"clean": 48.18,
+"co2": 1511.9,
+"cost": 166.3,
+"built_gw": {
+"wind": 19.5,
+"solar": 36.1,
+"offwind": 0.0
+},
+"crews": 86.7,
+"used": {
+"crew": 1.15,
+"equip": 1.0,
+"wind": 1.3,
+"solar": 0.72
+},
+"regions_full": 7
+},
+"2031": {
+"clean": 52.24,
+"co2": 1175.8,
+"cost": 192.1,
+"built_gw": {
+"wind": 19.5,
+"solar": 83.2,
+"offwind": 0.0
+},
+"crews": 134.0,
+"used": {
+"crew": 1.01,
+"equip": 1.21,
+"wind": 1.3,
+"solar": 1.08
+},
+"regions_full": 10
+},
+"2032": {
+"clean": 57.72,
+"co2": 1020.1,
+"cost": 212.1,
+"built_gw": {
+"wind": 29.5,
+"solar": 85.1,
+"offwind": 0.0
+},
+"crews": 153.5,
+"used": {
+"crew": 0.96,
+"equip": 1.15,
+"wind": 1.3,
+"solar": 1.11
+},
+"regions_full": 11
+},
+"2033": {
+"clean": 63.93,
+"co2": 790.5,
+"cost": 221.8,
+"built_gw": {
+"wind": 38.0,
+"solar": 95.2,
+"offwind": 0.7
+},
+"crews": 207.8,
+"used": {
+"crew": 0.8,
+"equip": 1.14,
+"wind": 1.3,
+"solar": 0.76
+},
+"regions_full": 11
+},
+"2035": {
+"clean": 74.2,
+"co2": 512.6,
+"cost": 254.6,
+"built_gw": {
+"wind": 63.2,
+"solar": 74.3,
+"offwind": 0.7
+},
+"crews": 231.0,
+"used": {
+"crew": 0.8,
+"equip": 1.03,
+"wind": 1.11,
+"solar": 0.62
+},
+"regions_full": 7
+},
+"2037": {
+"clean": 83.02,
+"co2": 347.1,
+"cost": 291.8,
+"built_gw": {
+"wind": 75.6,
+"solar": 58.2,
+"offwind": 0.0
+},
+"crews": 241.9,
+"used": {
+"crew": 0.78,
+"equip": 1.08,
+"wind": 0.87,
+"solar": 0.51
+},
+"regions_full": 5
+},
+"2040": {
+"clean": 89.83,
+"co2": 224.3,
+"cost": 346.2,
+"built_gw": {
+"wind": 56.8,
+"solar": 44.3,
+"offwind": 0.0
+},
+"crews": 258.1,
+"used": {
+"crew": 0.63,
+"equip": 0.84,
+"wind": 0.54,
+"solar": 0.47
+},
+"regions_full": 0
+},
+"2050": {
+"clean": 92.74,
+"co2": 186.7,
+"cost": 446.6,
+"built_gw": {
+"wind": 32.4,
+"solar": 7.9,
+"offwind": 0.0
+},
+"crews": 136.5,
+"used": {
+"crew": 0.6,
+"equip": 0.68,
+"wind": 0.68,
+"solar": 0.32
+},
+"regions_full": 0
+}
+},
+"plan~held=all": {
+"2027": {
+"clean": 44.71,
+"co2": 1483.9,
+"cost": 105.4,
+"built_gw": {
+"wind": 5.0,
+"solar": 30.4,
+"offwind": 4.2
+},
+"crews": 79.3,
+"used": {
+"crew": 0.96,
+"equip": 0.82,
+"wind": 0.33,
+"solar": 0.61
+},
+"regions_full": 0
+},
+"2028": {
+"clean": 44.49,
+"co2": 1523.9,
+"cost": 119.9,
+"built_gw": {
+"wind": 1.2,
+"solar": 18.7,
+"offwind": 0.0
+},
+"crews": 81.7,
+"used": {
+"crew": 0.63,
+"equip": 0.58,
+"wind": 0.08,
+"solar": 0.37
+},
+"regions_full": 0
+},
+"2029": {
+"clean": 46.5,
+"co2": 1525.0,
+"cost": 141.7,
+"built_gw": {
+"wind": 1.4,
+"solar": 57.8,
+"offwind": 0.0
+},
+"crews": 84.1,
+"used": {
+"crew": 1.15,
+"equip": 0.99,
+"wind": 0.09,
+"solar": 1.16
+},
+"regions_full": 9
+},
+"2030": {
+"clean": 48.18,
+"co2": 1511.9,
+"cost": 166.3,
+"built_gw": {
+"wind": 19.5,
+"solar": 36.1,
+"offwind": 0.0
+},
+"crews": 86.7,
+"used": {
+"crew": 1.15,
+"equip": 1.0,
+"wind": 1.3,
+"solar": 0.72
+},
+"regions_full": 7
+},
+"2031": {
+"clean": 51.94,
+"co2": 1188.1,
+"cost": 199.8,
+"built_gw": {
+"wind": 19.5,
+"solar": 77.1,
+"offwind": 0.0
+},
+"crews": 110.1,
+"used": {
+"crew": 1.15,
+"equip": 1.12,
+"wind": 1.3,
+"solar": 1.0
+},
+"regions_full": 8
+},
+"2032": {
+"clean": 57.28,
+"co2": 1032.6,
+"cost": 221.8,
+"built_gw": {
+"wind": 24.8,
+"solar": 87.5,
+"offwind": 0.0
+},
+"crews": 139.8,
+"used": {
+"crew": 1.05,
+"equip": 1.18,
+"wind": 1.3,
+"solar": 1.14
+},
+"regions_full": 11
+},
+"2033": {
+"clean": 63.41,
+"co2": 801.6,
+"cost": 235.3,
+"built_gw": {
+"wind": 31.5,
+"solar": 100.7,
+"offwind": 0.7
+},
+"crews": 177.5,
+"used": {
+"crew": 0.93,
+"equip": 1.15,
+"wind": 1.3,
+"solar": 0.87
+},
+"regions_full": 11
+},
+"2035": {
+"clean": 72.83,
+"co2": 539.2,
+"cost": 267.9,
+"built_gw": {
+"wind": 42.2,
+"solar": 79.3,
+"offwind": 0.7
+},
+"crews": 249.5,
+"used": {
+"crew": 0.69,
+"equip": 1.0,
+"wind": 1.08,
+"solar": 0.55
+},
+"regions_full": 8
+},
+"2037": {
+"clean": 79.46,
+"co2": 418.7,
+"cost": 305.1,
+"built_gw": {
+"wind": 44.5,
+"solar": 56.2,
+"offwind": 1.0
+},
+"crews": 252.5,
+"used": {
+"crew": 0.62,
+"equip": 0.91,
+"wind": 0.79,
+"solar": 0.42
+},
+"regions_full": 6
+},
+"2040": {
+"clean": 88.36,
+"co2": 252.9,
+"cost": 369.5,
+"built_gw": {
+"wind": 46.3,
+"solar": 59.8,
+"offwind": 1.3
+},
+"crews": 242.9,
+"used": {
+"crew": 0.72,
+"equip": 0.92,
+"wind": 0.73,
+"solar": 0.57
+},
+"regions_full": 5
+},
+"2050": {
+"clean": 92.8,
+"co2": 184.2,
+"cost": 480.2,
+"built_gw": {
+"wind": 32.4,
+"solar": 7.6,
+"offwind": 0.0
+},
+"crews": 155.0,
+"used": {
+"crew": 0.52,
+"equip": 0.58,
+"wind": 0.69,
+"solar": 0.3
+},
+"regions_full": 0
+}
+},
+"plan~crews=path": {
+"2027": {
+"clean": 44.71,
+"co2": 1483.9,
+"cost": 105.4,
+"built_gw": {
+"wind": 5.0,
+"solar": 30.4,
+"offwind": 4.2
+},
+"crews": 82.2,
+"used": {
+"crew": 0.92,
+"equip": 0.82,
+"wind": 0.33,
+"solar": 0.61
+},
+"regions_full": 0
+},
+"2028": {
+"clean": 44.49,
+"co2": 1523.9,
+"cost": 119.9,
+"built_gw": {
+"wind": 1.2,
+"solar": 18.7,
+"offwind": 0.0
+},
+"crews": 90.5,
+"used": {
+"crew": 0.57,
+"equip": 0.58,
+"wind": 0.08,
+"solar": 0.37
+},
+"regions_full": 0
+},
+"2029": {
+"clean": 46.58,
+"co2": 1522.5,
+"cost": 141.3,
+"built_gw": {
+"wind": 1.4,
+"solar": 59.8,
+"offwind": 0.0
+},
+"crews": 99.5,
+"used": {
+"crew": 0.99,
+"equip": 1.01,
+"wind": 0.09,
+"solar": 1.2
+},
+"regions_full": 9
+},
+"2030": {
+"clean": 49.33,
+"co2": 1474.5,
+"cost": 166.1,
+"built_gw": {
+"wind": 19.5,
+"solar": 61.2,
+"offwind": 0.0
+},
+"crews": 114.4,
+"used": {
+"crew": 1.09,
+"equip": 1.21,
+"wind": 1.3,
+"solar": 1.22
+},
+"regions_full": 8
+},
+"2031": {
+"clean": 52.92,
+"co2": 1156.6,
+"cost": 187.2,
+"built_gw": {
+"wind": 19.5,
+"solar": 72.7,
+"offwind": 0.0
+},
+"crews": 131.6,
+"used": {
+"crew": 0.95,
+"equip": 1.12,
+"wind": 1.3,
+"solar": 0.93
+},
+"regions_full": 10
+},
+"2032": {
+"clean": 58.27,
+"co2": 1009.1,
+"cost": 208.7,
+"built_gw": {
+"wind": 24.8,
+"solar": 87.8,
+"offwind": 0.0
+},
+"crews": 151.3,
+"used": {
+"crew": 0.96,
+"equip": 1.16,
+"wind": 1.3,
+"solar": 0.96
+},
+"regions_full": 11
+},
+"2033": {
+"clean": 64.0,
+"co2": 785.8,
+"cost": 217.9,
+"built_gw": {
+"wind": 31.5,
+"solar": 97.5,
+"offwind": 0.7
+},
+"crews": 174.0,
+"used": {
+"crew": 0.93,
+"equip": 1.11,
+"wind": 1.3,
+"solar": 0.89
+},
+"regions_full": 11
+},
+"2035": {
+"clean": 72.57,
+"co2": 544.6,
+"cost": 254.0,
+"built_gw": {
+"wind": 42.9,
+"solar": 78.6,
+"offwind": 0.7
+},
+"crews": 230.2,
+"used": {
+"crew": 0.75,
+"equip": 1.02,
+"wind": 1.1,
+"solar": 0.57
+},
+"regions_full": 8
+},
+"2037": {
+"clean": 79.56,
+"co2": 417.7,
+"cost": 291.6,
+"built_gw": {
+"wind": 41.6,
+"solar": 61.7,
+"offwind": 1.0
+},
+"crews": 237.3,
+"used": {
+"crew": 0.66,
+"equip": 0.92,
+"wind": 0.74,
+"solar": 0.48
+},
+"regions_full": 6
+},
+"2040": {
+"clean": 88.33,
+"co2": 254.1,
+"cost": 355.3,
+"built_gw": {
+"wind": 46.2,
+"solar": 61.3,
+"offwind": 1.3
+},
+"crews": 234.0,
+"used": {
+"crew": 0.75,
+"equip": 0.92,
+"wind": 0.74,
+"solar": 0.58
+},
+"regions_full": 5
+},
+"2050": {
+"clean": 92.61,
+"co2": 189.4,
+"cost": 461.4,
+"built_gw": {
+"wind": 33.8,
+"solar": 7.8,
+"offwind": 0.0
+},
+"crews": 152.4,
+"used": {
+"crew": 0.5,
+"equip": 0.57,
+"wind": 0.69,
+"solar": 0.31
+},
+"regions_full": 0
+}
+},
+"plan~crews=early": {
+"2027": {
+"clean": 44.71,
+"co2": 1483.9,
+"cost": 105.4,
+"built_gw": {
+"wind": 5.0,
+"solar": 30.4,
+"offwind": 4.2
+},
+"crews": 82.2,
+"used": {
+"crew": 0.92,
+"equip": 0.82,
+"wind": 0.33,
+"solar": 0.61
+},
+"regions_full": 0
+},
+"2028": {
+"clean": 44.49,
+"co2": 1523.9,
+"cost": 119.9,
+"built_gw": {
+"wind": 1.2,
+"solar": 18.7,
+"offwind": 0.0
+},
+"crews": 90.5,
+"used": {
+"crew": 0.57,
+"equip": 0.58,
+"wind": 0.08,
+"solar": 0.37
+},
+"regions_full": 0
+},
+"2029": {
+"clean": 46.58,
+"co2": 1522.5,
+"cost": 141.3,
+"built_gw": {
+"wind": 1.4,
+"solar": 59.8,
+"offwind": 0.0
+},
+"crews": 104.0,
+"used": {
+"crew": 0.95,
+"equip": 1.01,
+"wind": 0.09,
+"solar": 1.2
+},
+"regions_full": 9
+},
+"2030": {
+"clean": 49.33,
+"co2": 1474.5,
+"cost": 166.1,
+"built_gw": {
+"wind": 19.5,
+"solar": 61.2,
+"offwind": 0.0
+},
+"crews": 119.6,
+"used": {
+"crew": 1.04,
+"equip": 1.21,
+"wind": 1.3,
+"solar": 1.22
+},
+"regions_full": 8
+},
+"2031": {
+"clean": 52.92,
+"co2": 1156.6,
+"cost": 187.2,
+"built_gw": {
+"wind": 19.5,
+"solar": 72.7,
+"offwind": 0.0
+},
+"crews": 137.6,
+"used": {
+"crew": 0.91,
+"equip": 1.12,
+"wind": 1.3,
+"solar": 0.93
+},
+"regions_full": 10
+},
+"2032": {
+"clean": 58.27,
+"co2": 1009.1,
+"cost": 208.7,
+"built_gw": {
+"wind": 24.8,
+"solar": 87.8,
+"offwind": 0.0
+},
+"crews": 158.2,
+"used": {
+"crew": 0.91,
+"equip": 1.16,
+"wind": 1.3,
+"solar": 0.96
+},
+"regions_full": 11
+},
+"2033": {
+"clean": 64.0,
+"co2": 785.8,
+"cost": 217.9,
+"built_gw": {
+"wind": 31.5,
+"solar": 97.5,
+"offwind": 0.7
+},
+"crews": 181.9,
+"used": {
+"crew": 0.89,
+"equip": 1.11,
+"wind": 1.3,
+"solar": 0.89
+},
+"regions_full": 11
+},
+"2035": {
+"clean": 72.57,
+"co2": 544.6,
+"cost": 254.0,
+"built_gw": {
+"wind": 42.9,
+"solar": 78.6,
+"offwind": 0.7
+},
+"crews": 240.6,
+"used": {
+"crew": 0.72,
+"equip": 1.02,
+"wind": 1.1,
+"solar": 0.57
+},
+"regions_full": 8
+},
+"2037": {
+"clean": 79.56,
+"co2": 417.7,
+"cost": 291.6,
+"built_gw": {
+"wind": 41.6,
+"solar": 61.7,
+"offwind": 1.0
+},
+"crews": 245.7,
+"used": {
+"crew": 0.63,
+"equip": 0.92,
+"wind": 0.74,
+"solar": 0.48
+},
+"regions_full": 6
+},
+"2040": {
+"clean": 88.33,
+"co2": 254.1,
+"cost": 355.3,
+"built_gw": {
+"wind": 46.2,
+"solar": 61.3,
+"offwind": 1.3
+},
+"crews": 238.8,
+"used": {
+"crew": 0.74,
+"equip": 0.92,
+"wind": 0.74,
+"solar": 0.58
+},
+"regions_full": 5
+},
+"2050": {
+"clean": 92.61,
+"co2": 189.4,
+"cost": 461.4,
+"built_gw": {
+"wind": 33.8,
+"solar": 7.8,
+"offwind": 0.0
+},
+"crews": 152.7,
+"used": {
+"crew": 0.5,
+"equip": 0.57,
+"wind": 0.69,
+"solar": 0.31
+},
+"regions_full": 0
+}
+},
+"plan~crews=low": {
+"2027": {
+"clean": 44.71,
+"co2": 1483.9,
+"cost": 105.4,
+"built_gw": {
+"wind": 5.0,
+"solar": 30.4,
+"offwind": 4.2
+},
+"crews": 79.3,
+"used": {
+"crew": 0.96,
+"equip": 0.82,
+"wind": 0.33,
+"solar": 0.61
+},
+"regions_full": 0
+},
+"2028": {
+"clean": 44.49,
+"co2": 1523.9,
+"cost": 119.9,
+"built_gw": {
+"wind": 1.2,
+"solar": 18.7,
+"offwind": 0.0
+},
+"crews": 84.0,
+"used": {
+"crew": 0.61,
+"equip": 0.58,
+"wind": 0.08,
+"solar": 0.37
+},
+"regions_full": 0
+},
+"2029": {
+"clean": 46.58,
+"co2": 1522.5,
+"cost": 141.3,
+"built_gw": {
+"wind": 1.4,
+"solar": 59.8,
+"offwind": 0.0
+},
+"crews": 89.0,
+"used": {
+"crew": 1.11,
+"equip": 1.01,
+"wind": 0.09,
+"solar": 1.2
+},
+"regions_full": 9
+},
+"2030": {
+"clean": 48.83,
+"co2": 1491.9,
+"cost": 167.1,
+"built_gw": {
+"wind": 19.5,
+"solar": 49.1,
+"offwind": 0.0
+},
+"crews": 97.9,
+"used": {
+"crew": 1.15,
+"equip": 1.11,
+"wind": 1.3,
+"solar": 0.98
+},
+"regions_full": 7
+},
+"2031": {
+"clean": 52.46,
+"co2": 1172.2,
+"cost": 198.5,
+"built_gw": {
+"wind": 19.5,
+"solar": 74.4,
+"offwind": 0.0
+},
+"crews": 107.7,
+"used": {
+"crew": 1.15,
+"equip": 1.09,
+"wind": 1.3,
+"solar": 0.95
+},
+"regions_full": 9
+},
+"2032": {
+"clean": 57.67,
+"co2": 1019.5,
+"cost": 220.4,
+"built_gw": {
+"wind": 24.8,
+"solar": 85.2,
+"offwind": 0.0
+},
+"crews": 135.2,
+"used": {
+"crew": 1.07,
+"equip": 1.17,
+"wind": 1.3,
+"solar": 1.09
+},
+"regions_full": 11
+},
+"2033": {
+"clean": 63.84,
+"co2": 794.1,
+"cost": 233.8,
+"built_gw": {
+"wind": 31.5,
+"solar": 99.7,
+"offwind": 0.7
+},
+"crews": 171.7,
+"used": {
+"crew": 0.95,
+"equip": 1.14,
+"wind": 1.3,
+"solar": 0.89
+},
+"regions_full": 11
+},
+"2035": {
+"clean": 73.0,
+"co2": 536.8,
+"cost": 267.3,
+"built_gw": {
+"wind": 42.4,
+"solar": 77.9,
+"offwind": 0.7
+},
+"crews": 247.5,
+"used": {
+"crew": 0.69,
+"equip": 0.99,
+"wind": 1.09,
+"solar": 0.54
+},
+"regions_full": 8
+},
+"2037": {
+"clean": 79.61,
+"co2": 416.1,
+"cost": 305.8,
+"built_gw": {
+"wind": 45.2,
+"solar": 56.0,
+"offwind": 1.0
+},
+"crews": 250.4,
+"used": {
+"crew": 0.63,
+"equip": 0.93,
+"wind": 0.8,
+"solar": 0.42
+},
+"regions_full": 6
+},
+"2040": {
+"clean": 88.35,
+"co2": 253.8,
+"cost": 370.6,
+"built_gw": {
+"wind": 43.6,
+"solar": 61.9,
+"offwind": 1.3
+},
+"crews": 242.6,
+"used": {
+"crew": 0.72,
+"equip": 1.02,
+"wind": 0.68,
+"solar": 0.59
+},
+"regions_full": 5
+},
+"2050": {
+"clean": 92.83,
+"co2": 184.0,
+"cost": 479.3,
+"built_gw": {
+"wind": 32.0,
+"solar": 8.3,
+"offwind": 0.0
+},
+"crews": 152.7,
+"used": {
+"crew": 0.53,
+"equip": 0.61,
+"wind": 0.67,
+"solar": 0.33
+},
+"regions_full": 0
+}
+},
+"plan~crews=free": {
+"2027": {
+"clean": 44.71,
+"co2": 1483.9,
+"cost": 105.4,
+"built_gw": {
+"wind": 5.0,
+"solar": 30.4,
+"offwind": 4.2
+},
+"crews": 82.2,
+"used": {
+"crew": 0.92,
+"equip": 0.82,
+"wind": 0.33,
+"solar": 0.61
+},
+"regions_full": 0
+},
+"2028": {
+"clean": 44.49,
+"co2": 1523.9,
+"cost": 119.9,
+"built_gw": {
+"wind": 1.2,
+"solar": 18.7,
+"offwind": 0.0
+},
+"crews": 90.5,
+"used": {
+"crew": 0.57,
+"equip": 0.58,
+"wind": 0.08,
+"solar": 0.37
+},
+"regions_full": 0
+},
+"2029": {
+"clean": 46.58,
+"co2": 1522.5,
+"cost": 141.3,
+"built_gw": {
+"wind": 1.4,
+"solar": 59.8,
+"offwind": 0.0
+},
+"crews": 99.5,
+"used": {
+"crew": 0.99,
+"equip": 1.01,
+"wind": 0.09,
+"solar": 1.2
+},
+"regions_full": 9
+},
+"2030": {
+"clean": 49.33,
+"co2": 1474.5,
+"cost": 166.1,
+"built_gw": {
+"wind": 19.5,
+"solar": 61.2,
+"offwind": 0.0
+},
+"crews": 114.4,
+"used": {
+"crew": 1.09,
+"equip": 1.21,
+"wind": 1.3,
+"solar": 1.22
+},
+"regions_full": 8
+},
+"2031": {
+"clean": 52.98,
+"co2": 1156.1,
+"cost": 187.1,
+"built_gw": {
+"wind": 19.5,
+"solar": 73.6,
+"offwind": 0.0
+},
+"crews": 131.6,
+"used": {
+"crew": 0.96,
+"equip": 1.13,
+"wind": 1.3,
+"solar": 0.94
+},
+"regions_full": 10
+},
+"2032": {
+"clean": 58.6,
+"co2": 1000.0,
+"cost": 207.3,
+"built_gw": {
+"wind": 34.6,
+"solar": 82.2,
+"offwind": 0.0
+},
+"crews": 151.3,
+"used": {
+"crew": 0.98,
+"equip": 1.15,
+"wind": 1.3,
+"solar": 0.9
+},
+"regions_full": 11
+},
+"2033": {
+"clean": 64.63,
+"co2": 771.8,
+"cost": 217.1,
+"built_gw": {
+"wind": 38.0,
+"solar": 96.2,
+"offwind": 0.6
+},
+"crews": 174.0,
+"used": {
+"crew": 0.96,
+"equip": 1.16,
+"wind": 1.3,
+"solar": 0.87
+},
+"regions_full": 11
+},
+"2035": {
+"clean": 75.23,
+"co2": 494.2,
+"cost": 255.5,
+"built_gw": {
+"wind": 62.7,
+"solar": 95.4,
+"offwind": 0.7
+},
+"crews": 230.2,
+"used": {
+"crew": 0.91,
+"equip": 1.17,
+"wind": 1.1,
+"solar": 0.68
+},
+"regions_full": 7
+},
+"2037": {
+"clean": 84.79,
+"co2": 312.9,
+"cost": 295.9,
+"built_gw": {
+"wind": 81.2,
+"solar": 62.2,
+"offwind": 0.0
+},
+"crews": 240.6,
+"used": {
+"crew": 0.82,
+"equip": 1.15,
+"wind": 0.93,
+"solar": 0.46
+},
+"regions_full": 5
+},
+"2040": {
+"clean": 90.05,
+"co2": 220.6,
+"cost": 344.9,
+"built_gw": {
+"wind": 61.2,
+"solar": 23.3,
+"offwind": 0.0
+},
+"crews": 259.1,
+"used": {
+"crew": 0.56,
+"equip": 0.62,
+"wind": 0.56,
+"solar": 0.21
+},
+"regions_full": 0
+},
+"2050": {
+"clean": 92.41,
+"co2": 195.3,
+"cost": 441.3,
+"built_gw": {
+"wind": 28.1,
+"solar": 9.2,
+"offwind": 0.0
+},
+"crews": 128.7,
+"used": {
+"crew": 0.59,
+"equip": 0.67,
+"wind": 0.58,
+"solar": 0.37
+},
+"regions_full": 0
+}
+}
+}
+}
