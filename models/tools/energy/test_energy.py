@@ -326,6 +326,24 @@ ok("factories: current law doesn't move, because investors there want less wind 
 ok("solar fills in: when factories are slow, solar takes up demand wind can't meet, and total building rises", all(_mr["slowfill"][y]["build"]["built"] > _mr["slow"][y]["build"]["built"] + 5 for y in (2033, 2035)) and _wd("slowfill", 2035) <= _wd("slow", 2035) + 0.1,
    str([round(_mr[k][2035]["build"]["built"], 1) for k in ("slow", "slowfill")]))
 
+# --- line workers limit the grid, and building crews train from 2029 (0.8.0, memo 14)
+import line_workers as lw  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "delivery"))
+import delivery_model as _DM, demand_world as _DW  # noqa: E402
+_ad = lw.added(m.A); _lc = lw.world(m.A)
+ok("line workers: the training path reaches the goal in the goal year and holds there", abs(_ad[2036] - m.a("line_worker_goal")) < 1e-9 and abs(_ad[2045] - _ad[2036]) < 1e-9 and all(_ad[y] < _ad[y + 1] for y in range(2029, 2036)))
+_pt = 100 * (((lw.trend(2036) + _ad[2036]) / lw.trend(2028)) ** (1 / 8) - (145.5 / 131.9) ** 0.1)
+with _DW._Swap(_DM, params={"ceiling_pts_line_workers": ("value", _pt), "supply_start_line_workers": ("value", 2029)}):
+    _dmf = {y: _DM.feasible("line_workers", y, "central") for y in range(2029, 2037)}
+ok("line workers: the path is the delivery model's own at the same yearly growth", all(abs(_dmf[y] - _ad[y]) < 0.01 for y in _dmf), f"{_pt:.2f} points a year above trend")
+ok("line workers: today's grid spending is the delivery model's", m.a("line_worker_grid_bn") == _DW.TX_BASE_CAPEX_BN)
+_lr = _mrun(on=("decided", {}), free=("lines_free", {}), less=("lines_45", {}), late=("crews_2030", {}), cl=("cl", {}), cll=("cl", {"lineCrew": _lc}))
+ok("line workers: the grid never grows faster than they can build", all(_lr["on"][y]["build"]["tx"] <= _lc[str(y)] * _lr["on"][2026]["build"]["tx"] + 1e-6 for y in range(2030, 2051)))
+ok("line workers: fewer of them means less wind and solar and less clean power in 2035", _lr["less"][2035]["build"]["built"] < _lr["on"][2035]["build"]["built"] < _lr["free"][2035]["build"]["built"] and _lr["less"][2035]["cleanShare"] < _lr["on"][2035]["cleanShare"],
+   str([round(_lr[k][2035]["build"]["built"]) for k in ("less", "on", "free")]))
+ok("line workers: current law builds no more grid than the plan's workers could, so leaving the limit off it changes nothing", all(abs(_lr["cl"][y]["cleanShare"] - _lr["cll"][y]["cleanShare"]) < 1e-9 for y in range(2026, 2051)))
+ok("building crews: training from 2029 builds more by 2030 than training from 2030, and nothing changes before 2029", _lr["on"][2030]["build"]["built"] > _lr["late"][2030]["build"]["built"] + 1 and all(abs(_lr["on"][y]["build"]["built"] - _lr["late"][y]["build"]["built"]) < 1e-9 for y in range(2026, 2029)))
+
 # --- switching coal units to gas: its costs reach the owner's decision and yearly power costs (Codex on #798)
 def _drun(**w):
     return {x["year"]: x for x in m.run_engine(dict(cases=[_dcase], mcDraws=0, mcSeed=1, world=dict(m.config()["world"], **w), keep=["coalOwners"]))["cases"]["decided"]}

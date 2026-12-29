@@ -274,7 +274,7 @@ const CFD = (() => {
     const soft = (std, mkt) => std <= 0 ? mkt : Math.min(0.99, std + w.stdSoft * Math.log(1 + Math.exp((mkt - std) / w.stdSoft))); // carmakers differ: some are held up by the standard even when the average is above it
     let hiT = 0, saf = 0, sLag1 = null, sLag2 = null, infra = 0, ldvScale = null, evAsc = null, trkE = 0.005, hp = 0, lowT = 0, indEff = 0, bEff = 0, capNew = 0, fomBase = null, avg0 = null, retailAdj = 0;
     const ccsS = { gasproc: 0, ammonia: 0, cement: 0, steel: 0, refH2: 0 };
-    let txQ0 = null, txPull = null, icB0 = null; const grid0 = () => w.gridBase + w.gridPerPt * w.txBase; // M4 (option 2): the 2026 backlog reference and the last year's pull, for demand-responsive transmission
+    let txG0 = null, txQ0 = null, txPull = null, icB0 = null; const grid0 = () => w.gridBase + w.gridPerPt * w.txBase; // M4 (option 2): the 2026 backlog reference and the last year's pull, for demand-responsive transmission
     let coalLog = null, KC = null, KN = null, nucCum = 1, wave = 0, tx = null, PS = null, PW = null, KS = null, KW = null, bld = { want: 0, ready: 0, grid: 0, industry: 0, built: 0, tx: 0 }, credNext = 0, ptcNext = 0, crTrig = null, load0 = 0, powerPrev = 9999, windElig = [], credCost = 0, price = 0, missedPrev = false, frozen = false, ratchetYears = 0, cumAb = 0, e2029 = null, elecLoadPrev = 0, dElast = 0;
     const rows = [];
     let cesBase = null; const clampT = yy => { const c = pol.ces, b = cesBase === null ? 0.45 : cesBase; if (c.year2 && yy > c.year) return yy >= c.year2 ? c.target2 : c.target + (c.target2 - c.target) * (yy - c.year) / (c.year2 - c.year); return yy >= c.year ? c.target : b + (c.target - b) * (yy - (c.start - 1)) / (c.year - (c.start - 1)); };
@@ -571,6 +571,8 @@ const CFD = (() => {
         txAdd = (D.r0 + (D.r1 - D.r0) * phi) * (1 - Math.exp(-txPull.all)); }
       tx += w.txLag * (w.txBase + txAdd + (crNext ? w.crTx : 0) + (Pe > 1 ? w.feeTx : 0) + w.gpTx * gpL + w.gsTx * (S.gs || 0) - tx);
       if (w.txDemand && w.txDemand.capTx) { const c = w.txDemand.capTx[String(y + 1)]; if (c != null) tx = Math.min(tx, c); }
+      // Project 2050 M4 (0.8.0, lineCrew): grid growth is also held to what the trained line workers can build, as a multiple of the first year's growth, by year
+      if (w.lineCrew) { if (txG0 === null) txG0 = tx; const c = w.lineCrew[String(y + 1)]; if (c != null) tx = Math.min(tx, c * txG0); }
       let T = w.icTime - w.pmIc * phi; const at = w.attr - w.pmAttr * phi;
       // M4 (demand response): icCong, interconnection studies slow as the queue grows against the grid's yearly connections (LBNL: 22 months
       // in 2008, 36 in 2015, 61 in 2025 as the queue grew); BAAJA's automated studies (sec. 2110) cut the slowdown by kPhi at full strength

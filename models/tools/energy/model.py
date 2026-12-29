@@ -19,6 +19,7 @@ import data  # noqa: E402
 import baaja_world as bw  # noqa: E402
 import coal_owners as co  # noqa: E402
 import makers as mk  # noqa: E402
+import line_workers as lw  # noqa: E402
 
 YRS = range(2025, 2051)
 WINDOW = range(2030, 2040)
@@ -171,7 +172,10 @@ def config():
         return out
     def lawful(c, path=bw.RECORD_PATH, col="value", cap="value"):
         """BAAJA is law (P.L. 119-155): every case carries it, on a staffing path and a building pace."""
-        return dict(c, policy=dict(c["policy"], **bw.policy(path, bool(c["policy"].get("grid")))), world=dict(bw.world(col, cap), **c.get("world", {})))
+        w = bw.world(col, cap)
+        if not c["id"].startswith("cl"):   # the plan's training: line workers limit the grid, and building crews grow faster from 2029 (0.8.0, memo 14)
+            w.update(lineCrew=lw.world(A, {"low": A["line_worker_goal"]["low"], "high": A["line_worker_goal"]["high"]}.get(cap)), vreCap=bw.vre_cap(cap, crews=int(a("crew_training_from"))))
+        return dict(c, policy=dict(c["policy"], **bw.policy(path, bool(c["policy"].get("grid")))), world=dict(w, **c.get("world", {})))
     cases = [case(*x) for x in L + O]
     dec = next(c for c in cases if c["id"] == "decided")
     vary = [lawful(dict(dec, id="decided_slow", label="Range: the decided set, plants built slowly (equipment, workforce and siting at their low ends)"), cap="low"),
@@ -188,7 +192,10 @@ def config():
              lawful(dict(dec, id="batt_free", label="Solar and batteries: solar isn't charged for the batteries built with it, as before 0.6.0", world={"battShare": 0})),
              lawful(dict(dec, id="makers_fixed", label="Factories: they grow at a fixed rate however much is wanted, as before 0.7.0 (solar still fills in)", world={"makers": None})),
              lawful(dict(dec, id="makers_slow", label="Factories: slow on every measure (response, time to open, stretch, planning ahead)", world={"makers": mk.world(A, slow=True)})),
-             lawful(dict(dec, id="fill_off", label="Factories: solar can't take up demand that wind can't meet, as before 0.7.0 (memo 13)", world={"fillIn": 0}))]
+             lawful(dict(dec, id="fill_off", label="Factories: solar can't take up demand that wind can't meet, as before 0.7.0 (memo 13)", world={"fillIn": 0})),
+             lawful(dict(dec, id="lines_free", label="Line workers: no limit, as before 0.8.0", world={"lineCrew": None})),
+             lawful(dict(dec, id="lines_45", label="Line workers: training reaches the earlier goal, 45,000 above trend by 2036, not 70,000", world={"lineCrew": lw.world(A, 45)})),
+             lawful(dict(dec, id="crews_2030", label="Building crews: apprenticeships start in 2030, not 2029", world={"vreCap": bw.vre_cap()}))]
     cases = [lawful(c) for c in cases] + vary
     for c in cases:
         if c["id"] == "decided":
