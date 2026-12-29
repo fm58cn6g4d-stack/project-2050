@@ -11,7 +11,7 @@ Role: a reference summary of the plan's climate policy: what it contains, which 
 | Plan label | Clean power calls it | Transportation calls it | Timing |
 | --- | --- | --- | --- |
 | **R1** | (2029 reconciliation act) | "the 2029 act" | About February 2029 |
-| **R2** | "the FY2030 reconciliation act" | (not used) | About October 2029 to January 2030 |
+| **R2** | "the FY2030 reconciliation act" | (not used) | Planned for summer 2029, the ledger's target the bookings use; the calendar model's central runs finish it about October 2029 to January 2030 |
 | **R3** | "the FY2031 reconciliation act" | "the 2030 act" | About summer 2030 |
 
 - **Drafted text vs. specification.** Only the **Moving America Act of 2031** has drafted statutory text, partly (its legacy "Draft 2"), so its section numbers are real. For every other act the project specifies provisions one by one but has not drafted bill text. In those section-by-sections, **title and section numbers are my arrangement**, following the order of each dossier's specification. Each section cites its provision ID.
@@ -87,7 +87,7 @@ Role: a reference summary of the plan's climate policy: what it contains, which 
 | Bill | Votes | When | Climate content |
 | --- | --- | --- | --- |
 | 1. 2029 reconciliation act (R1) | 51 | About February 2029 | Transportation revenue (fuel-tax steps, EV per-mile charge, zero-emission truck rate), rail and transit package one, the guarantee-first rule, apprenticeships |
-| 2. FY2030 reconciliation act (R2) | 51 | Oct 2029 to Jan 2030 | The carbon price and Climate Dividend, the credits, contracts for difference, the first grid tranche, heat pumps, bill protection, disaster capital and insurance, farms and forests, fossil-fuel tax repeal, home repair |
+| 2. FY2030 reconciliation act (R2) | 51 | Planned for summer 2029 (the ledger's target); October 2029 to January 2030 on the calendar model's central runs | The carbon price and Climate Dividend, the credits, contracts for difference, the first grid tranche, heat pumps, bill protection, disaster capital and insurance, farms and forests, fossil-fuel tax repeal, home repair |
 | 3. FY2031 reconciliation act (R3) | 51 | About summer 2030 | Border adjustment, methane fee, bill credit, add-ons, second grid tranche, the transition guarantee, transportation package two |
 | 4. The clean power and climate act | 60, or rules reform | 2029-30 | Clean electricity standard, Clean Air Act authority and vehicle numbers, clean heat, grid statute, permitting, Buy Clean, disaster rules and codes, goals and inventory |
 | 5. Moving America Act of 2031 | 60, or rules reform | Effective Oct 1, 2031 | Surface transportation for FY2032-36: transit, rail, resilience and carbon set-asides, EV charging, road-charge privacy |
