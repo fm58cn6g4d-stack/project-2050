@@ -1,0 +1,99 @@
+{
+ "counties": {
+  "all": 3142,
+  "smaller_than_2024_on_trend": {
+   "2030": 2061,
+   "2040": 2218,
+   "2050": 2295,
+   "2060": 2344,
+   "2070": 2394
+  }
+ },
+ "header": {
+  "baseline_vintage": "Census: counties July 2024, nation July 2025; CBO, Demographic Outlook, January 2026; UVA Weldon Cooper Center, July 2026",
+  "code": {
+   "models/tools/population/run.py": "24c3bad6e70cd35e7831a2b0c473a3e7e0a8f2984286338ac84447d478472f55"
+  },
+  "commit": null,
+  "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
+  "inputs": {
+   "models/tools/population/data/counties.csv": "bec7111e87c4b78543558c824fe3889bce38405b78d01c05be59114983021cf1",
+   "models/tools/population/data/moves.csv": "bb07df4e516b2b4e27155714693501128e2d2139f713aa522851065a5074f11c",
+   "models/tools/population/data/people_per_home.csv": "898aee964095aec83eaadc5cf44b59fc4ef84482ad13a0f61f92e27e9f616f23",
+   "models/tools/population/data/states-source.json": "201ccf92da800ceb54dbe6496c095732af71f552cc1d4164d64eaa768e83cb4a",
+   "models/tools/population/parameters.csv": "956638b5d07de5908907e8a478ede9b52ab9a3f4661bfb9aab2ebb94ed995d7d"
+  },
+  "model_id": "MOD-population",
+  "model_version": "0.1.0",
+  "price_basis": "none: no money in this model",
+  "scenarios": [
+   "trend",
+   "stations",
+   "danger"
+  ],
+  "schema": "p2050-results/1",
+  "scoring_convention": "none: a population projection, not a score",
+  "status": "exploratory",
+  "uncertainty": "not quantified; test_population.py --sweep runs each assumption that has a range. The share of growth moved is invented",
+  "units": "millions of people; counts of counties",
+  "year_type": "calendar"
+ },
+ "output_sha256": {
+  "grid_inputs.csv": "bb85bda2fdf1f27c7b0707536a914bb575cfa9fb7b6c8837fc5c517de71a9ea5",
+  "people.csv": "f6283c9d06136c2c17496d17cdca1bb0ab378bbf74ab6fc15f558a3f54c541f0"
+ },
+ "people_million": {
+  "2024": 340.11,
+  "expected": {
+   "2030": 346.14,
+   "2040": 352.22,
+   "2050": 355.66,
+   "2060": 357.37,
+   "2070": 357.37
+  },
+  "higher": {
+   "2030": 349.42,
+   "2040": 363.72,
+   "2050": 375.37,
+   "2060": 385.31,
+   "2070": 393.52
+  },
+  "lower": {
+   "2030": 343.32,
+   "2040": 342.37,
+   "2050": 338.76,
+   "2060": 333.44,
+   "2070": 326.41
+  }
+ },
+ "placed_differently_from_trend_million": {
+  "danger": {
+   "share_0.25": {
+    "2030": 0.28,
+    "2040": 0.68,
+    "2050": 1.01,
+    "2060": 1.21,
+    "2070": 1.37
+   },
+   "share_1": {
+    "2030": 1.13,
+    "2040": 2.72,
+    "2050": 4.03
+   }
+  },
+  "stations": {
+   "share_0.25": {
+    "2030": 1.16,
+    "2040": 2.68,
+    "2050": 3.87,
+    "2060": 4.54,
+    "2070": 5.14
+   },
+   "share_1": {
+    "2030": 4.66,
+    "2040": 10.7,
+    "2050": 15.48
+   }
+  }
+ }
+}
