@@ -1,6 +1,6 @@
 # Memo 14: Training enough line workers for the 2035 goal
 
-Role: decision memo for Espen, who decided on December 29, 2026 to "keep the wind and solar goals and work on closing the gap" (`DEC-2026-12-04-47`, kept in `DEC-2026-12-29-03`). It follows memos 12 and 13 and rests on the rebooking they led to (#824, `MOD-energy` 0.7.0, awaiting Espen's label). Status: **proposed**. It books nothing. Arithmetic: `../regional/line_worker_check.py`.
+Role: decision memo for Espen, who decided on December 29, 2026 to "keep the wind and solar goals and work on closing the gap" (`DEC-2026-12-04-47`, kept in `DEC-2026-12-29-03`). It follows memos 12 and 13 and rests on the rebooking they led to (#824, `MOD-energy` 0.7.0, awaiting Espen's label). Status: **decided: 1 B, 2 yes, 3 yes** (Espen, December 29: "yes to all"; decision numbers to come from the lead's log). It books nothing; the rebooking is a later tier-3 PR. Arithmetic: `../regional/line_worker_check.py`.
 
 **Decision line.** Three choices:
 
