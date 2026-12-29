@@ -40,4 +40,4 @@ Asked for by Espen's December 4 decisions. Each books nothing until the R07-R17 
 
 | Memo | Recommended | Quick estimate |
 | --- | --- | --- |
-| [12. Closing the wind and solar gap](12-wind-factories.md) | **Yes** to letting turbine factories respond to demand in the energy model; **A** for now on early federal orders for wind turbine parts, because the two models disagree on what they would add | the model: about +0.24 point of FY2056 debt; the orders, if chosen later: about $2B once ($0 to $6B), and about +0.1 point through more credits |
+| [12. Closing the wind and solar gap](12-wind-factories.md) | **Yes** to two fixes in the energy model (solar can take up demand wind can't meet; turbine factories respond to demand); **A** for now on early federal orders for wind turbine parts, which add little unless factories are slow | the model: about +0.23 point of FY2056 debt; the orders, if chosen later: about $2B once ($0 to $6B), and about +0.1 point through more credits |
