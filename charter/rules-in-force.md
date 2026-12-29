@@ -8,15 +8,15 @@ Role: the decisions in force now, one line each, by topic; a new session reads t
 - Social Security keeps the 75-year actuarial test, with no dedicated-fund cushions; its surplus counts in the debt path as in law, invested in Treasury bonds. `DEC-2026-12-04-01`
 - The take-home headline is A2: the share of workers in the bottom four fifths who come out ahead, employer side counted. The all-workers reading, shown beside it, is secondary. `DEC-2026-12-01-05`, `DEC-2026-12-03-06`
 - B3: by FY2035, no more than 10% of working-age households without children in the bottom four fifths lose more than 3% of income, every year or nearly. `DEC-2026-12-01-06`, `DEC-2026-12-04-08`, `DEC-2026-12-04-07`, `DEC-2026-12-08-02`
-- F2: every fifth below the top comes out ahead in every year from FY2030. `DEC-2026-12-01-10`
-- Every booked household charge and benefit is counted in the household test and the take-home test. `DEC-2026-12-01-09`
+- F2: every fifth below the top comes out ahead every year from FY2030. `DEC-2026-12-01-10`
+- Every booked household charge and benefit counts in both the household and take-home tests. `DEC-2026-12-01-09`
 - A goal change comes to Espen when A2 moves at least 1 point, B3 at least 0.5 point, the 75-year balance at least 0.1% of payroll or changes sign, FY2040 or FY2056 debt at least 0.05 point, any F2 fifth goes from ahead to behind, or any goal line is crossed. `DEC-2026-12-04-36`, `DEC-2026-12-04-06`
 - The numeric outcome targets in charter/outcomes.md are review triggers, not gates. `DEC-2026-12-03-08`, `DEC-2026-12-04-07`
 
 ## Booking and reporting
 
 - A booking that adds net cost names its offset in the same PR, or shows its debt cost and gets Espen's explicit OK. The debt account and cost line enforce it (charter/STANDARDS.md, "The debt goal"). `DEC-2026-12-03-02`
-- Every revenue source the plan has decided is booked wherever the models report it. `DEC-2026-11-28-01`
+- Every decided revenue source is booked wherever the models report it. `DEC-2026-11-28-01`
 - Dedicated trust-fund revenue is not permanently taken for other programs; internal lending and Treasury-securities investment under standard practice are allowed. A fund's surplus beyond its uses goes to the general fund for now. The carbon fee is the exception: what is left after the 80% dividend and the transition need returns to the general fund. `DEC-2026-12-04-13`, `DEC-2026-12-04-04`
 - The whole-budget report shows the debt path two ways: as booked, and without the dedicated funds' surplus. `DEC-2026-12-03-04`
 - Refundable credits are split on CBO's convention; nonrefundable credits booked as outlays become lower receipts at their next booking. `DEC-2026-12-02-03`, `DEC-2026-12-02-04`
@@ -36,8 +36,8 @@ Role: the decisions in force now, one line each, by topic; a new session reads t
 
 - Only the lead edits the progress board; workers write "For the board" in their PR. `DEC-2026-11-12-03`
 - PRs merge one at a time, in the lead's order, each merging main only after the one before lands; a worker pushes only at its turn. Up to 3 sessions at once. `DEC-2026-11-14-04`, `DEC-2026-12-04-05`, `DEC-2026-12-07-04`
-- Ask Espen for the label only when the head is final, current with main and approved by the reviewer. `DEC-2026-11-12-04`
-- When an approved PR needs a fix pushed, Espen gives the go-ahead in the author's own session. `DEC-2026-12-02-07`
+- Ask Espen for the label only once the head is final, current with main and reviewer-approved. `DEC-2026-11-12-04`
+- When an approved PR needs a fix pushed, Espen gives the go-ahead in the author's session. `DEC-2026-12-02-07`
 - A reviewer handover clears outstanding change requests under the old reviewer's ID. `DEC-2026-11-14-05`
 - Choose the lightest model that does each step well, and the strongest where care matters. `DEC-2026-10-28-05`
 
@@ -80,5 +80,6 @@ Role: the decisions in force now, one line each, by topic; a new session reads t
 | `DEC-2026-12-22-11` | changed | `DEC-2026-12-24-05` | (e) overtaken |
 | `DEC-2026-12-25-01` | changed | `DEC-2026-12-28-01` | Checkpoints (#798) |
 | `DEC-2026-12-28-01` | changed | `DEC-2026-12-29-01` | Checkpoints (#803) |
+| `DEC-2026-12-29-01` | changed | `DEC-2026-12-29-02` | Checkpoints (#816) |
 
 A PR recording a changed decision adds a row to `charter/decision-status.csv`, and edits `charter/rules-in-force.csv` if a rule changes.
