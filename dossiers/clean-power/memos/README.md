@@ -47,3 +47,9 @@ Asked for by Espen's December 4 decisions. Each books nothing until the R07-R17 
 | Memo | Recommended | Quick estimate |
 | --- | --- | --- |
 | [13. Let solar fill in for wind in the energy model](13-solar-fills-in.md) | **A**: fix it in the same rebooking as the turbine factory rule | about +0.23 point of FY2056 debt for both fixes, against +0.24 for the factory rule alone |
+
+**From the work on closing the wind and solar gap; proposed December 29.** It books nothing.
+
+| Memo | Recommended | Quick estimate |
+| --- | --- | --- |
+| [14. Training enough line workers for the 2035 goal](14-line-workers.md) | **1 B** (70,000 line workers above trend by 2036, not 45,000), **2 yes** (the energy model counts line workers), **3 yes** (building-crew apprenticeships start in 2029) | all three about +0.07 point of FY2056 debt against #824; training about $1.2 billion, once |
