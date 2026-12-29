@@ -108,3 +108,4 @@ DEC-2026-12-29-02,"books MOD-energy 0.6.0 as a re-estimate and resets the FY2040
 DEC-2026-12-29-03,"keeps the wind and solar connection goals; no source, and no booked figure moves"
 DEC-2026-12-29-04,"a model correction (turbine factories that grow with demand) and a later rebooking; no source, and no booked figure moves in this entry"
 DEC-2026-12-29-05,"no early turbine orders for now; CLI-14.03 unchanged; no source"
+DEC-2026-12-29-06,"a model correction (solar competes for demand wind cannot meet) in the later rebooking; no source, and no booked figure moves in this entry"
