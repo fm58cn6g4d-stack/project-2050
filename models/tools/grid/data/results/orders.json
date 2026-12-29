@@ -1,0 +1,476 @@
+{
+"dollars": 2026,
+"orders_mw": 10000.0,
+"placed": [
+2029,
+2030
+],
+"runs": {
+"plan~held=all": {
+"opens": null,
+"2030": {
+"clean": 48.18,
+"co2": 1511.9,
+"cost": 166.3,
+"missed": 0.0,
+"built_gw": {
+"wind": 19.5,
+"solar": 36.1,
+"offwind": 0.0
+},
+"wind_factories": 15.0,
+"factory_use": 1.3,
+"developers_full": 22
+},
+"2031": {
+"clean": 51.94,
+"co2": 1188.1,
+"cost": 199.8,
+"missed": 7.111,
+"built_gw": {
+"wind": 19.5,
+"solar": 77.1,
+"offwind": 0.0
+},
+"wind_factories": 15.0,
+"factory_use": 1.3,
+"developers_full": 20
+},
+"2032": {
+"clean": 57.28,
+"co2": 1032.6,
+"cost": 221.8,
+"missed": 5.166,
+"built_gw": {
+"wind": 24.8,
+"solar": 87.5,
+"offwind": 0.0
+},
+"wind_factories": 19.1,
+"factory_use": 1.3,
+"developers_full": 31
+},
+"2033": {
+"clean": 63.41,
+"co2": 801.6,
+"cost": 235.3,
+"missed": 1.065,
+"built_gw": {
+"wind": 31.5,
+"solar": 100.7,
+"offwind": 0.7
+},
+"wind_factories": 24.2,
+"factory_use": 1.3,
+"developers_full": 35
+},
+"2035": {
+"clean": 72.83,
+"co2": 539.2,
+"cost": 267.9,
+"missed": 0.0,
+"built_gw": {
+"wind": 42.2,
+"solar": 79.3,
+"offwind": 0.7
+},
+"wind_factories": 39.0,
+"factory_use": 1.08,
+"developers_full": 49
+},
+"2037": {
+"clean": 79.46,
+"co2": 418.7,
+"cost": 305.1,
+"missed": 0.0,
+"built_gw": {
+"wind": 44.5,
+"solar": 56.2,
+"offwind": 1.0
+},
+"wind_factories": 56.2,
+"factory_use": 0.79,
+"developers_full": 40
+},
+"2040": {
+"clean": 88.36,
+"co2": 252.9,
+"cost": 369.5,
+"missed": 0.0,
+"built_gw": {
+"wind": 46.3,
+"solar": 59.8,
+"offwind": 1.3
+},
+"wind_factories": 63.0,
+"factory_use": 0.73,
+"developers_full": 33
+},
+"2050": {
+"clean": 92.8,
+"co2": 184.2,
+"cost": 480.2,
+"missed": 0.0,
+"built_gw": {
+"wind": 32.4,
+"solar": 7.6,
+"offwind": 0.0
+},
+"wind_factories": 46.9,
+"factory_use": 0.69,
+"developers_full": 16
+}
+},
+"plan~orders=held": {
+"opens": [
+2031,
+2032
+],
+"2030": {
+"clean": 48.18,
+"co2": 1511.9,
+"cost": 166.3,
+"missed": 0.0,
+"built_gw": {
+"wind": 19.5,
+"solar": 36.1,
+"offwind": 0.0
+},
+"wind_factories": 15.0,
+"factory_use": 1.3,
+"developers_full": 22
+},
+"2031": {
+"clean": 52.16,
+"co2": 1181.0,
+"cost": 202.8,
+"missed": 6.706,
+"built_gw": {
+"wind": 32.5,
+"solar": 62.3,
+"offwind": 0.0
+},
+"wind_factories": 25.0,
+"factory_use": 1.3,
+"developers_full": 34
+},
+"2032": {
+"clean": 57.63,
+"co2": 1015.1,
+"cost": 226.1,
+"missed": 4.509,
+"built_gw": {
+"wind": 40.1,
+"solar": 72.6,
+"offwind": 0.0
+},
+"wind_factories": 35.0,
+"factory_use": 1.15,
+"developers_full": 47
+},
+"2033": {
+"clean": 63.92,
+"co2": 782.0,
+"cost": 237.3,
+"missed": 0.0,
+"built_gw": {
+"wind": 43.8,
+"solar": 89.8,
+"offwind": 0.7
+},
+"wind_factories": 44.5,
+"factory_use": 0.99,
+"developers_full": 45
+},
+"2035": {
+"clean": 72.51,
+"co2": 543.9,
+"cost": 269.9,
+"missed": 0.0,
+"built_gw": {
+"wind": 41.8,
+"solar": 77.2,
+"offwind": 0.7
+},
+"wind_factories": 62.3,
+"factory_use": 0.67,
+"developers_full": 43
+},
+"2037": {
+"clean": 79.05,
+"co2": 426.8,
+"cost": 307.3,
+"missed": 0.0,
+"built_gw": {
+"wind": 47.0,
+"solar": 52.8,
+"offwind": 1.0
+},
+"wind_factories": 60.8,
+"factory_use": 0.77,
+"developers_full": 37
+},
+"2040": {
+"clean": 88.45,
+"co2": 250.8,
+"cost": 373.6,
+"missed": 0.0,
+"built_gw": {
+"wind": 44.4,
+"solar": 69.1,
+"offwind": 1.3
+},
+"wind_factories": 59.8,
+"factory_use": 0.74,
+"developers_full": 30
+},
+"2050": {
+"clean": 92.71,
+"co2": 186.5,
+"cost": 480.8,
+"missed": 0.0,
+"built_gw": {
+"wind": 34.9,
+"solar": 8.0,
+"offwind": 0.0
+},
+"wind_factories": 45.9,
+"factory_use": 0.76,
+"developers_full": 17
+}
+},
+"plan?set=slow": {
+"opens": null,
+"2030": {
+"clean": 48.17,
+"co2": 1512.0,
+"cost": 165.4,
+"missed": 0.0,
+"built_gw": {
+"wind": 19.5,
+"solar": 35.0,
+"offwind": 0.0
+},
+"wind_factories": 15.0,
+"factory_use": 1.3,
+"developers_full": 22
+},
+"2031": {
+"clean": 50.98,
+"co2": 1217.9,
+"cost": 198.1,
+"missed": 9.232,
+"built_gw": {
+"wind": 19.5,
+"solar": 54.9,
+"offwind": 0.0
+},
+"wind_factories": 15.0,
+"factory_use": 1.3,
+"developers_full": 19
+},
+"2032": {
+"clean": 54.53,
+"co2": 1098.6,
+"cost": 232.3,
+"missed": 11.09,
+"built_gw": {
+"wind": 19.5,
+"solar": 56.7,
+"offwind": 0.0
+},
+"wind_factories": 15.0,
+"factory_use": 1.3,
+"developers_full": 22
+},
+"2033": {
+"clean": 59.66,
+"co2": 872.6,
+"cost": 260.7,
+"missed": 9.424,
+"built_gw": {
+"wind": 26.3,
+"solar": 77.5,
+"offwind": 0.3
+},
+"wind_factories": 20.2,
+"factory_use": 1.3,
+"developers_full": 29
+},
+"2035": {
+"clean": 69.56,
+"co2": 597.2,
+"cost": 315.5,
+"missed": 6.417,
+"built_gw": {
+"wind": 30.4,
+"solar": 90.4,
+"offwind": 0.7
+},
+"wind_factories": 23.4,
+"factory_use": 1.3,
+"developers_full": 30
+},
+"2037": {
+"clean": 77.12,
+"co2": 453.8,
+"cost": 362.6,
+"missed": 4.195,
+"built_gw": {
+"wind": 44.2,
+"solar": 66.4,
+"offwind": 0.7
+},
+"wind_factories": 34.0,
+"factory_use": 1.3,
+"developers_full": 38
+},
+"2040": {
+"clean": 84.55,
+"co2": 323.5,
+"cost": 431.1,
+"missed": 9.873,
+"built_gw": {
+"wind": 47.4,
+"solar": 37.4,
+"offwind": 0.8
+},
+"wind_factories": 42.0,
+"factory_use": 1.13,
+"developers_full": 39
+},
+"2050": {
+"clean": 91.32,
+"co2": 217.1,
+"cost": 551.4,
+"missed": 0.0,
+"built_gw": {
+"wind": 46.5,
+"solar": 12.7,
+"offwind": 0.0
+},
+"wind_factories": 55.6,
+"factory_use": 0.84,
+"developers_full": 27
+}
+},
+"plan~orders=slow": {
+"opens": [
+2032,
+2033
+],
+"2030": {
+"clean": 48.17,
+"co2": 1512.0,
+"cost": 165.4,
+"missed": 0.0,
+"built_gw": {
+"wind": 19.5,
+"solar": 35.0,
+"offwind": 0.0
+},
+"wind_factories": 15.0,
+"factory_use": 1.3,
+"developers_full": 22
+},
+"2031": {
+"clean": 50.98,
+"co2": 1217.9,
+"cost": 198.1,
+"missed": 9.232,
+"built_gw": {
+"wind": 19.5,
+"solar": 54.9,
+"offwind": 0.0
+},
+"wind_factories": 15.0,
+"factory_use": 1.3,
+"developers_full": 19
+},
+"2032": {
+"clean": 54.77,
+"co2": 1096.7,
+"cost": 234.3,
+"missed": 10.629,
+"built_gw": {
+"wind": 31.4,
+"solar": 44.2,
+"offwind": 0.0
+},
+"wind_factories": 25.0,
+"factory_use": 1.26,
+"developers_full": 40
+},
+"2033": {
+"clean": 60.19,
+"co2": 869.3,
+"cost": 263.9,
+"missed": 8.408,
+"built_gw": {
+"wind": 42.1,
+"solar": 63.6,
+"offwind": 0.3
+},
+"wind_factories": 35.0,
+"factory_use": 1.2,
+"developers_full": 44
+},
+"2035": {
+"clean": 70.53,
+"co2": 579.3,
+"cost": 323.3,
+"missed": 4.298,
+"built_gw": {
+"wind": 49.0,
+"solar": 71.0,
+"offwind": 0.7
+},
+"wind_factories": 37.7,
+"factory_use": 1.3,
+"developers_full": 40
+},
+"2037": {
+"clean": 78.5,
+"co2": 427.7,
+"cost": 366.0,
+"missed": 1.049,
+"built_gw": {
+"wind": 68.3,
+"solar": 50.4,
+"offwind": 0.7
+},
+"wind_factories": 52.5,
+"factory_use": 1.3,
+"developers_full": 42
+},
+"2040": {
+"clean": 85.87,
+"co2": 296.6,
+"cost": 425.8,
+"missed": 6.765,
+"built_gw": {
+"wind": 52.9,
+"solar": 30.2,
+"offwind": 0.7
+},
+"wind_factories": 65.6,
+"factory_use": 0.81,
+"developers_full": 31
+},
+"2050": {
+"clean": 91.48,
+"co2": 213.5,
+"cost": 542.0,
+"missed": 0.0,
+"built_gw": {
+"wind": 37.8,
+"solar": 21.2,
+"offwind": 0.0
+},
+"wind_factories": 52.0,
+"factory_use": 0.73,
+"developers_full": 24
+}
+}
+}
+}
