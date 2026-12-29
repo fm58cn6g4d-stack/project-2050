@@ -12,40 +12,40 @@ Every case below is the decided clean power set built up one layer at a time aga
 | + Moving America's fuel steps (MOV-29; road fuels priced by the gallon) | 21% / 26% / 29% / 34% | 26% / 35% | 55% / 67% |
 | + the carbon price on power plants and large industry, with process emissions (memo 1 B; REV-C1A, C1G, C1P) | 22% / 37% / 46% / 53% | 37% / 53% | 71% / 97% |
 | + the border adjustment (REV-C2) | 22% / 37% / 46% / 53% | 37% / 53% | 71% / 97% |
-| + the credits, stepping down (memo 2 B; CLI-1A) | 22% / 39% / 49% / 55% | 39% / 55% | 74% / 97% |
+| + the credits, stepping down (memo 2 B; CLI-1A) | 22% / 39% / 49% / 55% | 39% / 55% | 73% / 97% |
 | + the clean electricity standard, 80% by 2035 and 100% by 2040 (memo 3 B; CLI-3A) | 22% / 39% / 49% / 55% | 39% / 55% | 74% / 98% |
 | + vehicle and power plant standards in statute (memo 3 part 2 A; CLI-4A, 4E) | 22% / 39% / 51% / 62% | 40% / 62% | 74% / 98% |
 | + the clean-heat standard from 2032 (point 9; CLI-4H) | 22% / 39% / 53% / 67% | 40% / 67% | 73% / 99% |
-| + Weatherization heat pumps and the grid statute (CLI-5W, CLI-6) | 22% / 40% / 54% / 67% | 40% / 67% | 73% / 98% |
+| + Weatherization heat pumps and the grid statute (CLI-5W, CLI-6) | 22% / 39% / 54% / 67% | 40% / 67% | 72% / 98% |
 | + public power as standby builder of last resort (memo 4 B, DEC-2026-11-13-10; CLI-10.03), the engine's grid program at half strength | 22% / 40% / 54% / 67% | 40% / 66% | 73% / 97% |
-| + the methane fee (point 3; REV-C3) and coal refinancing (CLI-11.07): **the decided set** | 22% / 40% / 54% / 67% | 42% / 68% | 73% / 97% |
-| Option: memo 1 A, the economy-wide fee (buildings and non-road fuel priced; industry in full) | 22% / 40% / 55% / 68% | 42% / 70% | 72% / 97% |
-| Option: memo 1 C, no carbon price (credits, standards and the methane fee only) | 21% / 35% / 48% / 61% | 37% / 62% | 72% / 94% |
-| Option: memo 1 D, the economy-wide fee from 2032 | 22% / 40% / 55% / 68% | 42% / 70% | 72% / 97% |
-| Durability: the decided set with the price repealed from 2033 | 21% / 35% / 48% / 61% | 37% / 62% | 72% / 94% |
-| Sensitivity: industry coverage 70% | 22% / 39% / 54% / 66% | 42% / 68% | 73% / 97% |
-| Sensitivity: industry coverage 90% | 22% / 40% / 55% / 67% | 42% / 69% | 72% / 97% |
+| + the methane fee (point 3; REV-C3) and coal refinancing (CLI-11.07): **the decided set** | 22% / 40% / 54% / 67% | 42% / 68% | 74% / 97% |
+| Option: memo 1 A, the economy-wide fee (buildings and non-road fuel priced; industry in full) | 22% / 41% / 56% / 68% | 43% / 70% | 73% / 97% |
+| Option: memo 1 C, no carbon price (credits, standards and the methane fee only) | 21% / 35% / 49% / 61% | 37% / 62% | 73% / 94% |
+| Option: memo 1 D, the economy-wide fee from 2032 | 22% / 41% / 56% / 68% | 43% / 70% | 73% / 97% |
+| Durability: the decided set with the price repealed from 2033 | 21% / 36% / 49% / 61% | 38% / 62% | 73% / 94% |
+| Sensitivity: industry coverage 70% | 22% / 40% / 54% / 66% | 42% / 68% | 74% / 97% |
+| Sensitivity: industry coverage 90% | 22% / 40% / 55% / 67% | 42% / 69% | 73% / 97% |
 | Sensitivity: the standby builder at 25% of a full grid program | 22% / 40% / 54% / 67% | 42% / 68% | 73% / 98% |
-| Sensitivity: a builder everywhere (memo 4 option A: the full grid program) | 22% / 40% / 55% / 67% | 42% / 68% | 73% / 97% |
-| Sensitivity: the decided set with carbon-capture retrofits on existing plants at the research-based limits (scale 1) | 22% / 40% / 54% / 67% | 42% / 68% | 73% / 97% |
-| Sensitivity: retrofits at the research-based limits (scale 1), with 45Q paid on top of the carbon price avoided (stacking; memo 8) | 22% / 40% / 53% / 66% | 42% / 68% | 73% / 97% |
-| Named run for clean power's design test: the standby builder at 75% of a full grid program | 22% / 40% / 54% / 67% | 42% / 68% | 73% / 97% |
-| Named run for clean power's design test: the clean standard's payment cap at $20/MWh (2025 dollars; decided $40) | 22% / 40% / 54% / 67% | 42% / 68% | 73% / 97% |
-| Named run for clean power's design test: the clean standard's payment cap at $60/MWh | 22% / 40% / 54% / 67% | 42% / 68% | 73% / 98% |
-| Sensitivity: the decided set with retrofits at design capture (90%) and twice the yearly rate and ceiling (scale 2) | 22% / 40% / 54% / 67% | 42% / 68% | 73% / 98% |
-| Sensitivity: a retrofit credit (memo 8): 45Q on top of the carbon price for retrofits begun by 2039 only, the larger of the two elsewhere; research-based limits (scale 1) | 22% / 40% / 54% / 67% | 42% / 68% | 73% / 97% |
-| Sensitivity: the retrofit credit at design capture (90%) and scale 2 | 22% / 40% / 54% / 67% | 42% / 68% | 73% / 97% |
-| Sensitivity: retrofits at design capture and scale 2, with 45Q stacking on the carbon price (memo 8) | 22% / 40% / 54% / 66% | 42% / 68% | 73% / 97% |
-| Range: the decided set, plants built slowly (equipment, workforce and siting at their low ends) | 21% / 36% / 51% / 66% | 38% / 68% | 63% / 97% |
+| Sensitivity: a builder everywhere (memo 4 option A: the full grid program) | 22% / 40% / 55% / 67% | 42% / 68% | 74% / 97% |
+| Sensitivity: the decided set with carbon-capture retrofits on existing plants at the research-based limits (scale 1) | 22% / 40% / 54% / 67% | 42% / 68% | 74% / 97% |
+| Sensitivity: retrofits at the research-based limits (scale 1), with 45Q paid on top of the carbon price avoided (stacking; memo 8) | 22% / 40% / 54% / 66% | 42% / 68% | 74% / 97% |
+| Named run for clean power's design test: the standby builder at 75% of a full grid program | 22% / 40% / 54% / 67% | 42% / 68% | 74% / 97% |
+| Named run for clean power's design test: the clean standard's payment cap at $20/MWh (2025 dollars; decided $40) | 22% / 40% / 54% / 67% | 42% / 68% | 74% / 97% |
+| Named run for clean power's design test: the clean standard's payment cap at $60/MWh | 22% / 40% / 54% / 67% | 42% / 68% | 74% / 97% |
+| Sensitivity: the decided set with retrofits at design capture (90%) and twice the yearly rate and ceiling (scale 2) | 22% / 40% / 54% / 67% | 42% / 68% | 74% / 98% |
+| Sensitivity: a retrofit credit (memo 8): 45Q on top of the carbon price for retrofits begun by 2039 only, the larger of the two elsewhere; research-based limits (scale 1) | 22% / 40% / 54% / 67% | 42% / 68% | 74% / 97% |
+| Sensitivity: the retrofit credit at design capture (90%) and scale 2 | 22% / 40% / 54% / 67% | 42% / 68% | 74% / 97% |
+| Sensitivity: retrofits at design capture and scale 2, with 45Q stacking on the carbon price (memo 8) | 22% / 40% / 54% / 66% | 42% / 68% | 74% / 97% |
+| Range: the decided set, plants built slowly (equipment, workforce and siting at their low ends) | 21% / 36% / 52% / 66% | 39% / 68% | 65% / 97% |
 | Range: the decided set, plants built fast (the same at their high ends) | 22% / 41% / 54% / 67% | 43% / 68% | 76% / 97% |
-| Range: the decided set, agencies re-staffed early (Path E) | 22% / 40% / 54% / 67% | 42% / 68% | 73% / 97% |
-| Range: the decided set, high data-center and base load | 20% / 36% / 52% / 67% | 38% / 69% | 67% / 99% |
+| Range: the decided set, agencies re-staffed early (Path E) | 22% / 40% / 54% / 67% | 42% / 68% | 74% / 97% |
+| Range: the decided set, high data-center and base load | 20% / 36% / 52% / 67% | 39% / 69% | 68% / 99% |
 | Benchmark run: current law, every announced coal closing kept on its date, as EIA's outlook assumes | 21% / 25% / 28% / 33% | 26% / 34% | 55% / 67% |
 | Coal owners: the decided set without CLI-11.07's refinancing loans | 22% / 40% / 54% / 67% | 42% / 68% | 73% / 97% |
-| Coal owners: the loans don't reach a unit that switches to gas | 22% / 40% / 54% / 67% | 42% / 68% | 73% / 97% |
-| Coal owners: they answer large losses no faster than Britain's did after 2015 | 22% / 40% / 54% / 67% | 42% / 68% | 73% / 97% |
-| Coal owners: firm capacity earns at most $60/kW-yr | 22% / 40% / 54% / 67% | 42% / 68% | 73% / 98% |
-| Solar and batteries: solar isn't charged for the batteries built with it, as before 0.6.0 | 22% / 40% / 54% / 67% | 42% / 69% | 73% / 99% |
+| Coal owners: the loans don't reach a unit that switches to gas | 22% / 40% / 54% / 67% | 42% / 68% | 74% / 97% |
+| Coal owners: they answer large losses no faster than Britain's did after 2015 | 22% / 40% / 54% / 67% | 42% / 68% | 74% / 97% |
+| Coal owners: firm capacity earns at most $60/kW-yr | 22% / 40% / 54% / 67% | 42% / 68% | 74% / 98% |
+| Solar and batteries: solar isn't charged for the batteries built with it, as before 0.6.0 | 22% / 40% / 54% / 67% | 42% / 69% | 74% / 99% |
 
 **Uncertainty** (the carbon model's uncertain inputs, 60 draws, 10th-90th percentile): the decided set is 37%-39% below 2005 in 2035 and 65%-68% in 2050. Published models disagree by more than this for the same policy (EMF 32: 26-47% for one tax in 2030; survey.md, 2.9), so treat the band as a floor on the uncertainty.
 
@@ -53,30 +53,30 @@ Every case below is the decided clean power set built up one layer at a time aga
 
 | Year | Power | Transport | Industry | Buildings | Process CO2 and N2O | Methane |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2030 | 1,375 (-32) | 1,788 (-8) | 966 (-14) | 565 (-3) | 306 (-2) | 295 (-80) |
-| 2035 | 618 (-602) | 1,623 (-90) | 899 (-102) | 481 (-71) | 268 (-23) | 220 (-146) |
-| 2040 | 138 (-978) | 1,404 (-218) | 843 (-188) | 364 (-173) | 238 (-68) | 218 (-142) |
-| 2050 | 66 (-868) | 954 (-517) | 788 (-299) | 196 (-311) | 203 (-111) | 219 (-134) |
+| 2030 | 1,370 (-36) | 1,788 (-8) | 966 (-14) | 565 (-3) | 306 (-2) | 295 (-80) |
+| 2035 | 597 (-623) | 1,623 (-90) | 899 (-103) | 481 (-71) | 268 (-23) | 220 (-146) |
+| 2040 | 134 (-982) | 1,404 (-218) | 841 (-189) | 364 (-173) | 238 (-68) | 218 (-142) |
+| 2050 | 66 (-868) | 954 (-517) | 787 (-299) | 196 (-311) | 203 (-111) | 219 (-134) |
 
-**The clean electricity standard.** On the decided set clean power reaches 73% of generation in 2035 and 94% in 2040. The law's targets, 80% and 100% of suppliers' sales, are 74% and 92% of generation, since some power is lost on the lines or used where it is made: suppliers short of credits pay the capped payment, about $29 billion over FY2030-39 ($209 billion if plants are built slowly, $7 billion if fast). Grid access, not price, limits wind and solar building in the engine (SRC-0077, v2.4), so the standard works mainly as a floor and a source of bill-protection money; memo 3's figure of about $0.05 trillion was on the legacy model with the permitting package assumed and the 80% target only.
+**The clean electricity standard.** On the decided set clean power reaches 74% of generation in 2035 and 94% in 2040. The law's targets, 80% and 100% of suppliers' sales, are 74% and 92% of generation, since some power is lost on the lines or used where it is made: suppliers short of credits pay the capped payment, about $19 billion over FY2030-39 ($161 billion if plants are built slowly, $8 billion if fast). Grid access, not price, limits wind and solar building in the engine (SRC-0077, v2.4), so the standard works mainly as a floor and a source of bill-protection money; memo 3's figure of about $0.05 trillion was on the legacy model with the permitting package assumed and the 80% target only.
 
 Point 1's goal is 61-66% below 2005 in 2035 (net); the decided set reaches about 42%, as section 3 of the dossier says plainly that no modeled package reaches the range.
 
 ## For clean power's re-review (`DEC-2026-11-13-12`; the list in #346)
 
-1. **The 100%-by-2040 standard.** Clean power reaches 73% of generation in 2035, 94% in 2040 and 95% in 2045, held back by how fast plants and lines are built, not price. Suppliers short of credits pay about $29 billion over FY2030-39 and $0 billion in FY2040. #346 carries about $110 billion and $29 billion in 2040 from the legacy model, which reads the standard as a share of generation, not sales. Retail electricity in 2040 is 15.5 cents a kWh against 14.7 under current law (2025 dollars, national average).
-2. **Memo 1 B's narrower price.** Receipts and the dividend are in the next table: about $424 an adult in 2035 (#346: about $439). Energy CO2 is 40% below 2005 in 2035 and net greenhouse gases 42%, inside the dossier's judged 40-48%. Buildings emit 481 Mt in 2035 with the clean-heat standard and no price, against 464 Mt under memo 1 A's economy-wide price.
+1. **The 100%-by-2040 standard.** Clean power reaches 74% of generation in 2035, 94% in 2040 and 95% in 2045, held back by how fast plants and lines are built, not price. Suppliers short of credits pay about $19 billion over FY2030-39 and $0 billion in FY2040. #346 carries about $110 billion and $29 billion in 2040 from the legacy model, which reads the standard as a share of generation, not sales. Retail electricity in 2040 is 15.5 cents a kWh against 14.7 under current law (2025 dollars, national average).
+2. **Memo 1 B's narrower price.** Receipts and the dividend are in the next table: about $417 an adult in 2035 (#346: about $439). Energy CO2 is 40% below 2005 in 2035 and net greenhouse gases 42%, inside the dossier's judged 40-48%. Buildings emit 481 Mt in 2035 with the clean-heat standard and no price, against 464 Mt under memo 1 A's economy-wide price.
 3. **Bills by region.** Not answered: the engine is one national market. The households table below is by income; a regional split needs the household model's state codes and regional generation mixes, a later step.
 4. **The coal and gas fleets' wind-down** (GW of capacity, and TWh generated in brackets), for the guarantee's count of covered closures:
 
 | Year | Coal, current law | Coal, decided set | Gas, current law | Gas, decided set |
 | --- | --- | --- | --- | --- |
-| 2030 | 148 (618) | 148 (607) | 587 (1,982) | 580 (1,933) |
-| 2035 | 118 (448) | 99 (25) | 652 (2,027) | 631 (1,558) |
-| 2040 | 103 (357) | 0 (0) | 700 (2,012) | 650 (414) |
-| 2045 | 89 (290) | 0 (0) | 732 (1,990) | 653 (366) |
+| 2030 | 148 (618) | 148 (605) | 587 (1,982) | 580 (1,926) |
+| 2035 | 118 (448) | 99 (26) | 652 (2,027) | 630 (1,501) |
+| 2040 | 103 (357) | 0 (0) | 700 (2,012) | 649 (396) |
+| 2045 | 89 (290) | 0 (0) | 732 (1,990) | 652 (363) |
 
-5. **The credits against the booking.** The engine counts about $1,182 billion over FY2030-39 (the standby builder adds about $86 billion of it: its own program cost at half strength, which the engine counts with the credits, and the extra credited wind, solar and storage its lines connect) against the booked CLI-1 of $757 billion; a cross-check, not a score.
+5. **The credits against the booking.** The engine counts about $1,196 billion over FY2030-39 (the standby builder adds about $101 billion of it: its own program cost at half strength, which the engine counts with the credits, and the extra credited wind, solar and storage its lines connect) against the booked CLI-1 of $757 billion; a cross-check, not a score.
 6. **Outside runs.** BL-3 and PK-1 in the benchmarks compare with Espen's Energy Policy Simulator runs.
 
 The transition guarantee (memo 7 B, CLI-11, with tribal governments' lost revenue, DEC-2026-11-13-11) is a fiscal program the dossier prices; this model supplies the closures (item 4), not its cost.
@@ -85,18 +85,18 @@ The transition guarantee (memo 7 B, CLI-11, with tribal governments' lost revenu
 
 | Case | Carbon price (combustion) | Process | Border | Methane | Standard's payments | Offset (24.4%) | Dividend | Transition share | Dividend per adult, 2035 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| + the carbon price on power plants and large industry, with process emissions (memo 1 B; REV-C1A, C1G, C1P) | 1,197 (165) | 261 (44) | 0 (0) | 0 (0) | 0 (0) | -356 (-51) | 957 (132) | 239 (33) | $433 |
-| + the border adjustment (REV-C2) | 1,197 (165) | 261 (44) | 38 (8) | 0 (0) | 0 (0) | -365 (-53) | 957 (132) | 239 (33) | $433 |
-| + the credits, stepping down (memo 2 B; CLI-1A) | 1,113 (148) | 252 (42) | 45 (10) | 0 (0) | 0 (0) | -344 (-49) | 890 (119) | 223 (30) | $408 |
-| + the clean electricity standard, 80% by 2035 and 100% by 2040 (memo 3 B; CLI-3A) | 1,104 (142) | 252 (42) | 45 (10) | 0 (0) | 20 (0) | -342 (-47) | 883 (114) | 221 (28) | $410 |
-| + the methane fee (point 3; REV-C3) and coal refinancing (CLI-11.07): **the decided set** | 1,131 (141) | 251 (42) | 45 (10) | 22 (1) | 29 (0) | -353 (-47) | 905 (113) | 226 (28) | $424 |
-| Option: memo 1 A, the economy-wide fee (buildings and non-road fuel priced; industry in full) | 1,952 (270) | 250 (42) | 51 (11) | 22 (1) | 34 (0) | -555 (-79) | 1,562 (216) | 390 (54) | $710 |
-| Option: memo 1 C, no carbon price (credits, standards and the methane fee only) | 0 (0) | 0 (0) | 0 (0) | 22 (1) | 45 (17) | -5 (-0) | 0 (0) | 0 (0) | $0 |
-| Option: memo 1 D, the economy-wide fee from 2032 | 1,853 (270) | 240 (42) | 49 (11) | 22 (1) | 34 (0) | -528 (-79) | 1,482 (216) | 371 (54) | $711 |
-| Range: the decided set, plants built slowly (equipment, workforce and siting at their low ends) | 1,370 (177) | 251 (42) | 44 (9) | 22 (1) | 209 (22) | -412 (-56) | 1,096 (142) | 274 (35) | $497 |
-| Range: the decided set, plants built fast (the same at their high ends) | 1,074 (139) | 251 (42) | 45 (10) | 22 (1) | 7 (0) | -340 (-47) | 859 (111) | 215 (28) | $398 |
+| + the carbon price on power plants and large industry, with process emissions (memo 1 B; REV-C1A, C1G, C1P) | 1,194 (165) | 261 (44) | 0 (0) | 0 (0) | 0 (0) | -355 (-51) | 955 (132) | 239 (33) | $432 |
+| + the border adjustment (REV-C2) | 1,194 (165) | 261 (44) | 38 (8) | 0 (0) | 0 (0) | -364 (-53) | 955 (132) | 239 (33) | $432 |
+| + the credits, stepping down (memo 2 B; CLI-1A) | 1,115 (148) | 252 (42) | 45 (10) | 0 (0) | 0 (0) | -345 (-49) | 892 (119) | 223 (30) | $411 |
+| + the clean electricity standard, 80% by 2035 and 100% by 2040 (memo 3 B; CLI-3A) | 1,106 (142) | 252 (42) | 45 (10) | 0 (0) | 19 (0) | -342 (-47) | 885 (114) | 221 (28) | $412 |
+| + the methane fee (point 3; REV-C3) and coal refinancing (CLI-11.07): **the decided set** | 1,114 (140) | 251 (42) | 45 (10) | 22 (1) | 19 (0) | -349 (-47) | 891 (112) | 223 (28) | $417 |
+| Option: memo 1 A, the economy-wide fee (buildings and non-road fuel priced; industry in full) | 1,935 (269) | 250 (42) | 51 (11) | 22 (1) | 24 (0) | -551 (-79) | 1,548 (215) | 387 (54) | $703 |
+| Option: memo 1 C, no carbon price (credits, standards and the methane fee only) | 0 (0) | 0 (0) | 0 (0) | 22 (1) | 38 (16) | -5 (-0) | 0 (0) | 0 (0) | $0 |
+| Option: memo 1 D, the economy-wide fee from 2032 | 1,836 (269) | 240 (42) | 49 (11) | 22 (1) | 25 (0) | -524 (-79) | 1,468 (216) | 367 (54) | $704 |
+| Range: the decided set, plants built slowly (equipment, workforce and siting at their low ends) | 1,323 (167) | 251 (42) | 44 (10) | 22 (1) | 161 (13) | -400 (-54) | 1,058 (134) | 265 (33) | $483 |
+| Range: the decided set, plants built fast (the same at their high ends) | 1,079 (139) | 251 (42) | 45 (10) | 22 (1) | 8 (0) | -341 (-47) | 863 (111) | 216 (28) | $400 |
 
-FY2040 in brackets. The carbon price's receipts on the decided set: 10th-90th percentile $1,171-1,309 billion over FY2030-39. The dividend is 80% of combustion receipts (CLI-2A.04); process receipts follow the O5 account (CLI-2O.01); the offset applies to all four fees, as CX and CXP book it. The standard's payments carry no offset here (a capped compliance payment, not a tax).
+FY2040 in brackets. The carbon price's receipts on the decided set: 10th-90th percentile $1,152-1,313 billion over FY2030-39. The dividend is 80% of combustion receipts (CLI-2A.04); process receipts follow the O5 account (CLI-2O.01); the offset applies to all four fees, as CX and CXP book it. The standard's payments carry no offset here (a capped compliance payment, not a tax).
 
 ## For the budget model's booking step
 
@@ -104,17 +104,17 @@ Nominal $ billion by fiscal year, a cost positive, the decided set (`results.jso
 
 | Provision | FY2030-39 | FY2040 | Booked, FY2030-39 |
 | --- | --- | --- | --- |
-| REV-C1A: carbon price receipts on covered combustion (REV-C1A, C1G) | -1,131 | -141 | -1,156 |
+| REV-C1A: carbon price receipts on covered combustion (REV-C1A, C1G) | -1,114 | -140 | -1,156 |
 | REV-C1P.01: process-emissions receipts | -251 | -42 | -237 |
 | REV-C2.01: border adjustment, net of export rebates | -45 | -10 | -30 |
 | REV-C3.01: methane fee | -22 | -1 | -22 |
-| CX: income and payroll tax offset on all four fees (24.4%) | 354 | 47 | — |
-| CLI-2A.04-dividend: Climate Dividend (80% of combustion receipts) | 905 | 113 | — |
-| CLI-2A.04-transition: transition share (20% of combustion receipts) | 226 | 28 | — |
-| CLI-3A.02: clean standard's capped payments, to bill protection | -29 | -0 | — |
+| CX: income and payroll tax offset on all four fees (24.4%) | 349 | 47 | — |
+| CLI-2A.04-dividend: Climate Dividend (80% of combustion receipts) | 891 | 112 | — |
+| CLI-2A.04-transition: transition share (20% of combustion receipts) | 223 | 28 | — |
+| CLI-3A.02: clean standard's capped payments, to bill protection | -19 | -0 | — |
 | CLI-4R.01: retrofit credit (memo 8 D): 45Q on retrofits begun by 2039, case retro1_rcredit (research-based limits, 75% capture) | 1 | 1 | — |
 | CLI-4R.01-hi: retrofit credit, high end: case retro_hi_rcredit (90% capture, twice the limits) | 8 | 4 | — |
-| CLI-1A-model: the engine's credit cost (a cross-check on the booking, not a score) | 1,182 | 65 | — |
+| CLI-1A-model: the engine's credit cost (a cross-check on the booking, not a score) | 1,196 | 71 | — |
 
 ## Households in 2035 (the carbon channel, against Moving America's current-law path)
 
@@ -122,12 +122,12 @@ Per household, 2025 dollars, by income fifth (BLS Consumer Expenditure Survey 20
 
 | Fifth | Adults | Dividend | Heating | Electricity | Other goods | Net |
 | --- | --- | --- | --- | --- | --- | --- |
-| All consumer units | 1.8 | +758 | 0 | -132 | -848 | -221 |
-| Lowest 20 percent | 1.3 | +548 | 0 | -92 | -371 | +85 |
-| Second 20 percent | 1.7 | +716 | 0 | -120 | -529 | +67 |
-| Third 20 percent | 2.0 | +842 | 0 | -130 | -714 | -2 |
-| Fourth 20 percent | 2.2 | +927 | 0 | -145 | -969 | -187 |
-| Highest 20 percent | 2.4 | +1,011 | 0 | -171 | -1,652 | -811 |
+| All consumer units | 1.8 | +748 | 0 | -121 | -846 | -219 |
+| Lowest 20 percent | 1.3 | +540 | 0 | -84 | -370 | +86 |
+| Second 20 percent | 1.7 | +707 | 0 | -111 | -528 | +68 |
+| Third 20 percent | 2.0 | +831 | 0 | -120 | -713 | -1 |
+| Fourth 20 percent | 2.2 | +915 | 0 | -134 | -966 | -185 |
+| Highest 20 percent | 2.4 | +998 | 0 | -157 | -1,647 | -807 |
 
 ## Prices
 
@@ -137,15 +137,15 @@ Per household, 2025 dollars, by income fifth (BLS Consumer Expenditure Survey 20
 | + the carbon price on power plants and large industry, with process emissions (memo 1 B; REV-C1A, C1G, C1P) | 13.8 / 15.9 / 16.2 |
 | + the credits, stepping down (memo 2 B; CLI-1A) | 13.8 / 15.4 / 15.4 |
 | + the clean electricity standard, 80% by 2035 and 100% by 2040 (memo 3 B; CLI-3A) | 13.8 / 15.4 / 15.5 |
-| + the methane fee (point 3; REV-C3) and coal refinancing (CLI-11.07): **the decided set** | 13.8 / 15.5 / 15.5 |
-| Option: memo 1 A, the economy-wide fee (buildings and non-road fuel priced; industry in full) | 13.8 / 15.6 / 15.6 |
-| Option: memo 1 C, no carbon price (credits, standards and the methane fee only) | 13.8 / 14.4 / 15.0 |
+| + the methane fee (point 3; REV-C3) and coal refinancing (CLI-11.07): **the decided set** | 13.8 / 15.4 / 15.5 |
+| Option: memo 1 A, the economy-wide fee (buildings and non-road fuel priced; industry in full) | 13.8 / 15.5 / 15.5 |
+| Option: memo 1 C, no carbon price (credits, standards and the methane fee only) | 13.8 / 14.3 / 14.9 |
 
 The engine's retail price is its 2025 average (EIA, 17.3 cents) plus the change in the power sector's average cost, passed through in full: the cost-of-service treatment of regulated utilities (survey.md, 4.1). It is a national average; regional prices differ.
 
 ## Avoided emissions, valued, and warming
 
-Against 2029 current law, the decided set avoids about 32,001 Mt CO2e over 2030-2050, 29.04 Gt of it CO2. **Valuation (a labeled side table, not booked):** at EPA's 2023 social cost of carbon (2% near-term discount rate, $230 a ton in 2030 rising to $310 in 2050, 2020 dollars; SRC-5006), that is about $8,952 billion of avoided damages, summed without discounting and valuing every gas at the CO2 rate. The second Trump administration's OMB directs agencies not to monetize greenhouse gas effects (M-25-27, SRC-5007) and withdrew the interagency estimates (EO 14154, SRC-4732); this table is Project 2050's labeled valuation on EPA's peer-reviewed 2023 estimates, not federal guidance. **Warming:** at IPCC's 0.45°C per 1,000 Gt CO2 (likely 0.27-0.63; SRC-5037), the avoided CO2 is about 0.0131°C (0.0078-0.0183); methane's shorter-lived warming is not converted.
+Against 2029 current law, the decided set avoids about 32,184 Mt CO2e over 2030-2050, 29.23 Gt of it CO2. **Valuation (a labeled side table, not booked):** at EPA's 2023 social cost of carbon (2% near-term discount rate, $230 a ton in 2030 rising to $310 in 2050, 2020 dollars; SRC-5006), that is about $8,998 billion of avoided damages, summed without discounting and valuing every gas at the CO2 rate. The second Trump administration's OMB directs agencies not to monetize greenhouse gas effects (M-25-27, SRC-5007) and withdrew the interagency estimates (EO 14154, SRC-4732); this table is Project 2050's labeled valuation on EPA's peer-reviewed 2023 estimates, not federal guidance. **Warming:** at IPCC's 0.45°C per 1,000 Gt CO2 (likely 0.27-0.63; SRC-5037), the avoided CO2 is about 0.0132°C (0.0079-0.0184); methane's shorter-lived warming is not converted.
 
 **Weather in the starting year.** NOAA's degree days (SRC-5047, SRC-5048) put 2025 at 97% of the 2015-2024 heating average and 106% of the cooling average, so the engine's 2025 calibration needs no weather adjustment beyond a few percent of buildings CO2 (EIA's "colder winter" was colder than 2024's, not than normal).
 
@@ -170,8 +170,8 @@ Against 2029 current law, the decided set avoids about 32,001 Mt CO2e over 2030-
 | CR-1 | Restoring the credits alone (from 2030, stepping down): points of energy CO2 below 2005 in 2035 | 4.6 points | The IRA against no IRA in the 2026 review: 39-48% against 27-35% below 2005 in 2035 (SRC-4479), about 8-13 points | reported | **reported** |
 | BI-1 | Retail electricity price from restoring the credits, 2035 (cents a kWh, 2025 dollars) | -0.37 | Repealing them raised bills: Rhodium $78-192, REPEAT about $280, Energy Innovation $460 a household in 2035 (SRC-4477, SRC-4478, SRC-5020) | reported (direction: restoring lowers prices) | **pass (direction)** |
 | BK-1 | The legacy run reproduced: the decided legacy package through this model's driver, REV-C1 receipts FY2030-39 | $1.932T | legacy/index/climate-carbon-model.md: $1.93T (SRC-0056) | within 0.5% (the legacy figure is rounded) | **pass** |
-| BK-2 | Memo 1 B's arithmetic against a run: the carbon price's receipts FY2030-39 and the dividend per adult in 2035 | $1.13T; $424 | memo 1 B (proportional estimate on the legacy model): about $1.2T; about $430 an adult | within 10% | **pass** |
-| DI-1 | Who comes out ahead in 2035 on the carbon channel (dividend less costs, by income fifth) | Lowest 20 percent +85, Second 20 percent +67, Third 20 percent -2, Fourth 20 percent -187, Highest 20 percent -811 | Treasury, TPC and RFF: lower fifths ahead, top behind with a per-adult rebate (SRC-4615, SRC-5035, SRC-4620) | bottom two fifths ahead, top fifth behind | **pass (shape)** |
+| BK-2 | Memo 1 B's arithmetic against a run: the carbon price's receipts FY2030-39 and the dividend per adult in 2035 | $1.11T; $417 | memo 1 B (proportional estimate on the legacy model): about $1.2T; about $430 an adult | within 10% | **pass** |
+| DI-1 | Who comes out ahead in 2035 on the carbon channel (dividend less costs, by income fifth) | Lowest 20 percent +86, Second 20 percent +68, Third 20 percent -1, Fourth 20 percent -185, Highest 20 percent -807 | Treasury, TPC and RFF: lower fifths ahead, top behind with a per-adult rebate (SRC-4615, SRC-5035, SRC-4620) | bottom two fifths ahead, top fifth behind | **pass (shape)** |
 | HI-1 | History run, power sector: the engine's dispatch on each year's measured fleet, generation and fuel prices, 2015-2025, against EIA's measured coal and gas power CO2 (SRC-5052 to 5057) | average gap 5.7%; largest +12.2% (2022); 4.3% leaving out 2021-22 | EIA, Monthly Energy Review table 11.6 | average absolute gap 5% or less, and every year within 10% | **fail** |
 | HI-2 | History run by month, power sector, 2019-2024: the engine's dispatch on each month's measured generation and fuel prices (at an annual rate, on that year's fleet), against EIA's measured monthly coal and gas power CO2 (SRC-5057, SRC-5064 to SRC-5066) | average monthly gap 8.3%; -11.8% in months with gas under 1.2 times coal's price (21 months), +7.7% with gas over 2 times (19 months) | EIA, Monthly Energy Review tables 7.2b, 9.9, 11.6 and 6.3 | reported (diagnostic) | **reported** |
 
@@ -195,13 +195,13 @@ Against 2029 current law, the decided set avoids about 32,001 Mt CO2e over 2030-
 
 | Case | Started by 2040 | Online 2040 | Online 2050 | Captured 2050 | Below 2005, 2035 / 2050 | 45Q on retrofits, 2030-39 / 2040-49 | 45Q on other capture, 2030-39 / 2040-49 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| + the methane fee (point 3; REV-C3) and coal refinancing (CLI-11.07): **the decided set** | 0 | 0 / 0 | 0 / 0 | 0 | 40% / 67% | 0.0 / 0.0 | 24 / 0 |
-| the decided set with carbon-capture retrofits on existing plants at the research-based limits (scale 1) | 0 | 0 / 0 | 0 / 0 | 0 | 40% / 67% | 0.0 / 0.0 | 24 / 0 |
-| retrofits at the research-based limits (scale 1), with 45Q paid on top of the carbon price avoided (stacking; memo 8) | 25 | 0 / 10 | 0 / 21 | 12 | 40% / 66% | 1.2 / 9.2 | 90 / 102 |
-| a retrofit credit (memo 8): 45Q on top of the carbon price for retrofits begun by 2039 only, the larger of the two elsewhere; research-based limits (scale 1) | 25 | 0 / 10 | 0 / 21 | 14 | 40% / 67% | 1.1 / 8.6 | 24 / 0 |
-| the decided set with retrofits at design capture (90%) and twice the yearly rate and ceiling (scale 2) | 36 | 0 / 0 | 21 / 17 | 11 | 40% / 67% | 0.0 / 0.0 | 24 / 0 |
-| retrofits at design capture and scale 2, with 45Q stacking on the carbon price (memo 8) | 50 | 17 / 0 | 28 / 8 | 75 | 40% / 66% | 7.4 / 57.2 | 90 / 101 |
-| the retrofit credit at design capture (90%) and scale 2 | 50 | 17 / 0 | 28 / 8 | 75 | 40% / 67% | 6.4 / 47.4 | 24 / 0 |
+| + the methane fee (point 3; REV-C3) and coal refinancing (CLI-11.07): **the decided set** | 0 | 0 / 0 | 0 / 0 | 0 | 40% / 67% | 0.0 / 0.0 | 23 / 0 |
+| the decided set with carbon-capture retrofits on existing plants at the research-based limits (scale 1) | 0 | 0 / 0 | 0 / 0 | 0 | 40% / 67% | 0.0 / 0.0 | 23 / 0 |
+| retrofits at the research-based limits (scale 1), with 45Q paid on top of the carbon price avoided (stacking; memo 8) | 25 | 0 / 10 | 0 / 21 | 12 | 40% / 66% | 1.1 / 9.0 | 88 / 99 |
+| a retrofit credit (memo 8): 45Q on top of the carbon price for retrofits begun by 2039 only, the larger of the two elsewhere; research-based limits (scale 1) | 25 | 0 / 10 | 0 / 21 | 14 | 40% / 67% | 1.0 / 8.5 | 23 / 0 |
+| the decided set with retrofits at design capture (90%) and twice the yearly rate and ceiling (scale 2) | 36 | 0 / 0 | 21 / 17 | 11 | 40% / 67% | 0.0 / 0.0 | 23 / 0 |
+| retrofits at design capture and scale 2, with 45Q stacking on the carbon price (memo 8) | 50 | 17 / 0 | 28 / 8 | 75 | 40% / 66% | 6.8 / 55.6 | 88 / 98 |
+| the retrofit credit at design capture (90%) and scale 2 | 50 | 17 / 0 | 28 / 8 | 74 | 40% / 67% | 5.9 / 46.4 | 23 / 0 |
 
 45Q in 2025 $ billion, calendar years. Retrofits' 45Q is in the engine's credits; 45Q on new capture plants and industrial capture is reported only (the ledger books current-law 45Q outside this model). "Stacking" (`q45Stack`) pays 45Q on top of the carbon price a stored ton avoids; "Retrofit credit" (`q45Stack` "retro") stacks for retrofits begun by 2039 only. The other runs pay the larger of the two, the engine's default. A coal unit with a retrofit under way is not retired if the retrofit will meet the power plant standard (capture of at least 90%, CLI-4R.01); at 75% capture in operation it cannot, so under the standard no coal retrofit starts.
 
@@ -279,8 +279,9 @@ Offset rate 0.244, inflation 0.022; calendar year y booked as fiscal year y; nom
 - `models/tools/delivery/baaja.py`: `702bed26e861d519`
 - `models/tools/delivery/baaja_agencies.csv`: `0d232b1105b6afb1`
 - `models/tools/delivery/baaja_paths.csv`: `983f257f52e86fa3`
-- `models/tools/energy/assumptions.csv`: `4a09cb11d1eeea83`
-- `models/tools/energy/baaja_world.py`: `0598a098a8159602`
+- `models/tools/delivery/parameters.csv`: `73b65f7a73b86e0c`
+- `models/tools/energy/assumptions.csv`: `a3eba2c4603e897d`
+- `models/tools/energy/baaja_world.py`: `c1b73e8c24ead594`
 - `models/tools/energy/coal_gas_line.csv`: `0a17b26a71a08931`
 - `models/tools/energy/coal_history.csv`: `54d44562675cadbd`
 - `models/tools/energy/coal_history.py`: `7b1099a1a350bcd0`
@@ -289,12 +290,13 @@ Offset rate 0.244, inflation 0.022; calendar year y booked as fiscal year y; nom
 - `models/tools/energy/demand_response.csv`: `3e63a05e42b1ed6d`
 - `models/tools/energy/engine.js`: `873523e7317ed8e4`
 - `models/tools/energy/engine/cfd-households.js`: `cf0b0d33ac3e8213`
-- `models/tools/energy/engine/cfd-model.js`: `7549fa47c6b96cfb`
+- `models/tools/energy/engine/cfd-model.js`: `a4108d7293da9c1c`
 - `models/tools/energy/history.js`: `26556357cd6743a9`
 - `models/tools/energy/history.py`: `6d5db6f13804cfdb`
+- `models/tools/energy/line_workers.py`: `6d1c138b4c6514d1`
 - `models/tools/energy/makers.py`: `2ead6bf7dc588536`
-- `models/tools/energy/model.py`: `5f4ecc964eb09017`
-- `models/tools/energy/run.py`: `7296bd9934147ec6`
+- `models/tools/energy/model.py`: `c7e7ab30de5f1e19`
+- `models/tools/energy/run.py`: `e60d20253cec4ec7`
 - `models/tools/grid/data/coal_units.csv`: `c84bd8f83d9c359d`
 - `models/tools/grid/data/industries.csv`: `5ca6cc4126a93385`
 - `models/tools/transportation/moving_america.py`: `cf8ce89fb75b7b39`
