@@ -48,7 +48,7 @@ Asked for by Espen's December 4 decisions. Each books nothing until the R07-R17 
 | --- | --- | --- |
 | [13. Let solar fill in for wind in the energy model](13-solar-fills-in.md) | **A**: fix it in the same rebooking as the turbine factory rule | about +0.23 point of FY2056 debt for both fixes, against +0.24 for the factory rule alone |
 
-**From the work on closing the wind and solar gap; decided December 29: yes to all three as recommended.** It books nothing; the rebooking is a later PR.
+**From the work on closing the wind and solar gap; decided December 29: yes to all three as recommended (`DEC-2026-12-29-08`, `-09`, `-10`).** It books nothing; the rebooking is a later PR.
 
 | Memo | Recommended | Quick estimate |
 | --- | --- | --- |
