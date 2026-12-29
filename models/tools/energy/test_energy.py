@@ -302,6 +302,27 @@ ok("batteries: the more of their cost solar is charged, the less solar is built"
    str([round(_b[k][2050]["cap"]["solar"]) for k in ("off", "half", "on")]))
 ok("batteries: when they cost less than the backup they give, solar is charged nothing", all(abs(_b["cheap"][y]["cap"]["solar"] - _b["cheapoff"][y]["cap"]["solar"]) < 1e-6 for y in (2035, 2050)))
 
+# --- turbine factories and wind developers grow with demand (0.7.0, makers), and solar can take up demand wind can't meet (fillIn)
+import makers as mk  # noqa: E402
+_ids = {c["id"]: {k: v for k, v in c.items() if k not in ("mc", "households")} for c in m.config()["cases"]}
+def _mrun(**cs):   # name=(case, world settings)
+    todo = [dict(_ids[c], id=n, world=dict(_ids[c].get("world", {}), **w)) for n, (c, w) in cs.items()]
+    return {k: {x["year"]: x for x in v} for k, v in m.run_engine(dict(cases=todo, mcDraws=0, mcSeed=1, world=m.config()["world"], keep=["build"]))["cases"].items()}
+_mw = m.config()["world"]["makers"]
+def _mset(**ch):   # the makers' settings with some rows changed, as chain__key=value
+    w = json.loads(json.dumps(_mw))
+    for k, v in ch.items(): c, r = k.split("__"); w[c][r] = v
+    return dict(makers=w)
+_mr = _mrun(on=("decided", {}), fixed=("decided", {"makers": None}), slow=("decided", {"makers": mk.world(m.A, slow=True)}), late=("decided", _mset(wind__lead=3)), none=("decided", _mset(wind__response=0)),
+            cl=("cl", {}), clf=("cl", {"makers": None}), clb=("cl", {"fillIn": 1}), fill=("decided", {"fillIn": 1}), slowfill=("decided", {"makers": mk.world(m.A, slow=True), "fillIn": 1}))
+_wd = lambda k, y: _mr[k][y]["build"]["wind"]
+ok("factories: under the plan, more wind is built when makers answer demand than at a fixed rate, and less when they are slow", _wd("slow", 2035) < _wd("fixed", 2035) < _wd("on", 2035), str([round(_wd(k, 2035), 1) for k in ("slow", "fixed", "on")]))
+ok("factories: a longer wait for new plants, or no response at all, means less wind in 2035", _wd("none", 2035) < _wd("late", 2035) < _wd("on", 2035), str([round(_wd(k, 2035), 1) for k in ("none", "late", "on")]))
+ok("factories: with no response, wind never passes what today's plants make when stretched", all(_wd("none", y) <= _mw["wind"]["start"] / 1000 * (1 + _mw["wind"]["stretch"]) + 1e-6 for y in range(2030, 2051)))
+ok("factories: current law doesn't move, because investors there want less wind than can be built", all(abs(_mr["cl"][y][k] - _mr[o][y][k]) < 1e-9 for o in ("clf", "clb") for y in range(2026, 2051) for k in ("cleanShare", "ghgNet")))
+ok("solar fills in: when factories are slow, solar takes up demand wind can't meet, and total building rises", all(_mr["slowfill"][y]["build"]["built"] > _mr["slow"][y]["build"]["built"] + 5 for y in (2033, 2035)) and _wd("slowfill", 2035) <= _wd("slow", 2035) + 0.1,
+   str([round(_mr[k][2035]["build"]["built"], 1) for k in ("slow", "slowfill")]))
+
 # --- switching coal units to gas: its costs reach the owner's decision and yearly power costs (Codex on #798)
 def _drun(**w):
     return {x["year"]: x for x in m.run_engine(dict(cases=[_dcase], mcDraws=0, mcSeed=1, world=dict(m.config()["world"], **w), keep=["coalOwners"]))["cases"]["decided"]}
