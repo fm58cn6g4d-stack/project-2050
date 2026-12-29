@@ -1,6 +1,6 @@
 """What the energy model's results owe to three of its rules: when owners react to the plan, how fast coal can close, and its solar floor.
 
-Role: the arithmetic behind part 6 of model-comparison.md. Runs a temporary copy of MOD-energy with small switches added; writes nothing and books
+Role: the arithmetic behind part 4 of model-comparison.md as it stood at commit 54bc38f8. Runs a temporary copy of MOD-energy with small switches added; writes nothing and books
 nothing. Status: a finished what-if on MOD-energy 0.4.0 (commit 00ad57ae). MOD-energy 0.5.0 fixes what it found, inside the model, so this no longer
 runs on main: check out that commit, rebuild, then python3 dossiers/clean-power/regional/energy_model_timing.py
 
