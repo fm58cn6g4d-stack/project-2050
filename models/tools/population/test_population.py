@@ -10,7 +10,7 @@ import pandas as pd
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import run
 
-SHA = {"people.csv": "20d818d6", "grid_inputs.csv": "bb85bda2"}
+SHA = {"people.csv": "43840053", "grid_inputs.csv": "28624c12"}
 
 
 def lookback(C):
@@ -63,7 +63,7 @@ def main():
     if "--sweep" in sys.argv:
         R = pd.read_csv(run.HERE / "parameters.csv", dtype=str, keep_default_na=False); P0 = run.trend(C, S, p); st = C.index.str[:2]
         def moved(q):
-            P = run.trend(C, S, q); hi, lo = run.danger(C, q); d = run.steer(C, M, P, q["receiving_limit", "none"], {y: lo for y in run.YEARS}, hi); s = run.steer(C, M, P, q["receiving_limit", "none"], run.served(C, "official_draft"))
+            P = run.trend(C, S, q); hi, lo = run.danger(C, q); d = run.steer(C, M, P, q["receiving_limit", "none"], {y: lo for y in run.YEARS}, hi); s = run.steer(C, M, P, q["receiving_limit", "none"], run.served(C, "plan"), run.gives(C, "plan"))
             return P[2070].sum() / 1e6, (P[2070] - P0[2070]).abs().sum() / 2e6, s[2050].clip(lower=0).sum() / 1e6, d[2050].clip(lower=0).sum() / 1e6
         print("\nSweep: total 2070 M, people placed differently 2070 M, moved at 100% in 2050: stations M, danger M"); print("  as set", [round(float(x), 2) for x in moved(p)])
         print("  steered_share: people moved are that share of the last two figures, so 0.1 to 1 gives a tenth to all of them")
