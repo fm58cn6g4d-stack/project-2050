@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.33.0 (2026-12-29)
+
+More clean power gets built (MOD-energy 0.7.0): the row CES follows the rebooked C3A ($62B to $29B over FY2030-39); PH3 and E1h follow the rebooked CLI-1; CLI11 follows the coal closing years. No code or interface change.
+- **Results:** Q-G over FY2030-39, a household a year: Q1 +$14,913 (was +$14,897), Q2 +$12,755 (+$12,733), Q3 +$10,527 (+$10,496), Q4 +$4,413 (+$4,375). B3 6.7% (was 6.8%); F2's thinnest gain +$253 (was +$244).
+
 ## 0.32.0 (2026-12-29)
 
 Solar pays for the batteries built with it (MOD-energy 0.6.0): the row CES follows the rebooked C3A ($42B to $62B over FY2030-39); PH3 and E1h follow the rebooked CLI-1; CLI11 follows the coal closing years. No code or interface change.

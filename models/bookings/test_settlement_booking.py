@@ -178,9 +178,11 @@ class SettlementBooking(unittest.TestCase):
         # payments following the energy model after FY2040, and CLI-1's matching credit cost; about +$23B in FY2040 and more
         # later, as the standard's payments no longer grow with GDP) FY2041 is about $45B short and FY2042 about $6.5B; it
         # closes from FY2043. With MOD-energy 0.6.0 (solar is charged for the batteries built with it: more credits still being
-        # paid after FY2039) FY2041 is about $50B short and FY2042 about $10.5B; it still closes from FY2043.
+        # paid after FY2039) FY2041 is about $50B short and FY2042 about $10.5B; it still closes from FY2043. With
+        # MOD-energy 0.7.0 (more is built, so more credits are still being paid after FY2039) FY2041 is about $54B short and
+        # FY2042 about $15B; it still closes from FY2043.
         self.assertTrue(all(alone[y] <= 0.05 for y in range(2043, 2057)))
-        self.assertTrue(alone[2041] < 50 and alone[2042] < 11)
+        self.assertTrue(alone[2041] < 55 and alone[2042] < 16)
         self.assertTrue(all(alone[y] - ssp[y] <= 0.05 for y in range(2043, 2057)))
         # The rate's own check, on the settlement before G24 B and PH-3 (step 7's package). Step 7 booked 3.80% as the
         # lowest closing rate and G16 B (DEC-2026-11-25-02) held it to FY2040; since December 1's S18 and S19 the step 7

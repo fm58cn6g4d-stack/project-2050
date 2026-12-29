@@ -72,7 +72,8 @@ class Distribution(unittest.TestCase):
         # FY2033, by up to half a point (E1h on CLI-1's booked year shape, Codex's P2 on #784): 4.5, 10.4, 8.6, 9.2, 10.25, 10.4 and 10.5 in FY2033-39 before
         # MOD-energy 0.5.0: the standard's payments $42B, so B3 a little higher in FY2033-35 (4.0, 10.0 and 8.05 before)
         # MOD-energy 0.6.0: the payments $62B, so B3 a little higher again in FY2033-37 (4.2, 10.1, 8.2, 8.85 and 9.85 before)
-        memo = {2030: 0.2, 2031: 0.4, 2032: 0.65, 2033: 4.35, 2034: 10.3, 2035: 8.4, 2036: 9.05, 2037: 10.0, 2038: 10.0, 2039: 10.0}
+        # MOD-energy 0.7.0: the payments $29B, so B3 a little lower in FY2033-37 (4.35, 10.3, 8.4, 9.05 and 10.0 before)
+        memo = {2030: 0.2, 2031: 0.4, 2032: 0.65, 2033: 4.2, 2034: 10.1, 2035: 8.15, 2036: 8.85, 2037: 9.85, 2038: 10.0, 2039: 10.0}
         by = D['by_year']['years']
         for y, v in memo.items():
             self.assertAlmostEqual(by[y]['b3'], v, delta=0.11, msg=y)
