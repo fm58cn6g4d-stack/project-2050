@@ -153,6 +153,9 @@ python3 -W ignore::ResourceWarning "$TOOLS"/delivery/delivery_run.py --out "$BUI
 @ grid-files ~1
 echo "== 6i1. grid simulator (MOD-grid, exploratory: checks of its inputs, labels and page code; it books nothing)"
 python3 "$TOOLS"/grid/tests/test_files.py 2>&1 | tail -1
+@ population-files ~1
+echo "== 6i1b. county population model (MOD-population, exploratory: checks of its inputs; it books nothing)"
+python3 "$TOOLS"/population/test_files.py 2>&1 | tail -1
 @ baaja ~1
 echo "== 6i2. BAAJA capacity paths (MOD-energy engine runs with MOD-delivery 0.9.0's staffing paths; a scenario, books nothing)"
 python3 "$TOOLS"/energy/baaja_run.py --check || exit 1

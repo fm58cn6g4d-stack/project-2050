@@ -1,0 +1,9 @@
+{
+ "what": "State projections the model reads from data/states.csv. Not in the repository: UVA gives a citation but no license to pass the file on. Run etl/get_states.py to get a copy.",
+ "citation": "University of Virginia, Weldon Cooper Center for Public Service. (2026). National and 50-State Population Projections. Retrieved from https://www.coopercenter.org/national-population-projections",
+ "page": "https://www.coopercenter.org/national-population-projections",
+ "url": "https://www.coopercenter.org/sites/default/files/2026-07/WCCPS_NPP_V2026_TOTAL.xlsx",
+ "released": "2026-07-15",
+ "workbook_sha256": "6bb48d9d55190747d80cedfc3792ff4b8a9738f74021624aeb85e34b41202a6f",
+ "states_csv_sha256": "64b8a69349ce6b377c3ab1d296e02dc48a4642bfaa9e73902f1c55b967a370ff"
+}

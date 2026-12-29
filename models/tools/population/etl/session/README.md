@@ -1,0 +1,1 @@
+These are the working scripts, kept as a record. They hold paths and saved downloads from the session that ran them, so they will not run elsewhere. `se_test.py` made the Southeast table in the model card.
