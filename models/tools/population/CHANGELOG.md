@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 (2026-12-29)
+
+Fixes the stations and danger settings at lower and higher immigration. Version 0.1.0 worked out how much growth to move once, on expected immigration, and used that for all three levels. With lower immigration, some counties lost more than their growth: by 2050, 81,000 people in 141 counties near trains, and 28,000 in 37 counties away from danger.
+
+- Moves are now worked out from each immigration level's own growth.
+- `test_population.py` checks that no county ends more than one person below the smaller of today's population and its own trend.
+- `results.json` lists how many people are placed differently at each level.
+- The session that owns the "Where everyone lives" page agreed to the change and got the same file from its own copy.
+
+Results: 20 columns of `people.csv` change (`lower_` and `higher_`, `stations` and `danger`), and its fingerprint is now `20d818d6`. All trend and expected columns, `grid_inputs.csv` and national totals stay the same. People moved by 2050, in millions: lower, near trains 3.87 to 3.03, away from danger 1.01 to 0.81; higher, 3.87 to 5.06 and 1.01 to 1.27.
+
 ## 0.1.0 (2026-12-28)
 
 First packaged version, rewritten from the working scripts behind the "Where everyone lives" page.
