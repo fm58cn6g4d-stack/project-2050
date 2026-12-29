@@ -123,11 +123,11 @@ Americans are paying more for power, more for insurance and more after every sto
 | Coal workers' lost earnings | about 1.6 years of wages | 1, 7 | EV-CLP-516 |
 | Worked example | $26 job topped up to $36 an hour | 7, part 4 (the miner); 4, Part G (the rule) | 90% of $40, the guarantee's rule |
 | Rosebud County's tax base replaced, then 10 points less a year | full in year one, over ten years | 4 (CLI-11.06); 6, part 1 | Decided, `DEC-2026-11-13-06`; EV-CLP-514 |
-| Debt in FY2056, as booked | 102.51% of GDP; the overshoot to about 100.9% accepted for now, option C's 1.6 points awaiting Espen | `models/data/debt-account.csv` (last row) | `python3 models/tools/goal_cost.py`; decided, `DEC-2026-12-22-15`, `DEC-2026-12-22-01`, `DEC-2026-12-20-02`, `DEC-2026-12-24-05` |
+| Debt in FY2056, as booked | 102.38% of GDP; the overshoot to about 100.9% accepted for now, option C's 1.6 points awaiting Espen | `models/data/debt-account.csv` (last row) | `python3 models/tools/goal_cost.py`; decided, `DEC-2026-12-22-15`, `DEC-2026-12-22-01`, `DEC-2026-12-20-02`, `DEC-2026-12-24-05` |
 | Checkpoints | 112.34% (FY2040), 105.13% (FY2050) | `models/data/goals.csv` | `python3 models/tools/goal_cost.py` (#753's reset, confirmed by Espen's label on #753) |
-| Cost of the help brought forward | about $21 billion over FY2029-39; about +0.06 point of FY2056 debt | ledger rows CLI-5H1 ($8.0B), CLI-1R1 ($8.1B), CLI-1HC ($3.0B), CLI-11R1 ($1.6B with FY2029), CLI-5HA ($0.26B with FY2029) | #753 (debt-account row: +0.071 point at $24 billion; scaled to today's rows) |
+| Cost of the help brought forward | about $24 billion over FY2029-39; about +0.06 point of FY2056 debt | ledger rows CLI-5H1 ($8.0B), CLI-1R1 ($12.0B), CLI-1HC ($3.0B), CLI-11R1 ($1.2B with FY2029), CLI-5HA ($0.26B with FY2029) | #753 (debt-account row: +0.071 point at $24 billion; scaled to today's rows) |
 | Methane fee receipts | unchanged at the January 2030 start | decision | `DEC-2026-12-22-07`, `-13` (booked receipts unchanged) |
-| The plan's clean power total, booked | about $1.95 trillion (FY2030-39), about $101 billion (FY2040), on MOD-energy 0.5.0 | 6, part 1b | Project arithmetic on the booked rows (`dossiers/clean-power/tools/recount.py`); not an official score |
+| The plan's clean power total, booked | about $1.88 trillion (FY2030-39), about $106 billion (FY2040), on MOD-energy 0.6.0 | 6, part 1b | Project arithmetic on the booked rows (`dossiers/clean-power/tools/recount.py`); not an official score |
 | The November total, not used as today's cost | $1.73 trillion (FY2030-39) | 6, part 1 | Predates `DEC-2026-12-02-05` and later bookings (`climate-inconsistencies-2026-12-17.md`, part 1 row 8) |
 | Low-income households ahead on the carbon channel | bottom two-fifths ahead on average, nationally, in 2035 | 7, part 4 | The energy model's household module |
 | Electricity price by 2040 | about a tenth above current law | 7 | The energy model; project estimate |
