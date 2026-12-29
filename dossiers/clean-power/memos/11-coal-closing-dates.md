@@ -1,6 +1,6 @@
 # Memo 11: Spreading out coal plant closures
 
-Role: decision memo for Espen, who asked on December 25, 2026 for the cost of spreading coal closures across the 2030s. **Revised December 26, 2026** on the corrected energy model (`MOD-energy` 0.5.0, #798), with the choice about plants that switch to gas; the grid simulator's figures updated December 28. Status: **decided: B and version 2** (`DEC-2026-12-28-03`, Espen, December 28); the memo books nothing; `CLI-11.07` is amended accordingly, and `CLI-11` is rebooked in a later PR. It amends `CLI-11.07` (refinancing retiring coal plants, memo 7 B). Arithmetic: `../regional/coal_loan_options.py`.
+Role: decision memo for Espen, who asked on December 25, 2026 for the cost of spreading coal closures across the 2030s. **Revised December 26, 2026** on the corrected energy model (`MOD-energy` 0.5.0, #798), with the choice about plants that switch to gas; the grid simulator's figures updated December 28. Status: **decided: B and version 2** (`DEC-2026-12-28-03`, Espen, December 28); the memo books nothing; `CLI-11.07` is amended accordingly, and `CLI-11` was rebooked in #803. It amends `CLI-11.07` (refinancing retiring coal plants, memo 7 B). Arithmetic: `../regional/coal_loan_options.py`.
 
 **Decision line.** Two choices:
 
@@ -101,9 +101,9 @@ The grid simulator tested option B as decided (`MOD-grid` 0.6.0; `models/tools/g
 - **Emissions, system cost and power prices barely moved** with dates: in 2035, 513 against 515 million tons of CO2, $246 billion against $247 billion, and $55 against $56 a megawatt-hour.
 - **How many utilities take a loan** follows a rule in the simulator, not evidence: the interest saved against the earnings given up after the date.
 
-## The booked worker help needs new timing
+## The booked worker help has new timing
 
-`CLI-11` is booked with 14,000 job losses a year in FY2030-34 and 2,000 a year after. On the corrected model fewer come early and more come late. On this memo's arithmetic the guarantee would cost $10 billion to $12.5 billion over FY2030-39 (booked arithmetic: $13.6 billion) and $1.4 billion to $1.9 billion in FY2040 (booked arithmetic: $0.7 billion). Over FY2030-50 it is about the same. *Recommended: rebook it once Espen has chosen here.*
+`CLI-11` was booked with 14,000 job losses a year in FY2030-34 and 2,000 a year after. On the corrected model fewer come early and more come late. **Rebooked December 29 (#803), with half of utilities taking a date:** $11.8 billion over FY2030-39 (it was $13.6 billion) and $1.67 billion in FY2040 (it was $0.7 billion). Over FY2030-50 it is about the same.
 
 The booked row also keeps growing with the economy after FY2040, though coal closures end by then. *Recommended: keep that for now,* labeled as money for refineries and gas plants that close later, until those closures are counted.
 
