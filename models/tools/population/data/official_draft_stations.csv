@@ -1,0 +1,2400 @@
+station,lat,lon,service,opens,source_line,fips
+"Rancho Cucamonga, CA",34.0919,-117.5599,hourly,2035,Brightline West and High Desert,06071
+"Hesperia, CA",34.43,-117.3,hourly,2035,Brightline West and High Desert,06071
+"Victorville, CA",34.536,-117.292,hourly,2035,Brightline West and High Desert,06071
+"Palmdale, CA",34.5908,-118.1193,hourly,2035,Brightline West and High Desert,06037
+"Las Vegas, NV",36.08,-115.16,hourly,2035,Brightline West and High Desert,32003
+"Merced, CA",37.302,-120.483,hourly,2045,California high-speed,06047
+"Fresno, CA",36.737,-119.791,hourly,2045,California high-speed,06019
+"Hanford, CA",36.326078,-119.651816,hourly,2045,California high-speed,06031
+"Bakersfield, CA",35.374,-119.009,hourly,2045,California high-speed,06029
+"Palmdale, CA",34.5908,-118.1193,hourly,2045,California high-speed,06037
+"Burbank, CA",34.179,-118.311,hourly,2045,California high-speed,06037
+"Los Angeles, CA",34.056,-118.235,hourly,2045,California high-speed,06037
+"Gilroy, CA",37.004,-121.567,hourly,2045,California high-speed,06085
+"San Jose, CA",37.33,-121.903,hourly,2045,California high-speed,06085
+"Millbrae, CA",37.6,-122.387,hourly,2045,California high-speed,06081
+"San Francisco, CA",37.79,-122.396,hourly,2045,California high-speed,06075
+"Bellingham, WA",48.721,-122.511,hourly,2041,Cascadia high-speed,53073
+"Everett, WA",47.975,-122.198,hourly,2041,Cascadia high-speed,53061
+"Seattle, WA",47.598,-122.33,hourly,2041,Cascadia high-speed,53033
+"Tacoma, WA",47.241,-122.428,hourly,2041,Cascadia high-speed,53053
+"Olympia, WA",46.992,-122.794,hourly,2041,Cascadia high-speed,53067
+"Portland, OR",45.529,-122.677,hourly,2041,Cascadia high-speed,41051
+"Fort Worth, TX",32.751,-97.326,hourly,2039,Texas high-speed,48439
+"Arlington, TX",32.749,-97.087,hourly,2039,Texas high-speed,48439
+"Dallas, TX",32.78,-96.81,hourly,2039,Texas high-speed,48113
+"College Station, TX",30.615,-96.341,hourly,2039,Texas high-speed,48041
+"Houston, TX",29.767,-95.367,hourly,2039,Texas high-speed,48201
+"Phoenix, AZ",33.446,-112.068,hourly,2045,Phoenix–Las Vegas,04013
+"Kingman, AZ",35.19,-114.05,hourly,2045,Phoenix–Las Vegas,04015
+"Las Vegas, NV",36.08,-115.16,hourly,2045,Phoenix–Las Vegas,32003
+"Houston, TX",29.767,-95.367,hourly,2049,Texas Triangle closure,48201
+"San Antonio, TX",29.42,-98.479,hourly,2049,Texas Triangle closure,48029
+"San Marcos, TX",29.883,-97.941,hourly,2049,Texas Triangle closure,48209
+"Austin, TX",30.265,-97.745,hourly,2049,Texas Triangle closure,48453
+"Temple, TX",31.098,-97.343,hourly,2049,Texas Triangle closure,48027
+"Waco, TX",31.549,-97.147,hourly,2049,Texas Triangle closure,48309
+"Charlotte, NC",35.232,-80.851,few,2040,Charlotte–Atlanta,37119
+"Spartanburg, SC",34.949,-81.932,few,2040,Charlotte–Atlanta,45083
+"Greenville, SC",34.852,-82.394,few,2040,Charlotte–Atlanta,45045
+"Atlanta, GA",33.754,-84.394,few,2040,Charlotte–Atlanta,13121
+"Asheville, NC",35.585,-82.555,few,2038,Asheville,37021
+"Marion, NC",35.684,-82.009,few,2038,Asheville,37111
+"Morganton, NC",35.745,-81.685,few,2038,Asheville,37023
+"Hickory, NC",35.733,-81.341,few,2038,Asheville,37035
+"Statesville, NC",35.785,-80.887,few,2038,Asheville,37097
+"Macon, GA",32.835,-83.633,few,2037,Atlanta–Savannah,13021
+"Savannah, GA",32.08,-81.1,few,2037,Atlanta–Savannah,13051
+"Griffin, GA",33.247,-84.264,few,2037,Atlanta–Savannah,13255
+"Baton Rouge, LA",30.45,-91.187,few,2031,Baton Rouge,22033
+"Gonzales, LA",30.238,-90.92,few,2031,Baton Rouge,22005
+"LaPlace, LA",30.067,-90.481,few,2031,Baton Rouge,22095
+"Palmer, MA",42.158,-72.329,few,2036,Boston–Albany,25013
+"King City, CA",36.213,-121.126,few,2040,Central Coast,06053
+"Soledad, CA",36.425,-121.326,few,2040,Central Coast,06053
+"Kings Mountain, NC",35.245,-81.341,few,2034,Kings Mountain,37045
+"Moline, IL",41.507,-90.515,few,2028,Quad Cities,17161
+"Geneseo, IL",41.448,-90.154,few,2028,Quad Cities,17073
+"Columbus, OH",39.969,-83.004,few,2040,3C+D,39049
+"Dayton, OH",39.759,-84.191,few,2040,3C+D,39113
+"Springfield, OH",39.924,-83.809,few,2040,3C+D,39023
+"Delaware, OH",40.299,-83.068,few,2040,3C+D,39041
+"Mansfield, OH",40.758,-82.515,few,2040,3C+D,39139
+"Indio, CA",33.72,-116.216,few,2037,Coachella,06065
+"Beaumont, CA",33.929,-116.977,few,2037,Coachella,06065
+"Loma Linda, CA",34.048,-117.261,few,2037,Coachella,06071
+"Fort Collins, CO",40.588,-105.077,few,2035,Front Range,08069
+"Loveland, CO",40.395,-105.075,few,2035,Front Range,08069
+"Longmont, CO",40.167,-105.102,few,2035,Front Range,08013
+"Boulder, CO",40.019,-105.278,few,2035,Front Range,08013
+"Littleton, CO",39.613,-105.016,few,2035,Front Range,08005
+"Castle Rock, CO",39.372,-104.856,few,2035,Front Range,08035
+"Colorado Springs, CO",38.834,-104.827,few,2035,Front Range,08041
+"Pueblo, CO",38.267,-104.611,few,2035,Front Range,08101
+"Christiansburg, VA",37.13,-80.41,few,2033,Virginia,51121
+"Radford, VA",37.132,-80.576,few,2033,Virginia,51750
+"Wytheville, VA",36.948,-81.085,few,2033,Virginia,51197
+"Bristol, VA",36.596,-82.188,few,2033,Virginia,51520
+"Corsicana, TX",32.1,-96.47,few,2040,Dallas–Houston conventional,48349
+"College Station, TX",30.615,-96.341,few,2040,Dallas–Houston conventional,48041
+"Middletown, DE",39.449,-75.716,few,2037,Diamond State,10003
+"Dover, DE",39.158,-75.524,few,2037,Diamond State,10001
+"Harrington, DE",38.924,-75.578,few,2037,Diamond State,10001
+"Salisbury, MD",38.366,-75.6,few,2037,Diamond State,24045
+"Berlin, MD",38.32,-75.22,few,2037,Diamond State,24047
+"Fuquay-Varina, NC",35.584,-78.8,few,2038,Fayetteville–Raleigh,37183
+"Lillington, NC",35.399,-78.816,few,2038,Fayetteville–Raleigh,37085
+"Rosenberg, TX",29.557,-95.808,few,2040,Houston–San Antonio,48157
+"Seguin, TX",29.569,-97.965,few,2040,Houston–San Antonio,48187
+"Shreveport, LA",32.51,-93.75,few,2040,I-20,22017
+"Ruston, LA",32.523,-92.638,few,2040,I-20,22061
+"Monroe, LA",32.51,-92.12,few,2040,I-20,22073
+"Vicksburg, MS",32.35,-90.88,few,2040,I-20,28149
+"Louisville, KY",38.255,-85.759,few,2039,Louisville–Indianapolis,21111
+"Columbus, IN",39.201,-85.921,few,2039,Louisville–Indianapolis,18005
+"Seymour, IN",38.959,-85.89,few,2039,Louisville–Indianapolis,18071
+"Madison, WI",43.073,-89.384,few,2041,Madison–Eau Claire,55025
+"Watertown, WI",43.194,-88.729,few,2041,Madison–Eau Claire,55055
+"Eau Claire, WI",44.811,-91.498,few,2041,Madison–Eau Claire,55035
+"Menomonie, WI",44.876,-91.919,few,2041,Madison–Eau Claire,55033
+"Billings, MT",45.783,-108.501,few,2039,North Coast Hiawatha,30111
+"Bozeman, MT",45.68,-111.038,few,2039,North Coast Hiawatha,30031
+"Livingston, MT",45.662,-110.561,few,2039,North Coast Hiawatha,30067
+"Helena, MT",46.586,-112.04,few,2039,North Coast Hiawatha,30049
+"Missoula, MT",46.873,-113.996,few,2039,North Coast Hiawatha,30063
+"Miles City, MT",46.408,-105.84,few,2039,North Coast Hiawatha,30017
+"Glendive, MT",47.105,-104.712,few,2039,North Coast Hiawatha,30021
+"Bismarck, ND",46.808,-100.784,few,2039,North Coast Hiawatha,38015
+"Dickinson, ND",46.879,-102.79,few,2039,North Coast Hiawatha,38089
+"Jamestown, ND",46.91,-98.708,few,2039,North Coast Hiawatha,38093
+"Cambridge, MN",45.573,-93.224,few,2032,Northern Lights,27059
+"Hinckley, MN",46.011,-92.944,few,2032,Northern Lights,27115
+"Duluth, MN",46.783,-92.106,few,2032,Northern Lights,27137
+"Coon Rapids, MN",45.17,-93.32,few,2032,Northern Lights,27003
+"Superior, WI",46.721,-92.104,few,2032,Northern Lights,55031
+"Phoenix, AZ",33.446,-112.068,few,2038,Phoenix–Tucson,04013
+"Tempe, AZ",33.423,-111.94,few,2038,Phoenix–Tucson,04013
+"Casa Grande, AZ",32.88,-111.757,few,2038,Phoenix–Tucson,04021
+"Tucson, AZ",32.222,-110.966,few,2038,Phoenix–Tucson,04019
+"Reading, PA",40.336,-75.927,few,2040,Reading,42011
+"Pottstown, PA",40.245,-75.65,few,2040,Reading,42091
+"Phoenixville, PA",40.134,-75.515,few,2040,Reading,42029
+"Scranton, PA",41.408,-75.665,few,2033,Scranton,42069
+"Mount Pocono, PA",41.122,-75.364,few,2033,Scranton,42089
+"East Stroudsburg, PA",40.999,-75.181,few,2033,Scranton,42089
+"Wilmington, NC",34.236,-77.947,few,2038,Wilmington,37129
+"Wallace, NC",34.74,-77.99,few,2038,Wilmington,37061
+"Goldsboro, NC",35.385,-77.993,few,2038,Wilmington,37191
+"Winston-Salem, NC",36.096,-80.243,few,2038,Winston-Salem,37067
+"Rockland, ME",44.1,-69.11,few,2034,Downeaster,23013
+"Wiscasset, ME",44.003,-69.666,few,2034,Downeaster,23015
+"Bath, ME",43.91,-69.82,few,2034,Downeaster,23023
+"Wichita, KS",37.686,-97.335,few,2039,Heartland Flyer,20173
+"Arkansas City, KS",37.062,-97.039,few,2039,Heartland Flyer,20035
+"San Ysidro, CA",32.545,-117.03,few,2035,California extensions,06073
+"Marysville, CA",39.146,-121.59,few,2035,California extensions,06115
+"Red Bluff, CA",40.178,-122.236,few,2035,California extensions,06103
+"Green Bay, WI",44.513,-88.016,few,2038,Green Bay,55009
+"Appleton, WI",44.262,-88.415,few,2038,Green Bay,55087
+"Oshkosh, WI",44.025,-88.543,few,2038,Green Bay,55139
+"Neenah, WI",44.186,-88.463,few,2038,Green Bay,55139
+"Fond du Lac, WI",43.775,-88.44,few,2038,Green Bay,55039
+"St. Joseph, MO",39.769,-94.846,few,2038,St. Joseph,29021
+"Akron, OH",41.081,-81.519,few,2045,Cleveland–Pittsburgh,39153
+"Youngstown, OH",41.1,-80.65,few,2045,Cleveland–Pittsburgh,39099
+"Montgomery, AL",32.377,-86.309,few,2045,Alabama,01101
+"Brenham, TX",30.167,-96.398,few,2045,Austin–Houston,48477
+"Binghamton, NY",42.099,-75.918,few,2045,Syracuse,36007
+"Cortland, NY",42.601,-76.18,few,2045,Syracuse,36023
+"Santa Fe, NM",35.6847,-105.9466,few,2045,Pueblo–Santa Fe,35049
+"Walsenburg, CO",37.624,-104.78,few,2045,Pueblo–Santa Fe,08055
+"Nampa, ID",43.58,-116.56,few,2045,Pioneer,16027
+"Boise, ID",43.615,-116.202,few,2045,Pioneer,16001
+"Pocatello, ID",42.87,-112.45,few,2045,Pioneer,16005
+"Shoshone, ID",42.94,-114.41,few,2045,Pioneer,16063
+"Ogden, UT",41.2243,-111.9806,few,2045,Pioneer,49057
+"Baker City, OR",44.775,-117.834,few,2045,Pioneer,41001
+"La Grande, OR",45.325,-118.088,few,2045,Pioneer,41061
+"Pendleton, OR",45.672,-118.788,few,2045,Pioneer,41059
+"The Dalles, OR",45.595,-121.179,few,2045,Pioneer,41065
+"Hood River, OR",45.71,-121.51,few,2045,Pioneer,41027
+"Dalton, GA",34.77,-84.97,few,2060,Nashville–Memphis,13313
+"Chattanooga, TN",35.045,-85.309,few,2060,Nashville–Memphis,47065
+"Murfreesboro, TN",35.846,-86.39,few,2060,Nashville–Memphis,47149
+"Nashville, TN",36.158,-86.782,few,2060,Nashville–Memphis,47037
+"Jackson, TN",35.615,-88.814,few,2060,Nashville–Memphis,47113
+"Memphis, TN",35.137,-90.054,few,2060,Nashville–Memphis,47157
+"Fort Wayne, IN",41.08,-85.139,few,2060,Midwest Connect,18003
+"Warsaw, IN",41.238,-85.853,few,2060,Midwest Connect,18085
+"Plymouth, IN",41.344,-86.31,few,2060,Midwest Connect,18099
+"Valparaiso, IN",41.473,-87.061,few,2060,Midwest Connect,18127
+"Lima, OH",40.742,-84.105,few,2060,Midwest Connect,39003
+"Columbus, OH",39.969,-83.004,few,2060,Midwest Connect,39049
+"Peoria, IL",40.692,-89.589,few,2060,Peoria,17143
+"Ottawa, IL",41.346,-88.842,few,2060,Peoria,17099
+"Morris, IL",41.357,-88.421,few,2060,Peoria,17063
+"Hannibal, MO",39.71,-91.36,few,2060,Hannibal,29127
+"Atlanta, GA",33.754,-84.394,hourly,2053,Atlanta–Chicago high-speed,13121
+"Chattanooga, TN",35.045,-85.309,hourly,2053,Atlanta–Chicago high-speed,47065
+"Nashville, TN",36.158,-86.782,hourly,2053,Atlanta–Chicago high-speed,47037
+"Bowling Green, KY",36.99,-86.443,hourly,2053,Atlanta–Chicago high-speed,21227
+"Louisville, KY",38.255,-85.759,hourly,2053,Atlanta–Chicago high-speed,21111
+"Indianapolis, IN",39.762,-86.162,hourly,2053,Atlanta–Chicago high-speed,18097
+"Lafayette, IN",40.419,-86.896,hourly,2053,Atlanta–Chicago high-speed,18157
+"Milwaukee, WI",43.034,-87.917,hourly,2051,Chicago–Twin Cities high-speed,55079
+"Madison, WI",43.073,-89.384,hourly,2051,Chicago–Twin Cities high-speed,55025
+"La Crosse, WI",43.833,-91.248,hourly,2051,Chicago–Twin Cities high-speed,55063
+"Rochester, MN",44.022,-92.47,hourly,2051,Chicago–Twin Cities high-speed,27109
+"St. Paul, MN",44.947,-93.086,hourly,2051,Chicago–Twin Cities high-speed,27123
+"Chicago, IL",41.879,-87.64,hourly,2051,Chicago–Twin Cities high-speed,17031
+"Aberdeen, MD",39.508447,-76.16326,hourly,2026,Amtrak today,24025
+"Absecon, NJ",39.424041,-74.501475,few,2026,Amtrak today,34001
+"Albuquerque, NM",35.082061,-106.647975,few,2026,Amtrak today,35001
+"Antioch-Pittsburg, CA",38.0177,-121.816024,few,2026,Amtrak today,06013
+"Arcadia, MO",37.592161,-90.624403,few,2026,Amtrak today,29093
+"Atlantic City, NJ",39.362689,-74.439903,few,2026,Amtrak today,34001
+"Ardmore, OK",34.172465,-97.12551,few,2026,Amtrak today,40019
+"Atwater, CA",37.364226,-120.578288,few,2026,Amtrak today,06047
+"Ashland, KY",38.480875,-82.639603,few,2026,Amtrak today,21019
+"Albany-Rensselaer, NY",42.641029,-73.741147,hourly,2026,Amtrak today,36083
+"Alliance, OH",40.921275,-81.092904,few,2026,Amtrak today,39151
+"Alderson, WV",37.724277,-80.644856,few,2026,Amtrak today,54063
+"Albion, MI",42.247196,-84.755814,few,2026,Amtrak today,26025
+"Alton, IL",38.921007,-90.157298,few,2026,Amtrak today,17119
+"Alpine, TX",30.357302,-103.661513,few,2026,Amtrak today,48043
+"Altoona, PA",40.514475,-78.40162,few,2026,Amtrak today,42013
+"Alexandria, VA",38.806503,-77.06233,few,2026,Amtrak today,51510
+"Albany, OR",44.630464,-123.102774,few,2026,Amtrak today,41043
+"Amsterdam, NY",42.953719,-74.2195,few,2026,Amtrak today,36057
+"Anaheim, CA",33.803803,-117.877308,hourly,2026,Amtrak today,06059
+"Ann Arbor, MI",42.287692,-83.743154,few,2026,Amtrak today,26161
+"Ardmore, PA",40.008278,-75.290399,hourly,2026,Amtrak today,42091
+"Arkadelphia, AR",34.113919,-93.053284,few,2026,Amtrak today,05019
+"Auburn, CA",38.903638,-121.083187,few,2026,Amtrak today,06061
+"Ashland, VA",37.759596,-77.481304,few,2026,Amtrak today,51085
+"Atlanta, GA",33.799445,-84.392477,few,2026,Amtrak today,13121
+"Anniston, AL",33.649112,-85.832145,few,2026,Amtrak today,01015
+"Atco, NJ",39.783504,-74.907893,few,2026,Amtrak today,34007
+"Austin, TX",30.269449,-97.75694,few,2026,Amtrak today,48453
+"Baltimore, MD",39.307302,-76.615688,hourly,2026,Amtrak today,24510
+"Bangor, MI",42.314519,-86.111646,few,2026,Amtrak today,26159
+"Barstow, CA",34.90482,-117.025435,few,2026,Amtrak today,06071
+"Bay Saint Louis, MS",30.308734,-89.334,few,2026,Amtrak today,28045
+"Burbank, CA",34.171299,-118.2999,few,2026,Amtrak today,06037
+"Boston, MA",42.347317,-71.075828,hourly,2026,Amtrak today,25025
+"Burke Centre, VA",38.797271,-77.29879,few,2026,Amtrak today,51059
+"Bellingham, WA",48.720263,-122.511255,few,2026,Amtrak today,53073
+"Benson, AZ",31.968758,-110.296904,few,2026,Amtrak today,04003
+"Berlin, CT",41.635595,-72.765274,hourly,2026,Amtrak today,09003
+"Bakersfield, CA",35.37214,-119.00821,few,2026,Amtrak today,06029
+"Buffalo, NY",42.878449,-78.873748,few,2026,Amtrak today,36029
+"Birmingham, AL",33.512937,-86.807023,few,2026,Amtrak today,01073
+"Biloxi, MS",30.39899,-88.891134,few,2026,Amtrak today,28047
+"Berkeley, CA",37.867254,-122.300707,hourly,2026,Amtrak today,06001
+"Bellows Falls, VT",43.13654,-72.444597,few,2026,Amtrak today,33005
+"Beaumont, TX",30.076458,-94.127367,few,2026,Amtrak today,48245
+"Burlington, NC",36.094225,-79.434531,few,2026,Amtrak today,37001
+"Branford, CT",41.274677,-72.81635,few,2026,Amtrak today,09009
+"Bingen-White Salmon, WA",45.71502,-121.46873,few,2026,Amtrak today,53039
+"Bloomington-Normal, IL",40.50901,-88.984306,few,2026,Amtrak today,17113
+"Boston, MA",42.366235,-71.061122,hourly,2026,Amtrak today,25025
+"Boston, MA",42.352311,-71.055304,hourly,2026,Amtrak today,25025
+"Brattleboro, VT",42.850832,-72.558727,few,2026,Amtrak today,50025
+"Brookhaven, MS",31.582961,-90.44107,few,2026,Amtrak today,28085
+"Brunswick, ME",43.911388,-69.965541,few,2026,Amtrak today,23005
+"Burlington, IA",40.805788,-91.101951,few,2026,Amtrak today,19057
+"Browning, MT",48.534067,-113.013151,few,2026,Amtrak today,30035
+"Bridgeport, CT",41.178006,-73.187539,hourly,2026,Amtrak today,09001
+"Battle Creek, MI",42.318453,-85.187825,few,2026,Amtrak today,26025
+"Burlington, VT",44.4757,-73.21927,few,2026,Amtrak today,50007
+"Buffalo, NY",42.907017,-78.726584,few,2026,Amtrak today,36029
+"Burbank, CA",34.193072,-118.353767,few,2026,Amtrak today,06037
+"BWI Marshall Airport, MD",39.192362,-76.6943,hourly,2026,Amtrak today,24003
+"Bryan, OH",41.480319,-84.551799,few,2026,Amtrak today,39171
+"Camden, SC",34.248157,-80.62519,few,2026,Amtrak today,45055
+"Cleburne, TX",32.349743,-97.382333,few,2026,Amtrak today,48251
+"Columbus, WI",43.340611,-89.012609,few,2026,Amtrak today,55021
+"Carbondale, IL",37.724581,-89.216325,few,2026,Amtrak today,17077
+"Centralia, IL",38.527531,-89.136118,few,2026,Amtrak today,17121
+"Chicago, IL",41.878992,-87.641015,few,2026,Amtrak today,17031
+"Champaign-Urbana, IL",40.115843,-88.241366,few,2026,Amtrak today,17019
+"Charleston, SC",32.875473,-79.998048,few,2026,Amtrak today,45019
+"Charleston, WV",38.346368,-81.638494,few,2026,Amtrak today,54039
+"Chico, CA",39.723259,-121.845861,few,2026,Amtrak today,06007
+"Cincinnati, OH",39.109927,-84.537061,few,2026,Amtrak today,39061
+"Claremont, NH",43.36833,-72.377644,few,2026,Amtrak today,33019
+"Columbia, SC",33.994297,-81.04049,few,2026,Amtrak today,45079
+"Cleveland, OH",41.505787,-81.696172,few,2026,Amtrak today,39035
+"Clifton Forge, VA",37.814521,-79.827363,few,2026,Amtrak today,51005
+"Clinton, CT",41.280743,-72.52929,few,2026,Amtrak today,09007
+"Culpeper, VA",38.47236,-77.993421,few,2026,Amtrak today,51047
+"Charlotte, NC",35.241403,-80.822812,few,2026,Amtrak today,37119
+"Camarillo, CA",34.215933,-119.034114,few,2026,Amtrak today,06111
+"Chemult, OR",43.216784,-121.781594,few,2026,Amtrak today,41035
+"Castleton, VT",43.613382,-73.171337,few,2026,Amtrak today,50021
+"Corcoran, CA",36.098516,-119.55705,few,2026,Amtrak today,06031
+"Connersville, IN",39.645969,-85.13338,few,2026,Amtrak today,18041
+"Coatesville, PA",39.985688,-75.820929,few,2026,Amtrak today,42029
+"Connellsville, PA",40.020282,-79.592813,few,2026,Amtrak today,42051
+"Colfax, CA",39.099172,-120.953075,few,2026,Amtrak today,06061
+"Carpinteria, CA",34.39678,-119.522975,few,2026,Amtrak today,06083
+"Crawfordsville, IN",40.044705,-86.899187,few,2026,Amtrak today,18107
+"Cherry Hill, NJ",39.928946,-75.041824,few,2026,Amtrak today,34007
+"Cedar Rapids, IA",42.025028,-91.627065,few,2026,Amtrak today,19113
+"Creston, IA",41.05692,-94.361617,few,2026,Amtrak today,19175
+"Croton-Harmon, NY",41.189903,-73.882394,hourly,2026,Amtrak today,36119
+"Carlinville, IL",39.279295,-89.889276,few,2026,Amtrak today,17117
+"Clemson, SC",34.691115,-82.832501,few,2026,Amtrak today,45077
+"Centralia, WA",46.71747,-122.953062,few,2026,Amtrak today,53041
+"Cumberland, MD",39.650628,-78.758,few,2026,Amtrak today,24001
+"Cut Bank, MT",48.638364,-112.331584,few,2026,Amtrak today,30035
+"Charlottesville, VA",38.031484,-78.491684,few,2026,Amtrak today,51540
+"Cornwells Heights, PA",40.071663,-74.952187,few,2026,Amtrak today,42017
+"Chatsworth, CA",34.253205,-118.599417,few,2026,Amtrak today,06037
+"Cary, NC",35.788294,-78.782246,few,2026,Amtrak today,37183
+"Dallas, TX",32.776094,-96.807235,few,2026,Amtrak today,48113
+"Danville, VA",36.58409,-79.383968,few,2026,Amtrak today,51590
+"Davis, CA",38.543562,-121.737707,hourly,2026,Amtrak today,06113
+"Dodge City, KS",37.752306,-100.016961,few,2026,Amtrak today,20057
+"Deming, NM",32.27177,-107.754346,few,2026,Amtrak today,35029
+"Denver, CO",39.752959,-104.999929,few,2026,Amtrak today,08031
+"Dearborn, MI",42.307167,-83.235311,few,2026,Amtrak today,26163
+"Des Moines, IA",41.627251,-93.593475,few,2026,Amtrak today,19153
+"Detroit, MI",42.368097,-83.072397,few,2026,Amtrak today,26163
+"Deerfield Beach, FL",26.317069,-80.122147,few,2026,Amtrak today,12011
+"Durham, NH",43.139328,-70.936013,few,2026,Amtrak today,33017
+"Dillon, SC",34.417647,-79.372301,few,2026,Amtrak today,45033
+"Delray Beach, FL",26.454021,-80.091154,few,2026,Amtrak today,12099
+"DeLand, FL",29.017849,-81.352477,few,2026,Amtrak today,12127
+"Detroit Lakes, MN",46.819692,-95.845998,few,2026,Amtrak today,27005
+"Durham, NC",35.997347,-78.906299,few,2026,Amtrak today,37063
+"Denmark, SC",33.326184,-81.143635,few,2026,Amtrak today,45009
+"Dowagiac, MI",41.980941,-86.109041,few,2026,Amtrak today,26027
+"Dover, NH",43.197968,-70.878361,few,2026,Amtrak today,33017
+"Downingtown, PA",40.002193,-75.710775,hourly,2026,Amtrak today,42029
+"Du Quoin, IL",38.012328,-89.240254,few,2026,Amtrak today,17145
+"Durand, MI",42.909495,-83.98232,few,2026,Amtrak today,26155
+"Del Rio, TX",29.362202,-100.902662,few,2026,Amtrak today,48465
+"Dunsmuir, CA",41.211127,-122.270587,few,2026,Amtrak today,06093
+"Devils Lake, ND",48.110468,-98.861372,few,2026,Amtrak today,38071
+"Dwight, IL",41.089854,-88.430707,few,2026,Amtrak today,17105
+"Dyer, IN",41.515413,-87.518076,few,2026,Amtrak today,18089
+"Edmonds, WA",47.811081,-122.384141,few,2026,Amtrak today,53061
+"Effingham, IL",39.117059,-88.54711,few,2026,Amtrak today,17049
+"Egg Harbor City, NJ",39.526494,-74.64802,few,2026,Amtrak today,34001
+"Elkhart, IN",41.680748,-85.971848,few,2026,Amtrak today,18039
+"Elko, NV",40.836483,-115.75053,few,2026,Amtrak today,32007
+"El Paso, TX",31.757346,-106.495644,few,2026,Amtrak today,48141
+"Elizabethtown, PA",40.147028,-76.612234,hourly,2026,Amtrak today,42071
+"Elyria, OH",41.370033,-82.096685,few,2026,Amtrak today,39093
+"Emeryville, CA",37.840474,-122.291615,hourly,2026,Amtrak today,06001
+"Ephrata, WA",47.320948,-119.549267,few,2026,Amtrak today,53025
+"Erie, PA",42.120847,-80.082444,few,2026,Amtrak today,42049
+"Essex, MT",48.275543,-113.610942,few,2026,Amtrak today,30029
+"Essex Junction, VT",44.492466,-73.110277,few,2026,Amtrak today,50007
+"Eugene, OR",44.055043,-123.092361,few,2026,Amtrak today,41039
+"Everett, WA",47.975401,-122.197858,few,2026,Amtrak today,53061
+"Newark, NJ",40.696618,-74.18229,hourly,2026,Amtrak today,34013
+"Exeter, NH",42.98102,-70.9587,few,2026,Amtrak today,33015
+"Exton, PA",40.019291,-75.621713,hourly,2026,Amtrak today,42029
+"Fargo, ND",46.880982,-96.785372,few,2026,Amtrak today,38017
+"Fayetteville, NC",35.054993,-78.884788,few,2026,Amtrak today,37051
+"Fredericksburg, VA",38.29808,-77.457707,few,2026,Amtrak today,51630
+"Fort Edward-Glens Falls, NY",43.269603,-73.58055,few,2026,Amtrak today,36115
+"Fairfield-Vacaville, CA",38.285626,-121.967926,hourly,2026,Amtrak today,06095
+"Flagstaff, AZ",35.197374,-111.648871,few,2026,Amtrak today,04005
+"Flint, MI",43.015425,-83.651728,few,2026,Amtrak today,26049
+"Florence, SC",34.199157,-79.757056,few,2026,Amtrak today,45041
+"Fort Madison, IA",40.629558,-91.313529,few,2026,Amtrak today,19111
+"Fort Morgan, CO",40.247169,-103.802818,few,2026,Amtrak today,08087
+"Fremont, CA",37.559093,-122.007496,few,2026,Amtrak today,06001
+"Fresno, CA",36.738457,-119.782926,few,2026,Amtrak today,06019
+"Framingham, MA",42.275993,-71.420033,few,2026,Amtrak today,25017
+"Freeport, ME",43.855035,-70.102358,few,2026,Amtrak today,23005
+"Ticonderoga, NY",43.853788,-73.389681,few,2026,Amtrak today,36031
+"Fort Lauderdale, FL",26.119256,-80.17,few,2026,Amtrak today,12011
+"Fulton, KY",36.525704,-88.888772,few,2026,Amtrak today,21075
+"Fort Worth, TX",32.752563,-97.326673,few,2026,Amtrak today,48439
+"Fullerton, CA",33.868969,-117.922849,hourly,2026,Amtrak today,06059
+"Santa Clara, CA",37.406778,-121.967003,few,2026,Amtrak today,06085
+"Gastonia, NC",35.269186,-81.162366,few,2026,Amtrak today,37071
+"Galesburg, IL",40.944678,-90.364106,few,2026,Amtrak today,17095
+"Garden City, KS",37.964365,-100.873256,few,2026,Amtrak today,20055
+"Glendale, CA",34.123706,-118.258868,few,2026,Amtrak today,06037
+"Greenfield, MA",42.585458,-72.600765,few,2026,Amtrak today,25011
+"Grand Forks, ND",47.917522,-97.110835,few,2026,Amtrak today,38035
+"Glasgow, MT",48.194854,-106.636188,few,2026,Amtrak today,30105
+"Grand Junction, CO",39.064375,-108.569929,few,2026,Amtrak today,08077
+"Gainesville, TX",33.625159,-97.140896,few,2026,Amtrak today,48097
+"Gilman, IL",40.752547,-87.998055,few,2026,Amtrak today,17075
+"Glenview, IL",42.075038,-87.805562,few,2026,Amtrak today,17031
+"Gallup, NM",35.529176,-108.740548,few,2026,Amtrak today,35031
+"Greensburg, PA",40.304986,-79.546893,few,2026,Amtrak today,42129
+"Gainesville, GA",34.288897,-83.819694,few,2026,Amtrak today,13139
+"East Glacier Park, MT",48.442333,-113.219523,few,2026,Amtrak today,30035
+"Granby, CO",40.084188,-105.935503,few,2026,Amtrak today,08049
+"Green River, UT",38.992039,-110.165228,few,2026,Amtrak today,49015
+"Greensboro, NC",36.069797,-79.78708,few,2026,Amtrak today,37081
+"Grand Rapids, MI",42.955788,-85.672447,few,2026,Amtrak today,26081
+"Greenville, SC",34.858256,-82.413486,few,2026,Amtrak today,45045
+"Glenwood Springs, CO",39.547903,-107.323218,few,2026,Amtrak today,08045
+"Goleta, CA",34.437729,-119.843092,few,2026,Amtrak today,06083
+"Guadalupe, CA",34.962927,-120.57341,few,2026,Amtrak today,06083
+"Gulfport, MS",30.369036,-89.09478,few,2026,Amtrak today,28047
+"Guilford, CT",41.275369,-72.67361,few,2026,Amtrak today,09009
+"Grover Beach, CA",35.12126,-120.629266,few,2026,Amtrak today,06079
+"Greenwood, MS",33.517159,-90.176454,few,2026,Amtrak today,28083
+"Hamlet, NC",34.883663,-79.699218,few,2026,Amtrak today,37153
+"Harrisburg, PA",40.26205,-76.878256,hourly,2026,Amtrak today,42043
+"Hastings, NE",40.584276,-98.387534,few,2026,Amtrak today,31001
+"Havre, MT",48.554465,-109.678352,few,2026,Amtrak today,30041
+"Hayward, CA",37.665997,-122.099277,few,2026,Amtrak today,06001
+"Hazlehurst, MS",31.86132,-90.394347,few,2026,Amtrak today,28029
+"Hattiesburg, MS",31.326921,-89.286463,few,2026,Amtrak today,28035
+"Hermann, MO",38.707283,-91.432558,few,2026,Amtrak today,29073
+"Helper, UT",39.684036,-110.853894,few,2026,Amtrak today,49007
+"Hartford, CT",41.768761,-72.681314,hourly,2026,Amtrak today,09003
+"Harpers Ferry, WV",39.324452,-77.731078,few,2026,Amtrak today,54037
+"Huntingdon, PA",40.483665,-78.01178,few,2026,Amtrak today,42061
+"Haverhill, MA",42.773297,-71.086375,few,2026,Amtrak today,25009
+"Hinton, WV",37.675037,-80.892232,few,2026,Amtrak today,54089
+"Holdrege, NE",40.436013,-99.370077,few,2026,Amtrak today,31137
+"Holyoke, MA",42.204156,-72.602309,few,2026,Amtrak today,25013
+"Hammond, LA",30.50718,-90.462169,few,2026,Amtrak today,22105
+"Hammond-Whiting, IN",41.691155,-87.506511,few,2026,Amtrak today,18089
+"Homewood, IL",41.562446,-87.668685,few,2026,Amtrak today,17031
+"Hanford, CA",36.326078,-119.651816,few,2026,Amtrak today,06031
+"Hollywood, FL",26.011641,-80.167884,few,2026,Amtrak today,12011
+"Holland, MI",42.791096,-86.096553,few,2026,Amtrak today,26139
+"Hope, AR",33.668913,-93.592247,few,2026,Amtrak today,05057
+"Houston, TX",29.767245,-95.367526,few,2026,Amtrak today,48201
+"High Point, NC",35.957128,-80.006097,few,2026,Amtrak today,37081
+"Hammonton, NJ",39.631317,-74.79934,few,2026,Amtrak today,34001
+"Hudson, NY",42.253891,-73.797729,hourly,2026,Amtrak today,36021
+"Huntington, WV",38.41582,-82.439735,few,2026,Amtrak today,54011
+"Hutchinson, KS",38.055712,-97.931522,few,2026,Amtrak today,20155
+"Iowa City, IA",41.6566,-91.5336,few,2026,Amtrak today,19103
+"Independence, MO",39.086917,-94.429711,few,2026,Amtrak today,29095
+"Indianapolis, IN",39.761984,-86.160423,few,2026,Amtrak today,18097
+"Irvine, CA",33.656771,-117.733695,hourly,2026,Amtrak today,06059
+"Jackson, MS",32.300808,-90.190936,few,2026,Amtrak today,28049
+"Jacksonville, FL",30.365601,-81.723893,few,2026,Amtrak today,12031
+"Jefferson City, MO",38.57887,-92.169906,few,2026,Amtrak today,29051
+"Joliet, IL",41.524647,-88.078731,few,2026,Amtrak today,17197
+"Jesup, GA",31.605589,-81.882173,few,2026,Amtrak today,13305
+"Johnstown, PA",40.329689,-78.921996,few,2026,Amtrak today,42021
+"Jackson, MI",42.248113,-84.39967,few,2026,Amtrak today,26075
+"Kalamazoo, MI",42.295255,-85.584018,few,2026,Amtrak today,26077
+"Kannapolis, NC",35.496172,-80.624928,few,2026,Amtrak today,37025
+"Kansas City, MO",39.084576,-94.585129,few,2026,Amtrak today,29095
+"Kewanee, IL",41.245765,-89.927544,few,2026,Amtrak today,17073
+"Kelso-Longview, WA",46.142264,-122.913016,few,2026,Amtrak today,53015
+"Klamath Falls, OR",42.225509,-121.771952,few,2026,Amtrak today,41035
+"Kingston, RI",41.483959,-71.560597,hourly,2026,Amtrak today,44009
+"Kissimmee, FL",28.293835,-81.404234,few,2026,Amtrak today,12097
+"Kankakee, IL",41.119259,-87.86543,few,2026,Amtrak today,17091
+"Kingman, AZ",35.188279,-114.052816,few,2026,Amtrak today,04015
+"Kingstree, SC",33.663882,-79.829026,few,2026,Amtrak today,45089
+"Kirkwood, MO",38.581067,-90.406761,few,2026,Amtrak today,29189
+"Latrobe, PA",40.317405,-79.385083,few,2026,Amtrak today,42129
+"Lafayette, IN",40.419347,-86.895901,few,2026,Amtrak today,18157
+"La Grange, IL",41.815634,-87.871545,few,2026,Amtrak today,17031
+"La Junta, CO",37.988249,-103.543576,few,2026,Amtrak today,08089
+"Lakeland, FL",28.045603,-81.951874,few,2026,Amtrak today,12105
+"La Plata, MO",40.02922,-92.493384,few,2026,Amtrak today,29121
+"Laurel, MS",31.692168,-89.127933,few,2026,Amtrak today,28067
+"Los Angeles, CA",34.056177,-118.236778,hourly,2026,Amtrak today,06037
+"Lake Charles, LA",30.238126,-93.217037,few,2026,Amtrak today,22019
+"Lincoln, IL",40.148199,-89.363051,few,2026,Amtrak today,17107
+"Lordsburg, NM",32.35007,-108.707025,few,2026,Amtrak today,35023
+"Lindenwold, NJ",39.83383,-75.000759,few,2026,Amtrak today,34007
+"Lee's Summit, MO",38.912623,-94.377972,few,2026,Amtrak today,29095
+"Lewistown, PA",40.588309,-77.580047,few,2026,Amtrak today,42087
+"Lafayette, LA",30.226548,-92.014519,few,2026,Amtrak today,22055
+"Libby, MT",48.394842,-115.54889,few,2026,Amtrak today,30053
+"Lakeland, FL",28.045603,-81.951874,few,2026,Amtrak today,12105
+"Lamar, CO",38.089623,-102.618574,few,2026,Amtrak today,08099
+"Lamy, NM",35.480973,-105.879968,few,2026,Amtrak today,35049
+"Lancaster, PA",40.054181,-76.307714,hourly,2026,Amtrak today,42071
+"Lincoln, NE",40.815871,-96.71317,few,2026,Amtrak today,31109
+"East Lansing, MI",42.718731,-84.495962,few,2026,Amtrak today,26065
+"Lodi, CA",38.133201,-121.271887,few,2026,Amtrak today,06077
+"Lorton, VA",38.708143,-77.220942,few,2026,Amtrak today,51059
+"Lapeer, MI",43.04952,-83.306154,few,2026,Amtrak today,26087
+"Lompoc-Surf, CA",34.682704,-120.605001,few,2026,Amtrak today,06083
+"Lawrence, KS",38.971166,-95.230539,few,2026,Amtrak today,20045
+"Little Rock, AR",34.750298,-92.286785,few,2026,Amtrak today,05119
+"La Crosse, WI",43.833155,-91.247298,few,2026,Amtrak today,55063
+"Las Vegas, NM",35.593432,-105.212779,few,2026,Amtrak today,35047
+"Lathrop-Manteca, CA",37.79836,-121.263658,few,2026,Amtrak today,06077
+"Longview, TX",32.494032,-94.728322,few,2026,Amtrak today,48183
+"Leavenworth, WA",47.606493,-120.643965,few,2026,Amtrak today,53007
+"Lynchburg, VA",37.406439,-79.156934,few,2026,Amtrak today,51680
+"Macomb, IL",40.461212,-90.67094,few,2026,Amtrak today,17109
+"Malta, MT",48.360477,-107.872242,few,2026,Amtrak today,30071
+"Marshalltown, IA",42.006179,-92.911652,few,2026,Amtrak today,19127
+"Mattoon, IL",39.48273,-88.376045,few,2026,Amtrak today,17029
+"Maysville, KY",38.652148,-83.771074,few,2026,Amtrak today,21161
+"Middlebury, VT",44.017425,-73.169775,few,2026,Amtrak today,50001
+"McComb, MS",31.244467,-90.451334,few,2026,Amtrak today,28113
+"Merced, CA",37.307183,-120.476805,few,2026,Amtrak today,06047
+"McGregor, TX",31.443352,-97.404756,few,2026,Amtrak today,48309
+"McCook, NE",40.197634,-100.625792,few,2026,Amtrak today,31145
+"Meriden, CT",41.539385,-72.800678,hourly,2026,Amtrak today,09009
+"Madera, CA",37.022471,-120.07498,few,2026,Amtrak today,06039
+"Madison, CT",41.283527,-72.59704,few,2026,Amtrak today,09009
+"Mendota, IL",41.549584,-89.11792,few,2026,Amtrak today,17099
+"Meridian, MS",32.364166,-88.696568,few,2026,Amtrak today,28075
+"Memphis, TN",35.132458,-90.059109,few,2026,Amtrak today,47157
+"Metropark, NJ",40.568056,-74.329583,hourly,2026,Amtrak today,34023
+"Marshall, TX",32.551549,-94.366995,few,2026,Amtrak today,48203
+"Miami, FL",25.849554,-80.257759,few,2026,Amtrak today,12086
+"Middletown, PA",40.195658,-76.736482,few,2026,Amtrak today,42043
+"Mineola, TX",32.662049,-95.4891,few,2026,Amtrak today,48499
+"Mount Joy, PA",40.109165,-76.503443,few,2026,Amtrak today,42071
+"Milwaukee Airport-Trains, WI",42.940583,-87.924359,few,2026,Amtrak today,55079
+"Milwaukee-Downtown, WI",43.034518,-87.917104,few,2026,Amtrak today,55079
+"Marks, MS",34.258227,-90.272342,few,2026,Amtrak today,28119
+"Montgomery, WV",38.180743,-81.32403,few,2026,Amtrak today,54039
+"Modesto, CA",37.668951,-120.912913,few,2026,Amtrak today,06099
+"Mobile, AL",30.690852,-88.03829,few,2026,Amtrak today,01097
+"Minot, ND",48.236083,-101.298557,few,2026,Amtrak today,38101
+"Moorpark, CA",34.28476,-118.878059,few,2026,Amtrak today,06111
+"Montpelier-Berlin, VT",44.255749,-72.606394,few,2026,Amtrak today,50023
+"Martinsburg, WV",39.458661,-77.961014,few,2026,Amtrak today,54003
+"Maricopa, AZ",33.056191,-112.047592,few,2026,Amtrak today,04021
+"St. Paul-Minneapolis, MN",44.947661,-93.085355,few,2026,Amtrak today,27123
+"Manassas, VA",38.750084,-77.472577,few,2026,Amtrak today,51683
+"Mount Pleasant, IA",40.971179,-91.550772,few,2026,Amtrak today,19087
+"Martinez, CA",38.018921,-122.138784,hourly,2026,Amtrak today,06013
+"Malvern, AR",34.365484,-92.814018,few,2026,Amtrak today,05059
+"Mount Vernon, WA",48.41847,-122.334738,few,2026,Amtrak today,53057
+"Mystic, CT",41.350934,-71.963093,few,2026,Amtrak today,09011
+"Seaside-Marina, CA",36.653516,-121.801379,few,2026,Amtrak today,06053
+"New Brunswick, NJ",40.496522,-74.446265,few,2026,Amtrak today,34023
+"Newbern-Dyersburg, TN",36.112711,-89.262264,few,2026,Amtrak today,47045
+"New Buffalo, MI",41.796656,-86.745782,few,2026,Amtrak today,26021
+"New Carrollton, MD",38.948098,-76.871494,hourly,2026,Amtrak today,24033
+"Needles, CA",34.840616,-114.606188,few,2026,Amtrak today,06071
+"Newton, KS",38.046976,-97.344886,few,2026,Amtrak today,20079
+"Norfolk, VA",36.843509,-76.276195,few,2026,Amtrak today,51710
+"Niagara Falls, NY",43.109908,-79.055276,few,2026,Amtrak today,36063
+"Northampton, MA",42.318858,-72.626379,few,2026,Amtrak today,25015
+"New Haven, CT",41.297714,-72.92667,hourly,2026,Amtrak today,09009
+"New Iberia, LA",30.008415,-91.823809,few,2026,Amtrak today,22045
+"New London, CT",41.354267,-72.093225,hourly,2026,Amtrak today,09011
+"Niles, MI",41.837412,-86.252372,few,2026,Amtrak today,26021
+"New Orleans, LA",29.946085,-90.078291,few,2026,Amtrak today,22071
+"Norman, OK",35.219963,-97.443013,few,2026,Amtrak today,40027
+"Newport News, VA",37.122325,-76.517023,few,2026,Amtrak today,51700
+"Naperville, IL",41.779514,-88.145497,few,2026,Amtrak today,17043
+"Northridge, CA",34.230659,-118.545417,few,2026,Amtrak today,06037
+"Newark, DE",39.669686,-75.753513,hourly,2026,Amtrak today,10003
+"New Rochelle, NY",40.911451,-73.784329,few,2026,Amtrak today,36119
+"Newark, NJ",40.734706,-74.16475,hourly,2026,Amtrak today,34013
+"New York, NY",40.751038,-73.996327,hourly,2026,Amtrak today,36061
+"Oakland, CA",37.752499,-122.198147,hourly,2026,Amtrak today,06001
+"Oklahoma City, OK",35.46549,-97.512749,few,2026,Amtrak today,40109
+"Okeechobee, FL",27.251867,-80.830812,few,2026,Amtrak today,12093
+"Oakland, CA",37.793866,-122.271667,hourly,2026,Amtrak today,06001
+"Orland, CA",39.74875,-122.202419,few,2026,Amtrak today,06021
+"San Diego, CA",32.755266,-117.200073,hourly,2026,Amtrak today,06073
+"Olympia-Lacey, WA",46.991273,-122.794059,few,2026,Amtrak today,53067
+"Omaha, NE",41.249697,-95.927201,few,2026,Amtrak today,31055
+"Ontario, CA",34.061672,-117.649569,few,2026,Amtrak today,06071
+"Old Orchard Beach, ME",43.514326,-70.376225,few,2026,Amtrak today,23031
+"Oregon City, OR",45.366146,-122.595925,few,2026,Amtrak today,41005
+"Orlando, FL",28.525926,-81.381516,few,2026,Amtrak today,12095
+"Old Saybrook, CT",41.30039,-72.376818,hourly,2026,Amtrak today,09007
+"Osceola, IA",41.037116,-93.764894,few,2026,Amtrak today,19039
+"Oceanside, CA",33.192515,-117.37943,hourly,2026,Amtrak today,06073
+"Ocean Springs, MS",30.415451,-88.827776,few,2026,Amtrak today,28059
+"Ottumwa, IA",41.018815,-92.414929,few,2026,Amtrak today,19179
+"Oxnard, CA",34.199241,-119.175978,few,2026,Amtrak today,06111
+"Pascagoula, MS",30.367846,-88.559546,few,2026,Amtrak today,28059
+"Palatka, FL",29.649734,-81.640471,few,2026,Amtrak today,12107
+"Paoli, PA",40.042754,-75.48376,hourly,2026,Amtrak today,42029
+"Parkesburg, PA",39.95918,-75.922123,few,2026,Amtrak today,42029
+"Poplar Bluff, MO",36.753995,-90.393341,few,2026,Amtrak today,29023
+"Princeton, IL",41.385191,-89.466815,few,2026,Amtrak today,17011
+"Portland, OR",45.528724,-122.676806,few,2026,Amtrak today,41051
+"Pittsburgh, PA",40.444738,-79.992307,few,2026,Amtrak today,42003
+"Philadelphia, PA",39.955615,-75.181041,hourly,2026,Amtrak today,42101
+"North Philadelphia, PA",39.99678,-75.155114,few,2026,Amtrak today,42101
+"Picayune, MS",30.524606,-89.68026,few,2026,Amtrak today,28109
+"Pinehurst, NC",35.188281,-79.469659,few,2026,Amtrak today,37125
+"Pittsfield, MA",42.451558,-73.2538,few,2026,Amtrak today,25003
+"Princeton Junction, NJ",40.31585,-74.623976,hourly,2026,Amtrak today,34021
+"Plattsburgh, NY",44.696728,-73.446284,few,2026,Amtrak today,36019
+"Plano, IL",41.662384,-88.538272,few,2026,Amtrak today,17093
+"Pleasanton, CA",37.658152,-121.882639,few,2026,Amtrak today,06001
+"Pennsauken, NJ",39.978052,-75.062022,few,2026,Amtrak today,34007
+"Pontiac, MI",42.632771,-83.292325,few,2026,Amtrak today,26125
+"Portage, WI",43.547079,-89.467627,few,2026,Amtrak today,55021
+"Port Henry, NY",44.042297,-73.458753,few,2026,Amtrak today,36031
+"Pontiac, IL",40.878687,-88.637198,few,2026,Amtrak today,17105
+"Portland, ME",43.654097,-70.291258,few,2026,Amtrak today,23005
+"Pomona, CA",34.059224,-117.750621,few,2026,Amtrak today,06037
+"Poughkeepsie, NY",41.707056,-73.93749,hourly,2026,Amtrak today,36027
+"Paso Robles, CA",35.622683,-120.68786,few,2026,Amtrak today,06079
+"Prince, WV",37.856594,-81.060694,few,2026,Amtrak today,54019
+"Port Kent, NY",44.524079,-73.403536,few,2026,Amtrak today,36031
+"Provo, UT",40.225957,-111.664001,few,2026,Amtrak today,49049
+"Pasco, WA",46.237012,-119.087729,few,2026,Amtrak today,53021
+"Palm Springs, CA",33.897491,-116.547913,few,2026,Amtrak today,06065
+"Petersburg, VA",37.241627,-77.428794,few,2026,Amtrak today,51041
+"Port Huron, MI",42.960419,-82.443805,few,2026,Amtrak today,26147
+"Purcell, OK",35.012033,-97.357416,few,2026,Amtrak today,40087
+"Providence, RI",41.82949,-71.413478,hourly,2026,Amtrak today,44007
+"Pauls Valley, OK",34.741735,-97.21846,few,2026,Amtrak today,40049
+"Quantico, VA",38.521882,-77.293027,few,2026,Amtrak today,51153
+"Quincy, IL",39.957063,-91.368525,few,2026,Amtrak today,17001
+"Raton, NM",36.901072,-104.437886,few,2026,Amtrak today,35007
+"Redding, CA",40.583595,-122.39337,few,2026,Amtrak today,06089
+"Red Wing, MN",44.566214,-92.537066,few,2026,Amtrak today,27049
+"Rensselaer, IN",40.943281,-87.155121,few,2026,Amtrak today,18073
+"Raleigh, NC",35.777209,-78.647784,few,2026,Amtrak today,37183
+"Rhinecliff, NY",41.921346,-73.951278,hourly,2026,Amtrak today,36027
+"Richmond, CA",37.936752,-122.35413,hourly,2026,Amtrak today,06013
+"Riverside, CA",33.97567,-117.369988,few,2026,Amtrak today,06065
+"Rockingham, NC",34.968558,-79.606071,few,2026,Amtrak today,37153
+"Rockville, MD",39.084547,-77.145995,few,2026,Amtrak today,24031
+"Rocklin, CA",38.791006,-121.237299,few,2026,Amtrak today,06061
+"Rocky Mount, NC",35.938001,-77.797855,few,2026,Amtrak today,37065
+"Roanoke, VA",37.273185,-79.941795,few,2026,Amtrak today,51770
+"Reno, NV",39.528521,-119.812123,few,2026,Amtrak today,32031
+"Rochester, NY",43.163411,-77.608057,few,2026,Amtrak today,36055
+"Rome, NY",43.199425,-75.44996,few,2026,Amtrak today,36065
+"Royal Oak, MI",42.488439,-83.14701,few,2026,Amtrak today,26125
+"Randolph, VT",43.922398,-72.665459,few,2026,Amtrak today,50017
+"Rouses Point, NY",44.99487,-73.371093,few,2026,Amtrak today,36019
+"Roseville, CA",38.750016,-121.286286,few,2026,Amtrak today,06061
+"Route 128, MA",42.210242,-71.147894,hourly,2026,Amtrak today,25021
+"Rantoul, IL",40.310905,-88.159126,few,2026,Amtrak today,17019
+"Rutland, VT",43.605756,-72.981538,few,2026,Amtrak today,50021
+"Rugby, ND",48.369846,-99.997556,few,2026,Amtrak today,38069
+"Richmond, VA",37.534209,-77.429512,few,2026,Amtrak today,51760
+"Richmond, VA",37.617693,-77.496943,few,2026,Amtrak today,51087
+"Sacramento Airport, CA",38.692583,-121.588691,few,2026,Amtrak today,06067
+"St. Albans, VT",44.81236,-73.086191,few,2026,Amtrak today,50011
+"Sacramento, CA",38.584004,-121.500704,hourly,2026,Amtrak today,06067
+"Salisbury, NC",35.667496,-80.466323,few,2026,Amtrak today,37159
+"San Diego, CA",32.716169,-117.169576,hourly,2026,Amtrak today,06073
+"Saco, ME",43.496191,-70.449139,few,2026,Amtrak today,23031
+"Saratoga Springs, NY",43.08281,-73.810027,few,2026,Amtrak today,36091
+"San Antonio, TX",29.41935,-98.478143,few,2026,Amtrak today,48029
+"Savannah, GA",32.083412,-81.148264,few,2026,Amtrak today,13051
+"Santa Barbara, CA",34.413718,-119.692785,few,2026,Amtrak today,06083
+"Sebring, FL",27.496632,-81.434202,few,2026,Amtrak today,12055
+"Shelby, MT",48.506748,-111.856649,few,2026,Amtrak today,30101
+"Santa Clara, CA",37.353219,-121.936576,few,2026,Amtrak today,06085
+"St. Cloud, MN",45.567748,-94.149093,few,2026,Amtrak today,27009
+"Schriever, LA",29.746678,-90.815246,few,2026,Amtrak today,22109
+"Slidell, LA",30.278372,-89.782565,few,2026,Amtrak today,22103
+"Schenectady, NY",42.814724,-73.942892,few,2026,Amtrak today,36093
+"Seattle, WA",47.598445,-122.330161,few,2026,Amtrak today,53033
+"Sedalia, MO",38.711604,-93.228706,few,2026,Amtrak today,29159
+"Sanford, FL",28.808544,-81.291274,few,2026,Amtrak today,12117
+"Simi Valley, CA",34.270204,-118.695163,few,2026,Amtrak today,06111
+"San Jose, CA",37.329933,-121.902388,few,2026,Amtrak today,06085
+"St. Joseph-Benton Harbor, MI",42.10908,-86.484484,few,2026,Amtrak today,26021
+"Stockton, CA",37.945468,-121.285632,few,2026,Amtrak today,06077
+"Stockton, CA",37.957038,-121.279,few,2026,Amtrak today,06077
+"Sandusky, OH",41.440671,-82.717866,few,2026,Amtrak today,39043
+"Salt Lake City, UT",40.761661,-111.908349,few,2026,Amtrak today,49035
+"Salem, OR",44.932331,-123.028331,few,2026,Amtrak today,41047
+"San Luis Obispo, CA",35.276434,-120.654701,few,2026,Amtrak today,06079
+"San Marcos, TX",29.876571,-97.941049,few,2026,Amtrak today,48209
+"Summit, IL",41.794912,-87.809742,few,2026,Amtrak today,17031
+"Santa Ana, CA",33.751629,-117.856607,hourly,2026,Amtrak today,06059
+"San Bernardino, CA",34.104112,-117.310659,few,2026,Amtrak today,06071
+"San Juan Capistrano, CA",33.501318,-117.663813,hourly,2026,Amtrak today,06059
+"Sanderson, TX",30.139951,-102.398746,few,2026,Amtrak today,48443
+"San Clemente Pier, CA",33.419645,-117.619733,few,2026,Amtrak today,06059
+"Salinas, CA",36.679145,-121.656745,few,2026,Amtrak today,06053
+"South Bend, IN",41.67836,-86.287345,few,2026,Amtrak today,18141
+"Solana Beach, CA",32.992937,-117.271135,hourly,2026,Amtrak today,06073
+"Southern Pines, NC",35.175069,-79.390303,few,2026,Amtrak today,37125
+"Spartanburg, SC",34.953736,-81.936917,few,2026,Amtrak today,45083
+"Springfield, MA",42.105987,-72.592905,hourly,2026,Amtrak today,25013
+"Springfield, IL",39.802323,-89.651384,few,2026,Amtrak today,17167
+"Spokane, WA",47.65672,-117.415455,few,2026,Amtrak today,53063
+"Staples, MN",46.354601,-94.795331,few,2026,Amtrak today,27153
+"South Shore-South Portsmouth, KY",38.721281,-82.963751,few,2026,Amtrak today,21089
+"Sandpoint, ID",48.276234,-116.545583,few,2026,Amtrak today,16017
+"Selma-Smithfield, NC",35.532786,-78.280099,few,2026,Amtrak today,37101
+"Staunton, VA",38.147639,-79.071776,few,2026,Amtrak today,51790
+"St. Louis, MO",38.624195,-90.203973,few,2026,Amtrak today,29510
+"Stamford, CT",41.04713,-73.54216,hourly,2026,Amtrak today,09001
+"Stanley, ND",48.319813,-102.389379,few,2026,Amtrak today,38061
+"New Haven, CT",41.305253,-72.922086,hourly,2026,Amtrak today,09009
+"Stanwood, WA",48.242638,-122.349935,few,2026,Amtrak today,53061
+"Suisun-Fairfield, CA",38.243401,-122.041099,hourly,2026,Amtrak today,06095
+"Sturtevant, WI",42.718292,-87.9063,few,2026,Amtrak today,55101
+"Syracuse, NY",43.076548,-76.169244,few,2026,Amtrak today,36067
+"Tacoma, WA",47.239803,-122.428099,few,2026,Amtrak today,53053
+"Taylor, TX",30.567667,-97.407763,few,2026,Amtrak today,48491
+"Toccoa, GA",34.578456,-83.331542,few,2026,Amtrak today,13257
+"Tuscaloosa, AL",33.193165,-87.560228,few,2026,Amtrak today,01125
+"Thurmond, WV",37.956986,-81.078754,few,2026,Amtrak today,54019
+"Tomah, WI",43.986007,-90.505331,few,2026,Amtrak today,55081
+"Toledo, OH",41.638345,-83.541721,few,2026,Amtrak today,39095
+"Topeka, KS",39.051415,-95.664916,few,2026,Amtrak today,20177
+"Tampa, FL",27.952492,-82.450777,few,2026,Amtrak today,12057
+"Temple, TX",31.095883,-97.345792,few,2026,Amtrak today,48027
+"Tracy, CA",37.696211,-121.43397,few,2026,Amtrak today,06077
+"Trenton, NJ",40.219011,-74.75444,hourly,2026,Amtrak today,34021
+"Trinidad, CO",37.172688,-104.507981,few,2026,Amtrak today,08071
+"Turlock-Denair, CA",37.527229,-120.798009,few,2026,Amtrak today,06099
+"Troy, MI",42.542555,-83.191026,few,2026,Amtrak today,26125
+"Truckee, CA",39.327616,-120.185387,few,2026,Amtrak today,06057
+"Tukwila, WA",47.461081,-122.240254,few,2026,Amtrak today,53033
+"Tucson, AZ",32.222977,-110.96677,few,2026,Amtrak today,04019
+"Texarkana, AR",33.420067,-94.043082,few,2026,Amtrak today,48037
+"Tyrone, PA",40.667705,-78.24047,few,2026,Amtrak today,42013
+"Utica, NY",43.103892,-75.223434,few,2026,Amtrak today,36065
+"Vancouver, WA USA",45.628901,-122.686544,few,2026,Amtrak today,53011
+"Livermore, CA",37.696986,-121.718346,few,2026,Amtrak today,06001
+"Ventura, CA",34.276929,-119.299918,few,2026,Amtrak today,06111
+"Van Nuys, CA",34.211294,-118.448206,few,2026,Amtrak today,06037
+"Ferrisburgh-Vergennes, VT",44.180921,-73.248824,few,2026,Amtrak today,50001
+"Victorville, CA",34.5372,-117.292956,few,2026,Amtrak today,06071
+"Waterbury-Stowe, VT",44.335011,-72.751806,few,2026,Amtrak today,50023
+"Wasco, CA",35.594092,-119.332309,few,2026,Amtrak today,06029
+"Washington, MO",38.561466,-91.012717,few,2026,Amtrak today,29071
+"Warrensburg, MO",38.76275,-93.7409,few,2026,Amtrak today,29101
+"Washington, DC",38.896993,-77.006422,hourly,2026,Amtrak today,11001
+"Williamsburg, VA",37.276414,-76.708564,few,2026,Amtrak today,51830
+"Woodbridge, VA",38.658915,-77.247852,few,2026,Amtrak today,51153
+"Wisconsin Dells, WI",43.626509,-89.777451,few,2026,Amtrak today,55021
+"Wells, ME",43.320836,-70.612192,few,2026,Amtrak today,23031
+"Wenatchee, WA",47.421556,-120.306552,few,2026,Amtrak today,53007
+"Wallingford, CT",41.456969,-72.825221,hourly,2026,Amtrak today,09009
+"Whitefish, MT",48.413474,-114.335575,few,2026,Amtrak today,30029
+"West Glacier, MT",48.496218,-113.979164,few,2026,Amtrak today,30029
+"Whitehall, NY",43.554694,-73.403207,few,2026,Amtrak today,36115
+"Wishram, WA",45.657669,-120.966142,few,2026,Amtrak today,53039
+"Wilmington, DE",39.737263,-75.551095,hourly,2026,Amtrak today,10003
+"Winona, MN",44.044404,-91.640073,few,2026,Amtrak today,27169
+"Fraser-Winter Park, CO",39.947566,-105.817388,few,2026,Amtrak today,08049
+"Wilson, NC",35.723135,-77.908029,few,2026,Amtrak today,37195
+"Winslow, AZ",35.021666,-110.694981,few,2026,Amtrak today,04017
+"Westerly, RI",41.381081,-71.82978,few,2026,Amtrak today,44009
+"Williams, CA",39.157083,-122.146998,few,2026,Amtrak today,06011
+"Windsor, CT",41.852013,-72.642253,hourly,2026,Amtrak today,09003
+"Windsor Locks, CT",41.913956,-72.626101,hourly,2026,Amtrak today,09003
+"Windsor-Mt. Ascutney, VT",43.479908,-72.384985,hourly,2026,Amtrak today,50027
+"Winnemucca, NV",40.969044,-117.73221,few,2026,Amtrak today,32013
+"Walnut Ridge, AR",36.06766,-90.956766,few,2026,Amtrak today,05075
+"Woburn, MA",42.517358,-71.143823,few,2026,Amtrak today,25017
+"Worcester, MA",42.261478,-71.794812,few,2026,Amtrak today,25027
+"West Palm Beach, FL",26.712554,-80.062184,few,2026,Amtrak today,12099
+"Winter Park, FL",28.597099,-81.351993,few,2026,Amtrak today,12095
+"Winter Park, CO",39.887584,-105.763245,few,2026,Amtrak today,08049
+"Wolf Point, MT",48.091672,-105.642736,few,2026,Amtrak today,30085
+"White River Junction, VT",43.647785,-72.317272,few,2026,Amtrak today,33009
+"Westbrook, CT",41.288787,-72.448,few,2026,Amtrak today,09007
+"Westport, NY",44.187288,-73.451773,few,2026,Amtrak today,36031
+"White Sulphur Springs, WV",37.786443,-80.304004,few,2026,Amtrak today,54025
+"Winter Haven, FL",28.002146,-81.734878,few,2026,Amtrak today,12105
+"Waterloo, IN",41.431816,-85.024298,few,2026,Amtrak today,18033
+"Williston, ND",48.143,-103.620926,few,2026,Amtrak today,38105
+"Yazoo City, MS",32.848477,-90.41523,few,2026,Amtrak today,28163
+"Yemassee, SC",32.688286,-80.846901,few,2026,Amtrak today,45049
+"Yonkers, NY",40.935586,-73.902263,hourly,2026,Amtrak today,36119
+"Yuma, AZ",32.723139,-114.615571,few,2026,Amtrak today,04027
+Auburn Station,47.306299,-122.232375,local,2026,Commuter rail today,53033
+Spencer Whistle Stop,60.71447015,-149.04632262,local,2026,Commuter rail today,02122
+Blue Hill Avenue,42.271466,-71.095782,local,2026,Commuter rail today,25025
+Four Corners/Geneva,42.303955,-71.077979,local,2026,Commuter rail today,25025
+Beverly,42.547276,-70.885432,local,2026,Commuter rail today,25009
+Dedham Corporate Center,42.227079,-71.174254,local,2026,Commuter rail today,25021
+Norwood Central,42.188775,-71.199665,local,2026,Commuter rail today,25021
+Kendal Green,42.37897,-71.282411,local,2026,Commuter rail today,25017
+Littleton/Route 495,42.519236,-71.502643,local,2026,Commuter rail today,25017
+Gloucester,42.616799,-70.668345,local,2026,Commuter rail today,25009
+Whitman,42.082749,-70.923411,local,2026,Commuter rail today,25023
+Newtonville,42.351702,-71.205408,local,2026,Commuter rail today,25017
+West Natick,42.283064,-71.391797,local,2026,Commuter rail today,25017
+Ashland,42.26149,-71.482161,local,2026,Commuter rail today,25017
+Melrose/Cedar Park,42.458768,-71.069789,local,2026,Commuter rail today,25017
+Pine St Pick-up/Drop-off,41.878974,-71.391064,local,2026,Commuter rail today,44007
+Everett Ave Silver Line - SL3,42.396899,-71.04015,local,2026,Commuter rail today,25025
+Busway JFK Library Mount Vernon St (Ramp),42.320486,-71.051545,local,2026,Commuter rail today,25025
+Causeway St,42.365568,-71.060358,local,2026,Commuter rail today,25025
+Washington St (Elevator),42.436947,-71.071056,local,2026,Commuter rail today,25017
+1 | Atlantic Ave Dewey Sq Summer St,42.352302,-71.05523,local,2026,Commuter rail today,25025
+Forest Hills,42.300698,-71.114218,local,2026,Commuter rail today,25025
+Ruggles,42.336502,-71.089582,local,2026,Commuter rail today,25025
+Quincy Center,42.25119,-71.005254,local,2026,Commuter rail today,25021
+East Taunton,41.867846,-71.061151,local,2026,Commuter rail today,25005
+Braintree,42.207627,-71.001614,local,2026,Commuter rail today,25021
+Wareham Village,41.7604,-70.7171,local,2026,Commuter rail today,25023
+Rowley,42.726845,-70.859034,local,2026,Commuter rail today,25009
+Waltham,42.374296,-71.235615,local,2026,Commuter rail today,25017
+North Scituate,42.219528,-70.788602,local,2026,Commuter rail today,25023
+Greenbush,42.178776,-70.746641,local,2026,Commuter rail today,25023
+Providence,41.829293,-71.413301,local,2026,Commuter rail today,44007
+Canton Center,42.157095,-71.14628,local,2026,Commuter rail today,25021
+Ballardvale,42.627356,-71.159962,local,2026,Commuter rail today,25009
+Woburn Amtrak Station,42.517358,-71.143823,local,2026,Commuter rail today,25017
+Marble Hill,40.874333,-73.910941,local,2026,Commuter rail today,36061
+Southport,41.134844,-73.28897,local,2026,Commuter rail today,09001
+Waterbury,41.552728,-73.046126,local,2026,Commuter rail today,09009
+Woodlawn,40.895361,-73.862916,local,2026,Commuter rail today,36005
+Fleetwood,40.92699,-73.83948,local,2026,Commuter rail today,36119
+Purdy's,41.325775,-73.659061,local,2026,Commuter rail today,36119
+Patterson,41.511827,-73.604584,local,2026,Commuter rail today,36079
+NEW BRUNSWICK,40.497278,-74.445751,local,2026,Commuter rail today,34023
+NEW YORK PENN STATION,40.750046,-73.992358,local,2026,Commuter rail today,36061
+PASSAIC,40.849411,-74.133933,local,2026,Commuter rail today,34031
+STIRLING,40.674579,-74.493723,local,2026,Commuter rail today,34027
+EDISON STATION,40.519148,-74.410972,local,2026,Commuter rail today,34023
+ELBERON,40.265292,-73.99762,local,2026,Commuter rail today,34025
+MEADOWLANDS RAIL STATION,40.813053,-74.072114,local,2026,Commuter rail today,34003
+GARWOOD,40.652569,-74.324794,local,2026,Commuter rail today,34039
+HACKETTSTOWN,40.851444,-74.835352,local,2026,Commuter rail today,34041
+LAKE HOPATCONG,40.904219,-74.665697,local,2026,Commuter rail today,34027
+LINDENWOLD,39.833809,-75.000314,local,2026,Commuter rail today,34007
+MILLBURN,40.725622,-74.303755,local,2026,Commuter rail today,34013
+Arthur Kill,40.516578,-74.242096,local,2026,Commuter rail today,36085
+Tompkinsville,40.636949,-74.074835,local,2026,Commuter rail today,36085
+Sea Cliff,40.85236805,-73.62541695,local,2026,Commuter rail today,36059
+Speonk,40.82131516,-72.70526225,local,2026,Commuter rail today,36103
+Sayville,40.74035373,-73.08645531,local,2026,Commuter rail today,36103
+Grand Central,40.755162,-73.975455,local,2026,Commuter rail today,36061
+Eddystone,39.85722,-75.34222,local,2026,Commuter rail today,42045
+Manayunk,40.02694,-75.225,local,2026,Commuter rail today,42101
+Secane,39.91583,-75.30972,local,2026,Commuter rail today,42045
+Angora,39.94472,-75.23861,local,2026,Commuter rail today,42101
+Elkins Park,40.07139,-75.12778,local,2026,Commuter rail today,42091
+Downingtown,40.00219,-75.71078,local,2026,Commuter rail today,42029
+Rosemont,40.02778,-75.32667,local,2026,Commuter rail today,42045
+Haverford,40.01389,-75.29972,local,2026,Commuter rail today,42091
+Tulpehocken,40.03528,-75.18694,local,2026,Commuter rail today,42101
+MARTINSBURG W VA MARC,39.458534,-77.960739,local,2026,Commuter rail today,54003
+DICKERSON MARC eb,39.219981,-77.422041,local,2026,Commuter rail today,24031
+UNION STATION MARC Washington,38.899036,-77.006795,local,2026,Commuter rail today,11001
+GAITHERSBURG MARC wb,39.141586,-77.192501,local,2026,Commuter rail today,24031
+HARPERS FERRY W VA MARC wb,39.324703,-77.731255,local,2026,Commuter rail today,54037
+NEW CARROLLTON MARC nb,38.947741,-76.872205,local,2026,Commuter rail today,24033
+BOWIE STATE MARC nb,39.017591,-76.764903,local,2026,Commuter rail today,24033
+GREENBELT MARC sb,39.010054,-76.912672,local,2026,Commuter rail today,24033
+DORSEY MARC nb,39.181578,-76.744968,local,2026,Commuter rail today,24027
+2,38.80618,-77.06249,local,2026,Commuter rail today,51510
+1,38.79465,-77.25847,local,2026,Commuter rail today,51059
+1,38.76596,-77.4403,local,2026,Commuter rail today,51153
+ALLAPATTAH STATION RAIL SOUTHBOUND,25.808723,-80.215528,local,2026,Commuter rail today,12086
+VIZCAYA STATION RAIL SOUTHBOUND,25.749771,-80.211802,local,2026,Commuter rail today,12086
+Sheridan Street Station,26.03221703,-80.16808319,local,2026,Commuter rail today,12011
+Miller,41.597858,-87.267972,local,2026,Commuter rail today,18089
+18th St.,41.8583333,-87.6180556,local,2026,Commuter rail today,17031
+63rd St.,41.7802778,-87.5905556,local,2026,Commuter rail today,17031
+Bellwood,41.8913889,-87.8825,local,2026,Commuter rail today,17031
+Chicago Ridge,41.7033333,-87.7802778,local,2026,Commuter rail today,17031
+Hanover Park,41.9880556,-88.1491667,local,2026,Commuter rail today,17043
+Hollywood,41.8244444,-87.8338889,local,2026,Commuter rail today,17031
+Indian Hill,42.0944444,-87.7238889,local,2026,Commuter rail today,17031
+Irving Park,41.9525,-87.7297222,local,2026,Commuter rail today,17031
+Lake-Cook,42.1516667,-87.8413889,local,2026,Commuter rail today,17031
+Lockport,41.585,-88.0602778,local,2026,Commuter rail today,17197
+McCormick Place,41.8513889,-87.6163889,local,2026,Commuter rail today,17031
+Washington St (Grayslake),42.3591667,-88.0505556,local,2026,Commuter rail today,17097
+Vernon Hills,42.2155556,-87.9644444,local,2026,Commuter rail today,17097
+Western Ave,41.8891667,-87.6880556,local,2026,Commuter rail today,17031
+Zion,42.4491667,-87.8180556,local,2026,Commuter rail today,17097
+Grand Blvd- Southbound,42.37069320678711,-83.07357788085938,local,2026,Commuter rail today,26163
+Baltimore St- Southbound,42.368797302246094,-83.07234954833984,local,2026,Commuter rail today,26163
+Warren Ave- Southbound,42.35648727416992,-83.06432342529297,local,2026,Commuter rail today,26163
+Sproat St- Southbound,42.34201049804688,-83.05448150634766,local,2026,Commuter rail today,26163
+DOWNTOWN IRVING/HERITAGE CROSSING STATION,32.814972,-96.947559,local,2026,Commuter rail today,48113
+BELL STATION,32.804585,-97.155108,local,2026,Commuter rail today,48439
+FORT WORTH CENTRAL STATION,32.751796,-97.325397,local,2026,Commuter rail today,48439
+TRINITY LAKES STATION,32.805375,-97.209656,local,2026,Commuter rail today,48439
+Santa Fe Depot Rail Runner Station,35.684669,-105.946625,local,2026,Commuter rail today,35049
+MEMORIAL HOSPITAL METROLINK STATION,38.557573,-90.015361,local,2026,Commuter rail today,17163
+BELLEVILLE METROLINK STATION,38.521832,-89.974356,local,2026,Commuter rail today,17163
+EAST RIVERFRONT METROLINK STATION,38.628508,-90.174753,local,2026,Commuter rail today,17163
+Olde Town Arvada E-Bound,39.799041,-105.079948,local,2026,Commuter rail today,08059
+Pecos Junction Station Track 2,39.805,-105.004814,local,2026,Commuter rail today,08001
+Northglenn - 112th Station Track 1,39.902133,-104.960231,local,2026,Commuter rail today,08001
+Gilroy Caltrain Southbound,37.003485,-121.566225,local,2026,Commuter rail today,06085
+Elevator: Millbrae Caltrain Southbound,37.60001734,-122.3870719,local,2026,Commuter rail today,06081
+Elevator: San Bruno Caltrain Northbound,37.63093676,-122.4116373,local,2026,Commuter rail today,06081
+Menlo Park Station,37.4548,-122.18245,local,2026,Commuter rail today,06081
+Glendale,34.123341,-118.258926,local,2026,Commuter rail today,06037
+Moorpark,34.285324,-118.877876,local,2026,Commuter rail today,06111
+Norwalk / Santa Fe Springs,33.916203,-118.060165,local,2026,Commuter rail today,06037
+Northridge,34.230614,-118.545097,local,2026,Commuter rail today,06037
+Tracy Station,37.696419,-121.432738,local,2026,Commuter rail today,06077
+SMART San Rafael,37.9720021659519,-122.522659185024,local,2026,Commuter rail today,06041
+Hall/Nimbus WES Station,45.457587,-122.786997,local,2026,Commuter rail today,41067
+Tacoma Dome Station,47.239378,-122.42787,local,2026,Commuter rail today,53053
+Seward,60.14323308,-149.41587202,local,2026,Commuter rail today,02122
+Twin Bridges,62.84124633,-149.64179634,local,2026,Commuter rail today,02170
+Norwood Depot,42.196857,-71.196688,local,2026,Commuter rail today,25021
+Forge Park/495,42.089941,-71.43902,local,2026,Commuter rail today,25021
+Porter,42.3884,-71.119149,local,2026,Commuter rail today,25017
+Waltham,42.373698,-71.238672,local,2026,Commuter rail today,25017
+Brandeis/Roberts,42.361898,-71.260065,local,2026,Commuter rail today,25017
+Beverly Farms,42.561651,-70.811405,local,2026,Commuter rail today,25009
+West Gloucester,42.611933,-70.705417,local,2026,Commuter rail today,25009
+South Attleboro,41.897943,-71.354621,local,2026,Commuter rail today,25005
+Canton Junction,42.162197,-71.153718,local,2026,Commuter rail today,25021
+Hyde Park,42.25503,-71.125526,local,2026,Commuter rail today,25025
+West Newton,42.347878,-71.230528,local,2026,Commuter rail today,25017
+Wellesley Hills,42.31037,-71.277044,local,2026,Commuter rail today,25021
+Bradford,42.766912,-71.088411,local,2026,Commuter rail today,25009
+Auburn St,42.346332,-71.246948,local,2026,Commuter rail today,25017
+Clarendon St (Track 2),42.347471,-71.07305,local,2026,Commuter rail today,25025
+Malden Center,42.426762,-71.074315,local,2026,Commuter rail today,25017
+JFK/UMass,42.321174,-71.052552,local,2026,Commuter rail today,25025
+Morton Street,42.280994,-71.085475,local,2026,Commuter rail today,25025
+Highland,42.284969,-71.153937,local,2026,Commuter rail today,25025
+Winchester Center,42.451088,-71.13783,local,2026,Commuter rail today,25017
+South Weymouth,42.155025,-70.953302,local,2026,Commuter rail today,25021
+Natick Center,42.285719,-71.347133,local,2026,Commuter rail today,25017
+Worcester,42.261291,-71.794927,local,2026,Commuter rail today,25027
+Haverhill Amtrak,42.773297,-71.086375,local,2026,Commuter rail today,25009
+New Rochelle,40.911605,-73.783807,local,2026,Commuter rail today,36119
+Cannondale,41.21662,-73.426703,local,2026,Commuter rail today,09001
+Fairfield-Black Rock,41.161,-73.234336,local,2026,Commuter rail today,09001
+North White Plains,41.049806,-73.773142,local,2026,Commuter rail today,36119
+Hawthorne,41.108581,-73.79625,local,2026,Commuter rail today,36119
+Bedford Hills,41.237316,-73.699936,local,2026,Commuter rail today,36119
+Southeast,41.413203,-73.623787,local,2026,Commuter rail today,36079
+30TH ST. PHL.,39.956565,-75.182327,local,2026,Commuter rail today,42101
+BASKING RIDGE,40.711378,-74.55527,local,2026,Commuter rail today,34035
+SHORT HILLS,40.725249,-74.323754,local,2026,Commuter rail today,34013
+TRENTON TRANSIT CENTER,40.218515,-74.753926,local,2026,Commuter rail today,34021
+BROADWAY,40.922505,-74.115236,local,2026,Commuter rail today,34003
+ABERDEEN-MATAWAN,40.420161,-74.223702,local,2026,Commuter rail today,34025
+MANASQUAN,40.120573,-74.047688,local,2026,Commuter rail today,34025
+MONTVALE,41.040879,-74.029152,local,2026,Commuter rail today,34003
+MORRIS PLAINS,40.828637,-74.478197,local,2026,Commuter rail today,34027
+Dongan Hills,40.588849,-74.09609,local,2026,Commuter rail today,36085
+Kings Park,40.88366659,-73.25624757,local,2026,Commuter rail today,36103
+Massapequa,40.67693014,-73.46905552,local,2026,Commuter rail today,36059
+Plandome,40.81069853,-73.69521438,local,2026,Commuter rail today,36059
+Southold,41.06632089,-72.4278803,local,2026,Commuter rail today,36103
+Far Rockaway,40.60914311,-73.75054135,local,2026,Commuter rail today,36059
+Glen Cove,40.86583421,-73.61616614,local,2026,Commuter rail today,36059
+Hampton Bays,40.87660916,-72.52394936,local,2026,Commuter rail today,36103
+Hempstead Gardens,40.69491356,-73.64620888,local,2026,Commuter rail today,36059
+Hunterspoint Avenue,40.74239046,-73.94678997,local,2026,Commuter rail today,36081
+Highland Av,39.83361,-75.39333,local,2026,Commuter rail today,42045
+Crum Lynne,39.87194,-75.33111,local,2026,Commuter rail today,42045
+Norristown Elm Street,40.12083,-75.345,local,2026,Commuter rail today,42091
+Noble,40.10444,-75.12417,local,2026,Commuter rail today,42091
+Airport Terminals C & D,39.87806,-75.24,local,2026,Commuter rail today,42101
+Airport Terminal A,39.87611,-75.24528,local,2026,Commuter rail today,42101
+Daylesford,40.04306,-75.46056,local,2026,Commuter rail today,42029
+Torresdale,40.05444,-74.98444,local,2026,Commuter rail today,42101
+Tacony,40.02333,-75.03889,local,2026,Commuter rail today,42101
+EDGEWOOD MARC nb,39.41592,-76.29272,local,2026,Commuter rail today,24025
+Exton Amtrak,40.019291,-75.621713,local,2026,Commuter rail today,42029
+Ny Moynihan Train Hall At Penn Station,40.750327,-73.994459,local,2026,Commuter rail today,36061
+Lead,38.72967,-77.52548,local,2026,Commuter rail today,51153
+Spotsylvania,38.22099,-77.44081,local,2026,Commuter rail today,51177
+UNIVERSITY STATION RAIL SOUTHBOUND,25.714825,-80.27712,local,2026,Commuter rail today,12086
+Hialeah Market Station,25.81123924,-80.25870514,local,2026,Commuter rail today,12086
+Lake Worth Beach Station,26.61614227,-80.06912994,local,2026,Commuter rail today,12099
+Maitland,28.634943,-81.362163,local,2026,Commuter rail today,12095
+Winter Park,28.597456,-81.351667,local,2026,Commuter rail today,12095
+Millennium Station,41.8841667,-87.6230556,local,2026,Commuter rail today,17031
+Dune Park,41.644902,-87.060817,local,2026,Commuter rail today,18127
+Hammond Gateway,41.631048,-87.518848,local,2026,Commuter rail today,18089
+East Chicago,41.611781,-87.479299,local,2026,Commuter rail today,18089
+Ashland,41.6694444,-87.6605556,local,2026,Commuter rail today,17031
+Cary,42.2088889,-88.2413889,local,2026,Commuter rail today,17111
+Clybourn,41.9169444,-87.6680556,local,2026,Commuter rail today,17031
+Crystal Lake,42.2441667,-88.3172222,local,2026,Commuter rail today,17111
+Joliet,41.5244444,-88.0797222,local,2026,Commuter rail today,17197
+Kenilworth,42.0863889,-87.7166667,local,2026,Commuter rail today,17031
+Lake Forest.,42.2525,-87.8397222,local,2026,Commuter rail today,17097
+95th St.-Longwood,41.7211111,-87.6502778,local,2026,Commuter rail today,17031
+Main St.,42.0333333,-87.68,local,2026,Commuter rail today,17031
+Morton Grove,42.035,-87.7852778,local,2026,Commuter rail today,17031
+Northbrook,42.1269444,-87.8277778,local,2026,Commuter rail today,17031
+New Lenox,41.5144444,-87.9652778,local,2026,Commuter rail today,17197
+Chicago OTC,41.8822222,-87.6405556,local,2026,Commuter rail today,17031
+Palos Park,41.6688889,-87.8202778,local,2026,Commuter rail today,17031
+Rogers Park,42.0094444,-87.6755556,local,2026,Commuter rail today,17031
+Rosemont,41.9761111,-87.8738889,local,2026,Commuter rail today,17031
+Blue Island-Vermont,41.6547222,-87.6777778,local,2026,Commuter rail today,17031
+Westmont,41.7955556,-87.9763889,local,2026,Commuter rail today,17043
+Windsor Park,41.7586111,-87.5594444,local,2026,Commuter rail today,17031
+Ferry St- Southbound,42.36120223999024,-83.0674057006836,local,2026,Commuter rail today,26163
+UMSL NORTH METROLINK STATION,38.712851,-90.306125,local,2026,Commuter rail today,29189
+NORTH HANLEY METROLINK STATION,38.719956,-90.315211,local,2026,Commuter rail today,29189
+FORSYTH METROLINK STATION,38.648927,-90.32814,local,2026,Commuter rail today,29189
+Lehi Station,40.425196,-111.896354,local,2026,Commuter rail today,49049
+Vineyard Station,40.312735,-111.750248,local,2026,Commuter rail today,49049
+Arvada Ridge Station,39.791993,-105.110976,local,2026,Commuter rail today,08059
+22nd Street Station,37.756972,-122.392492,local,2026,Commuter rail today,06075
+Broadway Caltrain Northbound,37.58764,-122.36265,local,2026,Commuter rail today,06081
+San Mateo Caltrain Southbound,37.568294,-122.324092,local,2026,Commuter rail today,06081
+Belmont Caltrain Northbound,37.52089,-122.275738,local,2026,Commuter rail today,06081
+Palo Alto Caltrain Southbound,37.443405,-122.164697,local,2026,Commuter rail today,06085
+San Martin Caltrain Southbound,37.086653,-121.610936,local,2026,Commuter rail today,06085
+Elevator: Bayshore Caltrain Southbound,37.70764232,-122.4019772,local,2026,Commuter rail today,06081
+San Antonio Station,37.407239431,-122.107115562,local,2026,Commuter rail today,06085
+San Carlos Station,37.508033,-122.2602,local,2026,Commuter rail today,06081
+Baldwin Park,34.086426,-117.957397,local,2026,Commuter rail today,06037
+Montclair,34.094086,-117.69558,local,2026,Commuter rail today,06071
+San Clemente Pier,33.419476,-117.619598,local,2026,Commuter rail today,06059
+Vista Canyon,34.4131,-118.4339,local,2026,Commuter rail today,06037
+Perris - Downtown,33.785282,-117.229836,local,2026,Commuter rail today,06065
+Pleasanton Station,37.658561,-121.882229,local,2026,Commuter rail today,06001
+SMART Novato San Marin,38.1209036930315,-122.56607122738,local,2026,Commuter rail today,06041
+Tigard TC WES Station,45.429936,-122.769527,local,2026,Commuter rail today,41067
+Lakewood Station,47.153189,-122.499103,local,2026,Commuter rail today,53053
+Tukwila Sounder Station,47.460432,-122.240507,local,2026,Commuter rail today,53033
+Curry,62.61589671,-150.01158181,local,2026,Commuter rail today,02170
+Whittier,61.06169024,-149.80968279,local,2026,Commuter rail today,02020
+Walpole,42.145548,-71.257646,local,2026,Commuter rail today,25021
+Belmont,42.395896,-71.17619,local,2026,Commuter rail today,25017
+Concord,42.456565,-71.357677,local,2026,Commuter rail today,25017
+Ayer,42.559074,-71.588476,local,2026,Commuter rail today,25017
+Shirley,42.545089,-71.648004,local,2026,Commuter rail today,25017
+Foxboro,42.0951,-71.26151,local,2026,Commuter rail today,25021
+Montserrat,42.562171,-70.869254,local,2026,Commuter rail today,25009
+Brockton,42.084659,-71.016534,local,2026,Commuter rail today,25023
+Sharon,42.124553,-71.184468,local,2026,Commuter rail today,25021
+West Medford,42.422325,-71.133936,local,2026,Commuter rail today,25017
+Auburndale,42.345833,-71.250373,local,2026,Commuter rail today,25017
+Wellesley Square,42.296559,-71.296746,local,2026,Commuter rail today,25021
+Causeway St (West),42.365659,-71.062627,local,2026,Commuter rail today,25025
+East Taunton,41.86904,-71.062767,local,2026,Commuter rail today,25005
+Talbot Avenue,42.292246,-71.07814,local,2026,Commuter rail today,25025
+Hamilton/Wenham,42.609212,-70.874801,local,2026,Commuter rail today,25009
+Endicott,42.233249,-71.158647,local,2026,Commuter rail today,25021
+Lincoln,42.413641,-71.325512,local,2026,Commuter rail today,25017
+Church Street,41.674308,-70.939322,local,2026,Commuter rail today,25005
+New Bedford,41.643703,-70.9252,local,2026,Commuter rail today,25005
+Reading,42.52221,-71.108294,local,2026,Commuter rail today,25017
+Pelham,40.910321,-73.810242,local,2026,Commuter rail today,36119
+Greenwich,41.021277,-73.624621,local,2026,Commuter rail today,09001
+Noroton Heights,41.069041,-73.49788,local,2026,Commuter rail today,09001
+Seymour,41.395139,-73.072499,local,2026,Commuter rail today,09009
+Naugatuck,41.494204,-73.052655,local,2026,Commuter rail today,09009
+Glenwood,40.950496,-73.899062,local,2026,Commuter rail today,36119
+Dobbs Ferry,41.012459,-73.87949,local,2026,Commuter rail today,36119
+Harlem-125 St,40.805157,-73.939149,local,2026,Commuter rail today,36061
+Yankees-E 153 St,40.8253,-73.9299,local,2026,Commuter rail today,36061
+ORANGE,40.771883,-74.233103,local,2026,Commuter rail today,34013
+PATERSON,40.914887,-74.16733,local,2026,Commuter rail today,34031
+RIDGEWOOD,40.980629,-74.120592,local,2026,Commuter rail today,34003
+WALDWICK,41.012734,-74.123412,local,2026,Commuter rail today,34003
+WATSESSING AVENUE,40.782743,-74.198451,local,2026,Commuter rail today,34013
+BERNARDSVILLE,40.716845,-74.571023,local,2026,Commuter rail today,34035
+CLIFTON,40.867998,-74.153206,local,2026,Commuter rail today,34031
+RAMSEY ROUTE 17 STATION,41.07513,-74.145485,local,2026,Commuter rail today,34003
+EGG HARBOR,39.526441,-74.648028,local,2026,Commuter rail today,34001
+PENNSAUKEN TRANSIT CENTER,39.977769,-75.061796,local,2026,Commuter rail today,34007
+GLADSTONE,40.720284,-74.666371,local,2026,Commuter rail today,34035
+ANNANDALE,40.645173,-74.878569,local,2026,Commuter rail today,34019
+LITTLE FALLS,40.880669,-74.235372,local,2026,Commuter rail today,34031
+Tottenville,40.512764,-74.251961,local,2026,Commuter rail today,36085
+Annadale,40.54046,-74.178217,local,2026,Commuter rail today,36085
+New Dorp,40.57348,-74.11721,local,2026,Commuter rail today,36085
+Clifton,40.621319,-74.071402,local,2026,Commuter rail today,36085
+Manhasset,40.7967241,-73.69989909,local,2026,Commuter rail today,36059
+Nassau Boulevard,40.72296245,-73.66269823,local,2026,Commuter rail today,36059
+Port Washington,40.82903533,-73.687401,local,2026,Commuter rail today,36059
+Valley Stream,40.66151762,-73.70475875,local,2026,Commuter rail today,36059
+Bellerose,40.72220443,-73.71665289,local,2026,Commuter rail today,36059
+Carle Place,40.74920704,-73.60365242,local,2026,Commuter rail today,36059
+Forest Hills,40.71957556,-73.84481402,local,2026,Commuter rail today,36081
+Great River,40.74044444,-73.17019585,local,2026,Commuter rail today,36103
+Hollis,40.71018151,-73.76675252,local,2026,Commuter rail today,36081
+Island Park,40.60129906,-73.65474248,local,2026,Commuter rail today,36059
+Norwood,39.89167,-75.30167,local,2026,Commuter rail today,42045
+Sharon Hill,39.90445,-75.27084,local,2026,Commuter rail today,42045
+Ivy Ridge,40.03417,-75.23556,local,2026,Commuter rail today,42101
+Yardley,40.23528,-74.83056,local,2026,Commuter rail today,42017
+Penn Medicine Station,39.94806,-75.19028,local,2026,Commuter rail today,42101
+Paoli,40.04276,-75.48376,local,2026,Commuter rail today,42029
+Stenton,40.06055,-75.17861,local,2026,Commuter rail today,42101
+Chelten Av,40.03,-75.18083,local,2026,Commuter rail today,42101
+DUFFIELDS W VA MARC eb,39.362055,-77.828072,local,2026,Commuter rail today,54037
+METROPOLITAN GROVE MARC wb,39.149642,-77.226772,local,2026,Commuter rail today,24031
+WEST BALTIMORE MARC sb,39.293351,-76.653375,local,2026,Commuter rail today,24510
+Metropark Amtrak Station,40.568056,-74.329583,local,2026,Commuter rail today,34023
+L Enfant,38.88559,-77.0212,local,2026,Commuter rail today,11001
+Woodbridge,38.65935,-77.248,local,2026,Commuter rail today,51153
+Leeland Road,38.34707,-77.43782,local,2026,Commuter rail today,51179
+DADELAND SOUTH STAT.RAIL NORTHBOUND,25.685003,-80.313656,local,2026,Commuter rail today,12086
+Hegewisch,41.646189,-87.543468,local,2026,Commuter rail today,17031
+147th St.,41.6227778,-87.6361111,local,2026,Commuter rail today,17031
+51st/53rd St. (Hyde Park),41.8,-87.5869444,local,2026,Commuter rail today,17031
+Blue Island,41.6561111,-87.6758333,local,2026,Commuter rail today,17031
+Cicero,41.8441667,-87.7455556,local,2026,Commuter rail today,17031
+Fox River Grove,42.1977778,-88.2194444,local,2026,Commuter rail today,17111
+Glen Ellyn,41.8766667,-88.0647222,local,2026,Commuter rail today,17043
+Lombard,41.8866667,-88.0186111,local,2026,Commuter rail today,17043
+Manhattan,41.4183333,-87.9891667,local,2026,Commuter rail today,17197
+Mayfair,41.9597222,-87.7458333,local,2026,Commuter rail today,17031
+Roselle,41.9813889,-88.0672222,local,2026,Commuter rail today,17043
+South Shore,41.7652778,-87.5658333,local,2026,Commuter rail today,17031
+Villa Park,41.8963889,-87.9775,local,2026,Commuter rail today,17043
+Campus Martius- Southbound,42.33218765258789,-83.04734802246094,local,2026,Commuter rail today,26163
+Adelaide St- Northbound,42.34115982055664,-83.0534896850586,local,2026,Commuter rail today,26163
+DOWNTOWN CARROLLTON SILVER LINE STATION,32.95567,-96.908107,local,2026,Commuter rail today,48113
+FAIRVIEW HEIGHTS METROLINK STATION,38.593808,-90.047942,local,2026,Commuter rail today,17163
+WELLSTON METROLINK STATION,38.66889,-90.29841,local,2026,Commuter rail today,29189
+SKINKER METROLINK STATION,38.649364,-90.300813,local,2026,Commuter rail today,29510
+Draper Station,40.515484,-111.904407,local,2026,Commuter rail today,49035
+38th & Blake Station Track 1,39.770931,-104.973337,local,2026,Commuter rail today,08031
+Wheat Ridge - Ward Station Track 1,39.788077,-105.132658,local,2026,Commuter rail today,08059
+Clear Creek - Federal Station Track 2,39.803879,-105.022902,local,2026,Commuter rail today,08001
+Thornton Crossroads - 104th Station Track 2,39.882482,-104.942763,local,2026,Commuter rail today,08001
+Carlsbad Poinsettia Station,33.107188,-117.318487,local,2026,Commuter rail today,06073
+Hayward Park Caltrain Southbound,37.552994,-122.309608,local,2026,Commuter rail today,06081
+Hillsdale Caltrain Northbound,37.5426076589713,-122.301496636584,local,2026,Commuter rail today,06081
+California Avenue Caltrain Southbound,37.429333,-122.141978,local,2026,Commuter rail today,06085
+College Park Station,37.34289,-121.91565,local,2026,Commuter rail today,06085
+SMART Marin Civic Center,38.001247404,-122.537755576,local,2026,Commuter rail today,06041
+SMART Santa Rosa Downtown,38.437584032,-122.721762602,local,2026,Commuter rail today,06097
+Fairmount,42.253638,-71.11927,local,2026,Commuter rail today,25025
+Newburyport,42.797837,-70.87797,local,2026,Commuter rail today,25009
+Readville,42.237781,-71.134295,local,2026,Commuter rail today,25025
+Lincoln,42.414983,-71.326462,local,2026,Commuter rail today,25017
+South Acton,42.460375,-71.457744,local,2026,Commuter rail today,25017
+Fitchburg,42.58072,-71.792611,local,2026,Commuter rail today,25027
+Needham Center,42.280775,-71.237686,local,2026,Commuter rail today,25021
+Wickford Junction,41.581289,-71.491147,local,2026,Commuter rail today,44009
+Mansfield,42.032787,-71.219917,local,2026,Commuter rail today,25005
+North Billerica,42.593248,-71.280995,local,2026,Commuter rail today,25017
+Hanson,42.043967,-70.882438,local,2026,Commuter rail today,25023
+Stoughton,42.124084,-71.103627,local,2026,Commuter rail today,25021
+Wyoming Hill,42.451731,-71.069379,local,2026,Commuter rail today,25017
+Third St,42.397823,-71.044761,local,2026,Commuter rail today,25025
+Newtonville,42.352441,-71.202367,local,2026,Commuter rail today,25017
+Newmarket,42.327415,-71.065674,local,2026,Commuter rail today,25025
+TF Green Airport,41.726599,-71.442453,local,2026,Commuter rail today,44003
+North Wilmington,42.571073,-71.160939,local,2026,Commuter rail today,25017
+Cos Cob,41.030171,-73.598306,local,2026,Commuter rail today,09001
+South Norwalk,41.09673,-73.421132,local,2026,Commuter rail today,09001
+Westport,41.118928,-73.371413,local,2026,Commuter rail today,09001
+Yonkers,40.935795,-73.902668,local,2026,Commuter rail today,36119
+Scarsdale,40.989168,-73.808634,local,2026,Commuter rail today,36119
+Hartsdale,41.010333,-73.796407,local,2026,Commuter rail today,36119
+Brewster,41.39447,-73.619802,local,2026,Commuter rail today,36079
+SOUTH ORANGE,40.745952,-74.260538,local,2026,Commuter rail today,34013
+SPRING LAKE,40.150557,-74.035481,local,2026,Commuter rail today,34025
+WOOD-RIDGE,40.843974,-74.078719,local,2026,Commuter rail today,34003
+BLOOMFIELD,40.792709,-74.200043,local,2026,Commuter rail today,34013
+CAMPBELL HALL,41.450917,-74.266554,local,2026,Commuter rail today,36071
+CHERRY HILL,39.928447,-75.041661,local,2026,Commuter rail today,34007
+DELAWANNA,40.831369,-74.131262,local,2026,Commuter rail today,34031
+WAYNE/ROUTE 23 TRANSIT CENTER [RR],40.900254,-74.256971,local,2026,Commuter rail today,34031
+ANDERSON STREET,40.894458,-74.043781,local,2026,Commuter rail today,34003
+HIGHLAND AVENUE,40.766863,-74.243744,local,2026,Commuter rail today,34013
+LINCOLN PARK,40.924138,-74.301826,local,2026,Commuter rail today,34027
+METUCHEN,40.540736,-74.360671,local,2026,Commuter rail today,34023
+Prince's Bay,40.525507,-74.200064,local,2026,Commuter rail today,36085
+Huguenot,40.533674,-74.191794,local,2026,Commuter rail today,36085
+Grant City,40.578965,-74.109704,local,2026,Commuter rail today,36085
+Albertson,40.77206317,-73.64169095,local,2026,Commuter rail today,36059
+Mets-Willets Point,40.75239835,-73.84370059,local,2026,Commuter rail today,36081
+Bethpage,40.74303924,-73.48343821,local,2026,Commuter rail today,36059
+Woodmere,40.63133646,-73.71371544,local,2026,Commuter rail today,36059
+Wyandanch,40.75480101,-73.35806588,local,2026,Commuter rail today,36103
+Deer Park,40.76948364,-73.29356494,local,2026,Commuter rail today,36103
+Conshohocken,40.07328,-75.310944,local,2026,Commuter rail today,42091
+Jenkintown-Wyncote,40.09278,-75.1375,local,2026,Commuter rail today,42091
+Whitford,40.01472,-75.63805,local,2026,Commuter rail today,42029
+Strafford,40.04945,-75.40305,local,2026,Commuter rail today,42029
+BRUNSWICK MD MARC eb,39.312002,-77.627908,local,2026,Commuter rail today,24021
+Fredericksburg,38.29825,-77.45683,local,2026,Commuter rail today,51630
+M.L. KING STATION RAIL SOUTHBOUND,25.832417,-80.241224,local,2026,Commuter rail today,12086
+DADELAND NORTH STAT.RAIL SOUTHBOUND,25.691933,-80.305207,local,2026,Commuter rail today,12086
+Fort Lauderdale Station,26.11994171,-80.16980743,local,2026,Commuter rail today,12011
+Hudson Lake,41.709454,-86.537663,local,2026,Commuter rail today,18091
+87th St.,41.7377778,-87.5483333,local,2026,Commuter rail today,17031
+South Chicago (93rd),41.7266667,-87.5477778,local,2026,Commuter rail today,17031
+Clarendon Hills,41.7969444,-87.9536111,local,2026,Commuter rail today,17043
+Chicago Union Station,41.8788889,-87.6388889,local,2026,Commuter rail today,17031
+Elburn,41.8905556,-88.4638889,local,2026,Commuter rail today,17089
+Elmwood Park,41.9247222,-87.8147222,local,2026,Commuter rail today,17031
+Glenview,42.075,-87.8055556,local,2026,Commuter rail today,17031
+Golf,42.0583333,-87.7969444,local,2026,Commuter rail today,17031
+Hanson Park,41.9166667,-87.7669444,local,2026,Commuter rail today,17031
+Lavergne,41.8355556,-87.7833333,local,2026,Commuter rail today,17031
+Mannheim,41.9416667,-87.8833333,local,2026,Commuter rail today,17031
+Mont Clare,41.9216667,-87.8016667,local,2026,Commuter rail today,17031
+Olympia Fields,41.5213889,-87.69,local,2026,Commuter rail today,17031
+River Forest,41.8869444,-87.825,local,2026,Commuter rail today,17031
+State St.,41.6744444,-87.6219444,local,2026,Commuter rail today,17031
+Stone Ave.,41.8141667,-87.8783333,local,2026,Commuter rail today,17031
+Summit,41.795,-87.8097222,local,2026,Commuter rail today,17031
+MLK Blvd- Southbound,42.34713745117188,-83.05789947509766,local,2026,Commuter rail today,26163
+MedPark Station,33.1824586,-97.0906555,local,2026,Commuter rail today,48121
+LAMBERT AIRPORT TERMINAL #1 METROLINK STATION,38.741219,-90.3646,local,2026,Commuter rail today,29189
+STADIUM METROLINK STATION,38.623407,-90.194543,local,2026,Commuter rail today,29510
+MAPLEWOOD-MANCHESTER METROLINK STATION,38.613672,-90.331134,local,2026,Commuter rail today,29189
+RICHMOND HEIGHTS METROLINK STATION,38.635142,-90.342339,local,2026,Commuter rail today,29189
+CORTEX METROLINK STATION,38.633606,-90.251197,local,2026,Commuter rail today,29510
+40th Ave & Airport Blvd - Gateway Park Station Track 1,39.770316,-104.787626,local,2026,Commuter rail today,08001
+Peoria Station,39.766094,-104.852057,local,2026,Commuter rail today,08031
+Union Station Track 7,39.753772,-105.000812,local,2026,Commuter rail today,08031
+48th & Brighton-National Western Station Track 1,39.785151,-104.96781,local,2026,Commuter rail today,08031
+South San Francisco Caltrain Southbound,37.6559419333549,-122.404979709655,local,2026,Commuter rail today,06081
+Mountain View Caltrain Northbound,37.394459,-122.075956,local,2026,Commuter rail today,06085
+Morgan Hill Caltrain Southbound,37.129321,-121.650304,local,2026,Commuter rail today,06085
+Burlingame Station,37.57985,-122.34418,local,2026,Commuter rail today,06081
+Santa Clara Caltrain Station,37.353384,-121.936465,local,2026,Commuter rail today,06085
+Anaheim - ARTIC,33.802582,-117.877998,local,2026,Commuter rail today,06059
+Livermore Station,37.685045,-121.766906,local,2026,Commuter rail today,06001
+SMART Novato Hamilton,38.056289119,-122.523876228,local,2026,Commuter rail today,06041
+Mukilteo Station,47.94911,-122.29903,local,2026,Commuter rail today,53061
+Hyannis,41.660225,-70.276583,local,2026,Commuter rail today,25001
+North Beverly,42.583779,-70.883851,local,2026,Commuter rail today,25009
+Islington,42.22105,-71.183961,local,2026,Commuter rail today,25021
+West Concord,42.457043,-71.392892,local,2026,Commuter rail today,25017
+Campello,42.060951,-71.011004,local,2026,Commuter rail today,25023
+West Roxbury,42.281358,-71.160065,local,2026,Commuter rail today,25025
+Hersey,42.275648,-71.215528,local,2026,Commuter rail today,25021
+Attleboro,41.940229,-71.285521,local,2026,Commuter rail today,25005
+Readville,42.238831,-71.133281,local,2026,Commuter rail today,25025
+Wedgemere,42.444948,-71.140169,local,2026,Commuter rail today,25017
+Lansdowne,42.347581,-71.099974,local,2026,Commuter rail today,25025
+Boston Landing,42.357293,-71.139883,local,2026,Commuter rail today,25025
+Greenwood,42.483005,-71.067247,local,2026,Commuter rail today,25017
+Norfolk,42.120694,-71.325217,local,2026,Commuter rail today,25021
+North Leominster,42.539017,-71.739186,local,2026,Commuter rail today,25027
+Fall River Depot,41.713982,-71.154182,local,2026,Commuter rail today,25005
+Abington,42.107156,-70.934405,local,2026,Commuter rail today,25023
+Westborough,42.269644,-71.647076,local,2026,Commuter rail today,25027
+Lawrence,42.701806,-71.15198,local,2026,Commuter rail today,25009
+Rye,40.985922,-73.682553,local,2026,Commuter rail today,36119
+Fairfield,41.143077,-73.257742,local,2026,Commuter rail today,09001
+Stratford,41.194255,-73.131532,local,2026,Commuter rail today,09001
+Riverdale,40.903981,-73.914126,local,2026,Commuter rail today,36005
+Branchville,41.26763,-73.441421,local,2026,Commuter rail today,09001
+Tenmile River,41.779938,-73.558204,local,2026,Commuter rail today,36027
+Scarborough,41.135763,-73.866163,local,2026,Commuter rail today,36119
+Morris Heights,40.854252,-73.919583,local,2026,Commuter rail today,36005
+AVENEL,40.57762,-74.27753,local,2026,Commuter rail today,34023
+NEW BRIDGE LANDING,40.910856,-74.035044,local,2026,Commuter rail today,34003
+RADBURN,40.939914,-74.121617,local,2026,Commuter rail today,34003
+RIVER EDGE,40.935146,-74.02914,local,2026,Commuter rail today,34003
+BAY STREET,40.808178,-74.208681,local,2026,Commuter rail today,34013
+WESTFIELD,40.649448,-74.347629,local,2026,Commuter rail today,34039
+BERKELEY HEIGHTS,40.682345,-74.442649,local,2026,Commuter rail today,34039
+CONVENT,40.779038,-74.443435,local,2026,Commuter rail today,34027
+CRANFORD,40.655523,-74.303226,local,2026,Commuter rail today,34039
+DUNELLEN,40.590869,-74.463043,local,2026,Commuter rail today,34023
+UNION,40.683663,-74.238605,local,2026,Commuter rail today,34039
+HOHOKUS,40.997369,-74.113521,local,2026,Commuter rail today,34003
+LINDEN,40.629485,-74.251772,local,2026,Commuter rail today,34039
+LYNDHURST,40.814165,-74.122696,local,2026,Commuter rail today,34003
+MAHWAH,41.094416,-74.14662,local,2026,Commuter rail today,34003
+ASBURY PARK,40.215359,-74.014786,local,2026,Commuter rail today,34025
+MOUNTAIN VIEW,40.914402,-74.268158,local,2026,Commuter rail today,34031
+MURRAY HILL,40.695068,-74.403134,local,2026,Commuter rail today,34039
+Bay Terrace,40.5564,-74.136907,local,2026,Commuter rail today,36085
+Mineola,40.74034743,-73.64086293,local,2026,Commuter rail today,36059
+New Hyde Park,40.73075708,-73.68095886,local,2026,Commuter rail today,36059
+Oakdale,40.74343275,-73.13243549,local,2026,Commuter rail today,36103
+Pinelawn,40.74535851,-73.39960092,local,2026,Commuter rail today,36103
+Rosedale,40.66594933,-73.73554816,local,2026,Commuter rail today,36081
+Seaford,40.67572393,-73.48656847,local,2026,Commuter rail today,36059
+Southampton,40.89471874,-72.39012376,local,2026,Commuter rail today,36103
+Stewart Manor,40.72302771,-73.68102041,local,2026,Commuter rail today,36059
+Baldwin,40.65673224,-73.60716245,local,2026,Commuter rail today,36059
+Great Neck,40.78721647,-73.72610046,local,2026,Commuter rail today,36059
+Amityville,40.68024859,-73.42031192,local,2026,Commuter rail today,36103
+Hempstead,40.71329663,-73.62503239,local,2026,Commuter rail today,36059
+Claymont Transit Center,39.804167,-75.446111,local,2026,Commuter rail today,10003
+Allegheny,40.00361,-75.16472,local,2026,Commuter rail today,42101
+East Falls,40.01139,-75.19195,local,2026,Commuter rail today,42101
+West Trenton,40.25778,-74.81528,local,2026,Commuter rail today,34021
+Eastwick,39.89278,-75.24389,local,2026,Commuter rail today,42101
+Colmar,40.26833,-75.25445,local,2026,Commuter rail today,42091
+Doylestown,40.30639,-75.13028,local,2026,Commuter rail today,42017
+9th St Lansdale,40.25,-75.27917,local,2026,Commuter rail today,42091
+Bristol,40.10472,-74.85472,local,2026,Commuter rail today,42017
+Germantown,40.0375,-75.17167,local,2026,Commuter rail today,42101
+Gravers,40.0775,-75.20167,local,2026,Commuter rail today,42101
+Chestnut Hill East,40.08111,-75.20722,local,2026,Commuter rail today,42101
+Chestnut Hill West,40.07639,-75.20834,local,2026,Commuter rail today,42101
+Highland,40.07056,-75.21111,local,2026,Commuter rail today,42101
+Richard Allen Ln,40.0575,-75.19473,local,2026,Commuter rail today,42101
+Ryers,40.06417,-75.08639,local,2026,Commuter rail today,42101
+BOYDS MARC eb,39.184205,-77.314338,local,2026,Commuter rail today,24031
+KENSINGTON MARC eb,39.026822,-77.071741,local,2026,Commuter rail today,24031
+GERMANTOWN MARC wb,39.173284,-77.270674,local,2026,Commuter rail today,24031
+RIVERDALE MARC sb,38.962997,-76.935023,local,2026,Commuter rail today,24033
+GREENBELT MARC nb,39.009951,-76.912466,local,2026,Commuter rail today,24033
+Coatesville Amtrak,39.985688,-75.820929,local,2026,Commuter rail today,42029
+EARLINGTON HTS.STAT.RAIL SOUTHBOUND,25.812439,-80.229946,local,2026,Commuter rail today,12086
+GOVERNMENT CTR.STAT.RAIL SOUTHBOUND,25.776047,-80.196157,local,2026,Commuter rail today,12086
+West Palm Beach Station,26.7132988,-80.06253815,local,2026,Commuter rail today,12099
+Boynton Beach Station,26.55378342,-80.07059479,local,2026,Commuter rail today,12099
+Pompano Beach Station,26.27228546,-80.1348114,local,2026,Commuter rail today,12011
+LYNX Central,28.548551,-81.380865,local,2026,Commuter rail today,12095
+Carroll Ave. (Michigan City),41.713266,-86.867686,local,2026,Commuter rail today,18091
+South Hammond,41.580984,-87.5189,local,2026,Commuter rail today,18089
+Orland Park 179th,41.5638889,-87.9025,local,2026,Commuter rail today,17031
+211th St.,41.5061111,-87.6983333,local,2026,Commuter rail today,17031
+55th - 56th - 57th St.,41.7933333,-87.5875,local,2026,Commuter rail today,17031
+79th St. (Chatham),41.7508333,-87.5972222,local,2026,Commuter rail today,17031
+Bartlett,41.9922222,-88.1838889,local,2026,Commuter rail today,17031
+Central St.,42.0641667,-87.6980556,local,2026,Commuter rail today,17031
+Evanston (Davis St.),42.0480556,-87.6847222,local,2026,Commuter rail today,17031
+Ingleside,42.3838889,-88.1536111,local,2026,Commuter rail today,17097
+Kensington,41.6858333,-87.6122222,local,2026,Commuter rail today,17031
+McHenry,42.3433333,-88.2761111,local,2026,Commuter rail today,17111
+Midlothian,41.6263889,-87.7116667,local,2026,Commuter rail today,17031
+Mokena,41.5308333,-87.8866667,local,2026,Commuter rail today,17197
+Oak Forest,41.6044444,-87.7383333,local,2026,Commuter rail today,17031
+Park Ridge,42.0102778,-87.8316667,local,2026,Commuter rail today,17031
+Ravinia,42.165,-87.7827778,local,2026,Commuter rail today,17097
+Wrightwood,41.7488889,-87.7036111,local,2026,Commuter rail today,17031
+Canfield St- Southbound,42.35245132446289,-83.06143188476562,local,2026,Commuter rail today,26163
+WEST TEX YARD LIMIT,32.816702,-97.023847,local,2026,Commuter rail today,48113
+Bernalillo County Rail Runner Station,35.03028,-106.657221,local,2026,Commuter rail today,35001
+5TH & MISSOURI METROLINK STATION,38.625061,-90.159381,local,2026,Commuter rail today,17163
+LACLEDE'S LANDING METROLINK STATION,38.629457,-90.183643,local,2026,Commuter rail today,29510
+Original Thornton - 88th Station Track 1,39.858431,-104.953371,local,2026,Commuter rail today,08001
+48th Ave/Brighton Blvd @ Nat`L Western Ctr,39.784667,-104.967472,local,2026,Commuter rail today,08031
+Lawrence Station,37.3707,-121.9969,local,2026,Commuter rail today,06085
+Sylmar / San Fernando,34.292591,-118.450172,local,2026,Commuter rail today,06037
+Jurupa Valley / Pedley,33.978119,-117.476273,local,2026,Commuter rail today,06065
+Pomona - Downtown,34.058765,-117.750549,local,2026,Commuter rail today,06037
+Rancho Cucamonga,34.091854,-117.559937,local,2026,Commuter rail today,06071
+Orange,33.78878,-117.8573,local,2026,Commuter rail today,06059
+Camarillo,34.216656,-119.033829,local,2026,Commuter rail today,06111
+Anaheim Canyon,33.854176,-117.840523,local,2026,Commuter rail today,06059
+Redlands - University,34.058872,-117.165729,local,2026,Commuter rail today,06071
+SMART Petaluma Downtown,38.237263138,-122.634825405,local,2026,Commuter rail today,06097
+SMART Sonoma County Airport,38.5098204071145,-122.784080480097,local,2026,Commuter rail today,06097
+Wilsonville WES Station,45.311358,-122.775303,local,2026,Commuter rail today,41005
+Chulitna,62.88621869,-149.58630754,local,2026,Commuter rail today,02170
+Girdwood,60.94155698,-149.16500803,local,2026,Commuter rail today,02020
+North Station,42.366417,-71.062326,local,2026,Commuter rail today,25025
+Waverley,42.3876,-71.190744,local,2026,Commuter rail today,25017
+Wachusett,42.553477,-71.848488,local,2026,Commuter rail today,25027
+Montello,42.106555,-71.022001,local,2026,Commuter rail today,25023
+Needham Junction,42.273187,-71.235559,local,2026,Commuter rail today,25021
+Route 128,42.210308,-71.147134,local,2026,Commuter rail today,25021
+Lowell,42.63535,-71.314543,local,2026,Commuter rail today,25017
+Wellesley Farms,42.323608,-71.272288,local,2026,Commuter rail today,25021
+Wakefield,42.502126,-71.075566,local,2026,Commuter rail today,25017
+Grand Central,40.752998,-73.977056,local,2026,Commuter rail today,36061
+New Haven,41.296501,-72.92829,local,2026,Commuter rail today,09009
+Glenbrook,41.070547,-73.520021,local,2026,Commuter rail today,09001
+New Canaan,41.146305,-73.495626,local,2026,Commuter rail today,09001
+Tarrytown,41.076473,-73.864563,local,2026,Commuter rail today,36119
+Garrison,41.38178,-73.947202,local,2026,Commuter rail today,36079
+Crestwood,40.958997,-73.820564,local,2026,Commuter rail today,36119
+Mt Kisco,41.208242,-73.729778,local,2026,Commuter rail today,36119
+NETCONG,40.897552,-74.707317,local,2026,Commuter rail today,34027
+NORTH ELIZABETH,40.680265,-74.206165,local,2026,Commuter rail today,34039
+PARK RIDGE,41.032305,-74.036164,local,2026,Commuter rail today,34003
+POINT PLEASANT,40.092718,-74.048191,local,2026,Commuter rail today,34029
+PRINCETON JCT.,40.316316,-74.623753,local,2026,Commuter rail today,34021
+DOVER,40.883415,-74.555887,local,2026,Commuter rail today,34027
+NEWARK AIRPORT RAILROAD STATION,40.704415,-74.190717,local,2026,Commuter rail today,34013
+ALLENHURST,40.237659,-74.006769,local,2026,Commuter rail today,34025
+GLEN RIDGE,40.80059,-74.204655,local,2026,Commuter rail today,34013
+HARRIMAN,41.293354,-74.13987,local,2026,Commuter rail today,36071
+HAZLET,40.415385,-74.190393,local,2026,Commuter rail today,34025
+HILLSDALE,41.002414,-74.041033,local,2026,Commuter rail today,34003
+MIDDLETOWN NJ,40.38978,-74.116131,local,2026,Commuter rail today,34025
+MIDDLETOWN NY,41.457488,-74.37039,local,2026,Commuter rail today,36071
+ATCO,39.783547,-74.907588,local,2026,Commuter rail today,34007
+Richmond Valley,40.519631,-74.229141,local,2026,Commuter rail today,36085
+Great Kills,40.551231,-74.151399,local,2026,Commuter rail today,36085
+Jamaica,40.69960817,-73.80852987,local,2026,Commuter rail today,36081
+Lindenhurst,40.68826504,-73.36921149,local,2026,Commuter rail today,36103
+Stony Brook,40.92032252,-73.12854943,local,2026,Commuter rail today,36103
+Montauk,41.04710896,-71.95388103,local,2026,Commuter rail today,36103
+Patchogue,40.76187901,-73.01574451,local,2026,Commuter rail today,36103
+Syosset,40.82485746,-73.5004456,local,2026,Commuter rail today,36059
+Douglaston,40.76806862,-73.74941265,local,2026,Commuter rail today,36081
+Glen Head,40.83222531,-73.62611822,local,2026,Commuter rail today,36059
+Darby,39.91306,-75.25445,local,2026,Commuter rail today,42045
+Primos,39.92167,-75.29833,local,2026,Commuter rail today,42045
+Rydal,40.1075,-75.11056,local,2026,Commuter rail today,42091
+Melrose Park,40.05944,-75.12917,local,2026,Commuter rail today,42091
+Hatboro,40.17611,-75.1025,local,2026,Commuter rail today,42091
+Villanova,40.03833,-75.34167,local,2026,Commuter rail today,42045
+New Britain,40.2975,-75.17973,local,2026,Commuter rail today,42017
+Olney,40.03333,-75.12278,local,2026,Commuter rail today,42101
+BARNESVILLE MARC eb,39.209769,-77.382615,local,2026,Commuter rail today,24031
+MARTIN AIRPORT MARC sb,39.33844,-76.419345,local,2026,Commuter rail today,24005
+SEABROOK MARC nb,38.97309,-76.843291,local,2026,Commuter rail today,24033
+BWI RAIL STATION MARC nb,39.192327,-76.69456,local,2026,Commuter rail today,24003
+SAVAGE MARC sb,39.122927,-76.796374,local,2026,Commuter rail today,24003
+2,38.61237,-77.25349,local,2026,Commuter rail today,51153
+OKEECHOBEE STATION RAIL SOUTHBOUND,25.839812,-80.301544,local,2026,Commuter rail today,12086
+HIALEAH STATION RAIL NORTHBOUND,25.841233,-80.278995,local,2026,Commuter rail today,12086
+SANTA CLARA STATION RAIL SOUTHBOUND,25.795807,-80.215228,local,2026,Commuter rail today,12086
+UHEALTH JACKSON STATION RAIL NORTHBOUND,25.789712,-80.215002,local,2026,Commuter rail today,12086
+HISTORIC OVERTOWN/LYRIC THEATRE STAT.RAIL SOUTHBOUND,25.781004,-80.196336,local,2026,Commuter rail today,12086
+DeLand,29.01783,-81.35266,local,2026,Commuter rail today,12127
+Orlando Health/Amtrak,28.526087,-81.381982,local,2026,Commuter rail today,12095
+Beverly Shores,41.673214,-86.98552,local,2026,Commuter rail today,18127
+Munster Dyer Station,41.524071,-87.5202619,local,2026,Commuter rail today,18089
+Cheltenham (79th St.),41.7522222,-87.5525,local,2026,Commuter rail today,17031
+87th St. (Woodruff),41.7369444,-87.6002778,local,2026,Commuter rail today,17031
+Berkeley,41.8961111,-87.9152778,local,2026,Commuter rail today,17031
+College Ave,41.8683333,-88.0902778,local,2026,Commuter rail today,17043
+Franklin Park,41.9366667,-87.8663889,local,2026,Commuter rail today,17031
+Hickory Creek,41.5486111,-87.8455556,local,2026,Commuter rail today,17197
+Highwood,42.2033333,-87.8105556,local,2026,Commuter rail today,17097
+Homewood,41.5622222,-87.6686111,local,2026,Commuter rail today,17031
+Hubbard Woods,42.1180556,-87.7436111,local,2026,Commuter rail today,17031
+Itasca,41.9713889,-88.0141667,local,2026,Commuter rail today,17043
+Naperville,41.7797222,-88.1455556,local,2026,Commuter rail today,17043
+Oak Lawn Patriot,41.7194444,-87.7486111,local,2026,Commuter rail today,17031
+Oak Park,41.8869444,-87.8011111,local,2026,Commuter rail today,17031
+Ravenswood,41.9683333,-87.6744444,local,2026,Commuter rail today,17031
+Romeoville,41.6372222,-88.0494444,local,2026,Commuter rail today,17197
+Schiller Park,41.9627778,-87.8705556,local,2026,Commuter rail today,17031
+Tinley-80th,41.5644444,-87.8094444,local,2026,Commuter rail today,17031
+T&P STATION,32.745258,-97.328201,local,2026,Commuter rail today,48439
+12TH STREET SILVER LINE STATION,33.015407,-96.698598,local,2026,Commuter rail today,48085
+Isleta Pueblo Rail Runner Station,34.946614,-106.673209,local,2026,Commuter rail today,35001
+ROCK ROAD METROLINK STATION,38.68524,-90.301433,local,2026,Commuter rail today,29189
+Central Park Station Track 2,39.770753,-104.892193,local,2026,Commuter rail today,08031
+Denver Airport Station,39.846725,-104.673986,local,2026,Commuter rail today,08031
+60th & Sheridan - Arvada Gold Strike Station Track 1,39.80364,-105.049564,local,2026,Commuter rail today,08001
+61st & Pena Station Track 1,39.807307,-104.783939,local,2026,Commuter rail today,08031
+Commerce City - 72nd Station Track 1,39.825899,-104.942995,local,2026,Commuter rail today,08001
+Commerce City / 72nd Ave Station,39.826497,-104.942292,local,2026,Commuter rail today,08001
+San Diego - Old Town,32.755277,-117.199754,local,2026,Commuter rail today,06073
+Claremont,34.093884,-117.716354,local,2026,Commuter rail today,06037
+Corona - West,33.885761,-117.613586,local,2026,Commuter rail today,06065
+SMART Cotati,38.330935699,-122.691054151,local,2026,Commuter rail today,06097
+River Works,42.449927,-70.969848,local,2026,Commuter rail today,25009
+Windsor Gardens,42.172127,-71.219366,local,2026,Commuter rail today,25021
+Nantasket Junction,42.244959,-70.869205,local,2026,Commuter rail today,25023
+Holbrook/Randolph,42.156343,-71.027371,local,2026,Commuter rail today,25021
+Columbus Ave (Commuter Rail - Track 2),42.338187,-71.087078,local,2026,Commuter rail today,25025
+Freetown,41.773672,-71.090733,local,2026,Commuter rail today,25005
+Bellevue,42.286588,-71.145557,local,2026,Commuter rail today,25025
+Wells,43.320836,-70.612192,local,2026,Commuter rail today,23031
+Harrison,40.969432,-73.712964,local,2026,Commuter rail today,36119
+Riverside,41.031682,-73.588173,local,2026,Commuter rail today,09001
+Redding,41.325684,-73.4338,local,2026,Commuter rail today,09001
+Wassaic,41.814722,-73.562197,local,2026,Commuter rail today,36027
+Cortlandt,41.246259,-73.921884,local,2026,Commuter rail today,36119
+Valhalla,41.072819,-73.772599,local,2026,Commuter rail today,36119
+NEWARK PENN STATION,40.734221,-74.164554,local,2026,Commuter rail today,34013
+NORTH BRANCH,40.59202,-74.683802,local,2026,Commuter rail today,34035
+PEARL RIVER,41.058181,-74.02232,local,2026,Commuter rail today,36087
+PERTH AMBOY,40.509398,-74.273752,local,2026,Commuter rail today,34023
+RAMSEY,41.056422,-74.141877,local,2026,Commuter rail today,34003
+BELMAR,40.18059,-74.027301,local,2026,Commuter rail today,34025
+WHITE HOUSE,40.615611,-74.77066,local,2026,Commuter rail today,34019
+ROSELLE PARK,40.66715,-74.266323,local,2026,Commuter rail today,34039
+HIGH BRIDGE,40.666884,-74.895863,local,2026,Commuter rail today,34019
+Jefferson Av,40.583591,-74.103338,local,2026,Commuter rail today,36085
+Kew Gardens,40.70964917,-73.83088807,local,2026,Commuter rail today,36081
+Locust Manor,40.67513907,-73.76504303,local,2026,Commuter rail today,36081
+Nostrand Avenue,40.67838785,-73.94822108,local,2026,Commuter rail today,36047
+Bellport,40.7737389,-72.94396574,local,2026,Commuter rail today,36103
+Yaphank-BNL,40.849270453967,-72.864465900794,local,2026,Commuter rail today,36103
+Copiague,40.68101528,-73.39834027,local,2026,Commuter rail today,36103
+Greenport,41.09970991,-72.36310396,local,2026,Commuter rail today,36103
+Wissahickon,40.01667,-75.21028,local,2026,Commuter rail today,42101
+Swarthmore,39.90222,-75.35083,local,2026,Commuter rail today,42045
+Woodbourne,40.1925,-74.88917,local,2026,Commuter rail today,42017
+Ardmore,40.00828,-75.2904,local,2026,Commuter rail today,42091
+Wynnewood,40.00278,-75.2725,local,2026,Commuter rail today,42091
+Lansdale,40.24278,-75.285,local,2026,Commuter rail today,42091
+Queen Ln,40.02333,-75.17805,local,2026,Commuter rail today,42101
+WASHINGTON GROVE MARC eb,39.136383,-77.177721,local,2026,Commuter rail today,24031
+ROCKVILLE MARC eb,39.084231,-77.145973,local,2026,Commuter rail today,24031
+MONOCACY MARC wb,39.382557,-77.394327,local,2026,Commuter rail today,24021
+ABERDEEN MARC sb,39.508557,-76.163024,local,2026,Commuter rail today,24025
+ST DENIS MARC sb,39.224439,-76.703854,local,2026,Commuter rail today,24005
+COLLEGE PARK MARC nb,38.977974,-76.928688,local,2026,Commuter rail today,24033
+Crystal City,38.85972,-77.04827,local,2026,Commuter rail today,51013
+Lorton,38.71567,-77.21387,local,2026,Commuter rail today,51059
+Brooke,38.38725,-77.38128,local,2026,Commuter rail today,51179
+Golden Glades Station,25.92155075,-80.21691895,local,2026,Commuter rail today,12086
+HAMILTON SPRINGS STATION,36.234559,-86.367777,local,2026,Commuter rail today,47189
+123rd St.,41.67,-87.6736111,local,2026,Commuter rail today,17031
+27th St.,41.8441667,-87.6133333,local,2026,Commuter rail today,17031
+83rd St.,41.745,-87.5516667,local,2026,Commuter rail today,17031
+Barrington,42.1527778,-88.1319444,local,2026,Commuter rail today,17031
+Bensenville,41.9569444,-87.9419444,local,2026,Commuter rail today,17043
+Bryn Mawr,41.7661111,-87.5766667,local,2026,Commuter rail today,17031
+Franklin Pk,41.9377778,-87.86,local,2026,Commuter rail today,17031
+Gladstone Park,41.9797222,-87.7780556,local,2026,Commuter rail today,17031
+Highland Park,42.1833333,-87.7975,local,2026,Commuter rail today,17097
+Lake Forest,42.2236111,-87.8747222,local,2026,Commuter rail today,17097
+Lake Villa,42.4175,-88.0794444,local,2026,Commuter rail today,17097
+Laraway Road,41.4847222,-87.9597222,local,2026,Commuter rail today,17197
+Mars,41.9191667,-87.7944444,local,2026,Commuter rail today,17031
+Medinah,41.9780556,-88.0508333,local,2026,Commuter rail today,17043
+Glen/N. Glenview,42.0975,-87.8158333,local,2026,Commuter rail today,17031
+Round Lake,42.3544444,-88.0941667,local,2026,Commuter rail today,17097
+Schaumburg,41.9891667,-88.1180556,local,2026,Commuter rail today,17043
+Stewart Ridge,41.6744444,-87.6316667,local,2026,Commuter rail today,17031
+Tinley Park,41.5758333,-87.7827778,local,2026,Commuter rail today,17031
+Wood Dale,41.9625,-87.9752778,local,2026,Commuter rail today,17043
+West Pullman,41.6741667,-87.6422222,local,2026,Commuter rail today,17031
+Grand Circus- Southbound,42.33634948730469,-83.0505599975586,local,2026,Commuter rail today,26163
+MEDICAL/MARKET CTR STATION,32.809269,-96.840291,local,2026,Commuter rail today,48113
+WEST IRVING STATION,32.816074,-97.007097,local,2026,Commuter rail today,48113
+DFW TERMINAL B,32.906306,-97.041243,local,2026,Commuter rail today,48439
+Old Town Station,33.047244,-96.986315,local,2026,Commuter rail today,48121
+Kewa Rail Runner Station,35.511127,-106.321884,local,2026,Commuter rail today,35043
+Montaño Rail Runner Station,35.136892,-106.632324,local,2026,Commuter rail today,35001
+Sandoval County/U.S. 550 Rail Runner Station,35.315857,-106.538716,local,2026,Commuter rail today,35043
+JJK CENTER METROLINK STATION,38.623244,-90.124409,local,2026,Commuter rail today,17163
+American Fork Station,40.374774,-111.820649,local,2026,Commuter rail today,49049
+Provo Central Station,40.22544,-111.660632,local,2026,Commuter rail today,49049
+Union Station,39.754338,-105.00214,local,2026,Commuter rail today,08031
+41st / Fox Station,39.772741,-104.995362,local,2026,Commuter rail today,08031
+Westminster Station,39.823124,-105.027939,local,2026,Commuter rail today,08001
+Oceanside Transit Center Platform 3,33.190552,-117.378206,local,2026,Commuter rail today,06073
+Tamien Caltrain Southbound,37.31175,-121.883999,local,2026,Commuter rail today,06085
+Blossom Hill Caltrain Southbound,37.252379,-121.797683,local,2026,Commuter rail today,06085
+Lathrop/Manteca Station,37.79894,-121.264143,local,2026,Commuter rail today,06077
+SMART Santa Rosa North,38.455219791,-122.73645045,local,2026,Commuter rail today,06097
+SMART Larkspur,37.947812834,-122.512482504,local,2026,Commuter rail today,06041
+SMART Petaluma North,38.26694835791358,-122.6549455147494,local,2026,Commuter rail today,06097
+SMART Windsor,38.549136,-122.818483,local,2026,Commuter rail today,06097
+Tigard TC WES Station,45.430229,-122.769834,local,2026,Commuter rail today,41067
+King Street Station,47.597694,-122.329909,local,2026,Commuter rail today,53033
+Gold Creek,62.75477177,-149.69939295,local,2026,Commuter rail today,02170
+Healy,63.85635837,-148.96537187,local,2026,Commuter rail today,02068
+Hurricane,62.9771012,-149.64019141,local,2026,Commuter rail today,02170
+Halifax,42.014739,-70.824263,local,2026,Commuter rail today,25023
+Grafton,42.2466,-71.685325,local,2026,Commuter rail today,25027
+Andover,42.658336,-71.144502,local,2026,Commuter rail today,25009
+Exeter,42.98102,-70.9587,local,2026,Commuter rail today,33015
+Green's Farms,41.122265,-73.315408,local,2026,Commuter rail today,09001
+Ludlow,40.924972,-73.904612,local,2026,Commuter rail today,36119
+Greystone,40.972705,-73.889069,local,2026,Commuter rail today,36119
+Irvington,41.039993,-73.873083,local,2026,Commuter rail today,36119
+Manitou,41.332601,-73.970426,local,2026,Commuter rail today,36079
+Poughkeepsie,41.705839,-73.937946,local,2026,Commuter rail today,36027
+Botanical Garden,40.866555,-73.883109,local,2026,Commuter rail today,36005
+Tuckahoe,40.949393,-73.830166,local,2026,Commuter rail today,36119
+PLAUDERVILLE,40.884916,-74.102695,local,2026,Commuter rail today,34003
+TOWACO,40.922809,-74.343842,local,2026,Commuter rail today,34027
+EAST ORANGE,40.760977,-74.210464,local,2026,Commuter rail today,34013
+ESSEX STREET,40.878973,-74.051893,local,2026,Commuter rail today,34003
+FAR HILLS,40.68571,-74.633734,local,2026,Commuter rail today,34035
+HAWTHORNE,40.942539,-74.152411,local,2026,Commuter rail today,34031
+MOUNT TABOR,40.875904,-74.481915,local,2026,Commuter rail today,34027
+MOUNTAIN LAKES,40.885947,-74.433604,local,2026,Commuter rail today,34027
+St George,40.643748,-74.073643,local,2026,Commuter rail today,36085
+Auburndale,40.76144288,-73.78995927,local,2026,Commuter rail today,36081
+Smithtown,40.85654755,-73.19803235,local,2026,Commuter rail today,36103
+Merrick,40.6638004,-73.55062102,local,2026,Commuter rail today,36059
+Elmont-UBS Arena,40.720074,-73.725549,local,2026,Commuter rail today,36059
+Glen Street,40.85798112,-73.62121715,local,2026,Commuter rail today,36059
+Hillside Facility,40.70773582,-73.77695851,local,2026,Commuter rail today,36081
+Cynwyd,40.00667,-75.23167,local,2026,Commuter rail today,42091
+Bala,40.00111,-75.22778,local,2026,Commuter rail today,42091
+Churchman's Crossing,39.695,-75.6725,local,2026,Commuter rail today,10003
+Prospect Park,39.88833,-75.30889,local,2026,Commuter rail today,42045
+Wallingford,39.90361,-75.37194,local,2026,Commuter rail today,42045
+Clifton-Aldan,39.92667,-75.29028,local,2026,Commuter rail today,42045
+Roslyn,40.12083,-75.13416,local,2026,Commuter rail today,42091
+Chalfont,40.28778,-75.20972,local,2026,Commuter rail today,42017
+Wister,40.03611,-75.16111,local,2026,Commuter rail today,42101
+POINT OF ROCKS MARC eb,39.273486,-77.533735,local,2026,Commuter rail today,24021
+GARRETT PARK MARC eb,39.039009,-77.093597,local,2026,Commuter rail today,24031
+SILVER SPRING MARC eb,38.992721,-77.030304,local,2026,Commuter rail today,24031
+HALETHORPE MARC nb,39.236819,-76.691217,local,2026,Commuter rail today,24005
+JESSUP MARC nb,39.151525,-76.776332,local,2026,Commuter rail today,24027
+PALMETTO STATION RAIL NORTHBOUND,25.843437,-80.323786,local,2026,Commuter rail today,12086
+BRICKELL STATION RAIL SOUTHBOUND,25.763833,-80.195532,local,2026,Commuter rail today,12086
+Delray Beach Station,26.45424271,-80.09096527,local,2026,Commuter rail today,12099
+Church Street,28.538901,-81.38077,local,2026,Commuter rail today,12095
+35th St. - Lou Jones,41.8313889,-87.6291667,local,2026,Commuter rail today,17031
+91st St.,41.7294444,-87.6019444,local,2026,Commuter rail today,17031
+Belmont,41.7952778,-88.0380556,local,2026,Commuter rail today,17043
+Braeside,42.1527778,-87.7725,local,2026,Commuter rail today,17097
+Burr Oak,41.6622222,-87.6688889,local,2026,Commuter rail today,17031
+Des Plaines,42.0408333,-87.8866667,local,2026,Commuter rail today,17031
+Museum Campus/11th St.,41.8686111,-87.6213889,local,2026,Commuter rail today,17031
+National St,42.0263889,-88.2788889,local,2026,Commuter rail today,17089
+Palos Heights,41.6819444,-87.8069444,local,2026,Commuter rail today,17031
+Prairie Crossing.,42.3180556,-88.0172222,local,2026,Commuter rail today,17097
+Riverdale,41.6466667,-87.6233333,local,2026,Commuter rail today,17031
+River Grove,41.9311111,-87.8361111,local,2026,Commuter rail today,17031
+Route 59,41.7777778,-88.2086111,local,2026,Commuter rail today,17043
+University Park,41.4594444,-87.7233333,local,2026,Commuter rail today,17197
+Wheaton,41.8644444,-88.1119444,local,2026,Commuter rail today,17043
+Wilmette,42.0772222,-87.7091667,local,2026,Commuter rail today,17031
+CENTREPORT STATION,32.81701,-97.05294,local,2026,Commuter rail today,48439
+SHILOH RD STATION,33.012603,-96.665722,local,2026,Commuter rail today,48085
+DDTC Rail,33.213594,-97.126167,local,2026,Commuter rail today,48121
+Sandia Pueblo Rail Runner Station,35.210535,-106.597519,local,2026,Commuter rail today,35001
+South Capitol Rail Runner Station,35.672813,-105.957405,local,2026,Commuter rail today,35049
+WASHINGTON PARK METROLINK STATION,38.613744,-90.095287,local,2026,Commuter rail today,17163
+Thornton Crossroads - 104th Station Track 1,39.881832,-104.942045,local,2026,Commuter rail today,08001
+Sunnyvale Caltrain Northbound,37.378916,-122.031372,local,2026,Commuter rail today,06085
+San Jose Diridon Caltrain Southbound,37.329231,-121.903173,local,2026,Commuter rail today,06085
+San Martin Caltrain Northbound,37.085225,-121.610049,local,2026,Commuter rail today,06085
+Chatsworth,34.253197,-118.599411,local,2026,Commuter rail today,06037
+El Monte,34.076805,-118.0355,local,2026,Commuter rail today,06037
+Ontario - East,34.039909,-117.579521,local,2026,Commuter rail today,06071
+Tustin,33.707966,-117.806015,local,2026,Commuter rail today,06059
+Via Princessa,34.408817,-118.469406,local,2026,Commuter rail today,06037
+Redlands - Downtown,34.059074,-117.184517,local,2026,Commuter rail today,06071
+Everett Station,47.974947,-122.197257,local,2026,Commuter rail today,53061
+Kent Sounder Station,47.384257,-122.233151,local,2026,Commuter rail today,53033
+Bourne,41.7464973,-70.5887722,local,2026,Commuter rail today,25001
+Swampscott,42.473743,-70.922537,local,2026,Commuter rail today,25009
+Salem,42.524792,-70.895876,local,2026,Commuter rail today,25009
+Silver Hill,42.395625,-71.302357,local,2026,Commuter rail today,25017
+Kingston,41.97762,-70.721709,local,2026,Commuter rail today,25023
+Lakeville,41.87821,-70.918444,local,2026,Commuter rail today,25023
+Roslindale Village,42.287442,-71.130283,local,2026,Commuter rail today,25025
+Uphams Corner,42.319125,-71.068627,local,2026,Commuter rail today,25025
+Middleborough,41.887,-70.923209,local,2026,Commuter rail today,25023
+Melrose Highlands,42.469464,-71.068297,local,2026,Commuter rail today,25017
+Larchmont,40.933394,-73.759792,local,2026,Commuter rail today,36119
+Bethel,41.376225,-73.418171,local,2026,Commuter rail today,09001
+White Plains,41.032589,-73.775208,local,2026,Commuter rail today,36119
+Appalachian Trail,41.592871,-73.588032,local,2026,Commuter rail today,36027
+PLAINFIELD,40.618425,-74.420163,local,2026,Commuter rail today,34039
+RAHWAY,40.606338,-74.276692,local,2026,Commuter rail today,34039
+RED BANK,40.348284,-74.074538,local,2026,Commuter rail today,34025
+SALISBURY MILLS-CORNWALL,41.437073,-74.101871,local,2026,Commuter rail today,36071
+WOODCLIFF LAKE,41.021078,-74.040775,local,2026,Commuter rail today,34003
+BRICK CHURCH,40.765134,-74.218612,local,2026,Commuter rail today,34013
+EMERSON,40.975036,-74.027474,local,2026,Commuter rail today,34003
+WESMONT,40.854979,-74.096951,local,2026,Commuter rail today,34003
+Eltingville,40.544601,-74.16457,local,2026,Commuter rail today,36085
+Old Town,40.596612,-74.087368,local,2026,Commuter rail today,36085
+Long Beach,40.5901817,-73.66481822,local,2026,Commuter rail today,36059
+Laurelton,40.66848304,-73.75174687,local,2026,Commuter rail today,36081
+Riverhead,40.91983928,-72.66691054,local,2026,Commuter rail today,36103
+Rockville Centre,40.65831811,-73.64654935,local,2026,Commuter rail today,36059
+Wantagh,40.67299016,-73.50896484,local,2026,Commuter rail today,36059
+Country Life Press,40.72145656,-73.62967386,local,2026,Commuter rail today,36059
+Floral Park,40.72463725,-73.70639714,local,2026,Commuter rail today,36059
+Gibson,40.64925173,-73.70183483,local,2026,Commuter rail today,36059
+Folcroft,39.90055,-75.27972,local,2026,Commuter rail today,42045
+Miquon,40.05861,-75.26639,local,2026,Commuter rail today,42091
+Forest Hills,40.12778,-75.02055,local,2026,Commuter rail today,42101
+Airport Terminal B,39.87722,-75.24139,local,2026,Commuter rail today,42101
+Thorndale,39.99278,-75.76361,local,2026,Commuter rail today,42029
+St. Davids,40.04389,-75.3725,local,2026,Commuter rail today,42045
+Bridesburg,40.01056,-75.06973,local,2026,Commuter rail today,42101
+Washington Ln,40.05083,-75.17139,local,2026,Commuter rail today,42101
+Mount Airy,40.06528,-75.19083,local,2026,Commuter rail today,42101
+North Philadelphia Septa,39.99778,-75.15639,local,2026,Commuter rail today,42101
+Fox Chase,40.07639,-75.08334,local,2026,Commuter rail today,42091
+CAMDEN STATION MARC,39.283157,-76.619527,local,2026,Commuter rail today,24510
+Parkesburg Amtrak,39.95918,-75.922123,local,2026,Commuter rail today,42029
+1,38.75022,-77.4725,local,2026,Commuter rail today,51683
+Mangonia Park Station,26.75874329,-80.07693481,local,2026,Commuter rail today,12099
+DONELSON STATION,36.167003,-86.666539,local,2026,Commuter rail today,47037
+Gary Metro Center,41.604727,-87.33792,local,2026,Commuter rail today,18089
+103rd St. - Beverly Hills,41.7061111,-87.6688889,local,2026,Commuter rail today,17031
+75th St. (Grand Crossing),41.7588889,-87.5952778,local,2026,Commuter rail today,17031
+Arlington Heights,42.0841667,-87.9836111,local,2026,Commuter rail today,17031
+Arlington Park,42.0952778,-88.0091667,local,2026,Commuter rail today,17031
+Glencoe,42.1355556,-87.7580556,local,2026,Commuter rail today,17031
+Hinsdale,41.8027778,-87.9283333,local,2026,Commuter rail today,17043
+Maywood,41.8883333,-87.8386111,local,2026,Commuter rail today,17031
+Mt. Prospect,42.0630556,-87.9361111,local,2026,Commuter rail today,17031
+Prairie View,42.1980556,-87.9558333,local,2026,Commuter rail today,17097
+Racine,41.6741667,-87.6519444,local,2026,Commuter rail today,17031
+Ravinia Park,42.1580556,-87.7769444,local,2026,Commuter rail today,17097
+Waukegan,42.3605556,-87.8283333,local,2026,Commuter rail today,17097
+Willow Springs,41.7333333,-87.8783333,local,2026,Commuter rail today,17031
+Los Lunas Rail Runner Station,34.799497,-106.736875,local,2026,Commuter rail today,35061
+UNION STATION METROLINK STATION,38.626593,-90.206555,local,2026,Commuter rail today,29510
+40th & Colorado Station Track 1,39.776071,-104.942045,local,2026,Commuter rail today,08031
+Original Thornton / 88th Ave Station,39.858851,-104.952449,local,2026,Commuter rail today,08001
+Oceanside Transit Center,33.18856,-117.376487,local,2026,Commuter rail today,06073
+Simi Valley,34.270412,-118.695549,local,2026,Commuter rail today,06111
+Puyallup Station,47.192736,-122.295349,local,2026,Commuter rail today,53053
+Sherman,62.70549487,-149.81913372,local,2026,Commuter rail today,02170
+Talkeetna,62.32215146,-150.10787841,local,2026,Commuter rail today,02170
+Manchester,42.573687,-70.77009,local,2026,Commuter rail today,25009
+Cohasset,42.24421,-70.837529,local,2026,Commuter rail today,25021
+Buzzards Bay,41.744805,-70.616226,local,2026,Commuter rail today,25001
+Ipswich,42.676921,-70.840589,local,2026,Commuter rail today,25009
+Bridgewater,41.984916,-70.96537,local,2026,Commuter rail today,25023
+Wilmington,42.546624,-71.174334,local,2026,Commuter rail today,25017
+Freeport Amtrak Station,43.855035,-70.102358,local,2026,Commuter rail today,23005
+Port Chester,41.000732,-73.6647,local,2026,Commuter rail today,36119
+Darien,41.076913,-73.472966,local,2026,Commuter rail today,09001
+Ossining,41.157663,-73.869281,local,2026,Commuter rail today,36119
+Tremont,40.847301,-73.89955,local,2026,Commuter rail today,36005
+Bronxville,40.93978,-73.835208,local,2026,Commuter rail today,36119
+ORADELL,40.953478,-74.029983,local,2026,Commuter rail today,34003
+PEAPACK,40.708794,-74.658469,local,2026,Commuter rail today,34035
+WATCHUNG AVENUE,40.829514,-74.206934,local,2026,Commuter rail today,34013
+GARFIELD,40.866669,-74.10556,local,2026,Commuter rail today,34003
+MOUNTAIN AVENUE,40.848715,-74.205306,local,2026,Commuter rail today,34013
+Little Neck,40.77504393,-73.74064662,local,2026,Commuter rail today,36081
+Locust Valley,40.87446697,-73.59830284,local,2026,Commuter rail today,36059
+Lakeview,40.68585582,-73.65213777,local,2026,Commuter rail today,36059
+Atlantic Terminal,40.68359596,-73.97567112,local,2026,Commuter rail today,36047
+Bayside,40.76315241,-73.77124986,local,2026,Commuter rail today,36081
+East New York,40.67581191,-73.90280882,local,2026,Commuter rail today,36047
+Flushing Main Street,40.75789494,-73.83134684,local,2026,Commuter rail today,36081
+Huntington,40.85300971,-73.40952576,local,2026,Commuter rail today,36103
+Marcus Hook,39.82167,-75.41944,local,2026,Commuter rail today,42045
+Neshaminy Falls,40.14695,-74.96167,local,2026,Commuter rail today,42017
+Fern Rock Transit Center,40.04055,-75.13472,local,2026,Commuter rail today,42101
+Crestmont,40.13334,-75.11861,local,2026,Commuter rail today,42091
+Merion,39.99861,-75.25139,local,2026,Commuter rail today,42091
+Delaware Valley University,40.29722,-75.16167,local,2026,Commuter rail today,42017
+Cornwells Heights,40.0709,-74.95432,local,2026,Commuter rail today,42017
+Wyndmoor,40.07333,-75.19666,local,2026,Commuter rail today,42101
+St. Martins,40.06583,-75.20444,local,2026,Commuter rail today,42101
+PERRYVILLE MARC,39.558112,-76.073792,local,2026,Commuter rail today,24015
+LAUREL RACETRACK MARC sb,39.105772,-76.833944,local,2026,Commuter rail today,24003
+MUIRKIRK MARC nb,39.062663,-76.884357,local,2026,Commuter rail today,24033
+Cornwells Heights Amtrak,40.071663,-74.952187,local,2026,Commuter rail today,42017
+Franconia / Springfield,38.76615,-77.16812,local,2026,Commuter rail today,51059
+1,38.79743,-77.29874,local,2026,Commuter rail today,51059
+CULMER STATION RAIL SOUTHBOUND,25.784525,-80.207551,local,2026,Commuter rail today,12086
+SOUTH MIAMI STATION RAIL NORTHBOUND,25.705013,-80.288999,local,2026,Commuter rail today,12086
+Deerfield Beach Station,26.31686211,-80.12255096,local,2026,Commuter rail today,12011
+DeBary,28.855694,-81.323413,local,2026,Commuter rail today,12127
+Altamonte Springs,28.663827,-81.356613,local,2026,Commuter rail today,12117
+Gary/Chicago Airport,41.605503,-87.39424,local,2026,Commuter rail today,18089
+Western Avenue,41.8577778,-87.6852778,local,2026,Commuter rail today,17031
+Calumet,41.5736111,-87.6625,local,2026,Commuter rail today,17031
+Elgin,42.0361111,-88.2861111,local,2026,Commuter rail today,17089
+Harvey,41.6083333,-87.6438889,local,2026,Commuter rail today,17031
+Highlands,41.805,-87.9183333,local,2026,Commuter rail today,17031
+Lemont,41.6736111,-88.0025,local,2026,Commuter rail today,17031
+Winfield,41.87,-88.1569444,local,2026,Commuter rail today,17043
+CYPRESS WATERS STATION,32.950699,-96.983242,local,2026,Commuter rail today,48113
+ADDISON STATION,32.958982,-96.828258,local,2026,Commuter rail today,48113
+Zia Road Rail Runner Station,35.646412,-105.95701,local,2026,Commuter rail today,35049
+CENTRAL WEST END METROLINK STATION,38.635829,-90.26194,local,2026,Commuter rail today,29510
+COLLEGE METROLINK STATION,38.51618,-89.919668,local,2026,Commuter rail today,17163
+BRENTWOOD I-64 METROLINK STATION,38.628338,-90.338108,local,2026,Commuter rail today,29189
+North Temple Station,40.772532,-111.905124,local,2026,Commuter rail today,49035
+40th Ave & Airport Blvd - Gateway Park Station Track 2,39.769435,-104.787769,local,2026,Commuter rail today,08001
+Redwood City Caltrain Southbound,37.486101,-122.232,local,2026,Commuter rail today,06081
+Capitol Caltrain Station,37.284016,-121.841899,local,2026,Commuter rail today,06085
+Upland,34.094501,-117.647507,local,2026,Commuter rail today,06071
+Industry,34.007927,-117.845581,local,2026,Commuter rail today,06037
+Laguna Niguel / Mission Viejo,33.553902,-117.675003,local,2026,Commuter rail today,06059
+Fullerton,33.868698,-117.922295,local,2026,Commuter rail today,06059
+Riverside - Hunter Park / UCR,33.99876309626103,-117.33450238656532,local,2026,Commuter rail today,06065
+Moreno Valley / March Field,33.9975,-117.334417,local,2026,Commuter rail today,06065
+Fremont Station,37.559114,-122.007353,local,2026,Commuter rail today,06001
+Beaverton TC WES Station,45.49064,-122.801157,local,2026,Commuter rail today,41067
+Lynn Interim,42.465165,-70.940878,local,2026,Commuter rail today,25009
+Franklin,42.083071,-71.396375,local,2026,Commuter rail today,25021
+East Weymouth,42.2191,-70.9214,local,2026,Commuter rail today,25021
+Canton Junction,42.161746,-71.152837,local,2026,Commuter rail today,25021
+Brunswick Amtrak Station,43.911388,-69.965541,local,2026,Commuter rail today,23005
+Dover,43.197968,-70.878361,local,2026,Commuter rail today,33017
+Portland,43.654097,-70.291258,local,2026,Commuter rail today,23005
+University Heights,40.862248,-73.91312,local,2026,Commuter rail today,36005
+Milford,41.223231,-73.057647,local,2026,Commuter rail today,09009
+Merritt 7,41.146618,-73.427859,local,2026,Commuter rail today,09001
+Highbridge Yard,40.8359,-73.9315,local,2026,Commuter rail today,36005
+West Haven,41.27142,-72.963488,local,2026,Commuter rail today,09009
+Wakefield,40.905936,-73.85568,local,2026,Commuter rail today,36119
+Mt Vernon West,40.912142,-73.851129,local,2026,Commuter rail today,36119
+Pleasantville,41.135222,-73.792661,local,2026,Commuter rail today,36119
+Katonah,41.259552,-73.684155,local,2026,Commuter rail today,36119
+NANUET,41.090015,-74.014794,local,2026,Commuter rail today,36087
+PRINCETON,40.342088,-74.65887,local,2026,Commuter rail today,34021
+RARITAN,40.571005,-74.634364,local,2026,Commuter rail today,34035
+SOMERVILLE,40.566075,-74.61397,local,2026,Commuter rail today,34035
+BOONTON,40.903378,-74.407736,local,2026,Commuter rail today,34027
+SECAUCUS LOWER LEVEL,40.761188,-74.075821,local,2026,Commuter rail today,34017
+ELIZABETH,40.667857,-74.215174,local,2026,Commuter rail today,34039
+LONG BRANCH,40.297145,-73.988331,local,2026,Commuter rail today,34025
+MOUNT OLIVE,40.907376,-74.730653,local,2026,Commuter rail today,34027
+Pleasant Plains,40.52241,-74.217847,local,2026,Commuter rail today,36085
+Stapleton,40.627915,-74.075162,local,2026,Commuter rail today,36085
+Medford,40.81739665,-72.99890946,local,2026,Commuter rail today,36103
+Bridgehampton,40.93898378,-72.31004593,local,2026,Commuter rail today,36103
+Massapequa Park,40.6778591,-73.45473724,local,2026,Commuter rail today,36059
+Bay Shore,40.72443344,-73.25408295,local,2026,Commuter rail today,36103
+Babylon,40.70068942,-73.32405561,local,2026,Commuter rail today,36103
+East Williston,40.7560191,-73.63940764,local,2026,Commuter rail today,36059
+Suburban Station,39.95389,-75.16778,local,2026,Commuter rail today,42101
+Jefferson Station,39.9525,-75.15806,local,2026,Commuter rail today,42101
+Gladstone,39.93278,-75.28222,local,2026,Commuter rail today,42045
+49th St,39.94361,-75.21667,local,2026,Commuter rail today,42101
+Bryn Mawr,40.02195,-75.31639,local,2026,Commuter rail today,42091
+Harrisburg,40.26205,-76.878256,local,2026,Commuter rail today,42043
+Mount Joy Amtrak,40.109165,-76.503443,local,2026,Commuter rail today,42071
+Quantico,38.52169,-77.29323,local,2026,Commuter rail today,51153
+TRI-RAIL STATION RAIL NORTHBOUND,25.845523,-80.2596,local,2026,Commuter rail today,12086
+COCONUT GROVE STAT. RAIL SOUTHBOUND,25.739875,-80.238912,local,2026,Commuter rail today,12086
+DOUGLAS ROAD STAT. RAIL NORTHBOUND,25.732764,-80.254812,local,2026,Commuter rail today,12086
+Boca Raton Station,26.3927002,-80.09902954,local,2026,Commuter rail today,12099
+Cypress Creek Station,26.20119476,-80.15036774,local,2026,Commuter rail today,12011
+Tupperware,28.343098,-81.390023,local,2026,Commuter rail today,12097
+Kissimmee,28.293801,-81.404142,local,2026,Commuter rail today,12097
+Orland Park 143rd,41.6305556,-87.8591667,local,2026,Commuter rail today,17031
+Orland Park 153rd,41.6094444,-87.8733333,local,2026,Commuter rail today,17031
+91st St. - Beverly Hills,41.7280556,-87.6672222,local,2026,Commuter rail today,17031
+Brainerd,41.7322222,-87.6588889,local,2026,Commuter rail today,17031
+Congress Park,41.8188889,-87.8575,local,2026,Commuter rail today,17031
+Forest Glen,41.9780556,-87.7555556,local,2026,Commuter rail today,17031
+Fort Sheridan,42.2175,-87.8208333,local,2026,Commuter rail today,17097
+Grand/Cicero,41.9144444,-87.7461111,local,2026,Commuter rail today,17031
+Harlem Ave.,41.8313889,-87.8019444,local,2026,Commuter rail today,17031
+Jefferson Park,41.9713889,-87.7633333,local,2026,Commuter rail today,17031
+LaSalle Street,41.8763889,-87.6322222,local,2026,Commuter rail today,17031
+Peterson/Ridge,41.9911111,-87.675,local,2026,Commuter rail today,17031
+Pingree Road,42.2341667,-88.2980556,local,2026,Commuter rail today,17111
+Congress St- Southbound,42.32985305786133,-83.0455322265625,local,2026,Commuter rail today,26163
+EBJ UNION STATION,32.776208,-96.808201,local,2026,Commuter rail today,48113
+CITYLINE/BUSH STATION,33.002166,-96.703144,local,2026,Commuter rail today,48085
+DFW NORTH STATION,32.933913,-97.054193,local,2026,Commuter rail today,48439
+KNOLL TRAIL STATION,32.962884,-96.817617,local,2026,Commuter rail today,48113
+Trinity Mills Station,32.980877,-96.926476,local,2026,Commuter rail today,48113
+Downtown Bernalillo Rail Runner Station,35.303623,-106.546982,local,2026,Commuter rail today,35043
+Santa Fe County/N.M. 599 Rail Runner Station,35.591696,-106.060687,local,2026,Commuter rail today,35049
+CIVIC CENTER METROLINK STATION,38.625015,-90.20307,local,2026,Commuter rail today,29510
+FOREST PARK DEBALIVIERE METROLINK STATION,38.647778,-90.284648,local,2026,Commuter rail today,29510
+DELMAR LOOP METROLINK STATION,38.655725,-90.294591,local,2026,Commuter rail today,29510
+Ogden Central Station,41.224285,-111.980631,local,2026,Commuter rail today,49057
+Woods Cross Station,40.880457,-111.903151,local,2026,Commuter rail today,49011
+Salt Lake Central Station,40.76234,-111.909052,local,2026,Commuter rail today,49035
+WARM SPRINGS RELIEF POINT,40.790626,-111.90769,local,2026,Commuter rail today,49035
+40th / Colorado Station,39.775841,-104.944754,local,2026,Commuter rail today,08031
+Commerce City - 72nd Station Track 2,39.826773,-104.943129,local,2026,Commuter rail today,08001
+Encinitas Station,33.047927,-117.293357,local,2026,Commuter rail today,06073
+Sorrento Valley Station,32.903369,-117.225677,local,2026,Commuter rail today,06073
+San Francisco Caltrain Northbound,37.77639,-122.394992,local,2026,Commuter rail today,06075
+Redwood City Station,37.485865,-122.2315,local,2026,Commuter rail today,06081
+L.A. Union Station,34.055729,-118.233513,local,2026,Commuter rail today,06037
+Pomona - North,34.093639,-117.753052,local,2026,Commuter rail today,06037
+Van Nuys,34.211559,-118.448219,local,2026,Commuter rail today,06037
+Rialto,34.096786,-117.371887,local,2026,Commuter rail today,06071
+Riverside - Downtown,33.975552,-117.369888,local,2026,Commuter rail today,06065
+Montebello / Commerce,34.006962,-118.12561,local,2026,Commuter rail today,06037
+Burbank Airport - South (VC Line),34.192795,-118.3526,local,2026,Commuter rail today,06037
+Burbank Airport - North (AV Line),34.206389,-118.35,local,2026,Commuter rail today,06037
+SMART Novato Downtown,38.105989951,-122.564439887,local,2026,Commuter rail today,06041
+Tualatin WES Station,45.383621,-122.764504,local,2026,Commuter rail today,41067
+Fairbanks,60.60820291,-149.06237107,local,2026,Commuter rail today,02122
+Nenana,64.56447151,-149.0945461,local,2026,Commuter rail today,02290
+Portage,60.83799858,-148.98065361,local,2026,Commuter rail today,02020
+Weymouth Landing/East Braintree,42.221503,-70.968152,local,2026,Commuter rail today,25021
+West Hingham,42.235838,-70.902708,local,2026,Commuter rail today,25023
+Needham Heights,42.293444,-71.236027,local,2026,Commuter rail today,25021
+Southborough,42.267024,-71.524371,local,2026,Commuter rail today,25027
+Stamford,41.046611,-73.542846,local,2026,Commuter rail today,09001
+Springdale,41.08876,-73.517828,local,2026,Commuter rail today,09001
+Ansonia,41.344156,-73.079892,local,2026,Commuter rail today,09009
+Beacon,41.504007,-73.984528,local,2026,Commuter rail today,36027
+OTISVILLE,41.471784,-74.529212,local,2026,Commuter rail today,36071
+SPRING VALLEY,41.111978,-74.043991,local,2026,Commuter rail today,36087
+SUMMIT,40.716549,-74.357807,local,2026,Commuter rail today,34039
+TETERBORO,40.864858,-74.062676,local,2026,Commuter rail today,34003
+WALNUT STREET,40.817218,-74.20963,local,2026,Commuter rail today,34013
+ABSECON,39.424333,-74.502094,local,2026,Commuter rail today,34001
+BRIDGEWATER,40.559904,-74.551741,local,2026,Commuter rail today,34035
+CHATHAM,40.740137,-74.384812,local,2026,Commuter rail today,34027
+GILLETTE,40.678251,-74.468317,local,2026,Commuter rail today,34027
+HOBOKEN,40.734843,-74.028046,local,2026,Commuter rail today,34017
+LYONS,40.684844,-74.54947,local,2026,Commuter rail today,34035
+MADISON,40.757028,-74.415105,local,2026,Commuter rail today,34027
+MONTCLAIR HEIGHTS,40.857536,-74.2025,local,2026,Commuter rail today,34013
+Oakwood Heights,40.56511,-74.12632,local,2026,Commuter rail today,36085
+Grasmere,40.603117,-74.084087,local,2026,Commuter rail today,36085
+Mastic-Shirley,40.79898815,-72.86442272,local,2026,Commuter rail today,36103
+Queens Village,40.71745785,-73.73645989,local,2026,Commuter rail today,36081
+Roslyn,40.7904781,-73.64326175,local,2026,Commuter rail today,36059
+Brentwood,40.78083474,-73.24361074,local,2026,Commuter rail today,36103
+Greenlawn,40.86866524,-73.36284977,local,2026,Commuter rail today,36103
+Hewlett,40.63676432,-73.70513866,local,2026,Commuter rail today,36059
+Elwyn,39.9075,-75.41167,local,2026,Commuter rail today,42045
+Media,39.91444,-75.395,local,2026,Commuter rail today,42045
+Meadowbrook,40.11139,-75.0925,local,2026,Commuter rail today,42091
+Philmont,40.12194,-75.04361,local,2026,Commuter rail today,42091
+Somerton,40.13055,-75.01195,local,2026,Commuter rail today,42101
+Oreland,40.11833,-75.18389,local,2026,Commuter rail today,42091
+Fort Washington,40.13583,-75.21222,local,2026,Commuter rail today,42091
+Penllyn,40.17,-75.24416,local,2026,Commuter rail today,42091
+North Wales,40.21417,-75.27722,local,2026,Commuter rail today,42091
+Fortuna,40.25945,-75.26611,local,2026,Commuter rail today,42091
+Levittown,40.14028,-74.81695,local,2026,Commuter rail today,42017
+LAUREL MARC sb,39.102201,-76.841864,local,2026,Commuter rail today,24033
+Newark Liberty International Airport,40.696618,-74.18229,local,2026,Commuter rail today,34013
+Middletown,40.195658,-76.736482,local,2026,Commuter rail today,42043
+1,38.79699,-77.18407,local,2026,Commuter rail today,51059
+South Bend Airport,41.70076,-86.310951,local,2026,Commuter rail today,18141
+Munster Ridge Station,41.564158,-87.519088,local,2026,Commuter rail today,18089
+Aurora,41.7608333,-88.3083333,local,2026,Commuter rail today,17089
+Deerfield,42.1680556,-87.85,local,2026,Commuter rail today,17097
+Dee Road,42.0241667,-87.8561111,local,2026,Commuter rail today,17031
+Geneva,41.8816667,-88.31,local,2026,Commuter rail today,17089
+Grayslake,42.3336111,-88.0433333,local,2026,Commuter rail today,17097
+Gresham,41.7363889,-87.6447222,local,2026,Commuter rail today,17031
+Kedzie,41.8883333,-87.7069444,local,2026,Commuter rail today,17031
+La Fox,41.8866667,-88.4122222,local,2026,Commuter rail today,17089
+Lake Bluff,42.2797222,-87.8466667,local,2026,Commuter rail today,17097
+Lisle,41.7977778,-88.0719444,local,2026,Commuter rail today,17043
+Robbins,41.6408333,-87.6944444,local,2026,Commuter rail today,17031
+Wheeling,42.1363889,-87.9272222,local,2026,Commuter rail today,17031
+Winnetka,42.1052778,-87.7327778,local,2026,Commuter rail today,17031
+EAST TEX YARD LIMIT,32.816443,-97.014941,local,2026,Commuter rail today,48113
+UT DALLAS STATION,32.996459,-96.750008,local,2026,Commuter rail today,48085
+Hebron Station,33.010121,-96.958401,local,2026,Commuter rail today,48121
+SUNNEN METROLINK STATION,38.607175,-90.330289,local,2026,Commuter rail today,29189
+Farmington Station,40.987266,-111.903667,local,2026,Commuter rail today,49011
+Eastlake /124th Ave,39.922525,-104.962657,local,2026,Commuter rail today,08001
+Carlsbad Village Station,33.161787,-117.351867,local,2026,Commuter rail today,06073
+Covina,34.09214,-117.888893,local,2026,Commuter rail today,06037
+Santa Clarita,34.413437,-118.524818,local,2026,Commuter rail today,06037
+Corona - North Main,33.882195,-117.563454,local,2026,Commuter rail today,06065
+Riverside - La Sierra,33.899925,-117.4702,local,2026,Commuter rail today,06065
+Newhall,34.379913,-118.527306,local,2026,Commuter rail today,06037
+San Bernardino - Downtown,34.0995034,-117.2960167,local,2026,Commuter rail today,06071
+Stockton - Robert J Cabral Station,37.95708,-121.27888,local,2026,Commuter rail today,06077
+SMART Rohnert Park,38.3471019856481,-122.701041610016,local,2026,Commuter rail today,06097
+Edmonds Station,47.811152,-122.384373,local,2026,Commuter rail today,53061
+South Tacoma Station,47.203491,-122.485552,local,2026,Commuter rail today,53053
+Denali,63.73334575,-148.91253239,local,2026,Commuter rail today,02068
+Rockport,42.655491,-70.627055,local,2026,Commuter rail today,25009
+Durham,43.139328,-70.936013,local,2026,Commuter rail today,33017
+Dover Plains,41.740401,-73.576502,local,2026,Commuter rail today,36027
+Mt Vernon East,40.912161,-73.832185,local,2026,Commuter rail today,36119
+Spuyten Duyvil,40.878245,-73.921455,local,2026,Commuter rail today,36005
+Derby-Shelton,41.319718,-73.083548,local,2026,Commuter rail today,09009
+Breakneck Ridge,41.450181,-73.982449,local,2026,Commuter rail today,36027
+Fordham,40.8615,-73.89058,local,2026,Commuter rail today,36005
+Springdale MW Facility,41.082147,-73.519675,local,2026,Commuter rail today,09001
+BAY HEAD,40.077178,-74.046183,local,2026,Commuter rail today,34029
+SLOATSBURG,41.157138,-74.191307,local,2026,Commuter rail today,36087
+UPPER MONTCLAIR,40.842004,-74.209368,local,2026,Commuter rail today,34013
+ALLENDALE,41.030902,-74.130957,local,2026,Commuter rail today,34003
+MSU,40.869782,-74.197439,local,2026,Commuter rail today,34031
+LITTLE SILVER,40.326715,-74.041054,local,2026,Commuter rail today,34025
+Islip,40.73583449,-73.20932145,local,2026,Commuter rail today,36103
+Long Island City,40.74134343,-73.95763922,local,2026,Commuter rail today,36081
+Lynbrook,40.65605814,-73.67607083,local,2026,Commuter rail today,36059
+Merillon Avenue,40.73516903,-73.66252148,local,2026,Commuter rail today,36059
+Bellmore,40.66880043,-73.52886016,local,2026,Commuter rail today,36059
+Ronkonkoma,40.80808613,-73.10594023,local,2026,Commuter rail today,36103
+Woodside,40.74585067,-73.90297516,local,2026,Commuter rail today,36081
+Westhampton,40.83030532,-72.65032454,local,2026,Commuter rail today,36103
+Central Islip,40.79185312,-73.19486082,local,2026,Commuter rail today,36103
+Freeport,40.65745799,-73.58232401,local,2026,Commuter rail today,36059
+Hicksville,40.76717491,-73.52853322,local,2026,Commuter rail today,36059
+Chester Transit Center,39.84972,-75.36,local,2026,Commuter rail today,42045
+Main St,40.11722,-75.34861,local,2026,Commuter rail today,42091
+Langhorne,40.16083,-74.9125,local,2026,Commuter rail today,42017
+Devon,40.04722,-75.42278,local,2026,Commuter rail today,42029
+Ambler,40.15361,-75.22472,local,2026,Commuter rail today,42091
+Gwynedd Valley,40.18472,-75.25694,local,2026,Commuter rail today,42091
+Holmesburg Junction,40.03278,-75.02361,local,2026,Commuter rail today,42101
+Cheltenham,40.05806,-75.09278,local,2026,Commuter rail today,42101
+NORTHSIDE STATION RAIL NORTHBOUND,25.845858,-80.248831,local,2026,Commuter rail today,12086
+Hollywood Station,26.01241112,-80.16765594,local,2026,Commuter rail today,12011
+Miami Airport Station,25.7959404,-80.2583313,local,2026,Commuter rail today,12086
+HERMITAGE STATION,36.190234,-86.605609,local,2026,Commuter rail today,47037
+Van Buren St.,41.876997,-87.623976,local,2026,Commuter rail today,17031
+111th St. - Morgan Park,41.6927778,-87.6705556,local,2026,Commuter rail today,17031
+47th St. (Kenwood),41.8097222,-87.5913889,local,2026,Commuter rail today,17031
+83rd St. (Avalon Park),41.7441667,-87.5986111,local,2026,Commuter rail today,17031
+Buffalo Grove,42.1686111,-87.9413889,local,2026,Commuter rail today,17097
+Fairview Ave.,41.7952778,-87.9936111,local,2026,Commuter rail today,17043
+Fox Lake,42.3983333,-88.1822222,local,2026,Commuter rail today,17097
+Grayland,41.9488889,-87.7402778,local,2026,Commuter rail today,17031
+Harvard,42.4197222,-88.6175,local,2026,Commuter rail today,17111
+Prospect Hts,42.0922222,-87.9080556,local,2026,Commuter rail today,17031
+Stony Island,41.7661111,-87.5869444,local,2026,Commuter rail today,17031
+West Hinsdale,41.7988889,-87.9452778,local,2026,Commuter rail today,17043
+VICTORY STATION,32.789607,-96.812513,local,2026,Commuter rail today,48113
+Murray Central Station,40.659758,-111.896432,local,2026,Commuter rail today,49035
+Central Park Station,39.769723,-104.892912,local,2026,Commuter rail today,08031
+Eastlake - 124th Station Track 2,39.923443,-104.962282,local,2026,Commuter rail today,08001
+San Diego - Santa Fe Depot,32.71887,-117.17007,local,2026,Commuter rail today,06073
+Solana Beach Station,32.9922,-117.271459,local,2026,Commuter rail today,06073
+Broadway Station,37.58726,-122.362,local,2026,Commuter rail today,06081
+Cal State LA,34.062119,-118.171646,local,2026,Commuter rail today,06037
+Fontana,34.095165,-117.438095,local,2026,Commuter rail today,06071
+Commerce,33.990734,-118.143776,local,2026,Commuter rail today,06037
+Lancaster,34.696579,-118.136131,local,2026,Commuter rail today,06037
+Vincent Grade / Acton,34.49786,-118.118301,local,2026,Commuter rail today,06037
+San Jose Station Diridon,37.330686,-121.902378,local,2026,Commuter rail today,06085
+Sumner Station,47.201418,-122.244497,local,2026,Commuter rail today,53053
+Four Corners/Geneva,42.305692,-71.076096,local,2026,Commuter rail today,25025
+Barton St Pick-up/Drop-off,41.87849,-71.392761,local,2026,Commuter rail today,44007
+Framingham,42.276108,-71.420055,local,2026,Commuter rail today,25017
+Harlem Valley-Wingdale,41.637525,-73.57145,local,2026,Commuter rail today,36027
+Rowayton,41.077456,-73.445527,local,2026,Commuter rail today,09001
+East Norwalk,41.103996,-73.404588,local,2026,Commuter rail today,09001
+Bridgeport,41.178677,-73.187076,local,2026,Commuter rail today,09001
+New Haven-State St,41.304979,-72.921747,local,2026,Commuter rail today,09009
+Talmadge Hill,41.116012,-73.498149,local,2026,Commuter rail today,09001
+Wilton,41.196202,-73.432434,local,2026,Commuter rail today,09001
+Danbury,41.396146,-73.44879,local,2026,Commuter rail today,09001
+Hastings-on-Hudson,40.994109,-73.884512,local,2026,Commuter rail today,36119
+Philipse Manor,41.09492,-73.869755,local,2026,Commuter rail today,36119
+Williams Bridge,40.878569,-73.871064,local,2026,Commuter rail today,36005
+Mt Pleasant,41.095877,-73.793822,local,2026,Commuter rail today,36119
+TUXEDO,41.194208,-74.18446,local,2026,Commuter rail today,36071
+WOODBRIDGE,40.55661,-74.277751,local,2026,Commuter rail today,34023
+JERSEY AVE.,40.476912,-74.467363,local,2026,Commuter rail today,34023
+MILLINGTON,40.673513,-74.523606,local,2026,Commuter rail today,34035
+Lawrence,40.6157347,-73.73589955,local,2026,Commuter rail today,36059
+Port Jefferson,40.9345531,-73.05250164,local,2026,Commuter rail today,36103
+West Hempstead,40.70196099,-73.64164361,local,2026,Commuter rail today,36059
+Westwood,40.66837227,-73.68120878,local,2026,Commuter rail today,36059
+Cedarhurst,40.62217451,-73.72618275,local,2026,Commuter rail today,36059
+Cold Spring Harbor,40.83563832,-73.45108591,local,2026,Commuter rail today,36103
+Greenvale,40.81571566,-73.62687152,local,2026,Commuter rail today,36059
+Wynnefield Av,39.99,-75.22556,local,2026,Commuter rail today,42101
+Curtis Park,39.90805,-75.265,local,2026,Commuter rail today,42045
+Ardsley,40.11417,-75.15305,local,2026,Commuter rail today,42091
+North Hills,40.11195,-75.16944,local,2026,Commuter rail today,42091
+Croydon,40.09361,-74.90667,local,2026,Commuter rail today,42017
+Upsal,40.0425,-75.19,local,2026,Commuter rail today,42101
+Lawndale,40.05139,-75.10306,local,2026,Commuter rail today,42101
+Metrorail Transfer Station,25.84639359,-80.25962067,local,2026,Commuter rail today,12086
+MT. JULIET STATION,36.199384,-86.517,local,2026,Commuter rail today,47189
+Longwood,28.701299,-81.345378,local,2026,Commuter rail today,12117
+11th St. (Michigan City),41.711786,-86.897917,local,2026,Commuter rail today,18091
+103rd St. (Rosemoor),41.7069444,-87.6072222,local,2026,Commuter rail today,17031
+107th St.,41.6997222,-87.6088889,local,2026,Commuter rail today,17031
+95th St. - Beverly Hills,41.7213889,-87.6672222,local,2026,Commuter rail today,17031
+99th St. - Beverly Hills,41.7136111,-87.6675,local,2026,Commuter rail today,17031
+Antioch,42.4811111,-88.0925,local,2026,Commuter rail today,17097
+Big Timber,42.0586111,-88.3277778,local,2026,Commuter rail today,17089
+Galewood,41.9163889,-87.7858333,local,2026,Commuter rail today,17031
+Hazel Crest,41.5808333,-87.6586111,local,2026,Commuter rail today,17031
+Healy,41.9247222,-87.7277778,local,2026,Commuter rail today,17031
+Downers Grove,41.7952778,-88.0097222,local,2026,Commuter rail today,17043
+Riverside,41.8272222,-87.82,local,2026,Commuter rail today,17031
+Round Lake Beach,42.385,-88.0655556,local,2026,Commuter rail today,17097
+Worth,41.6913889,-87.7958333,local,2026,Commuter rail today,17031
+Montcalm St- Southbound,42.33910751342773,-83.052490234375,local,2026,Commuter rail today,26163
+GRAND METROLINK STATION,38.629508,-90.235463,local,2026,Commuter rail today,29510
+LAMBERT AIRPORT TERMINAL #2 METROLINK STATION,38.73617,-90.356027,local,2026,Commuter rail today,29189
+SHILOH-SCOTT METROLINK STATION,38.539089,-89.879167,local,2026,Commuter rail today,17163
+SHREWSBURY-LANSDOWNE I-44 METROLINK STATION,38.592869,-90.319436,local,2026,Commuter rail today,29189
+CLAYTON METROLINK STATION,38.645648,-90.339257,local,2026,Commuter rail today,29189
+Roy Station,41.188757,-112.039378,local,2026,Commuter rail today,49057
+Orem Central Station,40.28014,-111.725489,local,2026,Commuter rail today,49049
+San Bernardino Depot,34.10453,-117.310089,local,2026,Commuter rail today,06071
+San Clemente,33.432076,-117.632736,local,2026,Commuter rail today,06059
+Palmdale,34.590771,-118.119293,local,2026,Commuter rail today,06037
+Ventura - East,34.250793,-119.205025,local,2026,Commuter rail today,06111
+Anchorage,61.2220782,-149.89127724,local,2026,Commuter rail today,02020
+Nashua St,42.366019,-71.062951,local,2026,Commuter rail today,25025
+Old Orchard Beach Amtrak,43.514326,-70.376225,local,2026,Commuter rail today,23031
+Mamaroneck,40.954061,-73.736125,local,2026,Commuter rail today,36119
+Old Greenwich,41.033817,-73.565859,local,2026,Commuter rail today,09001
+Croton-Harmon,41.189903,-73.882394,local,2026,Commuter rail today,36119
+New Hamburg,41.587448,-73.947226,local,2026,Commuter rail today,36027
+Pawling,41.564205,-73.600524,local,2026,Commuter rail today,36027
+NETHERWOOD,40.629148,-74.403455,local,2026,Commuter rail today,34039
+NEWARK BROAD ST,40.747621,-74.171943,local,2026,Commuter rail today,34013
+RUTHERFORD,40.828248,-74.100563,local,2026,Commuter rail today,34003
+SOUTH AMBOY,40.484308,-74.28014,local,2026,Commuter rail today,34023
+SUFFERN,41.11354,-74.153442,local,2026,Commuter rail today,36087
+WESTWOOD,40.990817,-74.032696,local,2026,Commuter rail today,34003
+GLEN ROCK MAIN LINE,40.962206,-74.133485,local,2026,Commuter rail today,34003
+MOUNTAIN STATION,40.755365,-74.253024,local,2026,Commuter rail today,34013
+Broadway,40.76165318,-73.80176612,local,2026,Commuter rail today,36081
+Malverne,40.67547844,-73.66886364,local,2026,Commuter rail today,36059
+St. James,40.88216931,-73.15950725,local,2026,Commuter rail today,36103
+Temple University,39.98139,-75.14944,local,2026,Commuter rail today,42101
+North Broad,39.99222,-75.15389,local,2026,Commuter rail today,42101
+Newark DE,39.66969,-75.75351,local,2026,Commuter rail today,10003
+Ridley Park,39.88055,-75.32222,local,2026,Commuter rail today,42045
+Glenolden,39.89639,-75.29,local,2026,Commuter rail today,42045
+Spring Mill,40.07417,-75.28611,local,2026,Commuter rail today,42091
+Wawa,39.90068,-75.45856,local,2026,Commuter rail today,42045
+Fernwood-Yeadon,39.93972,-75.25584,local,2026,Commuter rail today,42045
+Malvern,40.03639,-75.51556,local,2026,Commuter rail today,42029
+Wayne,40.04583,-75.38667,local,2026,Commuter rail today,42045
+Carpenter,40.05111,-75.19139,local,2026,Commuter rail today,42101
+ODENTON MARC sb,39.086896,-76.706191,local,2026,Commuter rail today,24003
+PENN STATION MARC nb,39.307223,-76.615769,local,2026,Commuter rail today,24510
+MIAMI INTERNATIONAL AIRPORT STATION NORTHBOUND,25.798002,-80.258746,local,2026,Commuter rail today,12086
+Fort Lauderdale Airport Station,26.06165314,-80.16567993,local,2026,Commuter rail today,12011
+Opa-Locka Station,25.90003586,-80.25269318,local,2026,Commuter rail today,12086
+LEBANON STATION,36.212085,-86.29724,local,2026,Commuter rail today,47189
+MARTHA STATION,36.228922,-86.425777,local,2026,Commuter rail today,47189
+Poinciana,28.258907,-81.484367,local,2026,Commuter rail today,12097
+Lake Mary,28.758665,-81.318301,local,2026,Commuter rail today,12117
+Sand Lake Road,28.453154,-81.366985,local,2026,Commuter rail today,12095
+119th St.,41.6763889,-87.6725,local,2026,Commuter rail today,17031
+Berwyn,41.8330556,-87.7936111,local,2026,Commuter rail today,17031
+Brookfield,41.8219444,-87.8430556,local,2026,Commuter rail today,17031
+Elmhurst,41.8997222,-87.9408333,local,2026,Commuter rail today,17043
+Flossmoor,41.5430556,-87.6786111,local,2026,Commuter rail today,17031
+Ivanhoe,41.6333333,-87.6302778,local,2026,Commuter rail today,17031
+Libertyville,42.2911111,-87.9563889,local,2026,Commuter rail today,17097
+Long Lake,42.3680556,-88.1280556,local,2026,Commuter rail today,17097
+Matteson,41.4986111,-87.7022222,local,2026,Commuter rail today,17031
+North Chicago,42.3286111,-87.8369444,local,2026,Commuter rail today,17097
+O'Hare Transfer,41.995,-87.8805556,local,2026,Commuter rail today,17031
+Palatine,42.1130556,-88.0483333,local,2026,Commuter rail today,17031
+West Chicago,41.8811111,-88.1988889,local,2026,Commuter rail today,17043
+Winthrop Harbor,42.4827778,-87.8161111,local,2026,Commuter rail today,17097
+Highland Village/Lewisville Lake Station,33.083281,-97.025928,local,2026,Commuter rail today,48121
+Downtown Albuquerque Rail Runner Station,35.083424,-106.647224,local,2026,Commuter rail today,35001
+Belen Rail Runner Station,34.663307,-106.766229,local,2026,Commuter rail today,35061
+UNIVERSITY CITY-BIG BEND METROLINK STATION,38.651605,-90.314946,local,2026,Commuter rail today,29189
+San Diego - Old Town,32.753434,-117.199258,local,2026,Commuter rail today,06073
+Irvine,33.657055,-117.732933,local,2026,Commuter rail today,06059
+Oxnard,34.199276,-119.176308,local,2026,Commuter rail today,06111
+Great America Parkway Station,37.406833,-121.967047,local,2026,Commuter rail today,06085
+Vasco Rd Station,37.697062,-121.717655,local,2026,Commuter rail today,06001
+Chase,62.45699624,-150.11696021,local,2026,Commuter rail today,02170
+Wasilla,61.58052301,-149.43868967,local,2026,Commuter rail today,02170
+Beacon Falls,41.441752,-73.06359,local,2026,Commuter rail today,09009
+Peekskill,41.285962,-73.93042,local,2026,Commuter rail today,36119
+Croton Falls,41.347722,-73.662269,local,2026,Commuter rail today,36119
+ATLANTIC CITY,39.363299,-74.441486,local,2026,Commuter rail today,34001
+PORT JERVIS,41.374899,-74.694622,local,2026,Commuter rail today,36071
+BOUND BROOK,40.560929,-74.530617,local,2026,Commuter rail today,34035
+DENVILLE,40.8839,-74.481513,local,2026,Commuter rail today,34027
+MOUNT ARLINGTON,40.89659,-74.632731,local,2026,Commuter rail today,34027
+FANWOOD,40.64106,-74.385003,local,2026,Commuter rail today,34039
+GLEN ROCK BORO HALL,40.96137,-74.1293,local,2026,Commuter rail today,34003
+LEBANON,40.636903,-74.835766,local,2026,Commuter rail today,34019
+MAPLEWOOD,40.731149,-74.275427,local,2026,Commuter rail today,34013
+MORRISTOWN,40.797113,-74.474086,local,2026,Commuter rail today,34027
+Inwood,40.61228773,-73.74418354,local,2026,Commuter rail today,36059
+Mattituck,40.99179354,-72.53606243,local,2026,Commuter rail today,36103
+Murray Hill,40.76270926,-73.81453928,local,2026,Commuter rail today,36081
+Northport,40.88064972,-73.32848513,local,2026,Commuter rail today,36103
+Oyster Bay,40.87533774,-73.53403366,local,2026,Commuter rail today,36059
+St. Albans,40.69118348,-73.76550937,local,2026,Commuter rail today,36081
+Westbury,40.75345386,-73.5858661,local,2026,Commuter rail today,36059
+Centre Avenue,40.64831835,-73.6639675,local,2026,Commuter rail today,36059
+Amagansett,40.98003964,-72.13233416,local,2026,Commuter rail today,36103
+East Hampton,40.96508629,-72.19324238,local,2026,Commuter rail today,36103
+East Rockaway,40.64221085,-73.65821626,local,2026,Commuter rail today,36059
+Farmingdale,40.73591503,-73.44123878,local,2026,Commuter rail today,36059
+Garden City,40.72310156,-73.64036107,local,2026,Commuter rail today,36059
+Wilmington,39.73726,-75.55109,local,2026,Commuter rail today,10003
+Norristown Transit Center,40.11278,-75.34417,local,2026,Commuter rail today,42091
+Moylan-Rose Valley,39.90611,-75.38861,local,2026,Commuter rail today,42045
+Lansdowne,39.9375,-75.27084,local,2026,Commuter rail today,42045
+Bethayres,40.11666,-75.06834,local,2026,Commuter rail today,42091
+Glenside,40.10139,-75.15361,local,2026,Commuter rail today,42091
+Willow Grove,40.14389,-75.11417,local,2026,Commuter rail today,42091
+Narberth,40.00472,-75.26139,local,2026,Commuter rail today,42091
+Link Belt,40.27389,-75.24667,local,2026,Commuter rail today,42091
+Eddington,40.08306,-74.93361,local,2026,Commuter rail today,42017
+FREDERICK MARC eb,39.411687,-77.40515,local,2026,Commuter rail today,24021
+Elizabethtown Amtrak Station,40.147028,-76.612234,local,2026,Commuter rail today,42071
+BROWNSVILLE STATION RAIL SOUTHBOUND,25.822047,-80.240746,local,2026,Commuter rail today,12086
+RIVERFRONT STATION,36.161803,-86.773763,local,2026,Commuter rail today,47037
+Sanford,28.813476,-81.298115,local,2026,Commuter rail today,12117
+AdventHealth,28.573272,-81.371393,local,2026,Commuter rail today,12095
+Portage/Ogden Dunes,41.617331,-87.186869,local,2026,Commuter rail today,18127
+107th St. - Beverly Hills,41.6988889,-87.67,local,2026,Commuter rail today,17031
+115th St. - Morgan Park,41.685,-87.6716667,local,2026,Commuter rail today,17031
+Ashburn,41.7416667,-87.7125,local,2026,Commuter rail today,17031
+Cumberland,42.0525,-87.9122222,local,2026,Commuter rail today,17031
+Edgebrook,41.9977778,-87.7655556,local,2026,Commuter rail today,17031
+Edison Park,42.0022222,-87.8175,local,2026,Commuter rail today,17031
+Kenosha,42.5858333,-87.8258333,local,2026,Commuter rail today,55059
+Melrose Park,41.8902778,-87.8555556,local,2026,Commuter rail today,17031
+Norwood Park,41.9916667,-87.7988889,local,2026,Commuter rail today,17031
+Richton Park,41.4855556,-87.7094444,local,2026,Commuter rail today,17031
+103rd St.-Washington Hts.,41.7055556,-87.6558333,local,2026,Commuter rail today,17031
+EMERSON PARK METROLINK STATION,38.629106,-90.137228,local,2026,Commuter rail today,17163
+CONVENTION CENTER METROLINK STATION,38.63022,-90.189403,local,2026,Commuter rail today,29510
+South Jordan Station,40.563155,-111.900753,local,2026,Commuter rail today,49035
+San Diego - Santa Fe Depot,32.716895,-117.170069,local,2026,Commuter rail today,06073
+Buena Park,33.875969,-117.986855,local,2026,Commuter rail today,06059
+San Juan Capistrano,33.5014,-117.663696,local,2026,Commuter rail today,06059
+Santa Ana,33.751522,-117.85598,local,2026,Commuter rail today,06059
+Perris - South,33.763752,-117.205711,local,2026,Commuter rail today,06065
+San Bernardino - Tippecanoe,34.0735,-117.2604,local,2026,Commuter rail today,06071
+Redlands - Esri,34.060143,-117.196453,local,2026,Commuter rail today,06071
+Canyon,62.82278735,-149.6435987,local,2026,Commuter rail today,02170
+West Medford,42.421776,-71.133342,local,2026,Commuter rail today,25017
+Saco Amtrak Station,43.496191,-70.449139,local,2026,Commuter rail today,23031
+Ardsley-on-Hudson,41.026198,-73.876543,local,2026,Commuter rail today,36119
+Cold Spring,41.415283,-73.95809,local,2026,Commuter rail today,36079
+Melrose,40.825761,-73.915231,local,2026,Commuter rail today,36005
+Chappaqua,41.158015,-73.774885,local,2026,Commuter rail today,36119
+Goldens Bridge,41.294338,-73.677655,local,2026,Commuter rail today,36119
+NEW PROVIDENCE,40.712022,-74.386501,local,2026,Commuter rail today,34039
+BRADLEY BEACH,40.203751,-74.018891,local,2026,Commuter rail today,34025
+HAMILTON,40.255309,-74.70412,local,2026,Commuter rail today,34021
+HAMMONTON,39.631673,-74.79946,local,2026,Commuter rail today,34001
+Oceanside,40.63472102,-73.65466582,local,2026,Commuter rail today,36059
+Wayne Junction,40.02222,-75.16,local,2026,Commuter rail today,42101
+Morton,39.90778,-75.32889,local,2026,Commuter rail today,42045
+Trevose,40.14028,-74.9825,local,2026,Commuter rail today,42017
+Warminster,40.19528,-75.08916,local,2026,Commuter rail today,42017
+Berwyn,40.04805,-75.44222,local,2026,Commuter rail today,42029
+Radnor,40.04472,-75.35889,local,2026,Commuter rail today,42045
+Overbrook,39.98944,-75.24944,local,2026,Commuter rail today,42101
+Pennbrook,40.23028,-75.28167,local,2026,Commuter rail today,42091
+Sedgwick,40.06278,-75.18528,local,2026,Commuter rail today,42101
+Lancaster,40.054181,-76.307714,local,2026,Commuter rail today,42071
+Meadow Woods,28.386511,-81.374059,local,2026,Commuter rail today,12095
+111th St. (Pullman),41.6927778,-87.6105556,local,2026,Commuter rail today,17031
+59th St. (U. of Chicago),41.7880556,-87.5886111,local,2026,Commuter rail today,17031
+Great Lakes,42.3069444,-87.8463889,local,2026,Commuter rail today,17097
+Halsted Street,41.8602778,-87.6472222,local,2026,Commuter rail today,17031
+LaGrange Road,41.8158333,-87.8711111,local,2026,Commuter rail today,17031
+Mundelein,42.2669444,-87.9980556,local,2026,Commuter rail today,17097
+Prairie St.,41.6625,-87.675,local,2026,Commuter rail today,17031
+Western Springs,41.8088889,-87.9011111,local,2026,Commuter rail today,17031
+Woodstock,42.3169444,-88.4475,local,2026,Commuter rail today,17111
+Los Ranchos/Journal Center Rail Runner Station,35.17625,-106.617059,local,2026,Commuter rail today,35001
+SWANSEA METROLINK STATION,38.536267,-89.987482,local,2026,Commuter rail today,17163
+8TH & PINE METROLINK STATION,38.627908,-90.192705,local,2026,Commuter rail today,29510
+UMSL SOUTH METROLINK STATION,38.705257,-90.305145,local,2026,Commuter rail today,29189
+Clearfield Station,41.094769,-112.013807,local,2026,Commuter rail today,49011
+Layton Station,41.056903,-111.964955,local,2026,Commuter rail today,49011
+40th  / Airport - Gateway Park Station,39.76983,-104.785452,local,2026,Commuter rail today,08001
+Solana Beach Station,32.994933,-117.272046,local,2026,Commuter rail today,06073
+Burbank - Downtown,34.178944,-118.312866,local,2026,Commuter rail today,06037
+Sun Valley,34.222401,-118.373398,local,2026,Commuter rail today,06037
+Second Avenue 2 1,40.791,-73.9425,local,2032,Second Avenue 2,36061
+Second Avenue 2 2,40.7975,-73.93975,local,2032,Second Avenue 2,36061
+Second Avenue 2 3,40.804,-73.937,local,2032,Second Avenue 2,36061
+Chicago Red Line 1,41.706,-87.634,local,2030,Chicago Red Line,17031
+Chicago Red Line 2,41.688489593710365,-87.63148959371037,local,2030,Chicago Red Line,17031
+Chicago Red Line 3,41.67374479685518,-87.61674479685519,local,2030,Chicago Red Line,17031
+Chicago Red Line 4,41.659,-87.602,local,2030,Chicago Red Line,17031
+LA D Line 1,34.067,-118.4,local,2027,LA D Line,06037
+LA D Line 2,34.06395978257115,-118.41954425489972,local,2027,LA D Line,06037
+LA D Line 3,34.06091956514231,-118.43908850979945,local,2027,LA D Line,06037
+LA D Line 4,34.053,-118.456,local,2027,LA D Line,06037
+East San Fernando 1,34.18,-118.449,local,2032,East San Fernando,06037
+East San Fernando 2,34.1883,-118.4454,local,2032,East San Fernando,06037
+East San Fernando 3,34.1966,-118.4418,local,2032,East San Fernando,06037
+East San Fernando 4,34.2049,-118.4382,local,2032,East San Fernando,06037
+East San Fernando 5,34.2132,-118.4346,local,2032,East San Fernando,06037
+East San Fernando 6,34.2215,-118.431,local,2032,East San Fernando,06037
+East San Fernando 7,34.2298,-118.4274,local,2032,East San Fernando,06037
+East San Fernando 8,34.2381,-118.4238,local,2032,East San Fernando,06037
+East San Fernando 9,34.2464,-118.4202,local,2032,East San Fernando,06037
+East San Fernando 10,34.2547,-118.4166,local,2032,East San Fernando,06037
+East San Fernando 11,34.263,-118.413,local,2032,East San Fernando,06037
+Purple Line 1,38.984,-77.094,local,2028,Purple Line,24031
+Purple Line 2,38.985853474718304,-77.08232310927467,local,2028,Purple Line,24031
+Purple Line 3,38.98770694943661,-77.07064621854934,local,2028,Purple Line,24031
+Purple Line 4,38.98956042415492,-77.05896932782402,local,2028,Purple Line,24031
+Purple Line 5,38.991413898873226,-77.04729243709868,local,2028,Purple Line,24031
+Purple Line 6,38.99326737359153,-77.03561554637335,local,2028,Purple Line,24031
+Purple Line 7,38.99383246883222,-77.02379615978532,local,2028,Purple Line,24031
+Purple Line 8,38.99355543332145,-77.01188363282209,local,2028,Purple Line,24031
+Purple Line 9,38.99327839781067,-76.99997110585888,local,2028,Purple Line,24031
+Purple Line 10,38.9930013622999,-76.98805857889565,local,2028,Purple Line,24033
+Purple Line 11,38.99017756846899,-76.97671027387594,local,2028,Purple Line,24033
+Purple Line 12,38.987341189270815,-76.96536475708325,local,2028,Purple Line,24033
+Purple Line 13,38.98450481007264,-76.95401924029056,local,2028,Purple Line,24033
+Purple Line 14,38.98166843087447,-76.94267372349788,local,2028,Purple Line,24033
+Purple Line 15,38.9788320516763,-76.93132820670519,local,2028,Purple Line,24033
+Purple Line 16,38.97428512323403,-76.92106556337019,local,2028,Purple Line,24033
+Purple Line 17,38.96902809858723,-76.91125245069615,local,2028,Purple Line,24033
+Purple Line 18,38.96377107394042,-76.90143933802212,local,2028,Purple Line,24033
+Purple Line 19,38.95851404929361,-76.89162622534808,local,2028,Purple Line,24033
+Purple Line 20,38.95325702464681,-76.88181311267404,local,2028,Purple Line,24033
+Purple Line 21,38.948,-76.872,local,2028,Purple Line,24033
+Twin Cities Green 1,44.981,-93.289,local,2027,Twin Cities Green,27053
+Twin Cities Green 2,44.9718519227582,-93.29906288496598,local,2027,Twin Cities Green,27053
+Twin Cities Green 3,44.9627038455164,-93.30912576993197,local,2027,Twin Cities Green,27053
+Twin Cities Green 4,44.9535557682746,-93.31918865489794,local,2027,Twin Cities Green,27053
+Twin Cities Green 5,44.94751001083648,-93.3327284852064,local,2027,Twin Cities Green,27053
+Twin Cities Green 6,44.94266698988588,-93.3476162903508,local,2027,Twin Cities Green,27053
+Twin Cities Green 7,44.93782396893528,-93.36250409549524,local,2027,Twin Cities Green,27053
+Twin Cities Green 8,44.93298094798469,-93.37739190063968,local,2027,Twin Cities Green,27053
+Twin Cities Green 9,44.92813792703409,-93.39227970578408,local,2027,Twin Cities Green,27053
+Twin Cities Green 10,44.92250752313402,-93.40611343512224,local,2027,Twin Cities Green,27053
+Twin Cities Green 11,44.91225626927835,-93.4137611959352,local,2027,Twin Cities Green,27053
+Twin Cities Green 12,44.90200501542268,-93.42140895674817,local,2027,Twin Cities Green,27053
+Twin Cities Green 13,44.89175376156701,-93.42905671756112,local,2027,Twin Cities Green,27053
+Twin Cities Green 14,44.88150250771134,-93.43670447837408,local,2027,Twin Cities Green,27053
+Twin Cities Green 15,44.87125125385567,-93.44435223918704,local,2027,Twin Cities Green,27053
+Twin Cities Green 16,44.861,-93.452,local,2027,Twin Cities Green,27053
+Skyline 1,21.334,-157.878,local,2031,Skyline,15003
+Skyline 2,21.3268,-157.87439999999998,local,2031,Skyline,15003
+Skyline 3,21.3196,-157.8708,local,2031,Skyline,15003
+Skyline 4,21.3124,-157.8672,local,2031,Skyline,15003
+Skyline 5,21.3052,-157.86360000000002,local,2031,Skyline,15003
+Skyline 6,21.298,-157.86,local,2031,Skyline,15003
+BART Silicon Valley 1,37.351,-121.868,local,2038,BART Silicon Valley,06085
+BART Silicon Valley 2,37.33747425262186,-121.88873947931316,local,2038,BART Silicon Valley,06085
+BART Silicon Valley 3,37.344010066518514,-121.91267429763832,local,2038,BART Silicon Valley,06085
+BART Silicon Valley 4,37.353,-121.937,local,2038,BART Silicon Valley,06085
+Miami Northeast 1,25.778,-80.196,local,2032,Miami Northeast,12086
+Miami Northeast 2,25.808,-80.18766666666667,local,2032,Miami Northeast,12086
+Miami Northeast 3,25.838,-80.17933333333333,local,2032,Miami Northeast,12086
+Miami Northeast 4,25.868,-80.17099999999999,local,2032,Miami Northeast,12086
+Miami Northeast 5,25.898,-80.16266666666667,local,2032,Miami Northeast,12086
+Miami Northeast 6,25.928,-80.15433333333334,local,2032,Miami Northeast,12086
+Miami Northeast 7,25.958,-80.146,local,2032,Miami Northeast,12086
+Twin Cities Blue 1,44.983,-93.277,local,2031,Twin Cities Blue,27053
+Twin Cities Blue 2,44.99352746202229,-93.29032046215066,local,2031,Twin Cities Blue,27053
+Twin Cities Blue 3,45.00405492404458,-93.30364092430132,local,2031,Twin Cities Blue,27053
+Twin Cities Blue 4,45.01458238606688,-93.31696138645196,local,2031,Twin Cities Blue,27053
+Twin Cities Blue 5,45.025109848089166,-93.33028184860262,local,2031,Twin Cities Blue,27053
+Twin Cities Blue 6,45.036656612223,-93.34106960543244,local,2031,Twin Cities Blue,27053
+Twin Cities Blue 7,45.05013423904828,-93.34705966179924,local,2031,Twin Cities Blue,27053
+Twin Cities Blue 8,45.06361186587357,-93.35304971816603,local,2031,Twin Cities Blue,27053
+Twin Cities Blue 9,45.07708949269885,-93.35903977453282,local,2031,Twin Cities Blue,27053
+Twin Cities Blue 10,45.09056711952414,-93.36502983089962,local,2031,Twin Cities Blue,27053
+Twin Cities Blue 11,45.10404474634943,-93.3710198872664,local,2031,Twin Cities Blue,27053
+Twin Cities Blue 12,45.11752237317472,-93.3770099436332,local,2031,Twin Cities Blue,27053
+Twin Cities Blue 13,45.131,-93.383,local,2031,Twin Cities Blue,27053
+LA Eastside 1,34.034,-118.153,local,2037,LA Eastside,06037
+LA Eastside 2,34.012754786130635,-118.1508022192549,local,2037,LA Eastside,06037
+LA Eastside 3,34.00422325155868,-118.1336882827322,local,2037,LA Eastside,06037
+LA Eastside 4,34.003,-118.108,local,2037,LA Eastside,06037
+Southeast Gateway 1,33.989,-118.243,local,2036,Southeast Gateway,06037
+Southeast Gateway 2,33.9721237328457,-118.22474607838411,local,2036,Southeast Gateway,06037
+Southeast Gateway 3,33.9552474656914,-118.20649215676823,local,2036,Southeast Gateway,06037
+Southeast Gateway 4,33.93861757566474,-118.1879547694766,local,2036,Southeast Gateway,06037
+Southeast Gateway 5,33.92429406053179,-118.16676381558128,local,2036,Southeast Gateway,06037
+Southeast Gateway 6,33.90997054539884,-118.14557286168596,local,2036,Southeast Gateway,06037
+Southeast Gateway 7,33.8956470302659,-118.12438190779064,local,2036,Southeast Gateway,06037
+Southeast Gateway 8,33.88132351513295,-118.10319095389532,local,2036,Southeast Gateway,06037
+Southeast Gateway 9,33.867,-118.082,local,2036,Southeast Gateway,06037
+Broward South 1,26.011,-80.148,local,2031,Broward South,12011
+Broward South 2,26.056,-80.145,local,2031,Broward South,12011
+Broward South 3,26.101,-80.142,local,2031,Broward South,12011
+Austin 1,30.303,-97.739,local,2034,Austin,48453
+Austin 2,30.29449007050352,-97.74011972756531,local,2034,Austin,48453
+Austin 3,30.28598014100704,-97.74123945513064,local,2034,Austin,48453
+Austin 4,30.27747021151056,-97.74235918269598,local,2034,Austin,48453
+Austin 5,30.26896028201408,-97.7434789102613,local,2034,Austin,48453
+Austin 6,30.260648489538816,-97.74565057293356,local,2034,Austin,48453
+Austin 7,30.25250916723503,-97.74873790208326,local,2034,Austin,48453
+Austin 8,30.24436984493124,-97.75182523123296,local,2034,Austin,48453
+Austin 9,30.23623052262745,-97.75491256038268,local,2034,Austin,48453
+Austin 10,30.23290842665137,-97.74605070872764,local,2034,Austin,48453
+Austin 11,30.229726741321095,-97.73684056698212,local,2034,Austin,48453
+Austin 12,30.226545055990822,-97.7276304252366,local,2034,Austin,48453
+Austin 13,30.22336337066055,-97.71842028349108,local,2034,Austin,48453
+Austin 14,30.220181685330274,-97.70921014174552,local,2034,Austin,48453
+Austin 15,30.217,-97.7,local,2034,Austin,48453
+Sacramento Streetcar 1,38.58,-121.515,local,2030,Sacramento Streetcar,06113
+Sacramento Streetcar 2,38.581,-121.5075,local,2030,Sacramento Streetcar,06067
+Sacramento Streetcar 3,38.582,-121.5,local,2030,Sacramento Streetcar,06067
+Interborough 1,40.645,-74.025,local,2038,Interborough,36047
+Interborough 2,40.64256573274761,-74.01095615046697,local,2038,Interborough,36047
+Interborough 3,40.640131465495216,-73.99691230093394,local,2038,Interborough,36047
+Interborough 4,40.637697198242826,-73.9828684514009,local,2038,Interborough,36047
+Interborough 5,40.63526293099043,-73.96882460186788,local,2038,Interborough,36047
+Interborough 6,40.63282866373804,-73.95478075233484,local,2038,Interborough,36047
+Interborough 7,40.637743383977714,-73.94425661602229,local,2038,Interborough,36047
+Interborough 8,40.64645097050819,-73.93554902949181,local,2038,Interborough,36047
+Interborough 9,40.65515855703867,-73.92684144296133,local,2038,Interborough,36047
+Interborough 10,40.663866143569145,-73.91813385643086,local,2038,Interborough,36047
+Interborough 11,40.67257373009962,-73.90942626990038,local,2038,Interborough,36047
+Interborough 12,40.68207750314171,-73.9032317747704,local,2038,Interborough,36047
+Interborough 13,40.69289791928476,-73.901193145642,local,2038,Interborough,36081
+Interborough 14,40.70371833542781,-73.8991545165136,local,2038,Interborough,36081
+Interborough 15,40.714538751570856,-73.8971158873852,local,2038,Interborough,36081
+Interborough 16,40.725359167713904,-73.8950772582568,local,2038,Interborough,36081
+Interborough 17,40.73617958385695,-73.8930386291284,local,2038,Interborough,36081
+Interborough 18,40.747,-73.891,local,2038,Interborough,36081
+Sepulveda 1,34.211,-118.449,local,2043,Sepulveda,06037
+Sepulveda 2,34.181755411731395,-118.45735559664816,local,2043,Sepulveda,06037
+Sepulveda 3,34.152489372338245,-118.4644092640796,local,2043,Sepulveda,06037
+Sepulveda 4,34.122992761243765,-118.45746888499852,local,2043,Sepulveda,06037
+Sepulveda 5,34.093496150149285,-118.45052850591748,local,2043,Sepulveda,06037
+Sepulveda 6,34.06408356461493,-118.44314054887896,local,2043,Sepulveda,06037
+Sepulveda 7,34.035,-118.434,local,2043,Sepulveda,06037
+Baltimore Red 1,39.309,-76.745,local,2040,Baltimore Red,24005
+Baltimore Red 2,39.30708325029634,-76.73397868920395,local,2040,Baltimore Red,24005
+Baltimore Red 3,39.30516650059268,-76.72295737840788,local,2040,Baltimore Red,24005
+Baltimore Red 4,39.30324975088901,-76.71193606761183,local,2040,Baltimore Red,24510
+Baltimore Red 5,39.30133300118535,-76.70091475681578,local,2040,Baltimore Red,24510
+Baltimore Red 6,39.29941625148169,-76.68989344601972,local,2040,Baltimore Red,24510
+Baltimore Red 7,39.29749950177803,-76.67887213522366,local,2040,Baltimore Red,24510
+Baltimore Red 8,39.29558275207437,-76.6678508244276,local,2040,Baltimore Red,24510
+Baltimore Red 9,39.2936660023707,-76.65682951363155,local,2040,Baltimore Red,24510
+Baltimore Red 10,39.29194007500507,-76.64575717920134,local,2040,Baltimore Red,24510
+Baltimore Red 11,39.290315757394,-76.63465767552567,local,2040,Baltimore Red,24510
+Baltimore Red 12,39.28869143978293,-76.62355817185001,local,2040,Baltimore Red,24510
+Baltimore Red 13,39.287067122171855,-76.61245866817434,local,2040,Baltimore Red,24510
+Baltimore Red 14,39.28780443758252,-76.60122053639427,local,2040,Baltimore Red,24510
+Baltimore Red 15,39.28864355006601,-76.58997642911541,local,2040,Baltimore Red,24510
+Baltimore Red 16,39.28948266254951,-76.57873232183655,local,2040,Baltimore Red,24510
+Baltimore Red 17,39.29032177503301,-76.56748821455771,local,2040,Baltimore Red,24510
+Baltimore Red 18,39.2911608875165,-76.55624410727886,local,2040,Baltimore Red,24510
+Baltimore Red 19,39.292,-76.545,local,2040,Baltimore Red,24510
+Charlotte Red 1,35.23,-80.85,local,2038,Charlotte Red,37119
+Charlotte Red 2,35.265328177123834,-80.8486337169068,local,2038,Charlotte Red,37119
+Charlotte Red 3,35.300656354247664,-80.84726743381363,local,2038,Charlotte Red,37119
+Charlotte Red 4,35.3359845313715,-80.84590115072044,local,2038,Charlotte Red,37119
+Charlotte Red 5,35.37131270849534,-80.84453486762726,local,2038,Charlotte Red,37119
+Charlotte Red 6,35.40664088561917,-80.84316858453407,local,2038,Charlotte Red,37119
+Charlotte Red 7,35.441979556419994,-80.84367838444716,local,2038,Charlotte Red,37119
+Charlotte Red 8,35.47731970428,-80.84445225629811,local,2038,Charlotte Red,37119
+Charlotte Red 9,35.51265985214,-80.84522612814905,local,2038,Charlotte Red,37097
+Charlotte Red 10,35.548,-80.846,local,2038,Charlotte Red,37097
+Interstate Bridge 1,45.614,-122.678,local,2035,Interstate Bridge,41051
+Interstate Bridge 2,45.62154435665685,-122.67522050017904,local,2035,Interstate Bridge,41051
+Interstate Bridge 3,45.629,-122.672,local,2035,Interstate Bridge,53011
+Montgomery Park 1,45.5335,-122.6985,local,2031,Montgomery Park,41051
+Montgomery Park 2,45.53516666666666,-122.70283333333332,local,2031,Montgomery Park,41051
+Montgomery Park 3,45.53683333333333,-122.70716666666668,local,2031,Montgomery Park,41051
+Montgomery Park 4,45.5385,-122.7115,local,2031,Montgomery Park,41051
+Tacoma Dome 1,47.29,-122.313,local,2036,Tacoma Dome,53033
+Tacoma Dome 2,47.26056165347065,-122.33993295533536,local,2036,Tacoma Dome,53053
+Tacoma Dome 3,47.24199386697629,-122.37655386034152,local,2036,Tacoma Dome,53053
+Tacoma Dome 4,47.2395,-122.4275,local,2036,Tacoma Dome,53053
+West Seattle 1,47.5665,-122.3615,local,2037,West Seattle,53033
+West Seattle 2,47.5638,-122.37415,local,2037,West Seattle,53033
+West Seattle 3,47.5611,-122.3868,local,2037,West Seattle,53033
+Ballard 1,47.6185,-122.3385,local,2042,Ballard,53033
+Ballard 2,47.62240979967634,-122.35094027169744,local,2042,Ballard,53033
+Ballard 3,47.6271619005773,-122.36265663279433,local,2042,Ballard,53033
+Ballard 4,47.63249144071511,-122.37387671729496,local,2042,Ballard,53033
+Ballard 5,47.64098899616629,-122.37663826671871,local,2042,Ballard,53033
+Ballard 6,47.6502259974442,-122.37742551114582,local,2042,Ballard,53033
+Ballard 7,47.6594629987221,-122.37821275557292,local,2042,Ballard,53033
+Ballard 8,47.6687,-122.379,local,2042,Ballard,53033
