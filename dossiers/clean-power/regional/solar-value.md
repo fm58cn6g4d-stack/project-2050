@@ -9,7 +9,7 @@ Role: tests the assumption that `model-comparison.md` (part 4) found behind most
 - **The clear error is who pays for the batteries.** The energy model adds about a third of a gigawatt of batteries with each gigawatt of solar. It counts what they do for solar's value, but leaves their cost out when it decides how much solar to build. So solar looks cheaper than it is, and more solar brings more batteries, which make solar look better still.
 - **That carries the model past any evidence.** By 2050 a new solar plant earns 100% of the average power price, with solar at 55% of all power. The simulator has it at 84% or less in every year checked, and California was at about 65% in 2025.
 - **Charging solar for its batteries fixes much of the current-law gap.** Current law falls from 74% clean in 2050 to 67%, the same as the simulator.
-- **The plan and the budget barely move.** The plan is 98% clean in 2050, not 99%. Payments under the standard rise from $35 billion to $51 billion over 2031-39, and 2056 debt is about 0.1 point lower.
+- **The plan and the budget barely move.** The plan is 97% clean in 2050, not 99%. Payments under the standard rise from $35 billion to $51 billion over 2031-39, and 2056 debt is about 0.1 point lower.
 - **Recommended: charge solar for its batteries in the next version of the energy model,** and rebook with it. The booking needs Espen's approval.
 - **Leave the permitting boost alone for now, but treat it as an open risk.** The evidence points both ways, and it matters more to the budget than the battery fix: without the boost, payments would be $124 billion, not $51 billion, and 2056 debt about 0.4 point lower still.
 
@@ -62,15 +62,15 @@ Batteries did little for solar's value until 2025, and then it jumped. Berkeley 
 | Test | Clean share, plan 2035 / 2040 / 2050 | Clean share, current law 2050 | Payments 2031-39, 2025 $ billion | Greenhouse gases avoided 2030-50, Mt | Debt FY2056, points |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | As it is | 71 / 94 / 99% | 74% | 35 | 30,798 | |
-| **Solar is charged for its batteries** | 69 / 93 / 98% | 67% | 51 | 31,252 | −0.11 |
-| The same, and solar earns at most 80% of the average price | 68 / 92 / 97% | 64% | 73 | 30,876 | −0.21 |
+| **Solar is charged for its batteries** | 69 / 93 / 97% | 67% | 51 | 31,227 | −0.11 |
+| The same, and solar earns at most 80% of the average price | 68 / 92 / 96% | 64% | 73 | 30,847 | −0.21 |
 | Faster permitting gives solar no value back | 68 / 90 / 97% | 68% | 82 | 30,686 | −0.28 |
-| The same, and solar is charged for its batteries | 65 / 88 / 97% | 65% | 124 | 29,947 | −0.48 |
+| The same, and solar is charged for its batteries | 65 / 88 / 96% | 65% | 124 | 29,929 | −0.48 |
 | Solar earns at most 80% of the average price | 71 / 94 / 98% | 67% | 34 | 31,785 | +0.01 |
 | At most 65% | 64 / 88 / 96% | 64% | 145 | 29,630 | −0.58 |
 | Batteries give nothing back | 66 / 85 / 95% | 64% | 129 | 29,712 | −0.53 |
 | The simulator's costs | 69 / 93 / 99% | 84% | 52 | 26,236 | −0.13 |
-| The simulator's costs, and solar is charged for its batteries | 68 / 92 / 99% | 73% | 70 | 30,705 | −0.18 |
+| The simulator's costs, and solar is charged for its batteries | 68 / 92 / 98% | 73% | 70 | 30,683 | −0.17 |
 
 Debt falls in the slower cases because suppliers pay more under the standard, the carbon price raises more, and fewer tax credits are paid. Slower clean power isn't a gain in itself.
 
