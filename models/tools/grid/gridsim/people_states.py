@@ -3,7 +3,7 @@
   python3 -m gridsim.people_states people <people-without-uva.csv>      # writes data/people_zone_without_uva.csv
   python3 -m gridsim.people_states run                                  # one full run
   python3 -m gridsim.people_states compare                              # writes data/results/people_states.json"""
-import json, os, sys, numpy as np, pandas as pd
+import hashlib, json, os, sys, numpy as np, pandas as pd
 from .base import *
 from . import world as w, runs, people as Q
 NAME, FILE = 'plan~people=trend_without_uva', DATA+'/people_zone_without_uva.csv'; Q.RUNS[NAME] = ('plan', dict(setting='trend'))
@@ -20,10 +20,17 @@ def people(f):
 def use(): T = pd.read_csv(FILE).set_index('zone').reindex(ZS); Q.PZ = Q.PZ.assign(**{c: T[c].values for c in COLS})
 
 
+def print_of(): return hashlib.sha256(Q.PV.encode()+open(FILE, 'rb').read()).hexdigest()[:10]      # this run's own fingerprint: the usual people inputs and the other people file
+
+
+def run():
+    use(); mark = print_of(); r = Q.one(NAME); print(r); assert r[1] != 'ERROR'; f = f'{runs.OUT}/{NAME}.json'; o = json.load(open(f)); o['states_version'] = mark; json.dump(o, open(f+'.tmp', 'w'), separators=(',', ':')); os.replace(f+'.tmp', f)
+
+
 def compare():
     from . import people_compare as C, week as k; reg = C.reg; T = pd.read_csv(FILE).set_index('zone').reindex(ZS); out = dict(regions=list(w.REG), dollars=2026, runs={})
     for n in ('plan', 'plan~people=trend', NAME):
-        assert Q.done(n) if '~' in n else runs.done(n), n; d = json.load(open(f'{runs.OUT}/{n}.json')); nat = C.X.pack(n)[0]['nat']; r = out['runs'][n] = {}
+        assert Q.done(n) if '~' in n else runs.done(n), n; d = json.load(open(f'{runs.OUT}/{n}.json')); assert n != NAME or d.get('states_version') == print_of(), 'the people file changed since this run; run it again'; nat = C.X.pack(n)[0]['nat']; r = out['runs'][n] = {}
         for y in (2035, 2040, 2050):
             o = d['out'][str(y)]; s = [C.storm((n, y, m))[3] for m in k.WNAMES[:4]]
             r[y] = dict(load=reg(o['load']).round(1).tolist(), short=np.max(s, 0).round(1).tolist(), clean=nat['clean'][w.YEARS.index(y)], cost=round(nat['cost_total'][w.YEARS.index(y)]*C.USD, 1))
@@ -35,5 +42,5 @@ def compare():
 if __name__ == '__main__':
     a = sys.argv[1]
     if a == 'people': people(sys.argv[2])
-    elif a == 'run': use(); print(Q.one(NAME))
+    elif a == 'run': run()
     else: compare()
