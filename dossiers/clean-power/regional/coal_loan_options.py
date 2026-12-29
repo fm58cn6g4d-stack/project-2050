@@ -66,6 +66,13 @@ def run(js, rules=None, policy=None, price=None):
     return {r['year']: r for r in json.loads(out)['cases']['decided']}
 
 
+def closings():
+    """The decided set's coal closings, GW by the first year without the plant, and utilities' part of 2040's (clean_power_path.py's CLOSINGS)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        s = summary(run(engine(tmp)))
+    return {y: round(v, 2) for y, v in s['by'].items()}, round(s['last_ut'], 2)
+
+
 def summary(r):
     ev = [x for y in r for x in ((r[y].get('coalOwners') or {}).get('ev') or []) if x[0] >= 2030]
     g = lambda f: sum(x[2] for x in ev if f(x))  # noqa: E731

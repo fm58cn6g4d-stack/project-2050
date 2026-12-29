@@ -64,7 +64,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040-bn": {
-   "figure": "$2,065 billion",
+   "figure": "$2,066 billion",
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040-law": {
@@ -88,7 +88,7 @@
    "file": "models/data/debt-account.csv"
   },
   "f2": {
-   "figure": "$247",
+   "figure": "$244",
    "file": "models/data/goals.csv"
   },
   "goal-100": {
@@ -100,15 +100,15 @@
    "file": "derived"
   },
   "hh-q1": {
-   "figure": "+$14,910",
+   "figure": "+$14,909",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q2": {
-   "figure": "+$12,752",
+   "figure": "+$12,750",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3": {
-   "figure": "+$10,523",
+   "figure": "+$10,521",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-capital": {
@@ -116,7 +116,7 @@
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-cash": {
-   "figure": "+$4,972",
+   "figure": "+$4,970",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-consumption": {
@@ -140,11 +140,11 @@
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q4": {
-   "figure": "+$4,408",
+   "figure": "+$4,406",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q5": {
-   "figure": "\u2212$70,446",
+   "figure": "\u2212$70,447",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "int-2040": {
@@ -297,8 +297,8 @@
   "art/maya-sam-power.svg": "2a77ac79d23c5b631bbd59d2c09f8e1d2f74f9f619e2caf20add50ae89273377",
   "art/maya-sam-transit.svg": "2118b9d8e62d620e22829d450d57b79d552f99b3207c646e3a156dd8756477d7",
   "art/maya-sam-work.svg": "bfe0da8120053b6b34695120c5beb87d8b3442c2146f2bcd43b8c4814562c63a",
-  "claims.html": "acdce57f72ad280945f357e241ba432178035ab23c2db9eec3827d51f6c401f6",
-  "claims.json": "4b4657b760a09bb95842f6f9a6428ed0fdaade514f45951e632eac49918241ae",
+  "claims.html": "5283dcdf6285e96b68ad57f86865cda9bea9afc1d6022c3243d923ddc7daa9ce",
+  "claims.json": "2a0cc3e848a10f04d20c9325d6d0b037e4fb9c0d2cba7b63b548fa5e2b9f7cc3",
   "fonts/OFL-atkinson-hyperlegible.txt": "e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18",
   "fonts/OFL-space-grotesk.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
   "fonts/atkinson-hyperlegible-latin-400-italic.woff2": "bc8825fd435d4aa8e31449937826d583a7daaae15a83832c91b38375131ebf08",
@@ -306,10 +306,10 @@
   "fonts/atkinson-hyperlegible-latin-700-normal.woff2": "140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0",
   "fonts/space-grotesk-latin-400-normal.woff2": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
   "fonts/space-grotesk-latin-700-normal.woff2": "35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55",
-  "index.html": "e7cc239cda523aeac75243d412dae93917035dc5a14f92d29a4c0a77f64f9b09",
-  "plan.html": "d559edecfa0e57bb2f072fd6b67328c87c668c004a2a79531d17051fb2005a42",
+  "index.html": "c5049c918fb9fb516996da858d1bbbfccdec5ba0d7da99c4973dd03299580ae4",
+  "plan.html": "8b143e4da8553fcc1b680061aa68a4adb7d710c261d238fbfa56288c5a739551",
   "site.css": "7b8c6610291f1014697e4ace58ffc272b0b1c7da327ed49f3016e99e78025a26",
   "site.js": "edd18a7c304d674a0760ef1d4e5d372a91ddaee6cbd786dd920d9a89c76f8bfc",
-  "toolkit.html": "e0dc586fdc3d8eacb1acfdb37d600325e76d03a5b4f97752b53f6752200f6539"
+  "toolkit.html": "fb35d8d74b34bd0a5d026b8ef8144b537795c8bc4ca5e41015267a3c7c649db5"
  }
 }

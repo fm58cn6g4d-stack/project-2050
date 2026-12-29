@@ -19,7 +19,7 @@ What is booked (central path, $ billion by federal fiscal year; a cost positive)
   booked base path plus that loss) and keeps its booked FY2040, since the add-ons end with the window.
 - Memo 4 B: CLI-10, the second grid tranche and the builder of last resort at subsidy cost, time-limited capital (D4-B).
 - Memo 5 B: CLI-5H, the bill credit, inside CLI-5's energy line through FY2039 and permanent from FY2040.
-- Memo 7 B: CLI-11, the transition guarantee, on the energy model's closure timing.
+- Memo 7 B: CLI-11, the transition guarantee, on the energy model's closure timing (memo 11: coal plants close plant by plant, not all by 2035).
 - DEC-2026-11-13-13 (option A): from FY2040 the 20% transition share is general-fund revenue (C1T); its waterfall's
   draws are CLI-5H and CLI-11, booked on the general fund.
 - Memo 8 D (DEC-2026-11-14-01): CLI-4R, the retrofit credit, on the energy model's case retro1_rcredit (high end
@@ -175,7 +175,14 @@ def booking():
     ledger["CLI-5H"] = (0.0, 0.0, 0.0)
     years["CLI-11"] = window(P["g7"])
     perms["CLI-11"] = perm_for(F, B, P["g7"][2039], P["g7"][2040], "gdp")
-    # ledger-build.py keeps a bill's general-fund amount to $1 billion: $14.0B for the path's $13.6B
+    # Memo 11: FY2040-41 pay for the coal plants that close at the end of 2039. That is a one-time cost, so it must not grow with GDP
+    # for good. From FY2042 the row returns to the amount booked before (FY2040's $0.7B grown with GDP), which stands for refineries
+    # and gas plants that close later.
+    C = path_module()
+    g7, gdp = C.memo7(years=range(2030, 2043)), F.growth_index(B, "gdp")
+    before = C.memo7(C.PROFILE_BEFORE, refi_total=0.25)[2040]
+    after["CLI-11"] = {y: round(max(g7[y], before * gdp[y] / gdp[2040]), 2) for y in (2040, 2041, 2042)}
+    # ledger-build.py keeps a bill's general-fund amount to $1 billion: $12.0B for the path's $11.8B
     ledger["CLI-11"] = (GUARANTEE_RANGE[0], r(sum(years["CLI-11"]) / 1000, 3), GUARANTEE_RANGE[1])
 
     # DEC-2026-11-13-13 A: the transition share is general-fund revenue from FY2040

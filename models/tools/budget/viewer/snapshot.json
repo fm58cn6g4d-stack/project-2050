@@ -83,7 +83,7 @@
   "DEC+FY29.debt_pct.2056": {
    "kind": "pct1",
    "label": "DEC+FY29: debt held by the public, % of GDP, FY2056",
-   "value": 186.0
+   "value": 185.9
   },
   "DEC+FY29.envelope_room": {
    "kind": "tn2",
@@ -560,7 +560,7 @@
   "DEC-CAUT.gf_worst": {
    "kind": "pct2",
    "label": "DEC-CAUT: D4 test 1, general-fund balance in its worst year, % of GDP",
-   "value": 6.61
+   "value": 6.62
   },
   "DEC-CAUT.interest_pct.2056": {
    "kind": "pct1",

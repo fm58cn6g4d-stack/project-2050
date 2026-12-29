@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.34.0 (2026-12-28)
+
+The booked plan's outlays follow MOD-budget 0.39.0: the worker guarantee moves to later coal closing years. No code or interface change.
+- **Results:** the plan's payments to households that the model reads fall by up to about 0.1% in a year, and the rough inflation and policy-rate readings move by at most 0.002 point.
+
 ## 0.33.0 (2026-12-25)
 
 The demand world's build path (`demand_world_build.csv`) and the booked plan's outlays follow MOD-energy 0.5.0: coal owners decide plant by plant, no one acts before the plan is law, and factories grow by degrees. No code or interface change.

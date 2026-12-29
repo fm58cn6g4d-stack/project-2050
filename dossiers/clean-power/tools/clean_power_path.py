@@ -94,7 +94,30 @@ def acp_offset():
 # 699 GW in 2040). So covered closures come early: the same 80,000 workers over FY2030-39 as before, but 14,000 a year in
 # 2030-34 (coal plants and mines) and 2,000 a year in 2035-39 (refineries, gas processing, the last mines). Judgment on the
 # model's fleet path; the count of workers at plants and mines likely to close is still "Evidence still needed".
-PROFILE = {y: (14000 if y <= 2034 else 2000) for y in range(2030, 2041)}
+PROFILE_BEFORE = {y: (14000 if y <= 2034 else 2000) for y in range(2030, 2041)}   # as booked until memo 11 (coal gone by 2035)
+
+# Memo 11 (option B, version 2): the coal plant workers inside that count move to the energy model's own closing years (MOD-energy
+# 0.5.0's decided set); mines, refineries and gas processing stay as counted. GW of coal by the first year without the plant, and the
+# part of 2040's that utilities, co-ops and public owners hold. dossiers/clean-power/regional/coal_loan_options.py's closings()
+# computes them; test_fiscal_clean_power.py checks that they still match.
+CLOSINGS = {2030: 11.44, 2031: 16.28, 2032: 9.64, 2033: 7.83, 2034: 8.48, 2035: 6.51, 2036: 6.30, 2037: 4.51, 2038: 4.03, 2039: 7.81, 2040: 76.68}
+CLOSINGS_2040_UTILITY = 54.70
+DATED = 0.5                 # share of those utility plants whose owners take a loan and its last closing date (judgment; 0 and 1 are the ends)
+WORKERS_PER_GW = 180 * 1.25 # 0.18 jobs a MW, plus a quarter for contractors
+PLANT_BEFORE = round(139.4 * WORKERS_PER_GW)   # the coal plant workers inside PROFILE_BEFORE, all in 2030-34
+
+
+def profile(dated=DATED):
+    """Covered layoffs by fiscal year. Plants with a date close at the year-ends 2033 to 2039, a seventh each, so their jobs end in the
+    next fiscal year, 2034 to 2040. Every job at a plant that switches to gas counts as lost (the higher-cost end)."""
+    gw, moved = dict(CLOSINGS), CLOSINGS_2040_UTILITY * dated
+    gw[2040] -= moved
+    for y in range(2034, 2041):
+        gw[y] += moved / 7
+    return {y: PROFILE_BEFORE[y] - (PLANT_BEFORE / 5 if y <= 2034 else 0) + gw[y] * WORKERS_PER_GW for y in PROFILE_BEFORE}
+
+
+PROFILE = profile()
 
 G = dict(
     workers_per_year=8000,      # covered layoffs a year, contractors included: coal plants (172 GW in May 2025, 145 GW scheduled by end-2028 [EV-CLP-508]; ~140 GW left in 2030 closes by 2040,
@@ -113,7 +136,7 @@ G = dict(
     train_cost=20000,           # the retraining account's cap, CLI-11.03 [EV-CLP-529]
     db_waiver=170000,           # Treasury's cost of the plan paying an unreduced pension from layoff (about 7 years early)
     tax_per_year=0.15,          # $B of local property tax lost each year as closures accumulate (plants, mines, refineries)
-    refi_subsidy=0.25,          # $B: Treasury's credit cost on ratepayer-backed refinancing bonds over the window
+    refi_subsidy=0.26,          # $B: Treasury's credit cost on ratepayer-backed refinancing bonds over the window (memo 11, version 2; 0.25 before)
     admin=0.05,                 # administration as a share of payments (state UI agencies as Labor's agents; judgment)
 )
 
@@ -130,18 +153,20 @@ def guarantee_per_cohort(workers=None):
     return workers * (1 + g["admin"]) / 1e9                                          # $B, 2030 dollars, per year's closures
 
 
-def memo7():
+def memo7(p=None, years=None, refi_total=None):
+    """The guarantee's cost by fiscal year, $B. p: covered layoffs by year (PROFILE); no closures are counted after 2040."""
+    p, refi_total = p or PROFILE, G["refi_subsidy"] if refi_total is None else refi_total
     out = {}
-    for y in Y:
+    for y in years or Y:
         grow = 1.03 ** (y - 2030)
         # worker payments: each year's closures are paid over about two years: half in the year of closure, half the next
         # (judgment: closures spread through the year), on the closure profile above
-        cur, prev = PROFILE[y], PROFILE.get(y - 1, 0)
+        cur, prev = p.get(y, 0), p.get(y - 1, 0)
         workers = (0.5 * guarantee_per_cohort(cur) + 0.5 * guarantee_per_cohort(prev)) * grow
         # places: replacement starts at the full lost tax and falls 10 points a year for ten years, cohort by cohort;
         # local tax grows 2% a year (judgment: assessed values roughly with prices)
-        places = sum(G["tax_per_year"] * PROFILE[c] / 8000 * max(0.0, 1 - 0.1 * (y - c)) for c in range(2030, y + 1)) * 1.02 ** (y - 2030)
-        refi = G["refi_subsidy"] / 10 if y <= 2039 else 0.0
+        places = sum(G["tax_per_year"] * p[c] / 8000 * max(0.0, 1 - 0.1 * (y - c)) for c in p if c <= y) * 1.02 ** (y - 2030)
+        refi = refi_total / 10 if y <= 2039 else 0.0
         out[y] = workers + places + refi
     return out
 

@@ -7,7 +7,7 @@
 | Case | Debt/GDP 2039 | Debt/GDP 2056 | Deficit/GDP 2056 | Stable debt ratio 2045–56? | Broad-income rate needed, total points |
 | --- | ---: | ---: | ---: | --- | ---: |
 | mixed | 113.2% | 102.5% | 2.88% | True | 0.00 |
-| mixed_before_settlement | 124.7% | 156.2% | 7.62% | False | — |
+| mixed_before_settlement | 124.6% | 156.2% | 7.62% | False | — |
 | larger_payroll | 114.5% | 107.8% | 3.29% | True | 0.00 |
 | mixed_downside | 118.2% | 118.2% | 4.10% | False | 0.45 |
 | mixed_all_debt_rate_plus1 | 120.6% | 130.5% | 5.18% | False | 1.83 |
@@ -17,7 +17,7 @@
 | mixed_ssa_medicare_all_smi | 113.2% | 102.5% | 2.88% | True | — |
 | mixed_reserve_corridor | 113.2% | 102.5% | 2.88% | True | — |
 | mixed_corridor_downside | 118.2% | 118.2% | 4.10% | False | — |
-| mixed_legacy_education_floor | 113.3% | 102.6% | 2.89% | True | — |
+| mixed_legacy_education_floor | 113.2% | 102.6% | 2.89% | True | — |
 | mixed_larger_credit | 129.1% | 160.8% | 7.74% | False | — |
 
 The last column is the total broad-tier rate required under this static tax-yield proxy, replacing the proposed two-point broad tier, with the high tier unchanged. It is not a tax score.
@@ -38,10 +38,10 @@ The last column is the total broad-tier rate required under this static tax-yiel
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2029 | 6261 | 7021 | 6462 | 8646 | 1346 | 2184 | 107.6% |
 | 2030 | 6534 | 7364 | 7345 | 9574 | 1457 | 2229 | 109.5% |
-| 2035 | 7898 | 8732 | 12711 | 14667 | 1921 | 1956 | 111.4% |
+| 2035 | 7898 | 8732 | 12711 | 14666 | 1921 | 1955 | 111.4% |
 | 2039 | 9294 | 10409 | 15786 | 18025 | 2290 | 2239 | 113.2% |
-| 2045 | 11831 | 13205 | 20379 | 22515 | 2839 | 2135 | 110.2% |
-| 2056 | 17910 | 20097 | 30853 | 33611 | 3913 | 2757 | 102.5% |
+| 2045 | 11831 | 13205 | 20379 | 22515 | 2838 | 2135 | 110.2% |
+| 2056 | 17910 | 20097 | 30853 | 33610 | 3913 | 2757 | 102.5% |
 
 Totals above are $B, not $T. The audit CSV exposes every increment and matched gross-up. Internal fund grants do not appear as new external resources.
 
