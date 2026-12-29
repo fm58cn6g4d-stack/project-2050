@@ -1,19 +1,21 @@
 # How well does solar keep its value? The energy model's rule against the evidence
 
-Role: tests the assumption that `model-comparison.md` (part 4) found behind most of the gap between the two power models after 2040. Status: a check, December 29, 2026. It books nothing and changes no model. Script: `solar_value_check.py` (`MOD-energy` 0.5.0). This version replaces the first one, which blamed the rule for how much value batteries give back. The simulator's figures show that rule is roughly right at the mixes the simulator reaches.
+Role: tests the assumption that `model-comparison.md` (part 4) found behind most of the gap between the two power models after 2040. Status: a check, December 29, 2026. It books nothing and changes no model. Script: `solar_value_check.py` (`MOD-energy` 0.5.0). The first version blamed how much value batteries give back. The second said the rule was right within 11 points everywhere, but it left out the boost the model gives solar for faster permitting. This version includes it.
 
 ## In brief
 
-- **The rule itself roughly holds up.** It lands within 11 points of the simulator in every year checked. Against California it is close in 2019 and 2022, about 20 points too high in 2023-24, and 10 too low in 2025.
-- **The problem is who pays for the batteries.** The energy model adds about a third of a gigawatt of batteries with each gigawatt of solar. It counts what they do for solar's value, but leaves their cost out when it decides how much solar to build. So solar looks cheaper than it is, and more solar brings more batteries, which make solar look better still.
+- **The rule fits under current law but is too generous in the plan.** Under current law it lands within 4 points of the simulator. In the plan from 2035 it is 15 to 25 points too high. Against California it is close in 2019 and 2022, about 20 points too high in 2023-24, and 10 too low in 2025.
+- **The extra in the plan comes from permitting.** The model lets faster permitting cut solar's loss of value by up to a quarter, an assumption with no source. Without that boost the plan fits within 10 points, but current law comes out 4 to 11 too low.
+- **The clear error is who pays for the batteries.** The energy model adds about a third of a gigawatt of batteries with each gigawatt of solar. It counts what they do for solar's value, but leaves their cost out when it decides how much solar to build. So solar looks cheaper than it is, and more solar brings more batteries, which make solar look better still.
 - **That carries the model past any evidence.** By 2050 a new solar plant earns 100% of the average power price, with solar at 55% of all power. The simulator has it at 84% or less in every year checked, and California was at about 65% in 2025.
 - **Charging solar for its batteries fixes much of the current-law gap.** Current law falls from 74% clean in 2050 to 67%, the same as the simulator.
 - **The plan and the budget barely move.** The plan is 98% clean in 2050, not 99%. Payments under the standard rise from $35 billion to $51 billion over 2031-39, and 2056 debt is about 0.1 point lower.
-- **Recommended: make this fix in the next version of the energy model,** and rebook with it. The booking needs Espen's approval.
+- **Recommended: charge solar for its batteries in the next version of the energy model,** and rebook with it. The booking needs Espen's approval.
+- **Leave the permitting boost alone for now, but treat it as an open risk.** The evidence points both ways, and it matters more to the budget than the battery fix: without the boost, payments would be $124 billion, not $51 billion, and 2056 debt about 0.4 point lower still.
 
 ## What the model assumes
 
-A new solar plant's value, as a share of the average price, is 100%, less 2.2 points for each point of solar in the mix, plus 3 points for each point of yearly power that batteries can move. It can't go above 100% or below 25%. Both numbers were assumptions.
+A new solar plant's value, as a share of the average price, is 100%, less 2.2 points for each point of solar in the mix, plus 3 points for each point of yearly power that batteries can move. It can't go above 100% or below 25%. Once permitting reform is fully in place, the 2.2 points become 1.65, because new lines carry solar power further. All three numbers were assumptions.
 
 | Year | Plan: solar share | Solar's value | Current law: solar share | Solar's value |
 | --- | ---: | ---: | ---: | ---: |
@@ -38,17 +40,18 @@ Batteries did little for solar's value until 2025, and then it jumped. Berkeley 
 
 **The simulator.** It has no such rule. It works out prices zone by zone and hour by hour, and its session measured what solar earned:
 
-| Simulator run | Solar share | Batteries, GW | The energy model's rule at that mix | What the simulator found |
-| --- | ---: | ---: | ---: | ---: |
-| Plan, 2030 | 14% | 127 | 79% | 83% |
-| Plan, 2035 | 30% | 195 | 49% | 39% |
-| Plan, 2040 | 35% | 350 | 48% | 51% |
-| Plan, 2050 | 31% | 359 | 54% | 54% |
-| Current law, 2030 | 14% | 124 | 80% | 84% |
-| Current law, 2035 | 20% | 126 | 68% | 77% |
-| Current law, 2040 | 22% | 126 | 62% | 73% |
-| Current law, 2050 | 22% | 131 | 61% | 69% |
+| Simulator run | Solar share | Batteries, GW | The energy model's rule at that mix | The rule without the permitting boost | What the simulator found |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Plan, 2030 | 14% | 127 | 81% | 79% | 83% |
+| Plan, 2035 | 30% | 195 | 64% | 49% | 39% |
+| Plan, 2040 | 35% | 350 | 66% | 48% | 51% |
+| Plan, 2050 | 31% | 359 | 71% | 54% | 54% |
+| Current law, 2030 | 14% | 124 | 81% | 80% | 84% |
+| Current law, 2035 | 20% | 126 | 77% | 68% | 77% |
+| Current law, 2040 | 22% | 126 | 74% | 62% | 73% |
+| Current law, 2050 | 22% | 131 | 73% | 61% | 69% |
 
+- No size for the boost fits both. Current law favors keeping it, because BAAJA speeds permitting there too. The plan favors dropping it.
 - With 25% more batteries and all else fixed, solar's value in the simulator's plan rises from 60% to 77% in 2040, and from 57% to 72% in 2050. So batteries do give solar a lot of value back. The lasting effect is smaller, because better prices would bring in more solar.
 - The rule was never tested where the energy model ends up: solar at 55% and 975 GW of batteries. Neither California nor the simulator gets there.
 
@@ -61,6 +64,8 @@ Batteries did little for solar's value until 2025, and then it jumped. Berkeley 
 | As it is | 71 / 94 / 99% | 74% | 35 | 30,798 | |
 | **Solar is charged for its batteries** | 69 / 93 / 98% | 67% | 51 | 31,252 | −0.11 |
 | The same, and solar earns at most 80% of the average price | 68 / 92 / 97% | 64% | 73 | 30,876 | −0.21 |
+| Faster permitting gives solar no value back | 68 / 90 / 97% | 68% | 82 | 30,686 | −0.28 |
+| The same, and solar is charged for its batteries | 65 / 88 / 97% | 65% | 124 | 29,947 | −0.48 |
 | Solar earns at most 80% of the average price | 71 / 94 / 98% | 67% | 34 | 31,785 | +0.01 |
 | At most 65% | 64 / 88 / 96% | 64% | 145 | 29,630 | −0.58 |
 | Batteries give nothing back | 66 / 85 / 95% | 64% | 129 | 29,712 | −0.53 |
