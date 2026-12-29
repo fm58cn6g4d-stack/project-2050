@@ -55,7 +55,7 @@ These have a program law (in a reconciliation act or a regular-order bill). The 
 | --- | --- | --- | --- | --- |
 | LIHEAP's block grant, restored | HHS, LIHEAP | **FY2029:** 10% above the prior year. **FY2030 on:** FY2024's level in real terms ($4.35B in FY2026 dollars), every year | Gap to CBO's baseline about $0.25-0.30B a year | `DEC-2026-12-01-04`, `DEC-2026-12-01-18`; the R1 backstop covers any shortfall |
 | Weatherization's base grant | DOE, Weatherization | Every year, at least at its current level | Current level; the add-ons ride R2 and R3 | Existing machinery |
-| Line-worker training (LAB-8L) | Labor, training | **FY2029** $0.15B; **FY2030-35** about $1.4B in all | About $0.2-0.3B a year | `DEC-2026-12-05-01`, `-03`; `DEC-2026-12-04-22` |
+| Line-worker training (LAB-8L) | Labor, training | **FY2029** $0.23B; **FY2030-35** about $2.2B in all | About $0.2-0.5B a year | `DEC-2026-12-29-08`; `DEC-2026-12-04-22` |
 | Permitting staff for the grid and clean-power build (CLI-14P) | The permitting agencies (FERC, the Interior bureaus, the Corps, the Forest Service, DOE) | **FY2029** on | About $0.3B a year, growing with the economy | `DEC-2026-12-04-42` |
 | Running the clean electricity standard, the clean-heat standard and the vehicle numbers (CLI-3, CLI-4) | EPA and DOE program accounts | FY2030 on, after the clean power and climate act | About $20B over FY2030-39 (CLI-3's booking) | The clean power and climate act authorizes; amounts appropriated each year |
 | The greenhouse gas inventory (CLI-14.02) | EPA | FY2029 on (the work resumes by executive action on January 20, 2029) | Small | — |

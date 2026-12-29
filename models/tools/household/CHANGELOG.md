@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.34.0 (2026-12-29)
+
+Line workers limit the grid, and training starts sooner (MOD-energy 0.8.0): the row CES follows the rebooked C3A ($29B to $19B over FY2030-39); PH3 and E1h follow the rebooked CLI-1; CLI11 follows the coal closing years; the FY2029 apprentices (LAB-8) are an FY2029 line, outside the window. No code or interface change.
+- **Results:** Q-G over FY2030-39, a household a year: Q1 +$14,917 (was +$14,913), Q2 +$12,761 (was +$12,755), Q3 +$10,535 (was +$10,527), Q4 +$4,423 (was +$4,413). B3 6.7% (was 6.7%); F2's thinnest gain +$257 (was +$253).
+
 ## 0.33.0 (2026-12-29)
 
 More clean power gets built (MOD-energy 0.7.0): the row CES follows the rebooked C3A ($62B to $29B over FY2030-39); PH3 and E1h follow the rebooked CLI-1; CLI11 follows the coal closing years. No code or interface change.

@@ -28,7 +28,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2040": {
-   "figure": "112.9%",
+   "figure": "113.0%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2040-law": {
@@ -44,7 +44,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "debt-2056-funds": {
-   "figure": "118.9%",
+   "figure": "119.0%",
    "file": "models/data/whole-federal-debt-two-ways.csv"
   },
   "debt-2056-law": {
@@ -64,7 +64,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040-bn": {
-   "figure": "$2,074 billion",
+   "figure": "$2,078 billion",
    "file": "models/data/whole-federal-budget.csv"
   },
   "deficit-2040-law": {
@@ -80,7 +80,7 @@
    "file": "models/data/whole-federal-budget.csv"
   },
   "edu-debt": {
-   "figure": "5.9",
+   "figure": "6.0",
    "file": "derived"
   },
   "edu-debt-before": {
@@ -88,7 +88,7 @@
    "file": "models/data/debt-account.csv"
   },
   "f2": {
-   "figure": "$253",
+   "figure": "$257",
    "file": "models/data/goals.csv"
   },
   "goal-100": {
@@ -100,15 +100,15 @@
    "file": "derived"
   },
   "hh-q1": {
-   "figure": "+$14,913",
+   "figure": "+$14,917",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q2": {
-   "figure": "+$12,755",
+   "figure": "+$12,761",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3": {
-   "figure": "+$10,527",
+   "figure": "+$10,535",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-capital": {
@@ -120,7 +120,7 @@
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-consumption": {
-   "figure": "\u2212$2,498",
+   "figure": "\u2212$2,491",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q3-health": {
@@ -140,11 +140,11 @@
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q4": {
-   "figure": "+$4,413",
+   "figure": "+$4,423",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "hh-q5": {
-   "figure": "\u2212$70,437",
+   "figure": "\u2212$70,426",
    "file": "dossiers/foundations/fair-financing/notes/household-distribution.md"
   },
   "int-2040": {
@@ -260,7 +260,7 @@
    "file": "dossiers/foundations/risk/risks.csv"
   },
   "spend-2040": {
-   "figure": "29.9%",
+   "figure": "30.0%",
    "file": "models/data/whole-federal-budget.csv"
   },
   "spend-2040-law": {
@@ -297,8 +297,8 @@
   "art/maya-sam-power.svg": "2a77ac79d23c5b631bbd59d2c09f8e1d2f74f9f619e2caf20add50ae89273377",
   "art/maya-sam-transit.svg": "2118b9d8e62d620e22829d450d57b79d552f99b3207c646e3a156dd8756477d7",
   "art/maya-sam-work.svg": "bfe0da8120053b6b34695120c5beb87d8b3442c2146f2bcd43b8c4814562c63a",
-  "claims.html": "e1514c5fad4333c289f065bea94ceda76b7f2891993400c9cd163d43d9247079",
-  "claims.json": "f0bf241e657cd1e18c4797c4009941ec878dc71d796832c829049d6d9e581436",
+  "claims.html": "e9f0963b61eeeb73fd2ad7f8a586d645fd528169505aeefd9097ab24547694fe",
+  "claims.json": "62892c22b078b05b233a4124f4f2b811210b89473f0dcd5c63e4d341dd8137c1",
   "fonts/OFL-atkinson-hyperlegible.txt": "e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18",
   "fonts/OFL-space-grotesk.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
   "fonts/atkinson-hyperlegible-latin-400-italic.woff2": "bc8825fd435d4aa8e31449937826d583a7daaae15a83832c91b38375131ebf08",
@@ -306,10 +306,10 @@
   "fonts/atkinson-hyperlegible-latin-700-normal.woff2": "140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0",
   "fonts/space-grotesk-latin-400-normal.woff2": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
   "fonts/space-grotesk-latin-700-normal.woff2": "35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55",
-  "index.html": "2fa48dbed4fd2066a0fb0df7fb3b34268bd4287ea490b3f00e0f4ac032cb5ee3",
-  "plan.html": "ebf717c608fddd300fd57996977c2433cce4890e2ca8076d9b5b4516aab92ee7",
+  "index.html": "bc2348cb7a0237e2516e5ea15ba5566776493515a26db6fc80c666ed4514333a",
+  "plan.html": "31d8a9318e212a7c35bb6eca3a6bc25858d10d2dfea3b8d55eda5744ff8b885f",
   "site.css": "7b8c6610291f1014697e4ace58ffc272b0b1c7da327ed49f3016e99e78025a26",
   "site.js": "edd18a7c304d674a0760ef1d4e5d372a91ddaee6cbd786dd920d9a89c76f8bfc",
-  "toolkit.html": "5ae147b69fb178db2b2a3391b3105084fbf1580bcc64cd75dccb332a88932d74"
+  "toolkit.html": "400757a59a70d006b5204c183f2fe91b1981848e3481297895d6daf54668a55b"
  }
 }

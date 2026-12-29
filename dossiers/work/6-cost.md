@@ -32,7 +32,7 @@ Firm lines, central path, $ billion. Rows are rounded; totals are the tool's unr
 | Hours in state wage records, one-time grant | LAB-18.06 | 0.0 | 0.05 | 0.10 | 0.05 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | **0.20** | **0.0** | 0.10 to 0.40 | 0.0 to 0.0 |
 | Wage insurance benefits | LAB-18.01, LAB-18.02, LAB-18.04, LAB-18.05, LAB-18.07 | 0.0 | 0.08 | 0.89 | 1.8 | 2.1 | 2.1 | 2.2 | 2.3 | 2.3 | 2.4 | **16.2** | **2.5** | 8.1 to 25.8 | 1.2 to 3.9 |
 | Wage insurance administration, including the monthly statement | LAB-18.08 | 0.15 | 0.16 | 0.09 | 0.18 | 0.21 | 0.21 | 0.22 | 0.23 | 0.23 | 0.24 | **1.9** | **0.25** | 0.85 to 3.5 | 0.10 to 0.47 |
-| Apprenticeship grants: instalments, completion, instructors, supports | LAB-8.01, LAB-8.02, LAB-8.03, LAB-8.04, LAB-8.06, LAB-8.07 | 0.87 | 1.8 | 2.2 | 3.1 | 3.6 | 4.0 | 4.2 | 4.5 | 4.6 | 4.8 | **33.6** | **4.9** | 23.6 to 53.8 | 3.4 to 7.9 |
+| Apprenticeship grants: instalments, completion, instructors, supports | LAB-8.01, LAB-8.02, LAB-8.03, LAB-8.04, LAB-8.06, LAB-8.07 | 1.2 | 1.8 | 2.4 | 3.1 | 3.6 | 4.0 | 4.2 | 4.5 | 4.6 | 4.8 | **34.2** | **4.9** | 23.9 to 54.7 | 3.4 to 7.9 |
 | National service: 150,000 more civic positions | LAB-9.01, LAB-9.02, LAB-9.04, LAB-9.05, LAB-9.06 | 1.1 | 2.2 | 3.4 | 4.7 | 5.9 | 6.1 | 6.2 | 6.3 | 6.4 | 6.6 | **49.0** | **6.7** | 41.6 to 56.3 | 5.7 to 7.7 |
 | **Spending lines** | | **3.5** | **9.6** | **13.5** | **16.3** | **18.6** | **19.0** | **19.7** | **20.4** | **21.0** | **21.7** | **163.3** | **22.3** | **98.8 to 269.1** | **13.5 to 36.9** |
 | Small-business transition credit, first three steps (revenue effect) | LAB-5.01 | 0.07 | 0.46 | 1.2 | 0.36 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | **2.1** | **0.0** | 0.80 to 6.9 | 0.0 to 0.0 |
@@ -75,7 +75,9 @@ Firm lines, central path, $ billion. Rows are rounded; totals are the tool's unr
   - *How much:* up to $12,000 (2030 dollars, indexed), paid about $4,000 at the start, $4,000 the next year for the about 75% still training, and $4,000 at completion three years on for the about 45% who complete (42% complete within a year of their expected date [EV-WRK-350]). An expected $8,800 a start, less about 2% for care training HLT-10.06 already pays (LAB-8.07).
   - *Instructors and supports* (LAB-8.02, 8.03) are shares of each grant, not money on top.
 
-  The result is about **$33.6 billion over FY2030-39 (range $24-54 billion) and $4.9 billion in FY2040**. Memo 8's $4-7 billion a year at full scale paid $10,000-15,000 for each of 300,000 added starts in full. Against CBO's $3.1 billion over five years for the 2020 bill [EV-WRK-396] and $5,171 an apprentice in the federal initiative [EV-SEC-640], the line is larger and paid per apprentice, as memo 8 intended.
+  - *A first intake in FY2029* (`DEC-2026-12-29-10`): energy and construction start a year early, with half as many starts as FY2030's. It costs about $1.0 billion: $0.43 billion in FY2029 (outside this table; `fiscal-fy2029.csv`), $0.33 billion in FY2030 and $0.21 billion in FY2032.
+
+  The result is about **$34.2 billion over FY2030-39 (range $24-55 billion) and $4.9 billion in FY2040**. Memo 8's $4-7 billion a year at full scale paid $10,000-15,000 for each of 300,000 added starts in full. Against CBO's $3.1 billion over five years for the 2020 bill [EV-WRK-396] and $5,171 an apprentice in the federal initiative [EV-SEC-640], the line is larger and paid per apprentice, as memo 8 intended.
 - **National service, civic positions (LAB-9.01, 9.02, 9.04-9.06).** The ramp adds 30,000 positions a year from FY2030 to 150,000 in FY2034. The federal cost per position is:
   - AmeriCorps' $25,200 per member service year (FY2026, indexed at 2.5%) [EV-WRK-398];
   - plus about 5% for child care and the agency;
@@ -261,7 +263,7 @@ The budget model books three work rows and one AI row (case `mixed`, $ billion):
 | Row | Booked FY2030-39 | Booked FY2040 | This section | Change a booking would make |
 | --- | --- | --- | --- | --- |
 | LAB-5, the legacy credit | 99.9 | 0 | 2.1 and 0 (LAB-5.01) | −97.8 over the decade |
-| LAB-8, apprenticeships | 29.9 | 3.8 | 33.6 and 4.9 | +3.7 and +1.1 |
+| LAB-8, apprenticeships | 29.9 | 3.8 | 34.2 and 4.9 | +4.3 and +1.1 |
 | LAB-9, national service | 120.1 | 16.8 | 49.0 and 6.7 civic; 60.3 and 9.4 with the tranche | −71.1 and −10.1 (−59.8 and −7.4 with the tranche) |
 | LAB-1, the labor bill | 0 | 0 | the floor's indirect effect, 32.0 and 5.5 | +32 and +5.5 |
 | Not booked: UI, wage insurance, the 14(c) grant, boards, outreach, revenue effects | — | — | 105.7 and 14.1 (part 1, the other lines) | +106 and +14.1 |
@@ -311,7 +313,7 @@ Tier 3. Booked once, after the milestone review's fixes and Espen's November 18 
 | --- | --- | --- | --- |
 | LAB-1 (changed) | The floor's indirect effect (CBO's net) | 0.000 / 0.032 / 0.080 | 5.5 |
 | LAB-5 (changed) | The credit, about $2.1 billion (`DEC-2026-11-18-22`) | 0.001 / 0.002 / 0.007 | 0.0 |
-| LAB-8 (changed) | Apprenticeship | 0.024 / 0.034 / 0.054 | 4.9 |
+| LAB-8 (changed) | Apprenticeship | 0.024 / 0.0342 / 0.055 | 4.9 |
 | LAB-9 (changed) | Civic service, without the gated tranche | 0.042 / 0.049 / 0.056 | 6.7 |
 | LAB-4.09 | 14(c) grant | 0.001 / 0.002 / 0.003 | 0.0 |
 | LAB-3 | Boards office, wage commission, outreach grants and the displacement measure (LAB-3, 4.04, 7.05, 19; one appropriated row, so the ledger's $1 billion rounding does not double the small lines) | 0.001 / 0.002 / 0.005 | 0.26 |

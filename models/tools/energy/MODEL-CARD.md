@@ -33,6 +33,8 @@ It cannot answer, by design (`survey.md`, 4.5):
 
 **Factories (0.7.0).** Makers of turbines and solar modules, and wind developers, add capacity when buyers would pay enough for it (`makers.py`; the grid simulator's rule and numbers, and the `maker_*` rows of `assumptions.csv`). Known limits: the response rests on one U.S. boom, and wind areas are pooled into one national figure. When turbines are short, solar competes for the demand wind can't meet (`solar_fills_in`; `dossiers/clean-power/memos/13-solar-fills-in.md`). Crews and grid equipment still follow a yearly ceiling (`vreCap`), which now sets most of the pace.
 
+**Line workers (0.8.0).** In the plan's cases the grid grows only as fast as the line workers added by the plan's goal can build it (`line_workers.py`; the `line_worker_*` rows of `assumptions.csv`): 70,000 above trend by 2036, counting the lines today's law brings. The limit follows the goal, not the trade's past growth. Building crews grow at the plan's faster pace from 2029. Known limits: it assumes the training works, which nobody has shown at this scale; new apprentices count from their first year, so 2030 is the upper end; and the workers are one national pool. The cases `lines_45`, `lines_free` and `crews_2030` show what each assumption is worth (`dossiers/clean-power/memos/14-line-workers.md`).
+
 ## How it is built
 
 | Layer | File | What it does |

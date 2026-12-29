@@ -4,6 +4,8 @@ Role: the price of Espen's climate answer 3 of December 22, 2026 (`climate-decis
 
 ## The answer
 
+*(December 29, latest: repriced on MOD-energy 0.8.0, where line workers limit the grid and building crews train from 2029. A quarter of 2029's builds costs $8.4B over FY2030-39. Of that $6.7B is booked, because the credits' ceiling absorbs $1.7B in FY2038-39. FY2040 costs $0.6B and FY2041-47 $2.1B, then nothing. Half of 2029's builds: $16.8B; all of them: $40.9B, over FY2030-39. This replaces the entries below.)*
+
 *(December 29, later: repriced on MOD-energy 0.7.0, where factories grow with orders and solar takes up what wind can't meet, so an earlier start adds less later. A quarter of 2029's builds costs $8.7B over FY2030-39. Of that $6.9B is booked, because the credits' ceiling absorbs $1.8B in FY2038-39. FY2040 costs $0.4B and FY2041-47 $1.3B, then nothing. Half of 2029's builds: $17.2B; all of them: $36.9B, over FY2030-39. This replaces the entry below.)*
 
 *(December 29: repriced on MOD-energy 0.6.0, where solar pays for the batteries built with it. A quarter of 2029's builds costs $16.0B over FY2030-39. Of that $12.0B is booked, because the credits' ceiling absorbs $4.0B in FY2038-39. FY2040 costs $3.4B and FY2041-47 $9.8B, then nothing. Half of 2029's builds: $23.9B; all of them: $39.9B, over FY2030-39.)*

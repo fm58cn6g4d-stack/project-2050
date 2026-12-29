@@ -91,7 +91,7 @@ def fiscal():
 
 
 # Rows the ledger keeps to $0.1B (ledger-build.py EXACT_ROWS): LAB-9 once halved (R07-R17 stage 2 batch 7, P4 row 32)
-EXACT = {"LAB-9"}
+EXACT = {"LAB-8", "LAB-9"}   # LAB-8 since its first intake moved to FY2029 (DEC-2026-12-29-10)
 
 
 def r(x, n=4):
