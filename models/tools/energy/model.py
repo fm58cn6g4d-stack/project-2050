@@ -186,9 +186,9 @@ def config():
              lawful(dict(dec, id="coal_britain", label="Coal owners: they answer large losses no faster than Britain's did after 2015", world=own(most=A["coal_most"]["low"], ramp=60))),
              lawful(dict(dec, id="coal_lowcap", label="Coal owners: firm capacity earns at most $60/kW-yr", world=own(capMax=60))),
              lawful(dict(dec, id="batt_free", label="Solar and batteries: solar isn't charged for the batteries built with it, as before 0.6.0", world={"battShare": 0})),
-             lawful(dict(dec, id="makers_fixed", label="Factories: they grow at a fixed rate however much is wanted, as before 0.7.0", world={"makers": None})),
+             lawful(dict(dec, id="makers_fixed", label="Factories: they grow at a fixed rate however much is wanted, as before 0.7.0 (solar still fills in)", world={"makers": None})),
              lawful(dict(dec, id="makers_slow", label="Factories: slow on every measure (response, time to open, stretch, planning ahead)", world={"makers": mk.world(A, slow=True)})),
-             lawful(dict(dec, id="fill_in", label="Factories: solar takes up demand that wind can't meet (memo 13)", world={"fillIn": 1}))]
+             lawful(dict(dec, id="fill_off", label="Factories: solar can't take up demand that wind can't meet, as before 0.7.0 (memo 13)", world={"fillIn": 0}))]
     cases = [lawful(c) for c in cases] + vary
     for c in cases:
         if c["id"] == "decided":

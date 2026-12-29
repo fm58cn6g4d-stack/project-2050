@@ -313,8 +313,8 @@ def _mset(**ch):   # the makers' settings with some rows changed, as chain__key=
     w = json.loads(json.dumps(_mw))
     for k, v in ch.items(): c, r = k.split("__"); w[c][r] = v
     return dict(makers=w)
-_mr = _mrun(on=("decided", {}), fixed=("decided", {"makers": None}), slow=("decided", {"makers": mk.world(m.A, slow=True)}), late=("decided", _mset(wind__lead=3)), none=("decided", _mset(wind__response=0)),
-            cl=("cl", {}), clf=("cl", {"makers": None}), clb=("cl", {"fillIn": 1}), fill=("decided", {"fillIn": 1}), slowfill=("decided", {"makers": mk.world(m.A, slow=True), "fillIn": 1}))
+_mr = _mrun(on=("decided", {"fillIn": 0}), fixed=("decided", {"makers": None, "fillIn": 0}), slow=("decided", {"makers": mk.world(m.A, slow=True), "fillIn": 0}), late=("decided", dict(_mset(wind__lead=3), fillIn=0)), none=("decided", dict(_mset(wind__response=0), fillIn=0)),
+            cl=("cl", {}), clf=("cl", {"makers": None}), clb=("cl", {"fillIn": 0}), fill=("decided", {"fillIn": 1}), slowfill=("decided", {"makers": mk.world(m.A, slow=True), "fillIn": 1}))
 _wd = lambda k, y: _mr[k][y]["build"]["wind"]
 ok("factories: under the plan, more wind is built when makers answer demand than at a fixed rate, and less when they are slow", _wd("slow", 2035) < _wd("fixed", 2035) < _wd("on", 2035), str([round(_wd(k, 2035), 1) for k in ("slow", "fixed", "on")]))
 ok("factories: a longer wait for new plants, or no response at all, means less wind in 2035", _wd("none", 2035) < _wd("late", 2035) < _wd("on", 2035), str([round(_wd(k, 2035), 1) for k in ("none", "late", "on")]))

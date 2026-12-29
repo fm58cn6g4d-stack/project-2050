@@ -83,4 +83,4 @@ maker_order_years_market,5,3,8,"the same without such a law. Judgment, as in the
 maker_wacc,0.12,0.08,0.15,"return makers need on a new plant. Judgment, as in the grid simulator"
 maker_qmax_wind,3.2,3.2,6,"the most a turbine plant's worth, against its cost, can count for. The response was fitted on ratios of about 1.1 to 3.2 (U.S. wind, 2004-2012); the plan's prices go far beyond, so this holds growth to about 34% a year (the record is 27%)"
 maker_qmax_areas,3.4,3.4,6,"the same for wind developers: the fastest quarter of areas grew 17% a year, a ratio of about 3.4"
-solar_fills_in,0,0,1,"share of the demand wind can't meet that solar may compete for (memo 13). 0 is the rule before 0.7.0: it went only to gas, carbon capture and nuclear"
+solar_fills_in,1,0,1,"share of the demand wind can't meet that solar may compete for (memo 13; on since Espen's yes, December 29, 2026). 0 is the rule before 0.7.0: it went only to gas, carbon capture and nuclear"
