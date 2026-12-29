@@ -12,7 +12,8 @@ The grid grows only as fast as the plan trains line workers, and building crews 
 - Both apply to the plan's cases. Current law gives the same results with the limit on.
 - The staffing-path runs (`baaja_run.py`) and the delivery model's demand world, which reads them, keep the grid people would want: they measure the shortage of workers, so they don't assume it away.
 - Off in `LEGACY_WORLD`, so the legacy reproduction is unchanged.
-- **Results of record, the decided set, before and after:** @@
+- **Results of record, the decided set, before and after:** wind and solar connected 71, 108 and 138 GW to 74, 112 and 135 in 2030, 2033 and 2035 (110 in 2035 if training reaches only 45,000 line workers, 93 if everything is slow); clean power 73% to 74% in 2035, 94% in both in 2040, 97% in both in 2050; carbon price receipts $1,131B to $1,114B over FY2030-39; the standard's payments $29B to $19B ($7B to $8B built fast, $209B to $161B built slowly); credits $1,182B to $1,196B.
+- **Booked with this version:** the rows that read the model (`dossiers/clean-power/6-cost.md`, part 6, 6l).
 - **Benchmarks:** no result changes between pass and fail.
 
 ## 0.7.0 (2026-12-29)
