@@ -1,0 +1,802 @@
+{
+"dollars": 2026,
+"cases": {
+"plan~reform=half": {
+"gw_per_100twh": 3.35,
+"years": 7,
+"share_built": "value"
+},
+"plan~reform=texas": {
+"gw_per_100twh": 6.7,
+"years": 4,
+"share_built": "value"
+},
+"plan~reform=california": {
+"gw_per_100twh": 8.0,
+"years": 3,
+"share_built": "value"
+},
+"plan~reform=texas_fewbuilt": {
+"gw_per_100twh": 6.7,
+"years": 4,
+"share_built": "low"
+},
+"plan~reform=none_fewbuilt": {
+"gw_per_100twh": 0.0,
+"years": 4,
+"share_built": "low"
+}
+},
+"runs": {
+"plan~held=all": {
+"2030": {
+"clean": 48.18,
+"co2": 1511.9,
+"cost": 166.3,
+"built_gw": {
+"wind": 19.5,
+"solar": 36.1,
+"offwind": 0.0
+},
+"studied_gw": 152,
+"regions_full": 7
+},
+"2031": {
+"clean": 51.94,
+"co2": 1188.1,
+"cost": 199.8,
+"built_gw": {
+"wind": 19.5,
+"solar": 77.1,
+"offwind": 0.0
+},
+"studied_gw": 165,
+"regions_full": 8
+},
+"2032": {
+"clean": 57.28,
+"co2": 1032.6,
+"cost": 221.8,
+"built_gw": {
+"wind": 24.8,
+"solar": 87.5,
+"offwind": 0.0
+},
+"studied_gw": 189,
+"regions_full": 11
+},
+"2033": {
+"clean": 63.41,
+"co2": 801.6,
+"cost": 235.3,
+"built_gw": {
+"wind": 31.5,
+"solar": 100.7,
+"offwind": 0.7
+},
+"studied_gw": 226,
+"regions_full": 11
+},
+"2034": {
+"clean": 68.89,
+"co2": 637.8,
+"cost": 248.4,
+"built_gw": {
+"wind": 39.9,
+"solar": 86.0,
+"offwind": 0.7
+},
+"studied_gw": 272,
+"regions_full": 9
+},
+"2035": {
+"clean": 72.83,
+"co2": 539.2,
+"cost": 267.9,
+"built_gw": {
+"wind": 42.2,
+"solar": 79.3,
+"offwind": 0.7
+},
+"studied_gw": 314,
+"regions_full": 8
+},
+"2037": {
+"clean": 79.46,
+"co2": 418.7,
+"cost": 305.1,
+"built_gw": {
+"wind": 44.5,
+"solar": 56.2,
+"offwind": 1.0
+},
+"studied_gw": 391,
+"regions_full": 6
+},
+"2040": {
+"clean": 88.36,
+"co2": 252.9,
+"cost": 369.5,
+"built_gw": {
+"wind": 46.3,
+"solar": 59.8,
+"offwind": 1.3
+},
+"studied_gw": 450,
+"regions_full": 5
+},
+"2050": {
+"clean": 92.8,
+"co2": 184.2,
+"cost": 480.2,
+"built_gw": {
+"wind": 32.4,
+"solar": 7.6,
+"offwind": 0.0
+},
+"studied_gw": 359,
+"regions_full": 0
+}
+},
+"plan~reform=half": {
+"2030": {
+"clean": 48.18,
+"co2": 1511.9,
+"cost": 166.3,
+"built_gw": {
+"wind": 19.5,
+"solar": 36.1,
+"offwind": 0.0
+},
+"studied_gw": 153,
+"regions_full": 7
+},
+"2031": {
+"clean": 51.94,
+"co2": 1188.1,
+"cost": 199.8,
+"built_gw": {
+"wind": 19.5,
+"solar": 77.1,
+"offwind": 0.0
+},
+"studied_gw": 168,
+"regions_full": 8
+},
+"2032": {
+"clean": 57.29,
+"co2": 1032.4,
+"cost": 221.9,
+"built_gw": {
+"wind": 24.8,
+"solar": 87.7,
+"offwind": 0.0
+},
+"studied_gw": 193,
+"regions_full": 11
+},
+"2033": {
+"clean": 63.45,
+"co2": 800.6,
+"cost": 235.4,
+"built_gw": {
+"wind": 31.5,
+"solar": 101.6,
+"offwind": 0.7
+},
+"studied_gw": 232,
+"regions_full": 11
+},
+"2034": {
+"clean": 68.95,
+"co2": 636.3,
+"cost": 248.6,
+"built_gw": {
+"wind": 39.9,
+"solar": 86.5,
+"offwind": 0.7
+},
+"studied_gw": 278,
+"regions_full": 9
+},
+"2035": {
+"clean": 72.95,
+"co2": 536.6,
+"cost": 268.2,
+"built_gw": {
+"wind": 42.5,
+"solar": 81.0,
+"offwind": 0.7
+},
+"studied_gw": 321,
+"regions_full": 8
+},
+"2037": {
+"clean": 79.65,
+"co2": 414.8,
+"cost": 306.4,
+"built_gw": {
+"wind": 44.6,
+"solar": 58.0,
+"offwind": 1.0
+},
+"studied_gw": 399,
+"regions_full": 6
+},
+"2040": {
+"clean": 88.41,
+"co2": 252.1,
+"cost": 371.2,
+"built_gw": {
+"wind": 45.9,
+"solar": 59.5,
+"offwind": 1.3
+},
+"studied_gw": 461,
+"regions_full": 5
+},
+"2050": {
+"clean": 92.79,
+"co2": 184.5,
+"cost": 481.4,
+"built_gw": {
+"wind": 33.3,
+"solar": 7.5,
+"offwind": 0.0
+},
+"studied_gw": 381,
+"regions_full": 0
+}
+},
+"plan~reform=texas": {
+"2030": {
+"clean": 48.18,
+"co2": 1511.9,
+"cost": 166.3,
+"built_gw": {
+"wind": 19.5,
+"solar": 36.1,
+"offwind": 0.0
+},
+"studied_gw": 171,
+"regions_full": 7
+},
+"2031": {
+"clean": 51.94,
+"co2": 1188.1,
+"cost": 199.8,
+"built_gw": {
+"wind": 19.5,
+"solar": 77.1,
+"offwind": 0.0
+},
+"studied_gw": 209,
+"regions_full": 8
+},
+"2032": {
+"clean": 57.43,
+"co2": 1027.4,
+"cost": 222.2,
+"built_gw": {
+"wind": 24.8,
+"solar": 91.3,
+"offwind": 0.0
+},
+"studied_gw": 261,
+"regions_full": 11
+},
+"2033": {
+"clean": 63.93,
+"co2": 782.9,
+"cost": 235.1,
+"built_gw": {
+"wind": 31.5,
+"solar": 111.8,
+"offwind": 0.7
+},
+"studied_gw": 323,
+"regions_full": 11
+},
+"2034": {
+"clean": 69.68,
+"co2": 610.9,
+"cost": 250.4,
+"built_gw": {
+"wind": 39.9,
+"solar": 102.9,
+"offwind": 0.7
+},
+"studied_gw": 391,
+"regions_full": 9
+},
+"2035": {
+"clean": 74.69,
+"co2": 499.6,
+"cost": 273.4,
+"built_gw": {
+"wind": 42.4,
+"solar": 117.2,
+"offwind": 0.7
+},
+"studied_gw": 458,
+"regions_full": 7
+},
+"2037": {
+"clean": 82.86,
+"co2": 351.4,
+"cost": 322.0,
+"built_gw": {
+"wind": 45.0,
+"solar": 93.0,
+"offwind": 1.0
+},
+"studied_gw": 576,
+"regions_full": 4
+},
+"2040": {
+"clean": 89.32,
+"co2": 235.3,
+"cost": 379.4,
+"built_gw": {
+"wind": 42.7,
+"solar": 50.6,
+"offwind": 0.0
+},
+"studied_gw": 698,
+"regions_full": 0
+},
+"2050": {
+"clean": 92.8,
+"co2": 185.4,
+"cost": 483.7,
+"built_gw": {
+"wind": 33.9,
+"solar": 6.4,
+"offwind": 0.0
+},
+"studied_gw": 444,
+"regions_full": 0
+}
+},
+"plan~reform=california": {
+"2030": {
+"clean": 48.18,
+"co2": 1511.9,
+"cost": 166.3,
+"built_gw": {
+"wind": 19.5,
+"solar": 36.1,
+"offwind": 0.0
+},
+"studied_gw": 188,
+"regions_full": 7
+},
+"2031": {
+"clean": 51.94,
+"co2": 1188.1,
+"cost": 199.8,
+"built_gw": {
+"wind": 19.5,
+"solar": 77.1,
+"offwind": 0.0
+},
+"studied_gw": 245,
+"regions_full": 8
+},
+"2032": {
+"clean": 57.55,
+"co2": 1023.1,
+"cost": 223.0,
+"built_gw": {
+"wind": 24.8,
+"solar": 94.4,
+"offwind": 0.0
+},
+"studied_gw": 325,
+"regions_full": 11
+},
+"2033": {
+"clean": 64.19,
+"co2": 768.8,
+"cost": 236.7,
+"built_gw": {
+"wind": 31.5,
+"solar": 119.9,
+"offwind": 0.7
+},
+"studied_gw": 404,
+"regions_full": 11
+},
+"2034": {
+"clean": 69.91,
+"co2": 605.0,
+"cost": 258.7,
+"built_gw": {
+"wind": 39.9,
+"solar": 117.6,
+"offwind": 0.7
+},
+"studied_gw": 493,
+"regions_full": 9
+},
+"2035": {
+"clean": 75.1,
+"co2": 492.3,
+"cost": 285.0,
+"built_gw": {
+"wind": 41.6,
+"solar": 128.2,
+"offwind": 0.7
+},
+"studied_gw": 578,
+"regions_full": 4
+},
+"2037": {
+"clean": 83.51,
+"co2": 339.0,
+"cost": 335.6,
+"built_gw": {
+"wind": 44.6,
+"solar": 98.8,
+"offwind": 1.0
+},
+"studied_gw": 717,
+"regions_full": 3
+},
+"2040": {
+"clean": 89.1,
+"co2": 240.5,
+"cost": 390.3,
+"built_gw": {
+"wind": 42.2,
+"solar": 42.1,
+"offwind": 0.0
+},
+"studied_gw": 783,
+"regions_full": 0
+},
+"2050": {
+"clean": 92.73,
+"co2": 186.9,
+"cost": 493.0,
+"built_gw": {
+"wind": 35.7,
+"solar": 6.2,
+"offwind": 0.0
+},
+"studied_gw": 464,
+"regions_full": 0
+}
+},
+"plan~reform=texas_fewbuilt": {
+"2030": {
+"clean": 46.69,
+"co2": 1542.3,
+"cost": 153.0,
+"built_gw": {
+"wind": 19.5,
+"solar": 34.2,
+"offwind": 0.0
+},
+"studied_gw": 173,
+"regions_full": 10
+},
+"2031": {
+"clean": 48.41,
+"co2": 1284.9,
+"cost": 171.0,
+"built_gw": {
+"wind": 19.5,
+"solar": 29.0,
+"offwind": 0.0
+},
+"studied_gw": 217,
+"regions_full": 11
+},
+"2032": {
+"clean": 51.89,
+"co2": 1179.1,
+"cost": 188.4,
+"built_gw": {
+"wind": 24.8,
+"solar": 45.8,
+"offwind": 0.0
+},
+"studied_gw": 277,
+"regions_full": 11
+},
+"2033": {
+"clean": 56.13,
+"co2": 970.5,
+"cost": 211.8,
+"built_gw": {
+"wind": 31.5,
+"solar": 44.3,
+"offwind": 0.7
+},
+"studied_gw": 342,
+"regions_full": 10
+},
+"2034": {
+"clean": 60.38,
+"co2": 811.1,
+"cost": 239.9,
+"built_gw": {
+"wind": 37.8,
+"solar": 41.0,
+"offwind": 0.7
+},
+"studied_gw": 407,
+"regions_full": 7
+},
+"2035": {
+"clean": 65.32,
+"co2": 681.7,
+"cost": 272.8,
+"built_gw": {
+"wind": 39.1,
+"solar": 62.6,
+"offwind": 0.7
+},
+"studied_gw": 466,
+"regions_full": 6
+},
+"2037": {
+"clean": 75.73,
+"co2": 477.9,
+"cost": 330.2,
+"built_gw": {
+"wind": 48.3,
+"solar": 89.9,
+"offwind": 1.0
+},
+"studied_gw": 584,
+"regions_full": 8
+},
+"2040": {
+"clean": 88.38,
+"co2": 244.2,
+"cost": 411.1,
+"built_gw": {
+"wind": 51.5,
+"solar": 94.1,
+"offwind": 1.2
+},
+"studied_gw": 807,
+"regions_full": 4
+},
+"2050": {
+"clean": 92.81,
+"co2": 182.8,
+"cost": 528.2,
+"built_gw": {
+"wind": 32.3,
+"solar": 12.2,
+"offwind": 0.0
+},
+"studied_gw": 694,
+"regions_full": 0
+}
+},
+"plan~reform=none_fewbuilt": {
+"2030": {
+"clean": 46.69,
+"co2": 1542.3,
+"cost": 153.0,
+"built_gw": {
+"wind": 19.5,
+"solar": 34.2,
+"offwind": 0.0
+},
+"studied_gw": 153,
+"regions_full": 10
+},
+"2031": {
+"clean": 48.41,
+"co2": 1284.9,
+"cost": 171.0,
+"built_gw": {
+"wind": 19.5,
+"solar": 29.0,
+"offwind": 0.0
+},
+"studied_gw": 180,
+"regions_full": 11
+},
+"2032": {
+"clean": 51.8,
+"co2": 1182.0,
+"cost": 188.0,
+"built_gw": {
+"wind": 24.8,
+"solar": 43.7,
+"offwind": 0.0
+},
+"studied_gw": 215,
+"regions_full": 11
+},
+"2033": {
+"clean": 55.94,
+"co2": 977.4,
+"cost": 199.0,
+"built_gw": {
+"wind": 31.5,
+"solar": 43.0,
+"offwind": 0.7
+},
+"studied_gw": 259,
+"regions_full": 11
+},
+"2034": {
+"clean": 60.37,
+"co2": 825.3,
+"cost": 219.4,
+"built_gw": {
+"wind": 38.9,
+"solar": 40.2,
+"offwind": 0.2
+},
+"studied_gw": 310,
+"regions_full": 9
+},
+"2035": {
+"clean": 64.23,
+"co2": 709.7,
+"cost": 246.5,
+"built_gw": {
+"wind": 36.1,
+"solar": 39.7,
+"offwind": 0.3
+},
+"studied_gw": 358,
+"regions_full": 7
+},
+"2037": {
+"clean": 72.7,
+"co2": 539.8,
+"cost": 290.4,
+"built_gw": {
+"wind": 46.3,
+"solar": 59.2,
+"offwind": 0.9
+},
+"studied_gw": 432,
+"regions_full": 9
+},
+"2040": {
+"clean": 83.96,
+"co2": 332.5,
+"cost": 358.1,
+"built_gw": {
+"wind": 49.6,
+"solar": 53.0,
+"offwind": 1.2
+},
+"studied_gw": 588,
+"regions_full": 6
+},
+"2050": {
+"clean": 92.56,
+"co2": 188.2,
+"cost": 485.3,
+"built_gw": {
+"wind": 35.9,
+"solar": 16.6,
+"offwind": 0.0
+},
+"studied_gw": 614,
+"regions_full": 0
+}
+},
+"plan~held=crews": {
+"2030": {
+"clean": 48.18,
+"co2": 1511.9,
+"cost": 166.3,
+"built_gw": {
+"wind": 19.5,
+"solar": 36.1,
+"offwind": 0.0
+},
+"studied_gw": 157,
+"regions_full": 7
+},
+"2031": {
+"clean": 51.94,
+"co2": 1188.1,
+"cost": 199.8,
+"built_gw": {
+"wind": 19.5,
+"solar": 77.1,
+"offwind": 0.0
+},
+"studied_gw": 178,
+"regions_full": 8
+},
+"2032": {
+"clean": 57.32,
+"co2": 1031.6,
+"cost": 221.9,
+"built_gw": {
+"wind": 24.8,
+"solar": 88.5,
+"offwind": 0.0
+},
+"studied_gw": 223,
+"regions_full": 11
+},
+"2033": {
+"clean": 63.59,
+"co2": 797.5,
+"cost": 235.9,
+"built_gw": {
+"wind": 31.5,
+"solar": 104.1,
+"offwind": 0.7
+},
+"studied_gw": 312,
+"regions_full": 11
+},
+"2034": {
+"clean": 69.25,
+"co2": 627.6,
+"cost": 250.0,
+"built_gw": {
+"wind": 39.9,
+"solar": 92.9,
+"offwind": 0.7
+},
+"studied_gw": 442,
+"regions_full": 9
+},
+"2035": {
+"clean": 73.62,
+"co2": 522.1,
+"cost": 271.8,
+"built_gw": {
+"wind": 42.4,
+"solar": 97.3,
+"offwind": 0.7
+},
+"studied_gw": 589,
+"regions_full": 7
+},
+"2037": {
+"clean": 81.21,
+"co2": 383.6,
+"cost": 314.9,
+"built_gw": {
+"wind": 43.7,
+"solar": 73.6,
+"offwind": 1.0
+},
+"studied_gw": 795,
+"regions_full": 4
+},
+"2040": {
+"clean": 89.06,
+"co2": 240.0,
+"cost": 376.0,
+"built_gw": {
+"wind": 41.2,
+"solar": 68.0,
+"offwind": 0.4
+},
+"studied_gw": 904,
+"regions_full": 1
+},
+"2050": {
+"clean": 92.97,
+"co2": 181.2,
+"cost": 485.4,
+"built_gw": {
+"wind": 34.9,
+"solar": 7.4,
+"offwind": 0.0
+},
+"studied_gw": 553,
+"regions_full": 0
+}
+}
+}
+}
