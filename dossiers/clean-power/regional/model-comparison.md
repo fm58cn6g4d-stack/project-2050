@@ -118,7 +118,7 @@ This matters because the plan's gains are measured against current law. Which mo
 
 - **Budget range: keep it, and keep the middle figure.** The simulator's usual run ($11 billion) is below the energy model's fast case ($17 billion), and its slow run ($67 billion) is well inside the range. That makes the slow case's $163 billion look less likely. It isn't enough to lower the booked middle: part 4 shows that less favorable assumptions about solar raise the payments, as the simulator lowers them. If the simulator is right, the budget collects less than booked, and debt ends slightly higher.
 - **Coal closures: no change.** The transition guarantee (`CLI-11`) was rebooked in #803 on the energy model's closing years. The simulator's fleet is smaller in 2035, but both show a rush at the end of 2039 if the loans carry no closing dates: 77 GW in the energy model and 64 GW in the simulator (memo 11).
-- **Next checks, in order:** charging solar for its batteries in the next version of the energy model (`solar-value.md`); what faster permitting really does for solar's value; why the simulator builds more wind before 2035; and how much of the battery gap the reserve requirement explains.
+- **Next checks, in order:** charging solar for its batteries in the next version of the energy model (`solar-value.md`); what faster permitting really does for solar's value (done December 29: little; `solar-value.md`, part 6); why the simulator builds more wind before 2035; and how much of the battery gap the reserve requirement explains.
 
 ## 6. The sales share
 
