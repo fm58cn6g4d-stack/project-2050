@@ -99,7 +99,7 @@ class Specs(unittest.TestCase):
                 [("dynamic", d["id"]) for d in L["dynamic"]])
         table = {"bill": "bill", "base_revenue": "revenue", "revenue_option": "revenue",
                  "option": "option", "dynamic": "dynamic"}
-        got = [(table[s["table"]], i) for i, s in S.items() if s["table"] != "component"]
+        got = [(table[s["table"]], i) for i, s in S.items() if s["table"] not in ("component", "part")]
         self.assertEqual(sorted(got), sorted(want))
         comps = [(r["owner"], r["component"]) for r in rows("fiscal-components.csv")]
         self.assertEqual(sorted((s["parent"], i.split("/", 1)[1]) for i, s in S.items() if s["table"] == "component"), sorted(comps))
@@ -218,7 +218,15 @@ class SamePaths(unittest.TestCase):
         BW = P.bill_windows(SC, LEDGER)
         F = P.fy2029_rows()
         self.assertTrue(BW)
+        # a split climate row's parts on other bills add back to the row, year by year
         for i, w in BW.items():
+            if w["parent"]:
+                continue
+            kids = [k for k in BW.values() if k["parent"] == i]
+            for y in (2031, 2039, 2045):
+                self.assertAlmostEqual(w["path"][y] + sum(k["path"][y] for k in kids), SC[i]["unified"][y], places=9, msg=i)
+            if kids:
+                continue
             u = SC[i]["unified"]
             if w["first"] == 2030:
                 self.assertAlmostEqual(w["window"], P.window_total(u) * 1000, places=6, msg=i)
@@ -470,6 +478,35 @@ class Report(unittest.TestCase):
     def test_report_is_current(self):
         with open(os.path.join(HERE, "provisions.md")) as f:
             self.assertEqual(f.read(), R.render(LEDGER), "provisions.md is stale: run provisions_report.py")
+
+
+class ClimateSplits(unittest.TestCase):
+    """A climate row enacted through more than one act (#769's finding 1: CLI-5's bill credit money in R1,
+    the add-ons in R3; CLI-7's premium help in R2, its rules on the floor act)."""
+
+    def test_climate_vehicle_parts(self):
+        """A climate row's vehicle parts are a reading: fixed shares and year paths, the rest on the
+        row's own vehicle; they add to the row's path, and the row's score and categories do not move."""
+        rows = P.read_split_rows()
+        self.assertEqual({p for p in rows if S[p]["method"] == "climate"}, {"CLI-5", "CLI-7"})
+        for parent, parts in rows.items():
+            if S.get(parent, {}).get("method") != "climate":
+                continue
+            sc = SC[parent]
+            vp = sc["vehicle_parts"]
+            self.assertEqual(set(vp), {r["part"] for r in parts})
+            for y in range(P.Y0, P.Y1 + 1):
+                self.assertAlmostEqual(sum(p[y] for p in vp.values()), sc["unified"][y], places=9)
+            self.assertEqual(sc["unified"], P.climate_path(S[parent]))   # the row itself is unchanged
+            for r in parts:
+                if r["share"] == "years":
+                    self.assertEqual([vp[r["part"]][y] for y in range(P.W0, P.W1 + 1)], r["years"])
+                    self.assertEqual(vp[r["part"]][2040], 0.0)
+        self.assertEqual(P.climate_split_problems(S), [])
+        bad = {"CLI-5": [dict(part="CLI-5/R1", share=0.5, years=[]), dict(part="CLI-5/R3", share=0.6, years=[])]}
+        errs = P.climate_split_problems(S, bad)
+        self.assertTrue(any("exactly one rest" in e for e in errs))
+        self.assertTrue(any("leave something" in e for e in errs))
 
 
 if __name__ == "__main__":

@@ -65,7 +65,7 @@ def fiscal_model():
 def render(ledger_path):
     S = P.specs()
     SC = P.score_all(ledger_path)
-    rows = [s for s in S.values() if s["table"] != "component"]
+    rows = [s for s in S.values() if s["table"] not in ("component", "part")]
     scored = [s for s in rows if s["in_model"] == "yes"]
     menu = [s for s in rows if s["in_model"] == "no"]
     comps = [s for s in S.values() if s["table"] == "component"]
@@ -185,10 +185,25 @@ def render(ledger_path):
     o.append("")
     rec = [(i, w) for i, w in BW.items() if w["rail"] in RAIL_ORDER]
     rec.sort(key=lambda t: (RAIL_ORDER.index(t[1]["rail"]), t[0]))
-    o.append("The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill from adding to the deficit in any single year after its window; the test is year by year, so the last column, the sum of the ten years after the window, only shows where to look. It counts the bill's spending rows alone (its revenue is not assigned to it in the ledger, so a bill's net effect in those years is not yet known):")
+    o.append("The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill from adding to the deficit in any single year after its window; the test is year by year, so the last column, the sum of the ten years after the window, only shows where to look. It counts the bill's spending rows alone; the year-by-year test with the revenue each act carries is below. A row written `ID/part` is the part of a split climate row enacted in another act (`provision-splits.csv`); its parent keeps the rest:")
     o.append("")
     o += table(["Row", "Vehicle", "Window", "Over its window ($B)", "Ten years after it ($B)"],
                [[i, w["rail"], "FY%d-%d" % (w["first"], w["first"] + 9), "%.1f" % w["window"], "%.1f" % w["out_years"] + (" (FY2029 unpriced)" if w["fy2029"] == "unpriced" else "")] for i, w in rec])
+    o.append("")
+    BN = P.byrd_net(SC, BW, S)
+    o.append("**The out-year test, year by year, with each act's revenue.** The ledger assigns no revenue to a bill, but `models/data/inputs/votes-bills.csv` puts revenue rows in each reconciliation package, and `provisions.csv` records it (`vehicle_source`). Counting those rows with the act's spending rows, the net deficit effect in each year after the window (unified basis, $B; negative lowers the deficit). Revenue rows not in the model, such as the methane fee (C3), are left out, so an act's margin is a little wider than shown:")
+    o.append("")
+    body = []
+    for rail in RAIL_ORDER:
+        if rail not in BN:
+            continue
+        ys = BN[rail]["years"]
+        thin = max(ys, key=lambda y: ys[y][2])
+        body.append([rail, ids(BN[rail]["revenue_rows"]) or "none", "FY%d-%d" % (min(ys), max(ys)),
+                     "%.0f" % sum(v[0] for v in ys.values()), "%.0f" % sum(v[1] for v in ys.values()),
+                     "%.0f" % sum(v[2] for v in ys.values()), "FY%d, %+.1f" % (thin, ys[thin][2]),
+                     "yes" if all(v[2] <= 0 for v in ys.values()) else "no: " + ", ".join("FY%d" % y for y in ys if ys[y][2] > 0)])
+    o += table(["Act", "Its revenue rows", "Years", "Spending ($B)", "Revenue ($B)", "Net ($B)", "Thinnest year (net, $B)", "Lowers the deficit every year"], body)
     o.append("")
     dec_opts = set(fiscal_model().DEC)
     unassigned = [i for i in SC if i not in BW and i != "DYN" and (S[i]["table"] != "option" or i in dec_opts)]

@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.39.1 (2026-12-29)
+
+Provenance only, no figure: the results' input hashes move with the ledger's rails for CLI-3A (FLOOR, the clean power and climate act) and CLI-10 (R3), as the clean power specification has them, and with the vehicle parts of two climate rows in `provision-splits.csv` (CLI-5's bill credit money on R1, CLI-7's premium help on R2). `provisions.py` reads those parts for the bill windows only; every scored path is unchanged.
+- **Results:** no headline figure moved: FY2056 debt 102.502% of GDP and FY2040 112.915%, as at 0.39.0; only the input hashes in the results' headers changed.
+
 ## 0.39.0 (2026-12-28)
 
 The worker guarantee on the coal closing years of MOD-energy 0.5.0 and memo 11 (`DEC-2026-12-28-03`): CLI-11 $11.8B over FY2030-39 (was $13.6B), $1.7B in FY2040 (was $0.7B) and $1.3B in FY2041 (`fiscal-after.csv`), then the amount booked before, growing with GDP; CLI-11R1 $1.2B over FY2029-38 (was $1.6B). No code or interface change.
