@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 28, 2026, about 10:00 UTC, by the Claude lead `session_01UQzgBwzPPdjmr5QwDf72tj` (lead picture below; handoff #794). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 29, 2026, about 02:30 UTC, by the Claude lead `session_01UQzgBwzPPdjmr5QwDf72tj` (lead picture below; handoff #794). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
@@ -11,6 +11,28 @@ Updated December 28, 2026, about 10:00 UTC, by the Claude lead `session_01UQzgBw
 | Lead | `session_01UQzgBwzPPdjmr5QwDf72tj` (started by the outgoing lead; Most capable) | Project 2050: lead | December 25, about 21:35 UTC (handover from `session_01UQzgBxEPmNq4Ejm5XtCp9G`, this PR) |
 | Reviewer | `session_01UQzgBwtrGajpaBzi8E4uS7` | Project 2050: reviewer | December 26, about 03:31 UTC (handover from `session_01UQzgBuPoDymqdvAZZ3MDQ9` at about 620,000 tokens); task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead picture: December 29, about 02:30 UTC
+
+**Where we are:** merged since the 10:00 picture below: #801 (grid simulator 0.6.0), #806 (memo 11's final simulator figures), #803 (on Espen's label, 01:08 UTC: `CLI-11` rebooked on memo 11 B, FY2056 debt 102.502%), #807 (on Espen's label, 02:15 UTC: climate rows split across acts, CLI-3A to FLOOR, CLI-10 to R3, the year-by-year Byrd readout; no booked figure moves), #808 (grid simulator 0.6.1: demand that follows the population model, a separate run) and #809 (the energy model compared with the simulator). Booked: **FY2056 debt 102.502%**, FY2040 112.915%, FY2050 106.302% (the checkpoints, `DEC-2026-12-29-01`, this PR). The scenario app is at version `1798506566-e1f1` (after #798 and #803).
+
+- **Correction to the 10:00 picture:** #803's checkpoint reset was Espen's, not a lead's call. Espen, December 29 about 01:08 UTC: "Labeled and yes" (`DEC-2026-12-29-01`). Checkpoint resets stay Espen's.
+- **The lead's calls under Espen's delegation, since 10:00:** R2's date is stated the same way everywhere: planned for summer 2029, the ledger's target the bookings use, while the calendar model's central runs finish it about October 2029 to January 2030 (replacing the earlier call of summer 2029 alone; #807). The labor start of January 1, 2031 is a disclosed risk: on the central runs it is January 1, 2032.
+- **What the models now show** (exploratory, MOD-grid 0.6.1; #809's comparison): plan 48.2 / 74.2 / 89.8 / 92.7% clean power in 2030 / 2035 / 2040 / 2050 (today's law 57.4% in 2035); coal open in 2035 81 GW; memo 11 B cuts closings at the end of 2039 from 64 to 26 GW at about the same cost and CO2. MOD-energy 0.5.0 gives 71% (2035) and 94% (2040). The clean standard's payments point to the lower half of the booked range; no booking change. The gap after 2040 likely comes from how much value batteries give back to solar, a MOD-energy assumption (the regional session is looking for evidence).
+- **Open PRs:** this one (tier 3: `DEC-2026-12-29-01` and the board).
+- **Active sessions:** the lead (about 500,000 tokens: hand over before 600,000); the reviewer `session_01UQzgBwtrGajpaBzi8E4uS7`; the worker `session_01UQzgBuPPfQcW4CNhc2LtV2` (its steps done: #804, #807). Espen's own: the regional grid session `session_01UQzgBv5h5KpyDPdK7Ljbza` and the grid simulator `session_01UQzgBt22G3bVFU8Xsrtpev`.
+- **Scheduled:** the lead's safety net (one-shot, re-armed every three hours; latest `trig_014hmEp4szGSskS7YjoqwNs4`, 04:00 UTC); the reviewer's task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ`. Fired, never deleted: `trig_01GkjQcnfr6MxPqUTcAKUJbz`, `trig_01KQjmLhKij7FDbgdfxDmwyE`, `trig_01AXwnbaogtqP1u9b3us7fYB`, `trig_01BigVDe6AQcpGyy1wNns8Tg`, `trig_0168QCzsJzqRiRTR9BnmDKQK`, `trig_017eksCCwdWHthU8fVymBs3Z` and those below.
+- **Waiting on Espen:** this PR's label.
+
+**Owed, in order** (replaces the 10:00 list below):
+1. **R3's revenue and out-years** before R3 is drafted: no revenue row; +$431B over FY2041-50 (AI-4 $362B, CLI-5 $69B); it fails the year-by-year Byrd test, mostly on AI-4 (#807).
+2. **R2's timing for paid leave and child care**: check their exposure to R2 finishing about October 2029 to January 2030, as for labor (#807).
+3. **Florida's supply** (#808): if demand follows the population model, Florida uses 19% more power in 2050 and is 14 GW short in December 2022 storm weather. A reliability question for the grid plans.
+4. **The population model's code**: it is a claude.ai page, with only its output committed. Before any result of record or the simulator's standard run uses it, its code or a reproducible export comes into `models/` (the reviewer, #808).
+5. **Batteries' value to solar after 2040** (#809): the regional session's evidence search.
+6. **The brief's pin** (`10954d2`), then December 23's items 4 to 8 (#717's card text is already done, per `models/tools/budget/scenario-app/README.md`).
+7. **The farm bill:** S09 and the checkpoints when CBO scores H.R. 11270.
+8. **The next rightsizing** brings FY2056 debt back under 100%.
 
 ### Lead picture: December 28, about 10:00 UTC
 
