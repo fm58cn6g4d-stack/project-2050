@@ -12,7 +12,7 @@ Solar is charged for the batteries built with it.
 - **Current law:** clean power 54% to 55% in 2035, 59% in both in 2040, 74% to 67% in 2050 (the grid simulator, `MOD-grid` 0.6.0, has 67%).
 - **Building fast no longer changes much.** Solar is now limited more by what it earns than by how fast it can be built, so the fast case is close to the middle one.
 - **Benchmarks:** no result changes between pass and fail.
-- **Not booked here.** The booking files still hold 0.5.0's figures.
+- **Booked with this version:** the rows that read the model (`dossiers/clean-power/6-cost.md`, part 6, 6j).
 
 ## 0.5.0 (2026-12-25)
 

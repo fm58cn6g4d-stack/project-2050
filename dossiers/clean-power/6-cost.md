@@ -231,7 +231,7 @@ Booked in the budget model's adopted inputs by `models/tools/clean_power_booking
    - **Loans:** Treasury's cost on the refinancing loans is $0.26 billion over the window (was $0.25 billion), on memo 11's version 2: a plant that switches to gas borrows only for the coal equipment it shuts.
 6j. **Solar pays for its batteries (MOD-energy 0.6.0).** The model builds batteries along with solar, but left their cost out when it chose how much solar to build, so solar looked too cheap (`regional/solar-value.md`). Fixed, a little less solar gets built: clean power is 69% in 2035 (was 71%) and 93% in 2040 (was 94%). The booked rows that read the model move with it:
    - the standard's payments (C3A) go from $42 billion to $62 billion over FY2030-39, none from FY2038, and their offset (CXA) from $10 billion to $15 billion;
-   - the clean energy credits (CLI-1) are about $42 billion lower over FY2030-39 and $3.0 billion higher in FY2040, and holding them at FY2037's level saves $29 billion in FY2038-39, not $19 billion;
+   - the clean energy credits (CLI-1) are about $42 billion lower over FY2030-39 and $3.3 billion higher in FY2040, and holding them at FY2037's level saves $29 billion in FY2038-39, not $19 billion;
    - the R1 power credits (CLI-1R1) are $12.0 billion over FY2030-39 (was $8.1 billion), $3.4 billion in FY2040 and $9.8 billion over FY2041-47;
    - the retrofit credit (CLI-4R) and the worker guarantee (CLI-11) barely move.
    - **Result:** FY2056 debt goes from 102.50% to 102.38% of GDP. Debt falls because suppliers pay more and fewer credits are paid, not because power gets cleaner.

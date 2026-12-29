@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.40.0 (2026-12-29)
+
+Solar pays for the batteries built with it (MOD-energy 0.6.0). C3A, the standard's payments, $62.2B over FY2030-39 (was $42.3B) and none from FY2038, with its offset CXA; CLI-1's window $42.5B lower and its tail $42.5B in FY2040 (was $39.2B); PH-3's hold $28.8B (was $18.9B); CLI-1R1 $12.0B (was $8.1B), $3.4B in FY2040 and $9.8B over FY2041-47; CLI-4R and CLI-11 move by less than $0.2B. No code or interface change.
+- **Results:** the plan's FY2056 debt 102.379% of GDP (was 102.502%), FY2040 112.779% (112.915%), FY2050 106.183% (106.302%); the FY2040 deficit +$1.6B, to $2,067.8B.
+
 ## 0.39.1 (2026-12-29)
 
 Provenance only, no figure: the results' input hashes move with the ledger's rails for CLI-3A (FLOOR, the clean power and climate act) and CLI-10 (R3), as the clean power specification has them, and with the vehicle parts of two climate rows in `provision-splits.csv` (CLI-5's bill credit money on R1, CLI-7's premium help on R2). `provisions.py` reads those parts for the bill windows only; every scored path is unchanged.

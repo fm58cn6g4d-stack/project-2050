@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.35.0 (2026-12-29)
+
+The demand world's build path (`demand_world_build.csv`) and the booked plan's outlays follow MOD-energy 0.6.0: solar is charged for the batteries built with it. No code or interface change.
+- **Results:** the plan connects about 63 GW of wind and solar in 2030, 9% under the goal of about 70 GW (`DEC-2026-12-04-47`; it was 11% under), but 96 GW in 2033 (goal 110) and 111 GW in 2035 (goal 140), 13% and 21% under, where both were within 10% before. `test_delivery.py` pins those two gaps until Espen decides on the goals. Clean power in the demand world 69% in 2035 (was 71%) and 93% in 2040 (94%).
+
 ## 0.34.0 (2026-12-28)
 
 The booked plan's outlays follow MOD-budget 0.39.0: the worker guarantee moves to later coal closing years. No code or interface change.
