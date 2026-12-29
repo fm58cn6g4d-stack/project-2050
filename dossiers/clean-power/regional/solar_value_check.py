@@ -14,7 +14,7 @@ m = c.m
 TESTS = {'as it is': {}, 'solar is charged for the batteries built with it': {'payBatt': 1}, 'the same, and solar earns at most 80% of the average price': {'payBatt': 1, 'vfCap': 0.8},
          'solar earns at most 80% of the average price': {'vfCap': 0.8}, 'at most 65%': {'vfCap': 0.65}, 'batteries give nothing back': {'shiftBack': 0},
          'the simulator\'s costs': c.COSTS, 'the simulator\'s costs, and solar is charged for its batteries': {**c.COSTS, 'payBatt': 1}}
-# The simulator (MOD-grid 0.6.0; solar_value.json at commit 5e182a3f, not on main): solar's share of generation, batteries in GW, and what solar earned per MWh delivered against the average price
+# The simulator (MOD-grid 0.6.0; models/tools/grid/data/results/solar_value.json and yearly.csv): solar's share of generation, batteries in GW, and what solar earned per MWh delivered against the average price
 SIMULATOR = {('Plan', 2030): (0.144, 126.9, 0.832), ('Plan', 2035): (0.305, 195.3, 0.389), ('Plan', 2040): (0.353, 350.2, 0.512), ('Plan', 2050): (0.313, 358.9, 0.543),
              ('Current law', 2030): (0.143, 124.5, 0.835), ('Current law', 2035): (0.195, 126.1, 0.766), ('Current law', 2040): (0.218, 126.1, 0.732), ('Current law', 2050): (0.221, 130.6, 0.691)}
 MOVED = {('Plan', 2030): 0.037, ('Plan', 2035): 0.053, ('Plan', 2040): 0.084, ('Plan', 2050): 0.075, ('Current law', 2030): 0.037, ('Current law', 2035): 0.035, ('Current law', 2040): 0.033, ('Current law', 2050): 0.031}   # share of a year's power that 4-hour batteries used daily can move

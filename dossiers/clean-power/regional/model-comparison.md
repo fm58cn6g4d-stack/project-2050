@@ -4,7 +4,7 @@ Role: what the project's two power models agree on, where they differ and why, o
 
 Versions: the energy model is `MOD-energy` 0.5.0 (`models/tools/energy`); the grid simulator is `MOD-grid` 0.6.0 (`models/tools/grid`). Written December 29, 2026. It replaces the comparison of 0.4.0 with 0.5.0, which is in this file's history at commit `54bc38f8`. Compare them again after each major update of either.
 
-Sources: the energy model's figures come from `model_comparison.py`. The simulator's come from its yearly results file, `models/tools/grid/data/results/yearly.csv` (added in #808; the runs are 0.6.0's). That file adds long-duration storage to batteries. The simulator's session sent the two apart, and this page uses batteries alone.
+Sources: the energy model's figures come from `model_comparison.py`. The simulator's come from its yearly results file, `models/tools/grid/data/results/yearly.csv` (the runs are 0.6.0's). It lists batteries and long-duration storage apart, and this page uses batteries alone.
 
 ## In brief
 
