@@ -167,6 +167,15 @@ PJM's own study (October 2026) has 2.7 GW short in 2029, 11.6 in 2030, 14.1 in 2
 
   **Early wind turbine orders, not in the plan** (`gridsim/orders.py`, `data/results/orders.json`). A test: orders at the end of 2029 and 2030 each bring 10 GW a year of new turbine factories. With every chain held as in the last row, they raise wind building from 32 to 44 GW a year in 2033. Wind developers and connections then fill up, solar falls by about as much, and the total stays near 134. The grid is 0.5 point cleaner in 2033 and 0.3 point less clean in 2035. With the slow set the gain is larger: 0.5 point in 2033, 1.0 in 2035 and 1.4 in 2037. What the orders would cost isn't counted.
 - **How fast industry answers prices** is the assumption that matters most for the plan. With slow answers and long lead times everywhere, 2035 is 70% clean; with fast ones, 79%. The response is fitted to each industry's own past booms, and a rule fitted to wind predicts the other industries badly, so it is weakest for industries that haven't had a boom.
+- **2030 is probably too low, because of how crews are hired.** In the main runs firms recruit only when crews are nearly full and scarce, and new workers take two years. So the plan's training adds nobody before 2031, and starting to pay for it earlier changes nothing. `gridsim/crews.py` gives the simulator the energy model's workforce path instead (`data/results/crews.json`, money in 2026 dollars): 7% more workers a year to 2029, 12% from 2030, whether or not firms feel a shortage. Every other chain is held to its record.
+
+  | The plan | New wind and solar, 2030, GW a year | 2033 | 2035 | Clean, 2035 | Cost, 2050 |
+  | --- | --: | --: | --: | --: | --: |
+  | Firms hire only when short | 56 | 133 | 122 | 72.8% | $480B |
+  | Steady growth, 7% then 12% | 81 | 130 | 122 | 72.6% | $461B |
+  | Low end, 3% then 7% | 69 | 132 | 121 | 73.0% | $479B |
+
+  So the plan's goal of 70 GW in 2030 depends on the workforce growing through the late 2020s. Raising growth to 12% in 2029 instead of 2030 changes nothing here, because factories and connections are full by then. The steady path assumes workers stay through 2028, when the model builds only 20 GW and crews are 57% used. That slump is partly an incomplete list of plants under way; a real one could send workers elsewhere.
 - **What the permitting law does to connection studies is a guess, and it matters.** The plan run lets the law clear the waiting projects once. After that, studies grow as if there were no law. `gridsim/reform.py` tests a lasting effect, with every other chain held to its record (`data/results/reform.json`): the regions the law covers raise what they sign each year, for their size, to a share of what Texas or California signed in 2025.
 
   | What the law does | New wind and solar, 2033, GW a year | 2035 | Clean, 2035 | Clean, 2040 |
