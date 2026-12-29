@@ -167,6 +167,19 @@ PJM's own study (October 2026) has 2.7 GW short in 2029, 11.6 in 2030, 14.1 in 2
 
   **Early wind turbine orders, not in the plan** (`gridsim/orders.py`, `data/results/orders.json`). A test: orders at the end of 2029 and 2030 each bring 10 GW a year of new turbine factories. With every chain held as in the last row, they raise wind building from 32 to 44 GW a year in 2033. Wind developers and connections then fill up, solar falls by about as much, and the total stays near 134. The grid is 0.5 point cleaner in 2033 and 0.3 point less clean in 2035. With the slow set the gain is larger: 0.5 point in 2033, 1.0 in 2035 and 1.4 in 2037. What the orders would cost isn't counted.
 - **How fast industry answers prices** is the assumption that matters most for the plan. With slow answers and long lead times everywhere, 2035 is 70% clean; with fast ones, 79%. The response is fitted to each industry's own past booms, and a rule fitted to wind predicts the other industries badly, so it is weakest for industries that haven't had a boom.
+- **What the permitting law does to connection studies is a guess, and it matters.** The plan run lets the law clear the waiting projects once. After that, studies grow as if there were no law. `gridsim/reform.py` tests a lasting effect, with every other chain held to its record (`data/results/reform.json`): the regions the law covers raise what they sign each year, for their size, to a share of what Texas or California signed in 2025.
+
+  | What the law does | New wind and solar, 2033, GW a year | 2035 | Clean, 2035 | Clean, 2040 |
+  | --- | --: | --: | --: | --: |
+  | Clears the waiting projects only | 133 | 122 | 72.8% | 88.4% |
+  | Also reaches half of Texas's rate in 7 years | 134 | 124 | 73.0% | 88.4% |
+  | Also reaches Texas's rate in 4 years | 144 | 160 | 74.7% | 89.3% |
+  | Also reaches California's rate in 3 years | 152 | 170 | 75.1% | 89.1% |
+  | Clears only, and 43% of agreements get built, not 65% | 75 | 76 | 64.2% | 84.0% |
+  | Texas's rate, and 43% get built | 76 | 102 | 65.3% | 88.4% |
+
+  No case changes 2030 by more than 2 GW. The law asks for one decision point, a fixed fee and published connection points, close to a process approved for the Plains in March 2026, which a FERC commissioner said should give agreements in 9 to 10 months. No region has finished a cycle under it, and a June 2026 review found no evidence yet that reforms process requests faster. So these are what-ifs.
+  **The share of agreements that get built matters more than how fast they are signed.** 65% fits what opened in 2023-2025 (the best fit is 69%). 43% is the share of all agreements signed in 2000-2022, so it is a warning and not the expected case. In the Mid-Atlantic, of 103 GW signed since 2020, 23 GW was running by March 2026, 45 was in progress, 8 was paused and 27 had withdrawn. The 43% rows also assume that paying for grid upgrades can't save a project.
 - **Connections** follow signed agreements, but how fast the waiting pile clears under the permitting law (four years, tested at three to seven) is a judgment. One range test gives a result we can't explain: if a larger share of agreements gets built, the plan's 2035 clean share falls by half a point.
 - **Small differences between runs mean little.** The model decides one year at a time, so a small change early can shift what gets built later. Several tests that should lower the plan's 2035 clean share raise it by 0.3 to 0.6 point (a later carbon price, credits that start in 2031, no restaffing). Read nothing into a difference under about half a point.
 - **Coal owners' odds** are fitted to nine years of closings, when power demand was flat and gas mostly cheap. The effect of losses is measured loosely, so it is run at both ends of its range.
