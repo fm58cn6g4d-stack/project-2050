@@ -2,6 +2,10 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.37.0 (2026-12-29)
+
+The booked plan's outlays follow MOD-energy 0.8.0 and the larger line-worker training (LAB-8L) and FY2029 apprentices (LAB-8; `spending_sort.csv`). `demand_world_build.csv` carries the new version label with the same build: it keeps the grid people would want, unlimited by line workers, because this model measures that shortage. No code or interface change.
+
 ## 0.36.0 (2026-12-29)
 
 The demand world's build path (`demand_world_build.csv`) and the booked plan's outlays follow MOD-energy 0.7.0: factories grow with orders, and solar takes up what wind can't meet. No code or interface change.

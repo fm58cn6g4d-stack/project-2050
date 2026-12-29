@@ -451,7 +451,7 @@ Role: a reference summary of the plan's climate policy: what it contains, which 
 
 **Annual appropriations**
 - LIHEAP restored to its FY2024 real funding (RST-LIHEAP, `DEC-2026-12-01-18`).
-- Line-worker training toward about 45,000 line workers above trend by 2036, from 2029 (LAB-8L, `DEC-2026-12-05-01`, `-03`).
+- Line-worker training toward about 70,000 line workers above trend by 2036, from 2029 (LAB-8L, `DEC-2026-12-29-08`).
 - Permitting staff for the grid and clean-power build, from FY2029 (CLI-14P).
 - *(December 22)* Endangered Species Act consultation staff: BAAJA sec. 1307's $150M a year from FY2030 (Fish and Wildlife Service and NOAA Fisheries), and NOAA Fisheries' other permitting staff (XP-ESA-CONSULT, XP-NMFS-PERMIT; `DEC-2026-12-21-04`, #740). Their overlap with CLI-14P is open (RF-561, RF-562).
 - *(December 22)* The Army Corps' civil works restored to FY2024 in real terms and expanded (option C: permit staff up 50%, construction up about $3.0B a year; `DEC-2026-12-19-01`, `DEC-2026-12-20-02`).
