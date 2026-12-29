@@ -1,12 +1,12 @@
 # How well does solar keep its value? The energy model's rule against the evidence
 
-Role: tests the assumption that `model-comparison.md` (part 4) found behind most of the gap between the two power models after 2040. Status: a check, December 29, 2026. It books nothing and changes no model. Script: `solar_value_check.py` (`MOD-energy` 0.5.0). This version replaces the first one, which blamed the rule for how much value batteries give back. The simulator's figures show that rule is about right at the mixes the simulator reaches.
+Role: tests the assumption that `model-comparison.md` (part 4) found behind most of the gap between the two power models after 2040. Status: a check, December 29, 2026. It books nothing and changes no model. Script: `solar_value_check.py` (`MOD-energy` 0.5.0). This version replaces the first one, which blamed the rule for how much value batteries give back. The simulator's figures show that rule is roughly right at the mixes the simulator reaches.
 
 ## In brief
 
-- **The rule itself holds up.** Put in California's figures, or the simulator's, and it gives about the values they show.
+- **The rule itself roughly holds up.** It lands within 11 points of the simulator in every year checked. Against California it is close in 2019 and 2022, about 20 points too high in 2023-24, and 10 too low in 2025.
 - **The problem is who pays for the batteries.** The energy model adds about a third of a gigawatt of batteries with each gigawatt of solar. It counts what they do for solar's value, but leaves their cost out when it decides how much solar to build. So solar looks cheaper than it is, and more solar brings more batteries, which make solar look better still.
-- **That carries the model past any evidence.** By 2050 a new solar plant earns 100% of the average power price, with solar at 55% of all power. The simulator never has it above 84%, and California was at about 65% in 2025.
+- **That carries the model past any evidence.** By 2050 a new solar plant earns 100% of the average power price, with solar at 55% of all power. The simulator has it at 84% or less in every year checked, and California was at about 65% in 2025.
 - **Charging solar for its batteries fixes much of the current-law gap.** Current law falls from 74% clean in 2050 to 67%, the same as the simulator.
 - **The plan and the budget barely move.** The plan is 98% clean in 2050, not 99%. Payments under the standard rise from $35 billion to $51 billion over 2031-39, and 2056 debt is about 0.1 point lower.
 - **Recommended: make this fix in the next version of the energy model,** and rebook with it. The booking needs Espen's approval.
