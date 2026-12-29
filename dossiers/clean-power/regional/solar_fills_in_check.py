@@ -1,4 +1,4 @@
-"""What changes when solar can take up demand that wind can't meet (DEC-2026-12-04-47; the main arithmetic behind memo 12, ../memos/12-wind-factories.md).
+"""What changes when solar can take up demand that wind can't meet (DEC-2026-12-04-47; the arithmetic behind memo 13, ../memos/13-solar-fills-in.md).
 
 Role: MOD-energy shares new demand among sources by cost. When turbine supply limits wind, it passes the unmet demand to gas, carbon capture and nuclear (the 'firm options' step), never to solar.
 This runs a temporary copy in which wind that is short costs more until buyers want no more than can be built, so solar and the others compete for the rest at their own cost, and the same for solar.
