@@ -74,7 +74,7 @@ The fix doesn't close the whole gap. The energy model still builds 1,764 GW of s
 ## Limits
 
 - California's values and shares are read off a chart, to about 5 points. Battery sizes are rough mid-year figures from the grid operator's and industry counts [3, 4], and load is rounded to 215 TWh.
-- The simulator's values are averages over its solar fleet, not a new plant's, and leave out credits. Its 2035 prices are unsettled because it is building fast that year. The figures are in `solar_value.json`, at commit `5e182a3f` on its own branch, not on main yet.
+- The simulator's values are averages over its solar fleet, not a new plant's, and leave out credits. Its 2035 prices are unsettled because it is building fast that year. The figures are in `models/tools/grid/data/results/solar_value.json` (added in #811).
 - The two models share many inputs, so the simulator is weaker evidence than California.
 - An earlier study also found that each added battery is worth less as storage grows [2]. It was read in summary, not in full.
 - Debt moves only the standard's payments, the credits and the carbon price.
