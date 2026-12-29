@@ -24,6 +24,7 @@ Every source, with its date, license and what was done to it. "Raw" files stay o
 | HIFLD transmission lines (ArcGIS copy) | 2024 copy | Public domain | Map drawing and distance to the nearest line. Never used for how much a line can carry | `web/data/map.json` |
 | NATCARB saline formations (ArcGIS copy) | Atlas V | Public domain | Which plants are within 100 miles of rock that can store CO2 | `storage_geology.json`, `storage_zones.json`, `coal_storage_miles.csv` |
 | [Project 2050 population model](https://claude.ai/artifact/8TMWyLN6KoMhviZTqYW959), `people.csv` (sha256 `d85fa1c4`) | December 2026 | Project file; estimated from public data | People by county to 2050, added up to zones | `people_zone.csv` |
+| [BLS consumer prices, CPI-U, all items, not seasonally adjusted](https://fred.stlouisfed.org/data/CPIAUCNS.txt) | December 10, 2026 | Public domain | Turns the page's money from 2025 to 2026 dollars | `cpi_monthly.csv` |
 | [FHWA Highway Statistics 2024, table VM-2](https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm) | October 17, 2025 | Public domain | Miles driven by state, to place car charging | `vehicle_miles_2024.csv` |
 | EIA Form 861M, 2025 sales by sector | 2026 | Public domain | Homes, businesses and industry by state | `sector_sales_2025.csv` |
 | U.S. Census county boundaries (us-atlas) | 2017 | Public domain; ISC for the package | Map | `web/data/map.json` |

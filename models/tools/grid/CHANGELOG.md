@@ -2,6 +2,13 @@
 
 Role: the version history of `MOD-grid`, newest first. Status: current.
 
+## 0.6.1 (2026-12-29)
+
+No run and no result of the main cases changed.
+
+- **Demand that follows where people live** (`gridsim/people.py`), from the project's population model: ten runs, a section on the What if tab, and a finding on Florida.
+- **The page's money is in 2026 dollars** (`gridsim/dollars.py`), 3.4% above the model's 2025 dollars. Announced lines keep their builders' figures, and laws keep the amounts they name.
+
 ## 0.6.0 (2026-12-28)
 
 Espen, December 25: "treat each component of the energy future as a variable to simulate based on factors that affect it". Rates that were set in advance now come out of the simulation. All runs redone.
