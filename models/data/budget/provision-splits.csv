@@ -1,1 +1,5 @@
-parent,part,share,source
+parent,part,share,source,years
+CLI-5,CLI-5/R1,years,"the automatic bill credit's added cost above LIHEAP's base, inside CLI-5's energy line from FY2031 (its first winter, FY2030, is CLI-5H1): $8B grown 2.2% a year, as dossiers/clean-power/tools/clean_power_path.py section 4 (DEC-2026-12-22-03)",0 8.18 8.36 8.54 8.73 8.92 9.12 9.32 9.52 9.73
+CLI-5,CLI-5/R3,rest,"the add-ons (CLI-5F.01), on CLI-5's ledger rail",
+CLI-7,CLI-7/R2,0.661765,"the premium help (CLI-7.01; D3 flood and D8 wind, wildfire and hail) at its share of the row's money in legacy/sources/climate-portfolio-pricing.json, rides R2 with the disaster capital (milestone review B-2)",
+CLI-7,CLI-7/FLOOR,rest,"the mitigation share, extreme heat and the survivor application (D2, D6, D7), on CLI-7's ledger rail, the clean power and climate act",
