@@ -1,0 +1,1609 @@
+station,lat,lon,service,opens,source_line,year_basis
+"Fort Collins, CO",40.588,-105.077,hourly,2055,"Denver–Fort Collins starter service (hourly upgrade, long-term)",estimated
+"Loveland, CO",40.395,-105.075,hourly,2055,"Denver–Fort Collins starter service (hourly upgrade, long-term)",estimated
+"Longmont, CO",40.167,-105.102,hourly,2055,"Denver–Fort Collins starter service (hourly upgrade, long-term)",estimated
+"Boulder, CO",40.019,-105.278,hourly,2055,"Denver–Fort Collins starter service (hourly upgrade, long-term)",estimated
+"Louisville, CO",39.978,-105.131,hourly,2055,"Denver–Fort Collins starter service (hourly upgrade, long-term)",estimated
+"Broomfield, CO",39.926,-105.068,hourly,2055,"Denver–Fort Collins starter service (hourly upgrade, long-term)",estimated
+"Westminster, CO",39.8229,-105.0287,hourly,2055,"Denver–Fort Collins starter service (hourly upgrade, long-term)",estimated
+"Denver Union Station, CO",39.753,-105.0,hourly,2055,"Denver–Fort Collins starter service (hourly upgrade, long-term)",estimated
+"Chicago Union Station, IL",41.879,-87.64,hourly,2055,"Chicago–Rockford (hourly upgrade, long-term)",estimated
+"Elgin, IL",42.036,-88.286,hourly,2055,"Chicago–Rockford (hourly upgrade, long-term)",estimated
+"Belvidere, IL",42.264,-88.844,hourly,2055,"Chicago–Rockford (hourly upgrade, long-term)",estimated
+"Rockford, IL",42.271,-89.094,hourly,2055,"Chicago–Rockford (hourly upgrade, long-term)",estimated
+"Raleigh, NC",35.775,-78.647,hourly,2060,"Raleigh–Fayetteville and Wilmington (hourly upgrade, long-term)",estimated
+"Clayton, NC",35.651,-78.456,hourly,2060,"Raleigh–Fayetteville and Wilmington (hourly upgrade, long-term)",estimated
+"Selma, NC",35.537,-78.284,hourly,2060,"Raleigh–Fayetteville and Wilmington (hourly upgrade, long-term)",estimated
+"Dunn, NC",35.306,-78.609,hourly,2060,"Raleigh–Fayetteville and Wilmington (hourly upgrade, long-term)",estimated
+"Fayetteville, NC",35.053,-78.885,hourly,2060,"Raleigh–Fayetteville and Wilmington (hourly upgrade, long-term)",estimated
+"Goldsboro, NC",35.385,-77.993,hourly,2060,"Raleigh–Fayetteville and Wilmington (hourly upgrade, long-term)",estimated
+"Wilmington, NC",34.236,-77.947,hourly,2060,"Raleigh–Fayetteville and Wilmington (hourly upgrade, long-term)",estimated
+"Boston North Station, MA",42.366,-71.062,hourly,2055,"Boston–Portland–Brunswick (hourly upgrade, long-term)",estimated
+"Woburn, MA",42.517,-71.146,hourly,2055,"Boston–Portland–Brunswick (hourly upgrade, long-term)",estimated
+"Haverhill, MA",42.773,-71.086,hourly,2055,"Boston–Portland–Brunswick (hourly upgrade, long-term)",estimated
+"Exeter, NH",42.981,-70.9587,hourly,2055,"Boston–Portland–Brunswick (hourly upgrade, long-term)",estimated
+"Durham, NH",43.1393,-70.936,hourly,2055,"Boston–Portland–Brunswick (hourly upgrade, long-term)",estimated
+Dover NH,43.198,-70.876,hourly,2055,"Boston–Portland–Brunswick (hourly upgrade, long-term)",estimated
+"Wells, ME",43.322,-70.613,hourly,2055,"Boston–Portland–Brunswick (hourly upgrade, long-term)",estimated
+"Saco, ME",43.4962,-70.4491,hourly,2055,"Boston–Portland–Brunswick (hourly upgrade, long-term)",estimated
+"Old Orchard Beach, ME",43.5143,-70.3762,hourly,2055,"Boston–Portland–Brunswick (hourly upgrade, long-term)",estimated
+Portland ME,43.654,-70.276,hourly,2055,"Boston–Portland–Brunswick (hourly upgrade, long-term)",estimated
+"Scranton, PA",41.408,-75.665,hourly,2055,"Scranton–New York (hourly upgrade, long-term)",estimated
+"Mount Pocono, PA",41.122,-75.364,hourly,2055,"Scranton–New York (hourly upgrade, long-term)",estimated
+"East Stroudsburg, PA",40.999,-75.181,hourly,2055,"Scranton–New York (hourly upgrade, long-term)",estimated
+"Blairstown, NJ",40.98,-74.96,hourly,2055,"Scranton–New York (hourly upgrade, long-term)",estimated
+Dover NJ,40.884,-74.556,hourly,2055,"Scranton–New York (hourly upgrade, long-term)",estimated
+"Morristown, NJ",40.797,-74.474,hourly,2055,"Scranton–New York (hourly upgrade, long-term)",estimated
+"Summit, NJ",40.717,-74.357,hourly,2055,"Scranton–New York (hourly upgrade, long-term)",estimated
+"Newark Broad St, NJ",40.747,-74.172,hourly,2055,"Scranton–New York (hourly upgrade, long-term)",estimated
+"Secaucus, NJ",40.761,-74.076,hourly,2055,"Scranton–New York (hourly upgrade, long-term)",estimated
+"New York Penn, NY",40.75,-73.993,hourly,2055,"Scranton–New York (hourly upgrade, long-term)",estimated
+"Harrisburg, PA",40.262,-76.878,hourly,2065,"Harrisburg–Pittsburgh (hourly upgrade, long-term)",estimated
+"Lewistown, PA",40.598,-77.571,hourly,2065,"Harrisburg–Pittsburgh (hourly upgrade, long-term)",estimated
+"Huntingdon, PA",40.485,-78.011,hourly,2065,"Harrisburg–Pittsburgh (hourly upgrade, long-term)",estimated
+"Tyrone, PA",40.671,-78.238,hourly,2065,"Harrisburg–Pittsburgh (hourly upgrade, long-term)",estimated
+"Altoona, PA",40.515,-78.401,hourly,2065,"Harrisburg–Pittsburgh (hourly upgrade, long-term)",estimated
+"Johnstown, PA",40.329,-78.922,hourly,2065,"Harrisburg–Pittsburgh (hourly upgrade, long-term)",estimated
+"Latrobe, PA",40.317,-79.385,hourly,2065,"Harrisburg–Pittsburgh (hourly upgrade, long-term)",estimated
+"Greensburg, PA",40.301,-79.539,hourly,2065,"Harrisburg–Pittsburgh (hourly upgrade, long-term)",estimated
+"Wilkinsburg, PA",40.443,-79.882,hourly,2065,"Harrisburg–Pittsburgh (hourly upgrade, long-term)",estimated
+"Pittsburgh, PA",40.445,-79.993,hourly,2065,"Harrisburg–Pittsburgh (hourly upgrade, long-term)",estimated
+"Michigan City, IN",41.715,-86.904,hourly,2065,"Grand Rapids and Port Huron trains (hourly upgrade, long-term)",estimated
+"St. Joseph, MI",42.109,-86.48,hourly,2065,"Grand Rapids and Port Huron trains (hourly upgrade, long-term)",estimated
+"Holland, MI",42.791,-86.108,hourly,2065,"Grand Rapids and Port Huron trains (hourly upgrade, long-term)",estimated
+"Grand Rapids, MI",42.957,-85.679,hourly,2065,"Grand Rapids and Port Huron trains (hourly upgrade, long-term)",estimated
+"Battle Creek, MI",42.318,-85.188,hourly,2065,"Grand Rapids and Port Huron trains (hourly upgrade, long-term)",estimated
+"East Lansing, MI",42.718,-84.496,hourly,2065,"Grand Rapids and Port Huron trains (hourly upgrade, long-term)",estimated
+"Durand, MI",42.911,-83.985,hourly,2065,"Grand Rapids and Port Huron trains (hourly upgrade, long-term)",estimated
+"Flint, MI",43.015,-83.651,hourly,2065,"Grand Rapids and Port Huron trains (hourly upgrade, long-term)",estimated
+"Port Huron, MI",42.961,-82.443,hourly,2065,"Grand Rapids and Port Huron trains (hourly upgrade, long-term)",estimated
+"Milwaukee, WI",43.034,-87.917,hourly,2065,"Milwaukee–La Crosse–Twin Cities (hourly upgrade, long-term)",estimated
+Columbus WI,43.338,-89.015,hourly,2065,"Milwaukee–La Crosse–Twin Cities (hourly upgrade, long-term)",estimated
+"Portage, WI",43.539,-89.462,hourly,2065,"Milwaukee–La Crosse–Twin Cities (hourly upgrade, long-term)",estimated
+"Wisconsin Dells, WI",43.627,-89.771,hourly,2065,"Milwaukee–La Crosse–Twin Cities (hourly upgrade, long-term)",estimated
+"Tomah, WI",43.985,-90.504,hourly,2065,"Milwaukee–La Crosse–Twin Cities (hourly upgrade, long-term)",estimated
+"La Crosse, WI",43.833,-91.248,hourly,2065,"Milwaukee–La Crosse–Twin Cities (hourly upgrade, long-term)",estimated
+"Winona, MN",44.044,-91.64,hourly,2065,"Milwaukee–La Crosse–Twin Cities (hourly upgrade, long-term)",estimated
+"Red Wing, MN",44.567,-92.534,hourly,2065,"Milwaukee–La Crosse–Twin Cities (hourly upgrade, long-term)",estimated
+"Hastings, MN",44.744,-92.852,hourly,2065,"Milwaukee–La Crosse–Twin Cities (hourly upgrade, long-term)",estimated
+"St. Paul, MN",44.947,-93.086,hourly,2065,"Milwaukee–La Crosse–Twin Cities (hourly upgrade, long-term)",estimated
+"Minneapolis, MN",44.983,-93.277,hourly,2065,"Milwaukee–La Crosse–Twin Cities (hourly upgrade, long-term)",estimated
+"Minneapolis, MN",44.983,-93.277,hourly,2065,"Twin Cities–Duluth (hourly upgrade, long-term)",estimated
+"Hinckley, MN",46.011,-92.944,hourly,2065,"Twin Cities–Duluth (hourly upgrade, long-term)",estimated
+"Duluth, MN",46.783,-92.106,hourly,2065,"Twin Cities–Duluth (hourly upgrade, long-term)",estimated
+"Indianapolis, IN",39.762,-86.162,hourly,2060,"Indianapolis–Louisville (hourly upgrade, long-term)",estimated
+Columbus IN,39.201,-85.921,hourly,2060,"Indianapolis–Louisville (hourly upgrade, long-term)",estimated
+"Louisville, KY",38.255,-85.759,hourly,2060,"Indianapolis–Louisville (hourly upgrade, long-term)",estimated
+"Atlanta, GA",33.754,-84.394,hourly,2065,"Atlanta–Macon–Savannah (hourly upgrade, long-term)",estimated
+"Atlanta Airport, GA",33.64,-84.427,hourly,2065,"Atlanta–Macon–Savannah (hourly upgrade, long-term)",estimated
+"Jonesboro, GA",33.521,-84.354,hourly,2065,"Atlanta–Macon–Savannah (hourly upgrade, long-term)",estimated
+"Griffin, GA",33.247,-84.264,hourly,2065,"Atlanta–Macon–Savannah (hourly upgrade, long-term)",estimated
+"Macon, GA",32.835,-83.633,hourly,2065,"Atlanta–Macon–Savannah (hourly upgrade, long-term)",estimated
+"Savannah, GA",32.08,-81.1,hourly,2065,"Atlanta–Macon–Savannah (hourly upgrade, long-term)",estimated
+"Baton Rouge, LA",30.45,-91.187,hourly,2055,"New Orleans–Baton Rouge (hourly upgrade, long-term)",estimated
+"Baton Rouge South, LA",30.385,-91.09,hourly,2055,"New Orleans–Baton Rouge (hourly upgrade, long-term)",estimated
+"Gonzales, LA",30.238,-90.92,hourly,2055,"New Orleans–Baton Rouge (hourly upgrade, long-term)",estimated
+"LaPlace, LA",30.067,-90.481,hourly,2055,"New Orleans–Baton Rouge (hourly upgrade, long-term)",estimated
+"New Orleans Airport, LA",29.993,-90.259,hourly,2055,"New Orleans–Baton Rouge (hourly upgrade, long-term)",estimated
+"New Orleans, LA",29.946,-90.078,hourly,2055,"New Orleans–Baton Rouge (hourly upgrade, long-term)",estimated
+"New Orleans, LA",29.946,-90.078,hourly,2060,"New Orleans–Mobile (hourly upgrade, long-term)",estimated
+"Slidell, LA",30.275,-89.781,hourly,2060,"New Orleans–Mobile (hourly upgrade, long-term)",estimated
+"Bay St. Louis, MS",30.309,-89.33,hourly,2060,"New Orleans–Mobile (hourly upgrade, long-term)",estimated
+"Gulfport, MS",30.367,-89.093,hourly,2060,"New Orleans–Mobile (hourly upgrade, long-term)",estimated
+"Biloxi, MS",30.396,-88.885,hourly,2060,"New Orleans–Mobile (hourly upgrade, long-term)",estimated
+"Ocean Springs, MS",30.411,-88.828,hourly,2060,"New Orleans–Mobile (hourly upgrade, long-term)",estimated
+"Pascagoula, MS",30.366,-88.556,hourly,2060,"New Orleans–Mobile (hourly upgrade, long-term)",estimated
+"Mobile, AL",30.692,-88.04,hourly,2060,"New Orleans–Mobile (hourly upgrade, long-term)",estimated
+"West Palm Beach, FL",26.7133,-80.0625,hourly,2055,"Jacksonville–Cocoa: the coast line (hourly upgrade, long-term)",estimated
+"Jupiter, FL",26.934,-80.094,hourly,2055,"Jacksonville–Cocoa: the coast line (hourly upgrade, long-term)",estimated
+"Stuart, FL",27.197,-80.252,hourly,2055,"Jacksonville–Cocoa: the coast line (hourly upgrade, long-term)",estimated
+"Fort Pierce, FL",27.447,-80.326,hourly,2055,"Jacksonville–Cocoa: the coast line (hourly upgrade, long-term)",estimated
+"Vero Beach, FL",27.638,-80.398,hourly,2055,"Jacksonville–Cocoa: the coast line (hourly upgrade, long-term)",estimated
+"Melbourne, FL",28.077,-80.608,hourly,2055,"Jacksonville–Cocoa: the coast line (hourly upgrade, long-term)",estimated
+"Cocoa, FL",28.386,-80.742,hourly,2055,"Jacksonville–Cocoa: the coast line (hourly upgrade, long-term)",estimated
+"Titusville, FL",28.612,-80.807,hourly,2055,"Jacksonville–Cocoa: the coast line (hourly upgrade, long-term)",estimated
+"New Smyrna Beach, FL",29.026,-80.927,hourly,2055,"Jacksonville–Cocoa: the coast line (hourly upgrade, long-term)",estimated
+"Daytona Beach, FL",29.211,-81.023,hourly,2055,"Jacksonville–Cocoa: the coast line (hourly upgrade, long-term)",estimated
+"Palm Coast, FL",29.585,-81.208,hourly,2055,"Jacksonville–Cocoa: the coast line (hourly upgrade, long-term)",estimated
+"St. Augustine, FL",29.894,-81.314,hourly,2055,"Jacksonville–Cocoa: the coast line (hourly upgrade, long-term)",estimated
+"Jacksonville, FL",30.326,-81.664,hourly,2055,"Jacksonville–Cocoa: the coast line (hourly upgrade, long-term)",estimated
+"Los Angeles Union Station, CA",34.056,-118.235,hourly,2060,"Los Angeles–Palm Springs–Coachella (hourly upgrade, long-term)",estimated
+"Norwalk, CA",33.923,-118.105,hourly,2060,"Los Angeles–Palm Springs–Coachella (hourly upgrade, long-term)",estimated
+"Fullerton, CA",33.87,-117.923,hourly,2060,"Los Angeles–Palm Springs–Coachella (hourly upgrade, long-term)",estimated
+"Riverside, CA",33.975,-117.371,hourly,2060,"Los Angeles–Palm Springs–Coachella (hourly upgrade, long-term)",estimated
+"Banning, CA",33.925,-116.877,hourly,2060,"Los Angeles–Palm Springs–Coachella (hourly upgrade, long-term)",estimated
+"Palm Springs, CA",33.88,-116.547,hourly,2060,"Los Angeles–Palm Springs–Coachella (hourly upgrade, long-term)",estimated
+"Indio, CA",33.72,-116.216,hourly,2060,"Los Angeles–Palm Springs–Coachella (hourly upgrade, long-term)",estimated
+"St. Louis, MO",38.624,-90.205,hourly,2065,"St. Louis–Kansas City (hourly upgrade, long-term)",estimated
+"Kirkwood, MO",38.58,-90.407,hourly,2065,"St. Louis–Kansas City (hourly upgrade, long-term)",estimated
+Washington MO,38.558,-91.012,hourly,2065,"St. Louis–Kansas City (hourly upgrade, long-term)",estimated
+"Jefferson City, MO",38.577,-92.173,hourly,2065,"St. Louis–Kansas City (hourly upgrade, long-term)",estimated
+"Sedalia, MO",38.704,-93.228,hourly,2065,"St. Louis–Kansas City (hourly upgrade, long-term)",estimated
+"Warrensburg, MO",38.762,-93.736,hourly,2065,"St. Louis–Kansas City (hourly upgrade, long-term)",estimated
+"Lee's Summit, MO",38.91,-94.382,hourly,2065,"St. Louis–Kansas City (hourly upgrade, long-term)",estimated
+"Kansas City, MO",39.085,-94.586,hourly,2065,"St. Louis–Kansas City (hourly upgrade, long-term)",estimated
+"Atlanta, GA",33.754,-84.394,hourly,2055,"Atlanta–Chattanooga–Nashville (hourly upgrade, long-term)",estimated
+"Marietta, GA",33.952,-84.55,hourly,2055,"Atlanta–Chattanooga–Nashville (hourly upgrade, long-term)",estimated
+"Cartersville, GA",34.165,-84.8,hourly,2055,"Atlanta–Chattanooga–Nashville (hourly upgrade, long-term)",estimated
+"Dalton, GA",34.77,-84.97,hourly,2055,"Atlanta–Chattanooga–Nashville (hourly upgrade, long-term)",estimated
+"Chattanooga, TN",35.045,-85.309,hourly,2055,"Atlanta–Chattanooga–Nashville (hourly upgrade, long-term)",estimated
+"Nashville, TN",36.158,-86.782,hourly,2055,"Atlanta–Chattanooga–Nashville (hourly upgrade, long-term)",estimated
+"Nashville Airport, TN",36.124,-86.678,hourly,2055,"Atlanta–Chattanooga–Nashville (hourly upgrade, long-term)",estimated
+"Murfreesboro, TN",35.846,-86.39,hourly,2055,"Atlanta–Chattanooga–Nashville (hourly upgrade, long-term)",estimated
+"Tullahoma, TN",35.362,-86.209,hourly,2055,"Atlanta–Chattanooga–Nashville (hourly upgrade, long-term)",estimated
+"Louisville, KY",38.255,-85.759,hourly,2065,"Louisville–Nashville (hourly upgrade, long-term)",estimated
+"Bowling Green, KY",36.99,-86.443,hourly,2065,"Louisville–Nashville (hourly upgrade, long-term)",estimated
+"Nashville, TN",36.158,-86.782,hourly,2065,"Louisville–Nashville (hourly upgrade, long-term)",estimated
+"Cincinnati, OH",39.11,-84.537,hourly,2060,"Cincinnati–Louisville (hourly upgrade, long-term)",estimated
+"Covington, KY",39.083,-84.508,hourly,2060,"Cincinnati–Louisville (hourly upgrade, long-term)",estimated
+La Grange KY,38.408,-85.379,hourly,2060,"Cincinnati–Louisville (hourly upgrade, long-term)",estimated
+"Louisville, KY",38.255,-85.759,hourly,2060,"Cincinnati–Louisville (hourly upgrade, long-term)",estimated
+"Indianapolis, IN",39.762,-86.162,hourly,2065,"Indianapolis–Cincinnati (hourly upgrade, long-term)",estimated
+"Cincinnati, OH",39.11,-84.537,hourly,2065,"Indianapolis–Cincinnati (hourly upgrade, long-term)",estimated
+"Detroit, MI",42.328,-83.077,hourly,2060,"Detroit–Toledo (hourly upgrade, long-term)",estimated
+"Monroe, MI",41.916,-83.397,hourly,2060,"Detroit–Toledo (hourly upgrade, long-term)",estimated
+"Toledo, OH",41.638,-83.531,hourly,2060,"Detroit–Toledo (hourly upgrade, long-term)",estimated
+"Cleveland, OH",41.508,-81.692,hourly,2055,"Cleveland–Pittsburgh (hourly upgrade, long-term)",estimated
+"Hudson, OH",41.24,-81.441,hourly,2055,"Cleveland–Pittsburgh (hourly upgrade, long-term)",estimated
+"Kent, OH",41.153,-81.358,hourly,2055,"Cleveland–Pittsburgh (hourly upgrade, long-term)",estimated
+"Ravenna, OH",41.157,-81.242,hourly,2055,"Cleveland–Pittsburgh (hourly upgrade, long-term)",estimated
+"Warren, OH",41.237,-80.818,hourly,2055,"Cleveland–Pittsburgh (hourly upgrade, long-term)",estimated
+"Youngstown, OH",41.1,-80.65,hourly,2055,"Cleveland–Pittsburgh (hourly upgrade, long-term)",estimated
+"New Castle, PA",41.004,-80.347,hourly,2055,"Cleveland–Pittsburgh (hourly upgrade, long-term)",estimated
+"Beaver Falls, PA",40.752,-80.319,hourly,2055,"Cleveland–Pittsburgh (hourly upgrade, long-term)",estimated
+"Beaver, PA",40.702,-80.284,hourly,2055,"Cleveland–Pittsburgh (hourly upgrade, long-term)",estimated
+"Sewickley, PA",40.536,-80.184,hourly,2055,"Cleveland–Pittsburgh (hourly upgrade, long-term)",estimated
+"Pittsburgh, PA",40.445,-79.993,hourly,2055,"Cleveland–Pittsburgh (hourly upgrade, long-term)",estimated
+"Chicago Union Station, IL",41.879,-87.64,hourly,2060,"Chicago–Fort Wayne–Columbus (hourly upgrade, long-term)",estimated
+"Hammond, IN",41.611,-87.52,hourly,2060,"Chicago–Fort Wayne–Columbus (hourly upgrade, long-term)",estimated
+"Gary, IN",41.6047,-87.3379,hourly,2060,"Chicago–Fort Wayne–Columbus (hourly upgrade, long-term)",estimated
+"Valparaiso, IN",41.473,-87.061,hourly,2060,"Chicago–Fort Wayne–Columbus (hourly upgrade, long-term)",estimated
+"Warsaw, IN",41.238,-85.853,hourly,2060,"Chicago–Fort Wayne–Columbus (hourly upgrade, long-term)",estimated
+"Fort Wayne, IN",41.08,-85.139,hourly,2060,"Chicago–Fort Wayne–Columbus (hourly upgrade, long-term)",estimated
+"Lima, OH",40.742,-84.105,hourly,2060,"Chicago–Fort Wayne–Columbus (hourly upgrade, long-term)",estimated
+"Kenton, OH",40.648,-83.61,hourly,2060,"Chicago–Fort Wayne–Columbus (hourly upgrade, long-term)",estimated
+"Marysville, OH",40.236,-83.367,hourly,2060,"Chicago–Fort Wayne–Columbus (hourly upgrade, long-term)",estimated
+"Columbus, OH",39.969,-83.004,hourly,2060,"Chicago–Fort Wayne–Columbus (hourly upgrade, long-term)",estimated
+"Milwaukee, WI",43.034,-87.917,hourly,2060,"Milwaukee–Green Bay (hourly upgrade, long-term)",estimated
+"Fond du Lac, WI",43.775,-88.44,hourly,2060,"Milwaukee–Green Bay (hourly upgrade, long-term)",estimated
+"Oshkosh, WI",44.025,-88.543,hourly,2060,"Milwaukee–Green Bay (hourly upgrade, long-term)",estimated
+"Appleton, WI",44.262,-88.415,hourly,2060,"Milwaukee–Green Bay (hourly upgrade, long-term)",estimated
+"Green Bay, WI",44.513,-88.016,hourly,2060,"Milwaukee–Green Bay (hourly upgrade, long-term)",estimated
+"Oklahoma City, OK",35.468,-97.514,hourly,2060,"Oklahoma City–Tulsa (hourly upgrade, long-term)",estimated
+"Stroud, OK",35.749,-96.659,hourly,2060,"Oklahoma City–Tulsa (hourly upgrade, long-term)",estimated
+"Sapulpa, OK",35.999,-96.114,hourly,2060,"Oklahoma City–Tulsa (hourly upgrade, long-term)",estimated
+"Tulsa, OK",36.154,-95.993,hourly,2060,"Oklahoma City–Tulsa (hourly upgrade, long-term)",estimated
+"Houston, TX",29.767,-95.367,hourly,2055,"Houston–San Antonio (hourly upgrade, long-term)",estimated
+"Sugar Land, TX",29.619,-95.635,hourly,2055,"Houston–San Antonio (hourly upgrade, long-term)",estimated
+"Rosenberg, TX",29.557,-95.808,hourly,2055,"Houston–San Antonio (hourly upgrade, long-term)",estimated
+Columbus TX,29.706,-96.539,hourly,2055,"Houston–San Antonio (hourly upgrade, long-term)",estimated
+"Seguin, TX",29.569,-97.965,hourly,2055,"Houston–San Antonio (hourly upgrade, long-term)",estimated
+"San Antonio, TX",29.42,-98.479,hourly,2055,"Houston–San Antonio (hourly upgrade, long-term)",estimated
+"Charlotte, NC",35.232,-80.851,hourly,2055,"Charlotte–Columbia–Charleston (hourly upgrade, long-term)",estimated
+"Rock Hill, SC",34.925,-81.025,hourly,2055,"Charlotte–Columbia–Charleston (hourly upgrade, long-term)",estimated
+"Columbia, SC",34.001,-81.035,hourly,2055,"Charlotte–Columbia–Charleston (hourly upgrade, long-term)",estimated
+"Charleston, SC",32.876,-79.999,hourly,2055,"Charlotte–Columbia–Charleston (hourly upgrade, long-term)",estimated
+Newark DE,39.67,-75.753,hourly,2065,"Wilmington–Dover–Salisbury (hourly upgrade, long-term)",estimated
+Middletown DE,39.449,-75.716,hourly,2065,"Wilmington–Dover–Salisbury (hourly upgrade, long-term)",estimated
+Dover DE,39.158,-75.524,hourly,2065,"Wilmington–Dover–Salisbury (hourly upgrade, long-term)",estimated
+"Seaford, DE",38.641,-75.611,hourly,2065,"Wilmington–Dover–Salisbury (hourly upgrade, long-term)",estimated
+"Salisbury, MD",38.366,-75.6,hourly,2065,"Wilmington–Dover–Salisbury (hourly upgrade, long-term)",estimated
+"Charlotte, NC",35.232,-80.851,hourly,2060,"Gastonia and Winston-Salem trains (hourly upgrade, long-term)",estimated
+"Gastonia, NC",35.262,-81.187,hourly,2060,"Gastonia and Winston-Salem trains (hourly upgrade, long-term)",estimated
+"Boston North Station, MA",42.366,-71.062,hourly,2055,"Boston–Manchester–Concord (hourly upgrade, long-term)",estimated
+"Woburn, MA",42.517,-71.146,hourly,2055,"Boston–Manchester–Concord (hourly upgrade, long-term)",estimated
+"Lowell, MA",42.6354,-71.3145,hourly,2055,"Boston–Manchester–Concord (hourly upgrade, long-term)",estimated
+"Nashua, NH",42.758,-71.464,hourly,2055,"Boston–Manchester–Concord (hourly upgrade, long-term)",estimated
+Manchester NH,42.991,-71.462,hourly,2055,"Boston–Manchester–Concord (hourly upgrade, long-term)",estimated
+Concord NH,43.207,-71.537,hourly,2055,"Boston–Manchester–Concord (hourly upgrade, long-term)",estimated
+"Allentown, PA",40.602,-75.471,hourly,2055,"Allentown–New York (hourly upgrade, long-term)",estimated
+"Bethlehem, PA",40.618,-75.378,hourly,2055,"Allentown–New York (hourly upgrade, long-term)",estimated
+"Easton, PA",40.691,-75.21,hourly,2055,"Allentown–New York (hourly upgrade, long-term)",estimated
+"High Bridge, NJ",40.667,-74.896,hourly,2055,"Allentown–New York (hourly upgrade, long-term)",estimated
+"Somerville, NJ",40.5661,-74.614,hourly,2055,"Allentown–New York (hourly upgrade, long-term)",estimated
+"Bound Brook, NJ",40.5609,-74.5306,hourly,2055,"Allentown–New York (hourly upgrade, long-term)",estimated
+"Plainfield, NJ",40.618,-74.42,hourly,2055,"Allentown–New York (hourly upgrade, long-term)",estimated
+"Newark Penn, NJ",40.735,-74.164,hourly,2055,"Allentown–New York (hourly upgrade, long-term)",estimated
+"Secaucus, NJ",40.761,-74.076,hourly,2055,"Allentown–New York (hourly upgrade, long-term)",estimated
+"New York Penn, NY",40.75,-73.993,hourly,2055,"Allentown–New York (hourly upgrade, long-term)",estimated
+"Houston, TX",29.767,-95.367,hourly,2060,"Houston–Austin (hourly upgrade, long-term)",estimated
+"Hempstead, TX",30.097,-96.078,hourly,2060,"Houston–Austin (hourly upgrade, long-term)",estimated
+"Brenham, TX",30.167,-96.398,hourly,2060,"Houston–Austin (hourly upgrade, long-term)",estimated
+"Giddings, TX",30.183,-96.936,hourly,2060,"Houston–Austin (hourly upgrade, long-term)",estimated
+"Elgin, TX",30.349,-97.37,hourly,2060,"Houston–Austin (hourly upgrade, long-term)",estimated
+"Austin, TX",30.265,-97.745,hourly,2060,"Houston–Austin (hourly upgrade, long-term)",estimated
+"Dallas Union Station, TX",32.776,-96.808,hourly,2055,"Dallas–Fort Worth–Austin (hourly upgrade, long-term)",estimated
+"Arlington, TX",32.749,-97.087,hourly,2055,"Dallas–Fort Worth–Austin (hourly upgrade, long-term)",estimated
+"Fort Worth Central, TX",32.751,-97.326,hourly,2055,"Dallas–Fort Worth–Austin (hourly upgrade, long-term)",estimated
+"Cleburne, TX",32.347,-97.386,hourly,2055,"Dallas–Fort Worth–Austin (hourly upgrade, long-term)",estimated
+"McGregor, TX",31.444,-97.409,hourly,2055,"Dallas–Fort Worth–Austin (hourly upgrade, long-term)",estimated
+"Temple, TX",31.098,-97.343,hourly,2055,"Dallas–Fort Worth–Austin (hourly upgrade, long-term)",estimated
+"Taylor, TX",30.571,-97.409,hourly,2055,"Dallas–Fort Worth–Austin (hourly upgrade, long-term)",estimated
+"Austin, TX",30.265,-97.745,hourly,2055,"Dallas–Fort Worth–Austin (hourly upgrade, long-term)",estimated
+"Savannah, GA",32.08,-81.1,hourly,2065,"Savannah–Jacksonville: Atlanta trains on to Florida (hourly upgrade, long-term)",estimated
+"Jesup, GA",31.61,-81.89,hourly,2065,"Savannah–Jacksonville: Atlanta trains on to Florida (hourly upgrade, long-term)",estimated
+"Jacksonville, FL",30.326,-81.664,hourly,2065,"Savannah–Jacksonville: Atlanta trains on to Florida (hourly upgrade, long-term)",estimated
+"Chicago Union Station, IL",41.879,-87.64,hourly,2065,"Chicago–Champaign–Carbondale (hourly upgrade, long-term)",estimated
+"Homewood, IL",41.561,-87.668,hourly,2065,"Chicago–Champaign–Carbondale (hourly upgrade, long-term)",estimated
+"Kankakee, IL",41.119,-87.862,hourly,2065,"Chicago–Champaign–Carbondale (hourly upgrade, long-term)",estimated
+"Champaign, IL",40.116,-88.242,hourly,2065,"Chicago–Champaign–Carbondale (hourly upgrade, long-term)",estimated
+"Buffalo, NY",42.878,-78.873,hourly,2065,"Buffalo–Cleveland–Toledo–Chicago by day (hourly upgrade, long-term)",estimated
+"Dunkirk, NY",42.48,-79.334,hourly,2065,"Buffalo–Cleveland–Toledo–Chicago by day (hourly upgrade, long-term)",estimated
+"Erie, PA",42.121,-80.083,hourly,2065,"Buffalo–Cleveland–Toledo–Chicago by day (hourly upgrade, long-term)",estimated
+"Ashtabula, OH",41.866,-80.79,hourly,2065,"Buffalo–Cleveland–Toledo–Chicago by day (hourly upgrade, long-term)",estimated
+"Painesville, OH",41.724,-81.246,hourly,2065,"Buffalo–Cleveland–Toledo–Chicago by day (hourly upgrade, long-term)",estimated
+"Cleveland, OH",41.508,-81.692,hourly,2065,"Buffalo–Cleveland–Toledo–Chicago by day (hourly upgrade, long-term)",estimated
+"Los Angeles Union Station, CA",34.056,-118.235,hourly,2056,Los Angeles–Anaheim (long-term),estimated
+"Fullerton, CA",33.87,-117.923,hourly,2056,Los Angeles–Anaheim (long-term),estimated
+"Anaheim, CA",33.803,-117.877,hourly,2056,Los Angeles–Anaheim (long-term),estimated
+"Washington, DC",38.897,-77.006,hourly,2057,Washington–Richmond–Raleigh–Charlotte (long-term),estimated
+"Richmond, VA",37.532,-77.43,hourly,2057,Washington–Richmond–Raleigh–Charlotte (long-term),estimated
+"Petersburg, VA",37.228,-77.401,hourly,2057,Washington–Richmond–Raleigh–Charlotte (long-term),estimated
+"Henderson, NC",36.33,-78.399,hourly,2057,Washington–Richmond–Raleigh–Charlotte (long-term),estimated
+"Wake Forest, NC",35.98,-78.51,hourly,2057,Washington–Richmond–Raleigh–Charlotte (long-term),estimated
+"Raleigh, NC",35.775,-78.647,hourly,2057,Washington–Richmond–Raleigh–Charlotte (long-term),estimated
+"Durham, NC",35.996,-78.902,hourly,2057,Washington–Richmond–Raleigh–Charlotte (long-term),estimated
+"Greensboro, NC",36.069,-79.787,hourly,2057,Washington–Richmond–Raleigh–Charlotte (long-term),estimated
+"Charlotte, NC",35.232,-80.851,hourly,2057,Washington–Richmond–Raleigh–Charlotte (long-term),estimated
+"Dallas Union Station, TX",32.776,-96.808,hourly,2058,Dallas–Austin–San Antonio (long-term),estimated
+"Waco, TX",31.549,-97.147,hourly,2058,Dallas–Austin–San Antonio (long-term),estimated
+"Temple, TX",31.098,-97.343,hourly,2058,Dallas–Austin–San Antonio (long-term),estimated
+"Round Rock, TX",30.509,-97.678,hourly,2058,Dallas–Austin–San Antonio (long-term),estimated
+"Austin, TX",30.265,-97.745,hourly,2058,Dallas–Austin–San Antonio (long-term),estimated
+"San Marcos, TX",29.883,-97.941,hourly,2058,Dallas–Austin–San Antonio (long-term),estimated
+"San Antonio, TX",29.42,-98.479,hourly,2058,Dallas–Austin–San Antonio (long-term),estimated
+"Bellingham, WA",48.721,-122.511,hourly,2058,Seattle–Vancouver BC (long-term),estimated
+"Everett, WA",47.975,-122.198,hourly,2058,Seattle–Vancouver BC (long-term),estimated
+"Seattle, WA",47.598,-122.33,hourly,2058,Seattle–Vancouver BC (long-term),estimated
+"Chicago Union Station, IL",41.879,-87.64,hourly,2061,"Chicago–Detroit, and Chicago–Toledo–Cleveland (long-term)",estimated
+"Hammond, IN",41.611,-87.52,hourly,2061,"Chicago–Detroit, and Chicago–Toledo–Cleveland (long-term)",estimated
+"Gary, IN",41.6047,-87.3379,hourly,2061,"Chicago–Detroit, and Chicago–Toledo–Cleveland (long-term)",estimated
+"South Bend, IN",41.668,-86.252,hourly,2061,"Chicago–Detroit, and Chicago–Toledo–Cleveland (long-term)",estimated
+"Kalamazoo, MI",42.295,-85.584,hourly,2061,"Chicago–Detroit, and Chicago–Toledo–Cleveland (long-term)",estimated
+"Ann Arbor, MI",42.287,-83.743,hourly,2061,"Chicago–Detroit, and Chicago–Toledo–Cleveland (long-term)",estimated
+"Detroit, MI",42.328,-83.077,hourly,2061,"Chicago–Detroit, and Chicago–Toledo–Cleveland (long-term)",estimated
+"South Bend, IN",41.668,-86.252,hourly,2061,"Chicago–Detroit, and Chicago–Toledo–Cleveland (long-term)",estimated
+"Toledo, OH",41.638,-83.531,hourly,2061,"Chicago–Detroit, and Chicago–Toledo–Cleveland (long-term)",estimated
+"Cleveland, OH",41.508,-81.692,hourly,2061,"Chicago–Detroit, and Chicago–Toledo–Cleveland (long-term)",estimated
+"San Jose, CA",37.33,-121.903,hourly,2049,Oakland–San Jose: Capitol Corridor every 30 minutes (long-term),estimated
+"Santa Clara, CA",37.3532,-121.9366,hourly,2049,Oakland–San Jose: Capitol Corridor every 30 minutes (long-term),estimated
+"Great America, CA",37.406,-121.966,hourly,2049,Oakland–San Jose: Capitol Corridor every 30 minutes (long-term),estimated
+"Ardenwood, CA",37.554,-122.054,hourly,2049,Oakland–San Jose: Capitol Corridor every 30 minutes (long-term),estimated
+"Oakland Coliseum, CA",37.7527,-122.1974,hourly,2049,Oakland–San Jose: Capitol Corridor every 30 minutes (long-term),estimated
+"Oakland, CA",37.794,-122.272,hourly,2049,Oakland–San Jose: Capitol Corridor every 30 minutes (long-term),estimated
+"Cincinnati, OH",39.11,-84.537,few,2050,Cincinnati–Lexington (long-term),estimated
+"Covington, KY",39.083,-84.508,few,2050,Cincinnati–Lexington (long-term),estimated
+Georgetown KY,38.21,-84.559,few,2050,Cincinnati–Lexington (long-term),estimated
+"Lexington, KY",38.047,-84.497,few,2050,Cincinnati–Lexington (long-term),estimated
+"Denver Union Station, CO",39.753,-105.0,few,2050,Denver–Greeley–Cheyenne (long-term),estimated
+"Thornton, CO",39.92,-104.975,few,2050,Denver–Greeley–Cheyenne (long-term),estimated
+"Brighton, CO",39.985,-104.82,few,2050,Denver–Greeley–Cheyenne (long-term),estimated
+"Greeley, CO",40.423,-104.709,few,2050,Denver–Greeley–Cheyenne (long-term),estimated
+"Cheyenne, WY",41.133,-104.815,few,2050,Denver–Greeley–Cheyenne (long-term),estimated
+"Napa, CA",38.297,-122.287,hourly,2050,Napa–Suisun (long-term),estimated
+"South Napa, CA",38.215,-122.27,hourly,2050,Napa–Suisun (long-term),estimated
+"Suisun-Fairfield, CA",38.243,-122.041,hourly,2050,Napa–Suisun (long-term),estimated
+"Nashville, TN",36.158,-86.782,few,2051,"Nashville–Birmingham, with Huntsville (long-term)",estimated
+"Franklin, TN",35.925,-86.869,few,2051,"Nashville–Birmingham, with Huntsville (long-term)",estimated
+"Columbia, TN",35.615,-87.035,few,2051,"Nashville–Birmingham, with Huntsville (long-term)",estimated
+"Decatur, AL",34.606,-86.983,few,2051,"Nashville–Birmingham, with Huntsville (long-term)",estimated
+"Birmingham, AL",33.513,-86.808,few,2051,"Nashville–Birmingham, with Huntsville (long-term)",estimated
+"Tampa, FL",27.953,-82.451,few,2053,Tampa–Fort Myers–Naples (long-term),estimated
+"Bradenton, FL",27.499,-82.575,few,2053,Tampa–Fort Myers–Naples (long-term),estimated
+"Sarasota, FL",27.336,-82.531,few,2053,Tampa–Fort Myers–Naples (long-term),estimated
+"Venice, FL",27.099,-82.454,few,2053,Tampa–Fort Myers–Naples (long-term),estimated
+"Fort Myers, FL",26.64,-81.872,few,2053,Tampa–Fort Myers–Naples (long-term),estimated
+"Naples, FL",26.142,-81.795,few,2053,Tampa–Fort Myers–Naples (long-term),estimated
+"Chattanooga, TN",35.045,-85.309,few,2053,Chattanooga–Knoxville–Bristol (long-term),estimated
+"Cleveland, TN",35.16,-84.877,few,2053,Chattanooga–Knoxville–Bristol (long-term),estimated
+"Knoxville, TN",35.961,-83.921,few,2053,Chattanooga–Knoxville–Bristol (long-term),estimated
+"Morristown, TN",36.213,-83.295,few,2053,Chattanooga–Knoxville–Bristol (long-term),estimated
+"Johnson City, TN",36.313,-82.353,few,2053,Chattanooga–Knoxville–Bristol (long-term),estimated
+"Bristol, VA",36.596,-82.188,few,2053,Chattanooga–Knoxville–Bristol (long-term),estimated
+"St. Louis, MO",38.624,-90.205,few,2053,St. Louis–Springfield–Tulsa (long-term),estimated
+"Rolla, MO",37.95,-91.77,few,2053,St. Louis–Springfield–Tulsa (long-term),estimated
+Springfield MO,37.21,-93.29,few,2053,St. Louis–Springfield–Tulsa (long-term),estimated
+Aurora MO,36.97,-93.72,few,2053,St. Louis–Springfield–Tulsa (long-term),estimated
+"Joplin, MO",37.084,-94.513,few,2053,St. Louis–Springfield–Tulsa (long-term),estimated
+"Joplin, MO",37.084,-94.513,few,2053,St. Louis–Springfield–Tulsa (long-term),estimated
+"Vinita, OK",36.64,-95.15,few,2053,St. Louis–Springfield–Tulsa (long-term),estimated
+"Tulsa, OK",36.154,-95.993,few,2053,St. Louis–Springfield–Tulsa (long-term),estimated
+"Beaumont, TX",30.08,-94.126,few,2053,Houston–Lafayette–New Orleans (long-term),estimated
+"Orange, TX",30.093,-93.736,few,2053,Houston–Lafayette–New Orleans (long-term),estimated
+"Lake Charles, LA",30.233,-93.217,few,2053,Houston–Lafayette–New Orleans (long-term),estimated
+"Jennings, LA",30.222,-92.657,few,2053,Houston–Lafayette–New Orleans (long-term),estimated
+"Crowley, LA",30.214,-92.375,few,2053,Houston–Lafayette–New Orleans (long-term),estimated
+"Lafayette, LA",30.226,-92.019,few,2053,Houston–Lafayette–New Orleans (long-term),estimated
+"New Iberia, LA",30.004,-91.818,few,2053,Houston–Lafayette–New Orleans (long-term),estimated
+"Morgan City, LA",29.699,-91.206,few,2053,Houston–Lafayette–New Orleans (long-term),estimated
+"Schriever, LA",29.742,-90.81,few,2053,Houston–Lafayette–New Orleans (long-term),estimated
+"Avondale, LA",29.913,-90.188,few,2053,Houston–Lafayette–New Orleans (long-term),estimated
+"New Orleans, LA",29.946,-90.078,few,2053,Houston–Lafayette–New Orleans (long-term),estimated
+"Lawrenceville, GA",33.956,-83.988,few,2053,Atlanta–Lawrenceville–Athens (long-term),estimated
+"Winder, GA",33.99,-83.72,few,2053,Atlanta–Lawrenceville–Athens (long-term),estimated
+"Athens, GA",33.951,-83.376,few,2053,Atlanta–Lawrenceville–Athens (long-term),estimated
+"Pontiac, MI",42.637,-83.292,few,2053,Detroit–Flint–Saginaw (long-term),estimated
+"Flint, MI",43.015,-83.651,few,2053,Detroit–Flint–Saginaw (long-term),estimated
+"Saginaw, MI",43.42,-83.951,few,2053,Detroit–Flint–Saginaw (long-term),estimated
+"San Antonio, TX",29.42,-98.479,few,2054,San Antonio–Corpus Christi–Rio Grande Valley (long-term),estimated
+"Corpus Christi, TX",27.8,-97.396,few,2054,San Antonio–Corpus Christi–Rio Grande Valley (long-term),estimated
+"Corpus Christi, TX",27.8,-97.396,few,2054,San Antonio–Corpus Christi–Rio Grande Valley (long-term),estimated
+"Robstown, TX",27.79,-97.67,few,2054,San Antonio–Corpus Christi–Rio Grande Valley (long-term),estimated
+"Kingsville, TX",27.52,-97.86,few,2054,San Antonio–Corpus Christi–Rio Grande Valley (long-term),estimated
+"Raymondville, TX",26.48,-97.78,few,2054,San Antonio–Corpus Christi–Rio Grande Valley (long-term),estimated
+"Harlingen, TX",26.19,-97.7,few,2054,San Antonio–Corpus Christi–Rio Grande Valley (long-term),estimated
+"Harlingen, TX",26.19,-97.7,few,2054,San Antonio–Corpus Christi–Rio Grande Valley (long-term),estimated
+"Mercedes, TX",26.15,-97.91,few,2054,San Antonio–Corpus Christi–Rio Grande Valley (long-term),estimated
+"Weslaco, TX",26.16,-97.99,few,2054,San Antonio–Corpus Christi–Rio Grande Valley (long-term),estimated
+"Pharr, TX",26.19,-98.18,few,2054,San Antonio–Corpus Christi–Rio Grande Valley (long-term),estimated
+"McAllen, TX",26.2,-98.23,few,2054,San Antonio–Corpus Christi–Rio Grande Valley (long-term),estimated
+"Jacksonville, FL",30.326,-81.664,few,2054,Jacksonville–Gainesville–Ocala–Tampa (long-term),estimated
+"Gainesville, FL",29.652,-82.325,few,2054,Jacksonville–Gainesville–Ocala–Tampa (long-term),estimated
+"Ocala, FL",29.187,-82.14,few,2054,Jacksonville–Gainesville–Ocala–Tampa (long-term),estimated
+"Wildwood, FL",28.866,-82.04,few,2054,Jacksonville–Gainesville–Ocala–Tampa (long-term),estimated
+"Tampa, FL",27.953,-82.451,few,2054,Jacksonville–Gainesville–Ocala–Tampa (long-term),estimated
+"Scranton, PA",41.408,-75.665,few,2054,"Scranton–Binghamton–Syracuse, with Ithaca (long-term)",estimated
+"Binghamton, NY",42.099,-75.918,few,2054,"Scranton–Binghamton–Syracuse, with Ithaca (long-term)",estimated
+"Syracuse, NY",43.075,-76.152,few,2054,"Scranton–Binghamton–Syracuse, with Ithaca (long-term)",estimated
+"Cortland, NY",42.601,-76.18,few,2054,"Scranton–Binghamton–Syracuse, with Ithaca (long-term)",estimated
+"Binghamton, NY",42.099,-75.918,few,2054,"Scranton–Binghamton–Syracuse, with Ithaca (long-term)",estimated
+"Ithaca, NY",42.443,-76.501,few,2054,"Scranton–Binghamton–Syracuse, with Ithaca (long-term)",estimated
+"Owego, NY",42.103,-76.262,few,2054,"Scranton–Binghamton–Syracuse, with Ithaca (long-term)",estimated
+"McKinney, TX",33.198,-96.615,few,2054,Dallas–Sherman–Denison (long-term),estimated
+"Sherman, TX",33.636,-96.609,few,2054,Dallas–Sherman–Denison (long-term),estimated
+"Denison, TX",33.755,-96.537,few,2054,Dallas–Sherman–Denison (long-term),estimated
+"Atlanta, GA",33.754,-84.394,few,2055,Atlanta–Augusta (long-term),estimated
+Covington GA,33.6,-83.86,few,2055,Atlanta–Augusta (long-term),estimated
+Madison GA,33.6,-83.47,few,2055,Atlanta–Augusta (long-term),estimated
+Greensboro GA,33.58,-83.18,few,2055,Atlanta–Augusta (long-term),estimated
+Thomson GA,33.47,-82.5,few,2055,Atlanta–Augusta (long-term),estimated
+"Grovetown, GA",33.45,-82.198,few,2055,Atlanta–Augusta (long-term),estimated
+Augusta GA,33.47,-81.97,few,2055,Atlanta–Augusta (long-term),estimated
+Auburn AL,32.61,-85.48,few,2055,"Columbus, Georgia, to Auburn (long-term)",estimated
+"Opelika, AL",32.65,-85.38,few,2055,"Columbus, Georgia, to Auburn (long-term)",estimated
+"Phenix City, AL",32.47,-85.0,few,2055,"Columbus, Georgia, to Auburn (long-term)",estimated
+Columbus GA,32.46,-84.99,few,2055,"Columbus, Georgia, to Auburn (long-term)",estimated
+"Atlanta, GA",33.754,-84.394,few,2055,Atlanta–LaGrange–Auburn–Montgomery (long-term),estimated
+"LaGrange, GA",33.04,-85.03,few,2055,Atlanta–LaGrange–Auburn–Montgomery (long-term),estimated
+Auburn AL,32.61,-85.48,few,2055,Atlanta–LaGrange–Auburn–Montgomery (long-term),estimated
+"Montgomery, AL",32.377,-86.309,few,2055,Atlanta–LaGrange–Auburn–Montgomery (long-term),estimated
+"Iowa City, IA",41.656,-91.534,few,2055,Iowa City–Cedar Rapids–Waterloo (long-term),estimated
+"North Liberty, IA",41.75,-91.6,few,2055,Iowa City–Cedar Rapids–Waterloo (long-term),estimated
+"Cedar Rapids Airport, IA",41.88,-91.71,few,2055,Iowa City–Cedar Rapids–Waterloo (long-term),estimated
+"Cedar Rapids, IA",41.98,-91.67,few,2055,Iowa City–Cedar Rapids–Waterloo (long-term),estimated
+"Cedar Rapids, IA",41.98,-91.67,few,2055,Iowa City–Cedar Rapids–Waterloo (long-term),estimated
+Vinton IA,42.17,-92.02,few,2055,Iowa City–Cedar Rapids–Waterloo (long-term),estimated
+"La Porte City, IA",42.32,-92.19,few,2055,Iowa City–Cedar Rapids–Waterloo (long-term),estimated
+Waterloo IA,42.49,-92.34,few,2055,Iowa City–Cedar Rapids–Waterloo (long-term),estimated
+"Cedar Falls, IA",42.53,-92.45,few,2055,Iowa City–Cedar Rapids–Waterloo (long-term),estimated
+"Omaha, NE",41.258,-95.937,few,2056,Omaha–Sioux Falls–Twin Cities (long-term),estimated
+"Sioux City, IA",42.5,-96.4,few,2056,Omaha–Sioux Falls–Twin Cities (long-term),estimated
+"Sioux Falls, SD",43.55,-96.73,few,2056,Omaha–Sioux Falls–Twin Cities (long-term),estimated
+"Worthington, MN",43.62,-95.6,few,2056,Omaha–Sioux Falls–Twin Cities (long-term),estimated
+"Mankato, MN",44.16,-94.0,few,2056,Omaha–Sioux Falls–Twin Cities (long-term),estimated
+"Minneapolis, MN",44.983,-93.277,few,2056,Omaha–Sioux Falls–Twin Cities (long-term),estimated
+"New Orleans, LA",29.946,-90.078,few,2056,New Orleans–LaPlace–Hammond (long-term),estimated
+"New Orleans Airport, LA",29.993,-90.259,few,2056,New Orleans–LaPlace–Hammond (long-term),estimated
+"LaPlace, LA",30.067,-90.481,few,2056,New Orleans–LaPlace–Hammond (long-term),estimated
+"Hammond, LA",30.504,-90.462,few,2056,New Orleans–LaPlace–Hammond (long-term),estimated
+"Florence, SC",34.2,-79.76,few,2056,Florence–Myrtle Beach (long-term),estimated
+"Mullins, SC",34.21,-79.25,few,2056,Florence–Myrtle Beach (long-term),estimated
+Conway SC,33.84,-79.05,few,2056,Florence–Myrtle Beach (long-term),estimated
+"Myrtle Beach, SC",33.69,-78.89,few,2056,Florence–Myrtle Beach (long-term),estimated
+"Dallas Union Station, TX",32.776,-96.808,few,2056,Dallas–Texarkana–Little Rock (long-term),estimated
+"Rowlett, TX",32.903,-96.563,few,2056,Dallas–Texarkana–Little Rock (long-term),estimated
+"Terrell, TX",32.736,-96.275,few,2056,Dallas–Texarkana–Little Rock (long-term),estimated
+"Mineola, TX",32.663,-95.488,few,2056,Dallas–Texarkana–Little Rock (long-term),estimated
+"Longview, TX",32.5,-94.74,few,2056,Dallas–Texarkana–Little Rock (long-term),estimated
+"Longview, TX",32.5,-94.74,few,2056,Dallas–Texarkana–Little Rock (long-term),estimated
+"Marshall, TX",32.55,-94.37,few,2056,Dallas–Texarkana–Little Rock (long-term),estimated
+"Texarkana, AR",33.42,-94.04,few,2056,Dallas–Texarkana–Little Rock (long-term),estimated
+"Little Rock, AR",34.75,-92.29,few,2056,Dallas–Texarkana–Little Rock (long-term),estimated
+"Philadelphia, PA",39.956,-75.182,hourly,2057,Philadelphia–Allentown (long-term),estimated
+"Jenkintown, PA",40.0928,-75.1375,hourly,2057,Philadelphia–Allentown (long-term),estimated
+"Lansdale, PA",40.243,-75.284,hourly,2057,Philadelphia–Allentown (long-term),estimated
+"Quakertown, PA",40.441,-75.342,hourly,2057,Philadelphia–Allentown (long-term),estimated
+"Coopersburg, PA",40.511,-75.39,hourly,2057,Philadelphia–Allentown (long-term),estimated
+"Bethlehem, PA",40.618,-75.378,hourly,2057,Philadelphia–Allentown (long-term),estimated
+"Allentown, PA",40.602,-75.471,hourly,2057,Philadelphia–Allentown (long-term),estimated
+"Fort Worth Central, TX",32.751,-97.326,few,2055,Fort Worth–Midland–El Paso (long-term),estimated
+"Weatherford, TX",32.759,-97.797,few,2055,Fort Worth–Midland–El Paso (long-term),estimated
+"Abilene, TX",32.45,-99.73,few,2055,Fort Worth–Midland–El Paso (long-term),estimated
+"Sweetwater, TX",32.47,-100.41,few,2055,Fort Worth–Midland–El Paso (long-term),estimated
+"Big Spring, TX",32.25,-101.48,few,2055,Fort Worth–Midland–El Paso (long-term),estimated
+"Midland, TX",31.99,-102.08,few,2055,Fort Worth–Midland–El Paso (long-term),estimated
+"Odessa, TX",31.85,-102.37,few,2055,Fort Worth–Midland–El Paso (long-term),estimated
+"Pecos, TX",31.42,-103.49,few,2055,Fort Worth–Midland–El Paso (long-term),estimated
+"Sierra Blanca, TX",31.1746,-105.3572,few,2055,Fort Worth–Midland–El Paso (long-term),estimated
+"New York Penn, NY",40.75,-73.993,hourly,2063,New York–Albany (long-term),estimated
+"Croton-Harmon, NY",41.19,-73.882,hourly,2063,New York–Albany (long-term),estimated
+"Poughkeepsie, NY",41.707,-73.938,hourly,2063,New York–Albany (long-term),estimated
+"Hudson, NY",42.254,-73.798,hourly,2063,New York–Albany (long-term),estimated
+"Albany, NY",42.641,-73.741,hourly,2063,New York–Albany (long-term),estimated
+"Detroit, MI",42.328,-83.077,hourly,2064,Detroit–Toledo (long-term),estimated
+"Monroe, MI",41.916,-83.397,hourly,2064,Detroit–Toledo (long-term),estimated
+"Toledo, OH",41.638,-83.531,hourly,2064,Detroit–Toledo (long-term),estimated
+"Cincinnati, OH",39.11,-84.537,hourly,2067,Cleveland–Columbus–Cincinnati (long-term),estimated
+"Dayton, OH",39.759,-84.191,hourly,2067,Cleveland–Columbus–Cincinnati (long-term),estimated
+"Columbus, OH",39.969,-83.004,hourly,2067,Cleveland–Columbus–Cincinnati (long-term),estimated
+"Cleveland, OH",41.508,-81.692,hourly,2067,Cleveland–Columbus–Cincinnati (long-term),estimated
+"Albany, NY",42.641,-73.741,hourly,2068,Albany–Buffalo–Cleveland (long-term),estimated
+"Schenectady, NY",42.815,-73.943,hourly,2068,Albany–Buffalo–Cleveland (long-term),estimated
+"Utica, NY",43.104,-75.223,hourly,2068,Albany–Buffalo–Cleveland (long-term),estimated
+"Syracuse, NY",43.075,-76.152,hourly,2068,Albany–Buffalo–Cleveland (long-term),estimated
+"Rochester, NY",43.164,-77.609,hourly,2068,Albany–Buffalo–Cleveland (long-term),estimated
+"Buffalo-Depew, NY",42.906,-78.693,hourly,2068,Albany–Buffalo–Cleveland (long-term),estimated
+"Buffalo, NY",42.878,-78.873,hourly,2068,Albany–Buffalo–Cleveland (long-term),estimated
+"Buffalo, NY",42.878,-78.873,hourly,2068,Albany–Buffalo–Cleveland (long-term),estimated
+"Dunkirk, NY",42.48,-79.334,hourly,2068,Albany–Buffalo–Cleveland (long-term),estimated
+"Erie, PA",42.121,-80.083,hourly,2068,Albany–Buffalo–Cleveland (long-term),estimated
+"Ashtabula, OH",41.866,-80.79,hourly,2068,Albany–Buffalo–Cleveland (long-term),estimated
+"Cleveland, OH",41.508,-81.692,hourly,2068,Albany–Buffalo–Cleveland (long-term),estimated
+"Chicago Union Station, IL",41.879,-87.64,hourly,2070,Chicago–Indianapolis–Louisville–Nashville–Atlanta (long-term),estimated
+"Hammond, IN",41.611,-87.52,hourly,2070,Chicago–Indianapolis–Louisville–Nashville–Atlanta (long-term),estimated
+"Lafayette, IN",40.419,-86.896,hourly,2070,Chicago–Indianapolis–Louisville–Nashville–Atlanta (long-term),estimated
+"Indianapolis, IN",39.762,-86.162,hourly,2070,Chicago–Indianapolis–Louisville–Nashville–Atlanta (long-term),estimated
+"Indianapolis, IN",39.762,-86.162,hourly,2070,Chicago–Indianapolis–Louisville–Nashville–Atlanta (long-term),estimated
+Columbus IN,39.201,-85.921,hourly,2070,Chicago–Indianapolis–Louisville–Nashville–Atlanta (long-term),estimated
+"Louisville, KY",38.255,-85.759,hourly,2070,Chicago–Indianapolis–Louisville–Nashville–Atlanta (long-term),estimated
+"Bowling Green, KY",36.99,-86.443,hourly,2070,Chicago–Indianapolis–Louisville–Nashville–Atlanta (long-term),estimated
+"Nashville, TN",36.158,-86.782,hourly,2070,Chicago–Indianapolis–Louisville–Nashville–Atlanta (long-term),estimated
+"Murfreesboro, TN",35.846,-86.39,hourly,2070,Chicago–Indianapolis–Louisville–Nashville–Atlanta (long-term),estimated
+"Chattanooga, TN",35.045,-85.309,hourly,2070,Chicago–Indianapolis–Louisville–Nashville–Atlanta (long-term),estimated
+"Dalton, GA",34.77,-84.97,hourly,2070,Chicago–Indianapolis–Louisville–Nashville–Atlanta (long-term),estimated
+"Atlanta, GA",33.754,-84.394,hourly,2070,Chicago–Indianapolis–Louisville–Nashville–Atlanta (long-term),estimated
+"Houston, TX",29.767,-95.367,few,2052,Houston–Beaumont (long-term),estimated
+"Baytown, TX",29.735,-94.977,few,2052,Houston–Beaumont (long-term),estimated
+"Beaumont, TX",30.08,-94.126,few,2052,Houston–Beaumont (long-term),estimated
+"Boston South Station, MA",42.352,-71.055,few,2055,Boston–Cape Cod (long-term),estimated
+"Braintree, MA",42.209,-71.0,few,2055,Boston–Cape Cod (long-term),estimated
+"Brockton, MA",42.084,-71.017,few,2055,Boston–Cape Cod (long-term),estimated
+"Middleborough, MA",41.887,-70.9232,few,2055,Boston–Cape Cod (long-term),estimated
+"Lakeville, MA",41.8782,-70.9184,few,2055,Boston–Cape Cod (long-term),estimated
+"Wareham Village, MA",41.7604,-70.7171,few,2055,Boston–Cape Cod (long-term),estimated
+"Buzzards Bay, MA",41.745,-70.617,few,2055,Boston–Cape Cod (long-term),estimated
+"Bourne, MA",41.7465,-70.5888,few,2055,Boston–Cape Cod (long-term),estimated
+"Hyannis, MA",41.6602,-70.2766,few,2055,Boston–Cape Cod (long-term),estimated
+"San Antonio, TX",29.42,-98.479,few,2056,San Antonio–Laredo (long-term),estimated
+"Laredo, TX",27.506,-99.507,few,2056,San Antonio–Laredo (long-term),estimated
+"Toledo, OH",41.638,-83.531,few,2057,Toledo–Columbus (long-term),estimated
+"Findlay, OH",41.04,-83.65,few,2057,Toledo–Columbus (long-term),estimated
+Marion OH,40.59,-83.13,few,2057,Toledo–Columbus (long-term),estimated
+"Columbus, OH",39.969,-83.004,few,2057,Toledo–Columbus (long-term),estimated
+"St. Louis, MO",38.624,-90.205,few,2058,St. Louis–Indianapolis (long-term),estimated
+"Effingham, IL",39.12,-88.544,few,2058,St. Louis–Indianapolis (long-term),estimated
+"Terre Haute, IN",39.47,-87.41,few,2058,St. Louis–Indianapolis (long-term),estimated
+"Indianapolis, IN",39.762,-86.162,few,2058,St. Louis–Indianapolis (long-term),estimated
+"Temple, TX",31.098,-97.343,few,2058,Temple–Killeen (long-term),estimated
+"Killeen, TX",31.117,-97.728,few,2058,Temple–Killeen (long-term),estimated
+"Houston, TX",29.767,-95.367,few,2058,Houston–College Station (long-term),estimated
+"Hempstead, TX",30.097,-96.078,few,2058,Houston–College Station (long-term),estimated
+"Navasota, TX",30.388,-96.087,few,2058,Houston–College Station (long-term),estimated
+"Bryan-College Station, TX",30.615,-96.341,few,2058,Houston–College Station (long-term),estimated
+"Pocatello, ID",42.87,-112.45,few,2059,Pocatello–Idaho Falls–Rexburg (long-term),estimated
+"Idaho Falls, ID",43.49,-112.04,few,2059,Pocatello–Idaho Falls–Rexburg (long-term),estimated
+"Idaho Falls, ID",43.49,-112.04,few,2059,Pocatello–Idaho Falls–Rexburg (long-term),estimated
+"Rexburg, ID",43.83,-111.79,few,2059,Pocatello–Idaho Falls–Rexburg (long-term),estimated
+"Rockford, IL",42.271,-89.094,few,2059,Rockford–Galena–Dubuque (long-term),estimated
+"Freeport, IL",42.297,-89.621,few,2059,Rockford–Galena–Dubuque (long-term),estimated
+"Galena, IL",42.417,-90.43,few,2059,Rockford–Galena–Dubuque (long-term),estimated
+"Dubuque, IA",42.497,-90.665,few,2059,Rockford–Galena–Dubuque (long-term),estimated
+"Columbus, OH",39.969,-83.004,few,2060,Columbus–Pittsburgh (long-term),estimated
+Newark OH,40.058,-82.401,few,2060,Columbus–Pittsburgh (long-term),estimated
+"Coshocton, OH",40.272,-81.86,few,2060,Columbus–Pittsburgh (long-term),estimated
+"Dennison, OH",40.393,-81.333,few,2060,Columbus–Pittsburgh (long-term),estimated
+"Steubenville, OH",40.36,-80.614,few,2060,Columbus–Pittsburgh (long-term),estimated
+"Carnegie, PA",40.409,-80.086,few,2060,Columbus–Pittsburgh (long-term),estimated
+"Pittsburgh, PA",40.445,-79.993,few,2060,Columbus–Pittsburgh (long-term),estimated
+Brunswick ME,43.91,-69.97,few,2060,Brunswick–Bangor (long-term),estimated
+"Gardiner, ME",44.23,-69.78,few,2060,Brunswick–Bangor (long-term),estimated
+Augusta ME,44.31,-69.78,few,2060,Brunswick–Bangor (long-term),estimated
+"Waterville, ME",44.55,-69.63,few,2060,Brunswick–Bangor (long-term),estimated
+Newport ME,44.84,-69.27,few,2060,Brunswick–Bangor (long-term),estimated
+"Bangor, ME",44.8,-68.77,few,2060,Brunswick–Bangor (long-term),estimated
+"Orono, ME",44.88,-68.67,few,2060,Brunswick–Bangor (long-term),estimated
+"Harrisburg, PA",40.262,-76.878,few,2060,Harrisburg–Chambersburg–Hagerstown (long-term),estimated
+"Mechanicsburg, PA",40.214,-77.008,few,2060,Harrisburg–Chambersburg–Hagerstown (long-term),estimated
+"Carlisle, PA",40.201,-77.189,few,2060,Harrisburg–Chambersburg–Hagerstown (long-term),estimated
+"Shippensburg, PA",40.051,-77.52,few,2060,Harrisburg–Chambersburg–Hagerstown (long-term),estimated
+"Chambersburg, PA",39.938,-77.661,few,2060,Harrisburg–Chambersburg–Hagerstown (long-term),estimated
+"Hagerstown, MD",39.641,-77.72,few,2060,Harrisburg–Chambersburg–Hagerstown (long-term),estimated
+"Tyrone, PA",40.671,-78.238,few,2060,"State College, from the Pittsburgh line (long-term)",estimated
+"State College, PA",40.794,-77.86,few,2060,"State College, from the Pittsburgh line (long-term)",estimated
+"Memphis, TN",35.137,-90.054,few,2061,Memphis–Birmingham (long-term),estimated
+"Holly Springs, MS",34.77,-89.45,few,2061,Memphis–Birmingham (long-term),estimated
+"Tupelo, MS",34.26,-88.7,few,2061,Memphis–Birmingham (long-term),estimated
+"Amory, MS",33.98,-88.49,few,2061,Memphis–Birmingham (long-term),estimated
+Jasper AL,33.83,-87.28,few,2061,Memphis–Birmingham (long-term),estimated
+"Birmingham, AL",33.513,-86.808,few,2061,Memphis–Birmingham (long-term),estimated
+"Kansas City, MO",39.085,-94.586,few,2061,Kansas City–Des Moines–Twin Cities (long-term),estimated
+"Cameron, MO",39.74,-94.24,few,2061,Kansas City–Des Moines–Twin Cities (long-term),estimated
+Osceola IA,41.03,-93.77,few,2061,Kansas City–Des Moines–Twin Cities (long-term),estimated
+"Des Moines, IA",41.586,-93.625,few,2061,Kansas City–Des Moines–Twin Cities (long-term),estimated
+"Ames, IA",42.03,-93.62,few,2061,Kansas City–Des Moines–Twin Cities (long-term),estimated
+"Mason City, IA",43.15,-93.2,few,2061,Kansas City–Des Moines–Twin Cities (long-term),estimated
+"Albert Lea, MN",43.65,-93.37,few,2061,Kansas City–Des Moines–Twin Cities (long-term),estimated
+"Minneapolis, MN",44.983,-93.277,few,2061,Kansas City–Des Moines–Twin Cities (long-term),estimated
+"Rocky Mount, NC",35.94,-77.79,few,2061,"Rocky Mount–Greenville, North Carolina (long-term)",estimated
+"Tarboro, NC",35.9,-77.54,few,2061,"Rocky Mount–Greenville, North Carolina (long-term)",estimated
+Greenville NC,35.61,-77.37,few,2061,"Rocky Mount–Greenville, North Carolina (long-term)",estimated
+"Sacramento, CA",38.584,-121.501,few,2061,Sacramento–Reno (long-term),estimated
+"Roseville, CA",38.751,-121.287,few,2061,Sacramento–Reno (long-term),estimated
+"Auburn, CA",38.903,-121.083,few,2061,Sacramento–Reno (long-term),estimated
+"Truckee, CA",39.327,-120.186,few,2061,Sacramento–Reno (long-term),estimated
+"Reno, NV",39.528,-119.813,few,2061,Sacramento–Reno (long-term),estimated
+"St. Louis, MO",38.624,-90.205,few,2062,St. Louis–Evansville–Nashville (long-term),estimated
+Mount Vernon IL,38.32,-88.9,few,2062,St. Louis–Evansville–Nashville (long-term),estimated
+"Evansville, IN",37.97,-87.57,few,2062,St. Louis–Evansville–Nashville (long-term),estimated
+"Madisonville, KY",37.33,-87.5,few,2062,St. Louis–Evansville–Nashville (long-term),estimated
+"Nashville, TN",36.158,-86.782,few,2062,St. Louis–Evansville–Nashville (long-term),estimated
+"Binghamton, NY",42.099,-75.918,few,2062,Binghamton–Elmira–Buffalo (long-term),estimated
+"Endicott, NY",42.098,-76.05,few,2062,Binghamton–Elmira–Buffalo (long-term),estimated
+"Owego, NY",42.103,-76.262,few,2062,Binghamton–Elmira–Buffalo (long-term),estimated
+"Elmira, NY",42.09,-76.808,few,2062,Binghamton–Elmira–Buffalo (long-term),estimated
+"Corning, NY",42.143,-77.055,few,2062,Binghamton–Elmira–Buffalo (long-term),estimated
+"Bath, NY",42.336,-77.318,few,2062,Binghamton–Elmira–Buffalo (long-term),estimated
+"Hornell, NY",42.328,-77.661,few,2062,Binghamton–Elmira–Buffalo (long-term),estimated
+"Attica, NY",42.864,-78.28,few,2062,Binghamton–Elmira–Buffalo (long-term),estimated
+"Buffalo-Depew, NY",42.906,-78.693,few,2062,Binghamton–Elmira–Buffalo (long-term),estimated
+"Amarillo, TX",35.2,-101.83,few,2062,Amarillo–Lubbock–Midland (long-term),estimated
+"Plainview, TX",34.18,-101.71,few,2062,Amarillo–Lubbock–Midland (long-term),estimated
+"Lubbock, TX",33.58,-101.86,few,2062,Amarillo–Lubbock–Midland (long-term),estimated
+"Lamesa, TX",32.74,-101.95,few,2062,Amarillo–Lubbock–Midland (long-term),estimated
+"Big Spring, TX",32.25,-101.48,few,2062,Amarillo–Lubbock–Midland (long-term),estimated
+"Mineola, TX",32.663,-95.488,few,2062,"Tyler, from the Dallas–Shreveport line (long-term)",estimated
+"Lindale, TX",32.52,-95.41,few,2062,"Tyler, from the Dallas–Shreveport line (long-term)",estimated
+"Tyler, TX",32.35,-95.3,few,2062,"Tyler, from the Dallas–Shreveport line (long-term)",estimated
+"St. Paul, MN",44.947,-93.086,few,2063,"Twin Cities–Rochester, Minnesota (long-term)",estimated
+Rochester MN,44.022,-92.47,few,2063,"Twin Cities–Rochester, Minnesota (long-term)",estimated
+"Dothan, AL",31.22,-85.39,few,2063,Dothan–Panama City (long-term),estimated
+"Graceville, FL",30.96,-85.52,few,2063,Dothan–Panama City (long-term),estimated
+"Cottondale, FL",30.8,-85.37,few,2063,Dothan–Panama City (long-term),estimated
+Youngstown FL,30.37,-85.44,few,2063,Dothan–Panama City (long-term),estimated
+"Panama City, FL",30.16,-85.66,few,2063,Dothan–Panama City (long-term),estimated
+"Little Rock, AR",34.75,-92.29,few,2064,Little Rock–Fort Smith–Tulsa (long-term),estimated
+Conway AR,35.09,-92.44,few,2064,Little Rock–Fort Smith–Tulsa (long-term),estimated
+"Russellville, AR",35.28,-93.13,few,2064,Little Rock–Fort Smith–Tulsa (long-term),estimated
+"Fort Smith, AR",35.39,-94.42,few,2064,Little Rock–Fort Smith–Tulsa (long-term),estimated
+"Muskogee, OK",35.75,-95.37,few,2064,Little Rock–Fort Smith–Tulsa (long-term),estimated
+"Tulsa, OK",36.154,-95.993,few,2064,Little Rock–Fort Smith–Tulsa (long-term),estimated
+"Fort Smith, AR",35.39,-94.42,few,2064,Fort Smith–Northwest Arkansas (long-term),estimated
+"Van Buren, AR",35.44,-94.35,few,2064,Fort Smith–Northwest Arkansas (long-term),estimated
+Winslow AR,35.8,-94.13,few,2064,Fort Smith–Northwest Arkansas (long-term),estimated
+Fayetteville AR,36.06,-94.16,few,2064,Fort Smith–Northwest Arkansas (long-term),estimated
+Springdale AR,36.19,-94.13,few,2064,Fort Smith–Northwest Arkansas (long-term),estimated
+Rogers AR,36.33,-94.12,few,2064,Fort Smith–Northwest Arkansas (long-term),estimated
+"Bentonville, AR",36.37,-94.21,few,2064,Fort Smith–Northwest Arkansas (long-term),estimated
+"Shreveport, LA",32.51,-93.75,few,2064,Shreveport–Alexandria–Baton Rouge (long-term),estimated
+"Natchitoches, LA",31.76,-93.09,few,2064,Shreveport–Alexandria–Baton Rouge (long-term),estimated
+Alexandria LA,31.31,-92.45,few,2064,Shreveport–Alexandria–Baton Rouge (long-term),estimated
+"Opelousas, LA",30.53,-92.08,few,2064,Shreveport–Alexandria–Baton Rouge (long-term),estimated
+"Baton Rouge, LA",30.45,-91.187,few,2064,Shreveport–Alexandria–Baton Rouge (long-term),estimated
+"Ann Arbor, MI",42.287,-83.743,few,2065,Ann Arbor–Traverse City–Petoskey (long-term),estimated
+"Howell, MI",42.61,-83.93,few,2065,Ann Arbor–Traverse City–Petoskey (long-term),estimated
+"Owosso, MI",43.0,-84.18,few,2065,Ann Arbor–Traverse City–Petoskey (long-term),estimated
+"Alma, MI",43.38,-84.66,few,2065,Ann Arbor–Traverse City–Petoskey (long-term),estimated
+"Mount Pleasant, MI",43.6,-84.77,few,2065,Ann Arbor–Traverse City–Petoskey (long-term),estimated
+"Clare, MI",43.82,-84.77,few,2065,Ann Arbor–Traverse City–Petoskey (long-term),estimated
+"Cadillac, MI",44.25,-85.4,few,2065,Ann Arbor–Traverse City–Petoskey (long-term),estimated
+"Walton Junction, MI",44.65,-85.48,few,2065,Ann Arbor–Traverse City–Petoskey (long-term),estimated
+"Traverse City, MI",44.76,-85.62,few,2065,Ann Arbor–Traverse City–Petoskey (long-term),estimated
+"Walton Junction, MI",44.65,-85.48,few,2065,Ann Arbor–Traverse City–Petoskey (long-term),estimated
+"Kalkaska, MI",44.73,-85.18,few,2065,Ann Arbor–Traverse City–Petoskey (long-term),estimated
+"Petoskey, MI",45.37,-84.96,few,2065,Ann Arbor–Traverse City–Petoskey (long-term),estimated
+"Eugene, OR",44.055,-123.094,few,2065,Eugene–Medford–Ashland (long-term),estimated
+"Cottage Grove, OR",43.8,-123.06,few,2065,Eugene–Medford–Ashland (long-term),estimated
+"Roseburg, OR",43.22,-123.34,few,2065,Eugene–Medford–Ashland (long-term),estimated
+"Grants Pass, OR",42.44,-123.33,few,2065,Eugene–Medford–Ashland (long-term),estimated
+"Medford, OR",42.33,-122.87,few,2065,Eugene–Medford–Ashland (long-term),estimated
+Ashland OR,42.19,-122.71,few,2065,Eugene–Medford–Ashland (long-term),estimated
+"Fort Worth Central, TX",32.751,-97.326,few,2059,Fort Worth–Amarillo–Denver (long-term),estimated
+"Wichita Falls, TX",33.91,-98.49,few,2059,Fort Worth–Amarillo–Denver (long-term),estimated
+"Childress, TX",34.43,-100.2,few,2059,Fort Worth–Amarillo–Denver (long-term),estimated
+"Amarillo, TX",35.2,-101.83,few,2059,Fort Worth–Amarillo–Denver (long-term),estimated
+"Dalhart, TX",36.06,-102.52,few,2059,Fort Worth–Amarillo–Denver (long-term),estimated
+"Clayton, NM",36.45,-103.18,few,2059,Fort Worth–Amarillo–Denver (long-term),estimated
+"Trinidad, CO",37.17,-104.509,few,2059,Fort Worth–Amarillo–Denver (long-term),estimated
+"Oklahoma City, OK",35.468,-97.514,few,2062,Oklahoma City–Amarillo–Albuquerque (long-term),estimated
+Clinton OK,35.52,-98.97,few,2062,Oklahoma City–Amarillo–Albuquerque (long-term),estimated
+"Elk City, OK",35.41,-99.4,few,2062,Oklahoma City–Amarillo–Albuquerque (long-term),estimated
+"Amarillo, TX",35.2,-101.83,few,2062,Oklahoma City–Amarillo–Albuquerque (long-term),estimated
+"Hereford, TX",34.82,-102.4,few,2062,Oklahoma City–Amarillo–Albuquerque (long-term),estimated
+"Clovis, NM",34.4,-103.2,few,2062,Oklahoma City–Amarillo–Albuquerque (long-term),estimated
+"Vaughn, NM",34.6,-105.21,few,2062,Oklahoma City–Amarillo–Albuquerque (long-term),estimated
+"Belen, NM",34.6633,-106.7662,few,2062,Oklahoma City–Amarillo–Albuquerque (long-term),estimated
+"Albuquerque, NM",35.083,-106.648,few,2062,Oklahoma City–Amarillo–Albuquerque (long-term),estimated
+"Cleveland, OH",41.508,-81.692,hourly,2073,Cleveland–Youngstown–Pittsburgh (long-term),estimated
+"Ravenna, OH",41.157,-81.242,hourly,2073,Cleveland–Youngstown–Pittsburgh (long-term),estimated
+"Youngstown, OH",41.1,-80.65,hourly,2073,Cleveland–Youngstown–Pittsburgh (long-term),estimated
+"Pittsburgh, PA",40.445,-79.993,hourly,2073,Cleveland–Youngstown–Pittsburgh (long-term),estimated
+"Atlanta, GA",33.754,-84.394,hourly,2076,Atlanta–Macon–Orlando (long-term),estimated
+"Macon, GA",32.835,-83.633,hourly,2076,Atlanta–Macon–Orlando (long-term),estimated
+"Tifton, GA",31.45,-83.508,hourly,2076,Atlanta–Macon–Orlando (long-term),estimated
+"Valdosta, GA",30.832,-83.279,hourly,2076,Atlanta–Macon–Orlando (long-term),estimated
+"Lake City, FL",30.19,-82.639,hourly,2076,Atlanta–Macon–Orlando (long-term),estimated
+"Gainesville, FL",29.652,-82.325,hourly,2076,Atlanta–Macon–Orlando (long-term),estimated
+"Ocala, FL",29.187,-82.14,hourly,2076,Atlanta–Macon–Orlando (long-term),estimated
+"Orlando Airport, FL",28.431,-81.308,hourly,2076,Atlanta–Macon–Orlando (long-term),estimated
+"Oklahoma City, OK",35.468,-97.514,hourly,2077,Dallas–Fort Worth–Oklahoma City (long-term),estimated
+"Norman, OK",35.222,-97.443,hourly,2077,Dallas–Fort Worth–Oklahoma City (long-term),estimated
+"Ardmore, OK",34.174,-97.144,hourly,2077,Dallas–Fort Worth–Oklahoma City (long-term),estimated
+"Denton, TX",33.2136,-97.1259,hourly,2077,Dallas–Fort Worth–Oklahoma City (long-term),estimated
+"Fort Worth Central, TX",32.751,-97.326,hourly,2077,Dallas–Fort Worth–Oklahoma City (long-term),estimated
+"Dallas Union Station, TX",32.776,-96.808,hourly,2077,Dallas–Fort Worth–Oklahoma City (long-term),estimated
+"Chicago Union Station, IL",41.879,-87.64,hourly,2079,Chicago–Milwaukee–Madison–Twin Cities (long-term),estimated
+"O'Hare, IL",41.995,-87.8806,hourly,2079,Chicago–Milwaukee–Madison–Twin Cities (long-term),estimated
+"Milwaukee Airport, WI",42.94,-87.906,hourly,2079,Chicago–Milwaukee–Madison–Twin Cities (long-term),estimated
+"Milwaukee, WI",43.034,-87.917,hourly,2079,Chicago–Milwaukee–Madison–Twin Cities (long-term),estimated
+"Madison, WI",43.073,-89.384,hourly,2079,Chicago–Milwaukee–Madison–Twin Cities (long-term),estimated
+"Eau Claire, WI",44.811,-91.498,hourly,2079,Chicago–Milwaukee–Madison–Twin Cities (long-term),estimated
+"St. Paul, MN",44.947,-93.086,hourly,2079,Chicago–Milwaukee–Madison–Twin Cities (long-term),estimated
+"Minneapolis, MN",44.983,-93.277,hourly,2079,Chicago–Milwaukee–Madison–Twin Cities (long-term),estimated
+"Los Angeles Union Station, CA",34.056,-118.235,hourly,2080,Los Angeles–Riverside–San Diego (long-term),estimated
+"El Monte, CA",34.0768,-118.0355,hourly,2080,Los Angeles–Riverside–San Diego (long-term),estimated
+"Ontario, CA",34.064,-117.593,hourly,2080,Los Angeles–Riverside–San Diego (long-term),estimated
+"Riverside, CA",33.975,-117.371,hourly,2080,Los Angeles–Riverside–San Diego (long-term),estimated
+"Temecula, CA",33.494,-117.148,hourly,2080,Los Angeles–Riverside–San Diego (long-term),estimated
+"Escondido, CA",33.12,-117.086,hourly,2080,Los Angeles–Riverside–San Diego (long-term),estimated
+"San Diego, CA",32.717,-117.17,hourly,2080,Los Angeles–Riverside–San Diego (long-term),estimated
+"Los Angeles Union Station, CA",34.056,-118.235,hourly,2082,Los Angeles–Palm Springs–Phoenix (long-term),estimated
+"Ontario, CA",34.064,-117.593,hourly,2082,Los Angeles–Palm Springs–Phoenix (long-term),estimated
+"Riverside, CA",33.975,-117.371,hourly,2082,Los Angeles–Palm Springs–Phoenix (long-term),estimated
+"Palm Springs, CA",33.88,-116.547,hourly,2082,Los Angeles–Palm Springs–Phoenix (long-term),estimated
+"Indio, CA",33.72,-116.216,hourly,2082,Los Angeles–Palm Springs–Phoenix (long-term),estimated
+"Blythe, CA",33.61,-114.596,hourly,2082,Los Angeles–Palm Springs–Phoenix (long-term),estimated
+"Buckeye, AZ",33.37,-112.584,hourly,2082,Los Angeles–Palm Springs–Phoenix (long-term),estimated
+"Phoenix Union Station, AZ",33.446,-112.068,hourly,2082,Los Angeles–Palm Springs–Phoenix (long-term),estimated
+"Sacramento, CA",38.584,-121.501,hourly,2085,Sacramento–Merced (long-term),estimated
+"Stockton, CA",37.957,-121.279,hourly,2085,Sacramento–Merced (long-term),estimated
+"Modesto, CA",37.642,-120.996,hourly,2085,Sacramento–Merced (long-term),estimated
+"Merced, CA",37.302,-120.483,hourly,2085,Sacramento–Merced (long-term),estimated
+"Indio, CA",33.72,-116.216,few,2068,Coachella–El Centro (long-term),estimated
+"El Centro, CA",32.792,-115.563,few,2068,Coachella–El Centro (long-term),estimated
+"Wilmington, NC",34.236,-77.947,few,2069,"Wilmington–Jacksonville, North Carolina (long-term)",estimated
+Hampstead NC,34.37,-77.71,few,2069,"Wilmington–Jacksonville, North Carolina (long-term)",estimated
+"Holly Ridge, NC",34.5,-77.55,few,2069,"Wilmington–Jacksonville, North Carolina (long-term)",estimated
+Jacksonville NC,34.75,-77.43,few,2069,"Wilmington–Jacksonville, North Carolina (long-term)",estimated
+"Albany, NY",42.641,-73.741,few,2069,Albany–Oneonta–Binghamton (long-term),estimated
+"Cobleskill, NY",42.677,-74.486,few,2069,Albany–Oneonta–Binghamton (long-term),estimated
+"Oneonta, NY",42.453,-75.064,few,2069,Albany–Oneonta–Binghamton (long-term),estimated
+"Binghamton, NY",42.099,-75.918,few,2069,Albany–Oneonta–Binghamton (long-term),estimated
+"Syracuse, NY",43.075,-76.152,few,2069,Syracuse–Watertown (long-term),estimated
+"Fulton, NY",43.322,-76.417,few,2069,Syracuse–Watertown (long-term),estimated
+"Pulaski, NY",43.567,-76.128,few,2069,Syracuse–Watertown (long-term),estimated
+"Watertown, NY",43.975,-75.911,few,2069,Syracuse–Watertown (long-term),estimated
+"Macon, GA",32.835,-83.633,few,2069,"Macon–Albany, Georgia (long-term)",estimated
+"Fort Valley, GA",32.55,-83.89,few,2069,"Macon–Albany, Georgia (long-term)",estimated
+Montezuma GA,32.3,-84.03,few,2069,"Macon–Albany, Georgia (long-term)",estimated
+"Americus, GA",32.07,-84.23,few,2069,"Macon–Albany, Georgia (long-term)",estimated
+Albany GA,31.58,-84.16,few,2069,"Macon–Albany, Georgia (long-term)",estimated
+"Baltimore, MD",39.307,-76.616,few,2070,Baltimore–York–Harrisburg–Williamsport (long-term),estimated
+"Hunt Valley, MD",39.497,-76.655,few,2070,Baltimore–York–Harrisburg–Williamsport (long-term),estimated
+"Hanover Junction, PA",39.861,-76.765,few,2070,Baltimore–York–Harrisburg–Williamsport (long-term),estimated
+"York, PA",39.962,-76.728,few,2070,Baltimore–York–Harrisburg–Williamsport (long-term),estimated
+"Harrisburg, PA",40.262,-76.878,few,2070,Baltimore–York–Harrisburg–Williamsport (long-term),estimated
+"Sunbury, PA",40.862,-76.794,few,2070,Baltimore–York–Harrisburg–Williamsport (long-term),estimated
+"Lewisburg, PA",40.965,-76.885,few,2070,Baltimore–York–Harrisburg–Williamsport (long-term),estimated
+"Williamsport, PA",41.241,-77.001,few,2070,Baltimore–York–Harrisburg–Williamsport (long-term),estimated
+"Memphis, TN",35.137,-90.054,few,2070,Memphis–Huntsville–Chattanooga (long-term),estimated
+"Corinth, MS",34.934,-88.522,few,2070,Memphis–Huntsville–Chattanooga (long-term),estimated
+"Decatur, AL",34.606,-86.983,few,2070,Memphis–Huntsville–Chattanooga (long-term),estimated
+"Huntsville, AL",34.73,-86.586,few,2070,Memphis–Huntsville–Chattanooga (long-term),estimated
+"Scottsboro, AL",34.672,-86.034,few,2070,Memphis–Huntsville–Chattanooga (long-term),estimated
+"Chattanooga, TN",35.045,-85.309,few,2070,Memphis–Huntsville–Chattanooga (long-term),estimated
+"Oklahoma City, OK",35.468,-97.514,few,2070,Oklahoma City–Lawton (long-term),estimated
+"Chickasha, OK",35.05,-97.94,few,2070,Oklahoma City–Lawton (long-term),estimated
+"Anadarko, OK",35.07,-98.24,few,2070,Oklahoma City–Lawton (long-term),estimated
+"Lawton, OK",34.61,-98.39,few,2070,Oklahoma City–Lawton (long-term),estimated
+"Wishram, WA",45.657,-120.965,few,2071,Columbia Gorge–Bend (long-term),estimated
+"Madras, OR",44.63,-121.13,few,2071,Columbia Gorge–Bend (long-term),estimated
+"Redmond, OR",44.27,-121.17,few,2071,Columbia Gorge–Bend (long-term),estimated
+"Bend, OR",44.06,-121.31,few,2071,Columbia Gorge–Bend (long-term),estimated
+"Kansas City, MO",39.085,-94.586,few,2072,Kansas City–Springfield–Memphis (long-term),estimated
+"Fort Scott, KS",37.84,-94.71,few,2072,Kansas City–Springfield–Memphis (long-term),estimated
+Springfield MO,37.21,-93.29,few,2072,Kansas City–Springfield–Memphis (long-term),estimated
+"Thayer, MO",36.52,-91.54,few,2072,Kansas City–Springfield–Memphis (long-term),estimated
+"Jonesboro, AR",35.84,-90.7,few,2072,Kansas City–Springfield–Memphis (long-term),estimated
+"Memphis, TN",35.137,-90.054,few,2072,Kansas City–Springfield–Memphis (long-term),estimated
+"Columbus, OH",39.969,-83.004,few,2072,"Columbus–Athens, Ohio (long-term)",estimated
+"Canal Winchester, OH",39.84,-82.8,few,2072,"Columbus–Athens, Ohio (long-term)",estimated
+Lancaster OH,39.71,-82.6,few,2072,"Columbus–Athens, Ohio (long-term)",estimated
+Logan OH,39.54,-82.41,few,2072,"Columbus–Athens, Ohio (long-term)",estimated
+"Nelsonville, OH",39.46,-82.23,few,2072,"Columbus–Athens, Ohio (long-term)",estimated
+Athens OH,39.33,-82.1,few,2072,"Columbus–Athens, Ohio (long-term)",estimated
+"Manassas, VA",38.751,-77.473,few,2073,Washington–Harrisonburg–Staunton (long-term),estimated
+Gainesville VA,38.8,-77.61,few,2073,Washington–Harrisonburg–Staunton (long-term),estimated
+"Front Royal, VA",38.92,-78.19,few,2073,Washington–Harrisonburg–Staunton (long-term),estimated
+Strasburg VA,38.99,-78.36,few,2073,Washington–Harrisonburg–Staunton (long-term),estimated
+"New Market, VA",38.65,-78.67,few,2073,Washington–Harrisonburg–Staunton (long-term),estimated
+"Harrisonburg, VA",38.45,-78.87,few,2073,Washington–Harrisonburg–Staunton (long-term),estimated
+"Staunton, VA",38.15,-79.07,few,2073,Washington–Harrisonburg–Staunton (long-term),estimated
+"Spokane, WA",47.657,-117.411,few,2074,Spokane–Pullman–Lewiston (long-term),estimated
+"Colfax, WA",46.88,-117.364,few,2074,Spokane–Pullman–Lewiston (long-term),estimated
+"Pullman, WA",46.731,-117.18,few,2074,Spokane–Pullman–Lewiston (long-term),estimated
+"Moscow, ID",46.732,-117.0,few,2074,Spokane–Pullman–Lewiston (long-term),estimated
+"Lewiston, ID",46.417,-117.017,few,2074,Spokane–Pullman–Lewiston (long-term),estimated
+"Billings, MT",45.783,-108.501,few,2066,Denver–Casper–Billings (long-term),estimated
+"Sheridan, WY",44.797,-106.956,few,2066,Denver–Casper–Billings (long-term),estimated
+"Casper, WY",42.85,-106.325,few,2066,Denver–Casper–Billings (long-term),estimated
+"Cheyenne, WY",41.133,-104.815,few,2066,Denver–Casper–Billings (long-term),estimated
+"Kansas City, MO",39.085,-94.586,few,2068,Kansas City–Salina–Denver (long-term),estimated
+"Lawrence, KS",38.972,-95.235,few,2068,Kansas City–Salina–Denver (long-term),estimated
+"Topeka, KS",39.048,-95.678,few,2068,Kansas City–Salina–Denver (long-term),estimated
+"Manhattan, KS",39.183,-96.572,few,2068,Kansas City–Salina–Denver (long-term),estimated
+"Salina, KS",38.84,-97.611,few,2068,Kansas City–Salina–Denver (long-term),estimated
+"Denver Union Station, CO",39.753,-105.0,few,2068,Kansas City–Salina–Denver (long-term),estimated
+"Limon, CO",39.26,-103.69,few,2068,Kansas City–Salina–Denver (long-term),estimated
+"Hays, KS",38.88,-99.33,few,2068,Kansas City–Salina–Denver (long-term),estimated
+"Salina, KS",38.84,-97.611,few,2068,Kansas City–Salina–Denver (long-term),estimated
+"Rapid City, SD",44.08,-103.23,few,2072,Sioux Falls–Rapid City (long-term),estimated
+Wall SD,43.99,-102.24,few,2072,Sioux Falls–Rapid City (long-term),estimated
+"Kadoka, SD",43.83,-101.51,few,2072,Sioux Falls–Rapid City (long-term),estimated
+"Chamberlain, SD",43.81,-99.33,few,2072,Sioux Falls–Rapid City (long-term),estimated
+Mitchell SD,43.71,-98.03,few,2072,Sioux Falls–Rapid City (long-term),estimated
+"Sioux Falls, SD",43.55,-96.73,few,2072,Sioux Falls–Rapid City (long-term),estimated
+"Fort Worth Central, TX",32.751,-97.326,local,2055,"Dallas–Fort Worth: Fort Worth–Cleburne (metro, long-term)",estimated
+"South Fort Worth, TX",32.6925,-97.329,local,2055,"Dallas–Fort Worth: Fort Worth–Cleburne (metro, long-term)",estimated
+"Lytle, TX",32.643,-97.3329,local,2055,"Dallas–Fort Worth: Fort Worth–Cleburne (metro, long-term)",estimated
+"East Crowley, TX",32.5895,-97.3274,local,2055,"Dallas–Fort Worth: Fort Worth–Cleburne (metro, long-term)",estimated
+"Burleson, TX",32.5421,-97.3208,local,2055,"Dallas–Fort Worth: Fort Worth–Cleburne (metro, long-term)",estimated
+"Cleburne, TX",32.347,-97.386,local,2055,"Dallas–Fort Worth: Fort Worth–Cleburne (metro, long-term)",estimated
+"Dallas Union Station, TX",32.776,-96.808,local,2058,"Dallas–Fort Worth: Dallas–Waxahachie (metro, long-term)",estimated
+"DeSoto, TX",32.5899,-96.8569,local,2058,"Dallas–Fort Worth: Dallas–Waxahachie (metro, long-term)",estimated
+"Waxahachie, TX",32.386,-96.848,local,2058,"Dallas–Fort Worth: Dallas–Waxahachie (metro, long-term)",estimated
+"Dallas Union Station, TX",32.776,-96.808,local,2053,"Dallas–Fort Worth: Dallas–McKinney (metro, long-term)",estimated
+"Richardson, TX",32.9482,-96.7297,local,2053,"Dallas–Fort Worth: Dallas–McKinney (metro, long-term)",estimated
+"Plano, TX",33.006,-96.67,local,2053,"Dallas–Fort Worth: Dallas–McKinney (metro, long-term)",estimated
+"Shiloh Rd, TX",33.0126,-96.6657,local,2053,"Dallas–Fort Worth: Dallas–McKinney (metro, long-term)",estimated
+"Allen, TX",33.1032,-96.6706,local,2053,"Dallas–Fort Worth: Dallas–McKinney (metro, long-term)",estimated
+"McKinney, TX",33.198,-96.615,local,2053,"Dallas–Fort Worth: Dallas–McKinney (metro, long-term)",estimated
+"Dallas Union Station, TX",32.776,-96.808,local,2062,"Dallas–Fort Worth: Dallas–Celina TX (metro, long-term)",estimated
+"Bachman, TX",32.855,-96.878,local,2062,"Dallas–Fort Worth: Dallas–Celina TX (metro, long-term)",estimated
+"Farmers Branch, TX",32.923,-96.889,local,2062,"Dallas–Fort Worth: Dallas–Celina TX (metro, long-term)",estimated
+"Carrollton, TX",32.976,-96.89,local,2062,"Dallas–Fort Worth: Dallas–Celina TX (metro, long-term)",estimated
+"The Colony, TX",33.089,-96.8864,local,2062,"Dallas–Fort Worth: Dallas–Celina TX (metro, long-term)",estimated
+Frisco TX,33.15,-96.82,local,2062,"Dallas–Fort Worth: Dallas–Celina TX (metro, long-term)",estimated
+"Prosper, TX",33.24,-96.8,local,2062,"Dallas–Fort Worth: Dallas–Celina TX (metro, long-term)",estimated
+Celina TX,33.32,-96.78,local,2062,"Dallas–Fort Worth: Dallas–Celina TX (metro, long-term)",estimated
+"Fort Worth Central, TX",32.751,-97.326,local,2066,"Dallas–Fort Worth: Fort Worth–Weatherford (metro, long-term)",estimated
+"West Fort Worth, TX",32.725,-97.3645,local,2066,"Dallas–Fort Worth: Fort Worth–Weatherford (metro, long-term)",estimated
+"South Westover Hills, TX",32.715,-97.397,local,2066,"Dallas–Fort Worth: Fort Worth–Weatherford (metro, long-term)",estimated
+"North Benbrook, TX",32.7025,-97.433,local,2066,"Dallas–Fort Worth: Fort Worth–Weatherford (metro, long-term)",estimated
+"Benbrook, TX",32.685,-97.4605,local,2066,"Dallas–Fort Worth: Fort Worth–Weatherford (metro, long-term)",estimated
+"Aledo, TX",32.696,-97.602,local,2066,"Dallas–Fort Worth: Fort Worth–Weatherford (metro, long-term)",estimated
+"Hudson Oaks, TX",32.757,-97.7,local,2066,"Dallas–Fort Worth: Fort Worth–Weatherford (metro, long-term)",estimated
+"Weatherford, TX",32.759,-97.797,local,2066,"Dallas–Fort Worth: Fort Worth–Weatherford (metro, long-term)",estimated
+"Houston, TX",29.767,-95.367,local,2055,"Houston: Houston–Rosenberg (metro, long-term)",estimated
+"Northwest Houston, TX",29.775,-95.4035,local,2055,"Houston: Houston–Rosenberg (metro, long-term)",estimated
+"West University Place Park, TX",29.741,-95.4483,local,2055,"Houston: Houston–Rosenberg (metro, long-term)",estimated
+"Southside Place, TX",29.6975,-95.4472,local,2055,"Houston: Houston–Rosenberg (metro, long-term)",estimated
+"Heaker, TX",29.645,-95.4635,local,2055,"Houston: Houston–Rosenberg (metro, long-term)",estimated
+"Heakers, TX",29.635,-95.4975,local,2055,"Houston: Houston–Rosenberg (metro, long-term)",estimated
+"Stafford, TX",29.615,-95.561,local,2055,"Houston: Houston–Rosenberg (metro, long-term)",estimated
+"South Meadows Place, TX",29.625,-95.5935,local,2055,"Houston: Houston–Rosenberg (metro, long-term)",estimated
+"Sugar Land, TX",29.619,-95.635,local,2055,"Houston: Houston–Rosenberg (metro, long-term)",estimated
+"New Territory, TX",29.605,-95.6845,local,2055,"Houston: Houston–Rosenberg (metro, long-term)",estimated
+"Richmond, TX",29.59,-95.7508,local,2055,"Houston: Houston–Rosenberg (metro, long-term)",estimated
+"West Richmond, TX",29.57,-95.778,local,2055,"Houston: Houston–Rosenberg (metro, long-term)",estimated
+"Rosenberg, TX",29.557,-95.808,local,2055,"Houston: Houston–Rosenberg (metro, long-term)",estimated
+"Houston, TX",29.767,-95.367,local,2055,"Houston: Houston–Galveston (metro, long-term)",estimated
+"Eastwood, TX",29.745,-95.3425,local,2055,"Houston: Houston–Galveston (metro, long-term)",estimated
+"Riverview, TX",29.7138,-95.3334,local,2055,"Houston: Houston–Galveston (metro, long-term)",estimated
+"South Houston Park, TX",29.67,-95.3195,local,2055,"Houston: Houston–Galveston (metro, long-term)",estimated
+"Hobby Airport, TX",29.645,-95.279,local,2055,"Houston: Houston–Galveston (metro, long-term)",estimated
+"South Houston, TX",29.6542,-95.2301,local,2055,"Houston: Houston–Galveston (metro, long-term)",estimated
+"Sagemont Park, TX",29.6283,-95.2015,local,2055,"Houston: Houston–Galveston (metro, long-term)",estimated
+"Humble Camp, TX",29.605,-95.1785,local,2055,"Houston: Houston–Galveston (metro, long-term)",estimated
+"Camino South, TX",29.5621,-95.1369,local,2055,"Houston: Houston–Galveston (metro, long-term)",estimated
+"Webster, TX",29.535,-95.116,local,2055,"Houston: Houston–Galveston (metro, long-term)",estimated
+"League City, TX",29.507,-95.095,local,2055,"Houston: Houston–Galveston (metro, long-term)",estimated
+"Texas City, TX",29.3838,-94.9027,local,2055,"Houston: Houston–Galveston (metro, long-term)",estimated
+"Galveston, TX",29.301,-94.797,local,2055,"Houston: Houston–Galveston (metro, long-term)",estimated
+"Houston, TX",29.767,-95.367,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"Glen Park, TX",29.7917,-95.3493,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"North Houston, TX",29.825,-95.3545,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"Hawthorne Place, TX",29.855,-95.3615,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"Hardy Heights, TX",29.887,-95.3679,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"Aldine, TX",29.915,-95.3765,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"Greenbranch, TX",29.9529,-95.3854,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"Bush Airport, TX",29.984,-95.341,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"North Aldine, TX",30.0025,-95.3982,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"Timber Lane, TX",30.04,-95.4065,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"Spring, TX",30.0799,-95.4172,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"Rayford, TX",30.135,-95.4305,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"The Woodlands, TX",30.16,-95.46,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"North Shenandoah, TX",30.223,-95.4525,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"South Conroe, TX",30.2814,-95.4514,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"Conroe, TX",30.312,-95.456,local,2058,"Houston: Houston–Conroe (metro, long-term)",estimated
+"Houston, TX",29.767,-95.367,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"East Hilshire Village, TX",29.781,-95.4311,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"Westview Terrace, TX",29.8007,-95.4624,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"Springdale, TX",29.8225,-95.4907,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"Fairbanks, TX",29.8517,-95.5257,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"Jersey Village, TX",29.89,-95.56,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"Satsuma, TX",29.905,-95.6025,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"Northmead Village, TX",29.923,-95.6365,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"East Cypress, TX",29.9475,-95.6677,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+Cypress TX,29.97,-95.7,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"Inwood Park, TX",29.9839,-95.7372,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"West Cypress, TX",29.995,-95.7685,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"North Cypress, TX",30.01,-95.8075,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"Hockley, TX",30.03,-95.84,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"Waller, TX",30.06,-95.93,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"Prairie View, TX",30.093,-95.987,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"Hempstead, TX",30.097,-96.078,local,2056,"Houston: Houston–Hempstead (metro, long-term)",estimated
+"Houston, TX",29.767,-95.367,local,2063,"Houston: Houston–Baytown (metro, long-term)",estimated
+"Pine View Manor, TX",29.733,-95.3,local,2063,"Houston: Houston–Baytown (metro, long-term)",estimated
+"Harrisburg, TX",29.7175,-95.271,local,2063,"Houston: Houston–Baytown (metro, long-term)",estimated
+"West Pasadena, TX",29.705,-95.2285,local,2063,"Houston: Houston–Baytown (metro, long-term)",estimated
+"Red Bluff, TX",29.715,-95.168,local,2063,"Houston: Houston–Baytown (metro, long-term)",estimated
+"Deer Park, TX",29.705,-95.1115,local,2063,"Houston: Houston–Baytown (metro, long-term)",estimated
+"Baytown, TX",29.735,-94.977,local,2063,"Houston: Houston–Baytown (metro, long-term)",estimated
+"Houston, TX",29.767,-95.367,local,2067,"Houston: Houston–Katy (metro, long-term)",estimated
+"West Houston, TX",29.775,-95.4135,local,2067,"Houston: Houston–Katy (metro, long-term)",estimated
+"Houston Northwest, TX",29.8,-95.45,local,2067,"Houston: Houston–Katy (metro, long-term)",estimated
+"Spring Branch, TX",29.8,-95.5,local,2067,"Houston: Houston–Katy (metro, long-term)",estimated
+"Memorial City, TX",29.785,-95.545,local,2067,"Houston: Houston–Katy (metro, long-term)",estimated
+"Energy Corridor, TX",29.783,-95.62,local,2067,"Houston: Houston–Katy (metro, long-term)",estimated
+"Barker Cypress, TX",29.785,-95.69,local,2067,"Houston: Houston–Katy (metro, long-term)",estimated
+"Mason Road, TX",29.785,-95.75,local,2067,"Houston: Houston–Katy (metro, long-term)",estimated
+"Katy, TX",29.786,-95.824,local,2067,"Houston: Houston–Katy (metro, long-term)",estimated
+"Austin, TX",30.265,-97.745,local,2058,"Austin–San Antonio: Austin–Elgin (metro, long-term)",estimated
+"Iglehart, TX",30.2625,-97.711,local,2058,"Austin–San Antonio: Austin–Elgin (metro, long-term)",estimated
+"East Austin, TX",30.265,-97.6725,local,2058,"Austin–San Antonio: Austin–Elgin (metro, long-term)",estimated
+"North Hornsby Bend, TX",30.301,-97.6418,local,2058,"Austin–San Antonio: Austin–Elgin (metro, long-term)",estimated
+"Manor, TX",30.345,-97.5477,local,2058,"Austin–San Antonio: Austin–Elgin (metro, long-term)",estimated
+"Elgin, TX",30.349,-97.37,local,2058,"Austin–San Antonio: Austin–Elgin (metro, long-term)",estimated
+"Austin, TX",30.265,-97.745,local,2049,"Austin–San Antonio: Austin–Georgetown (metro, long-term)",estimated
+"West University of Texas, TX",30.2938,-97.7615,local,2049,"Austin–San Antonio: Austin–Georgetown (metro, long-term)",estimated
+"Northwest University of Texas, TX",30.325,-97.7555,local,2049,"Austin–San Antonio: Austin–Georgetown (metro, long-term)",estimated
+"University of Texas Park, TX",30.3538,-97.748,local,2049,"Austin–San Antonio: Austin–Georgetown (metro, long-term)",estimated
+"South Jollyville, TX",30.405,-97.7285,local,2049,"Austin–San Antonio: Austin–Georgetown (metro, long-term)",estimated
+"McNeil, TX",30.44,-97.7255,local,2049,"Austin–San Antonio: Austin–Georgetown (metro, long-term)",estimated
+"Round Rock, TX",30.509,-97.678,local,2049,"Austin–San Antonio: Austin–Georgetown (metro, long-term)",estimated
+"Georgetown, TX",30.633,-97.678,local,2049,"Austin–San Antonio: Austin–Georgetown (metro, long-term)",estimated
+"Austin, TX",30.265,-97.745,local,2049,"Austin–San Antonio: Austin–San Marcos (metro, long-term)",estimated
+"East Sunset Valley, TX",30.241,-97.7689,local,2049,"Austin–San Antonio: Austin–San Marcos (metro, long-term)",estimated
+"Vinson, TX",30.215,-97.7935,local,2049,"Austin–San Antonio: Austin–San Marcos (metro, long-term)",estimated
+"Ford Oaks, TX",30.1693,-97.8208,local,2049,"Austin–San Antonio: Austin–San Marcos (metro, long-term)",estimated
+"Manchaca, TX",30.141,-97.8299,local,2049,"Austin–San Antonio: Austin–San Marcos (metro, long-term)",estimated
+"Kyle, TX",29.989,-97.877,local,2049,"Austin–San Antonio: Austin–San Marcos (metro, long-term)",estimated
+"San Marcos, TX",29.883,-97.941,local,2049,"Austin–San Antonio: Austin–San Marcos (metro, long-term)",estimated
+"San Antonio, TX",29.42,-98.479,local,2050,"Austin–San Antonio: San Antonio–New Braunfels (metro, long-term)",estimated
+"San Antonio Eastside, TX",29.435,-98.4505,local,2050,"Austin–San Antonio: San Antonio–New Braunfels (metro, long-term)",estimated
+"San Antonio Coliseum, TX",29.445,-98.4215,local,2050,"Austin–San Antonio: San Antonio–New Braunfels (metro, long-term)",estimated
+"W.W. White, TX",29.465,-98.4045,local,2050,"Austin–San Antonio: San Antonio–New Braunfels (metro, long-term)",estimated
+Kirby TX,29.475,-98.3775,local,2050,"Austin–San Antonio: San Antonio–New Braunfels (metro, long-term)",estimated
+"Foster Road, TX",29.495,-98.3495,local,2050,"Austin–San Antonio: San Antonio–New Braunfels (metro, long-term)",estimated
+"Converse, TX",29.525,-98.3115,local,2050,"Austin–San Antonio: San Antonio–New Braunfels (metro, long-term)",estimated
+"Schertz, TX",29.5522,-98.2697,local,2050,"Austin–San Antonio: San Antonio–New Braunfels (metro, long-term)",estimated
+"New Braunfels, TX",29.703,-98.124,local,2050,"Austin–San Antonio: San Antonio–New Braunfels (metro, long-term)",estimated
+"UTSA, TX",29.595,-98.5875,local,2060,"Austin–San Antonio: UTSA–Palo Alto TX (metro, long-term)",estimated
+"Huebner, TX",29.555,-98.5675,local,2060,"Austin–San Antonio: UTSA–Palo Alto TX (metro, long-term)",estimated
+"Wurzbach, TX",29.535,-98.5395,local,2060,"Austin–San Antonio: UTSA–Palo Alto TX (metro, long-term)",estimated
+"Vance Jackson, TX",29.495,-98.5185,local,2060,"Austin–San Antonio: UTSA–Palo Alto TX (metro, long-term)",estimated
+"Fredericksburg Road, TX",29.465,-98.5135,local,2060,"Austin–San Antonio: UTSA–Palo Alto TX (metro, long-term)",estimated
+"Culebra, TX",29.435,-98.5125,local,2060,"Austin–San Antonio: UTSA–Palo Alto TX (metro, long-term)",estimated
+"San Antonio, TX",29.42,-98.479,local,2060,"Austin–San Antonio: UTSA–Palo Alto TX (metro, long-term)",estimated
+"Quintana, TX",29.375,-98.5395,local,2060,"Austin–San Antonio: UTSA–Palo Alto TX (metro, long-term)",estimated
+"Southwest Military, TX",29.345,-98.5295,local,2060,"Austin–San Antonio: UTSA–Palo Alto TX (metro, long-term)",estimated
+Palo Alto TX,29.305,-98.5165,local,2060,"Austin–San Antonio: UTSA–Palo Alto TX (metro, long-term)",estimated
+"Nacogdoches Road, TX",29.585,-98.3955,local,2065,"Austin–San Antonio: Nacogdoches Road–Southton (metro, long-term)",estimated
+"Wetmore, TX",29.565,-98.4185,local,2065,"Austin–San Antonio: Nacogdoches Road–Southton (metro, long-term)",estimated
+"San Antonio Airport, TX",29.535,-98.4485,local,2065,"Austin–San Antonio: Nacogdoches Road–Southton (metro, long-term)",estimated
+"Basse Road, TX",29.505,-98.4775,local,2065,"Austin–San Antonio: Nacogdoches Road–Southton (metro, long-term)",estimated
+"Olmos Park, TX",29.485,-98.4915,local,2065,"Austin–San Antonio: Nacogdoches Road–Southton (metro, long-term)",estimated
+"San Antonio, TX",29.42,-98.479,local,2065,"Austin–San Antonio: Nacogdoches Road–Southton (metro, long-term)",estimated
+"Missions, TX",29.385,-98.4815,local,2065,"Austin–San Antonio: Nacogdoches Road–Southton (metro, long-term)",estimated
+"Hot Wells, TX",29.365,-98.4675,local,2065,"Austin–San Antonio: Nacogdoches Road–Southton (metro, long-term)",estimated
+"Brooks, TX",29.335,-98.4515,local,2065,"Austin–San Antonio: Nacogdoches Road–Southton (metro, long-term)",estimated
+"Southton, TX",29.305,-98.4315,local,2065,"Austin–San Antonio: Nacogdoches Road–Southton (metro, long-term)",estimated
+"Atlanta, GA",33.754,-84.394,local,2053,"Atlanta: Atlanta–Lawrenceville (metro, long-term)",estimated
+"North Atlanta, GA",33.7883,-84.3988,local,2053,"Atlanta: Atlanta–Lawrenceville (metro, long-term)",estimated
+"South Brookhaven, GA",33.829,-84.3657,local,2053,"Atlanta: Atlanta–Lawrenceville (metro, long-term)",estimated
+"Brookhaven, GA",33.8584,-84.3402,local,2053,"Atlanta: Atlanta–Lawrenceville (metro, long-term)",estimated
+"Chamblee, GA",33.8825,-84.3133,local,2053,"Atlanta: Atlanta–Lawrenceville (metro, long-term)",estimated
+"Doraville, GA",33.902,-84.281,local,2053,"Atlanta: Atlanta–Lawrenceville (metro, long-term)",estimated
+"Embry Hills, GA",33.8797,-84.2504,local,2053,"Atlanta: Atlanta–Lawrenceville (metro, long-term)",estimated
+"East Tucker, GA",33.8658,-84.1818,local,2053,"Atlanta: Atlanta–Lawrenceville (metro, long-term)",estimated
+"Lilburn, GA",33.88,-84.1458,local,2053,"Atlanta: Atlanta–Lawrenceville (metro, long-term)",estimated
+"East Lilburn, GA",33.8993,-84.0832,local,2053,"Atlanta: Atlanta–Lawrenceville (metro, long-term)",estimated
+"Murphyville, GA",33.9225,-84.0418,local,2053,"Atlanta: Atlanta–Lawrenceville (metro, long-term)",estimated
+"Lawrenceville, GA",33.956,-83.988,local,2053,"Atlanta: Atlanta–Lawrenceville (metro, long-term)",estimated
+"Atlanta, GA",33.754,-84.394,local,2056,"Atlanta: Atlanta–Cartersville (metro, long-term)",estimated
+"Bellwood, GA",33.7783,-84.4178,local,2056,"Atlanta: Atlanta–Cartersville (metro, long-term)",estimated
+"Ellen, GA",33.801,-84.4495,local,2056,"Atlanta: Atlanta–Cartersville (metro, long-term)",estimated
+"Gilmore, GA",33.8542,-84.4841,local,2056,"Atlanta: Atlanta–Cartersville (metro, long-term)",estimated
+"Smyrna, GA",33.884,-84.5144,local,2056,"Atlanta: Atlanta–Cartersville (metro, long-term)",estimated
+"Fair Oaks, GA",33.915,-84.5333,local,2056,"Atlanta: Atlanta–Cartersville (metro, long-term)",estimated
+"Marietta, GA",33.952,-84.55,local,2056,"Atlanta: Atlanta–Cartersville (metro, long-term)",estimated
+"South Kennesaw, GA",33.9993,-84.5901,local,2056,"Atlanta: Atlanta–Cartersville (metro, long-term)",estimated
+"Kennesaw, GA",34.025,-84.6145,local,2056,"Atlanta: Atlanta–Cartersville (metro, long-term)",estimated
+"East Acworth, GA",34.055,-84.6375,local,2056,"Atlanta: Atlanta–Cartersville (metro, long-term)",estimated
+"Mitchell Hill, GA",34.065,-84.6712,local,2056,"Atlanta: Atlanta–Cartersville (metro, long-term)",estimated
+"Cartersville, GA",34.165,-84.8,local,2056,"Atlanta: Atlanta–Cartersville (metro, long-term)",estimated
+"Atlanta, GA",33.754,-84.394,local,2057,"Atlanta: Atlanta–Conyers (metro, long-term)",estimated
+"Inman Park, GA",33.755,-84.358,local,2057,"Atlanta: Atlanta–Conyers (metro, long-term)",estimated
+"Decatur, GA",33.7683,-84.2985,local,2057,"Atlanta: Atlanta–Conyers (metro, long-term)",estimated
+"Scottdale, GA",33.7883,-84.2618,local,2057,"Atlanta: Atlanta–Conyers (metro, long-term)",estimated
+"Clarkston, GA",33.8117,-84.2368,local,2057,"Atlanta: Atlanta–Conyers (metro, long-term)",estimated
+"Stone Mill Run, GA",33.814,-84.1789,local,2057,"Atlanta: Atlanta–Conyers (metro, long-term)",estimated
+"South Stone Mountain, GA",33.7763,-84.1634,local,2057,"Atlanta: Atlanta–Conyers (metro, long-term)",estimated
+"Redan, GA",33.7414,-84.139,local,2057,"Atlanta: Atlanta–Conyers (metro, long-term)",estimated
+"Stonecrest, GA",33.7085,-84.1349,local,2057,"Atlanta: Atlanta–Conyers (metro, long-term)",estimated
+"Lithonia, GA",33.7121,-84.098,local,2057,"Atlanta: Atlanta–Conyers (metro, long-term)",estimated
+"Conyers, GA",33.668,-84.017,local,2057,"Atlanta: Atlanta–Conyers (metro, long-term)",estimated
+"Atlanta, GA",33.754,-84.394,local,2059,"Atlanta: Atlanta–Douglasville (metro, long-term)",estimated
+"Riverside, GA",33.8014,-84.4711,local,2059,"Atlanta: Atlanta–Douglasville (metro, long-term)",estimated
+"East Mableton, GA",33.8241,-84.516,local,2059,"Atlanta: Atlanta–Douglasville (metro, long-term)",estimated
+"North Mableton, GA",33.829,-84.5525,local,2059,"Atlanta: Atlanta–Douglasville (metro, long-term)",estimated
+"Dunn Hill, GA",33.815,-84.5994,local,2059,"Atlanta: Atlanta–Douglasville (metro, long-term)",estimated
+"Austell, GA",33.8038,-84.6458,local,2059,"Atlanta: Atlanta–Douglasville (metro, long-term)",estimated
+"Douglasville, GA",33.75,-84.747,local,2059,"Atlanta: Atlanta–Douglasville (metro, long-term)",estimated
+"Atlanta, GA",33.754,-84.394,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+"Brookwood Hills, GA",33.8064,-84.3825,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+"West Brookhaven, GA",33.8475,-84.354,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+"North Brookhaven, GA",33.8706,-84.3264,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+"Doraville, GA",33.902,-84.281,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+"Mechanicsville, GA",33.9225,-84.252,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+"Peachtree Corners, GA",33.9701,-84.2216,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+"Pittman, GA",33.9683,-84.1788,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+"Forest Manor North, GA",33.9917,-84.1505,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+"Rogers Mill, GA",34.0164,-84.1278,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+"Suwanee, GA",34.0483,-84.0792,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+"Carrols Crossing, GA",34.0917,-84.0405,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+"Buford, GA",34.12,-84.006,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+"Flowery Branch, GA",34.185,-83.925,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+"Oakwood, GA",34.227,-83.884,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+Gainesville GA,34.298,-83.824,local,2064,"Atlanta: Atlanta–Gainesville GA (metro, long-term)",estimated
+"Charlotte, NC",35.232,-80.851,local,2050,"Charlotte: Charlotte–Salisbury (metro, long-term)",estimated
+"East Charlotte, NC",35.255,-80.792,local,2050,"Charlotte: Charlotte–Salisbury (metro, long-term)",estimated
+"Evergreen Park, NC",35.265,-80.758,local,2050,"Charlotte: Charlotte–Salisbury (metro, long-term)",estimated
+"College Downs, NC",35.2963,-80.7246,local,2050,"Charlotte: Charlotte–Salisbury (metro, long-term)",estimated
+"West Harrisburg, NC",35.315,-80.6975,local,2050,"Charlotte: Charlotte–Salisbury (metro, long-term)",estimated
+"Concord, NC",35.408,-80.602,local,2050,"Charlotte: Charlotte–Salisbury (metro, long-term)",estimated
+"Kannapolis, NC",35.494,-80.624,local,2050,"Charlotte: Charlotte–Salisbury (metro, long-term)",estimated
+"Landis, NC",35.546,-80.611,local,2050,"Charlotte: Charlotte–Salisbury (metro, long-term)",estimated
+"China Grove, NC",35.569,-80.582,local,2050,"Charlotte: Charlotte–Salisbury (metro, long-term)",estimated
+"Salisbury, NC",35.671,-80.474,local,2050,"Charlotte: Charlotte–Salisbury (metro, long-term)",estimated
+"Charlotte, NC",35.232,-80.851,local,2055,"Charlotte: Charlotte–Rock Hill (metro, long-term)",estimated
+"Greenbriar Woods, NC",35.1825,-80.8981,local,2055,"Charlotte: Charlotte–Rock Hill (metro, long-term)",estimated
+"Starmount, NC",35.1425,-80.8775,local,2055,"Charlotte: Charlotte–Rock Hill (metro, long-term)",estimated
+"Sterling, NC",35.109,-80.8817,local,2055,"Charlotte: Charlotte–Rock Hill (metro, long-term)",estimated
+"Eden Gardens, NC",35.08,-80.899,local,2055,"Charlotte: Charlotte–Rock Hill (metro, long-term)",estimated
+"Rock Hill, SC",34.925,-81.025,local,2055,"Charlotte: Charlotte–Rock Hill (metro, long-term)",estimated
+"Clayton, NC",35.651,-78.456,local,2049,"Raleigh–Durham and Greensboro: Clayton–Durham (metro, long-term)",estimated
+"Forest Hills, NC",35.705,-78.6115,local,2049,"Raleigh–Durham and Greensboro: Clayton–Durham (metro, long-term)",estimated
+"East Parkland, NC",35.7438,-78.6349,local,2049,"Raleigh–Durham and Greensboro: Clayton–Durham (metro, long-term)",estimated
+"Raleigh, NC",35.775,-78.647,local,2049,"Raleigh–Durham and Greensboro: Clayton–Durham (metro, long-term)",estimated
+"Method, NC",35.7917,-78.6828,local,2049,"Raleigh–Durham and Greensboro: Clayton–Durham (metro, long-term)",estimated
+"Mount Vernon, NC",35.785,-78.729,local,2049,"Raleigh–Durham and Greensboro: Clayton–Durham (metro, long-term)",estimated
+"Cary, NC",35.788,-78.781,local,2049,"Raleigh–Durham and Greensboro: Clayton–Durham (metro, long-term)",estimated
+"Morrisville, NC",35.824,-78.826,local,2049,"Raleigh–Durham and Greensboro: Clayton–Durham (metro, long-term)",estimated
+"Clegg, NC",35.8579,-78.8421,local,2049,"Raleigh–Durham and Greensboro: Clayton–Durham (metro, long-term)",estimated
+"Durham, NC",35.996,-78.902,local,2049,"Raleigh–Durham and Greensboro: Clayton–Durham (metro, long-term)",estimated
+"Raleigh, NC",35.775,-78.647,local,2051,"Raleigh–Durham and Greensboro: Raleigh–Wake Forest (metro, long-term)",estimated
+"Georgetown, NC",35.8017,-78.6278,local,2051,"Raleigh–Durham and Greensboro: Raleigh–Wake Forest (metro, long-term)",estimated
+"Waco Heights, NC",35.8436,-78.6032,local,2051,"Raleigh–Durham and Greensboro: Raleigh–Wake Forest (metro, long-term)",estimated
+"West Rolesville, NC",35.88,-78.5825,local,2051,"Raleigh–Durham and Greensboro: Raleigh–Wake Forest (metro, long-term)",estimated
+"South Wake Forest, NC",35.913,-78.5531,local,2051,"Raleigh–Durham and Greensboro: Raleigh–Wake Forest (metro, long-term)",estimated
+"Forestville, NC",35.949,-78.5245,local,2051,"Raleigh–Durham and Greensboro: Raleigh–Wake Forest (metro, long-term)",estimated
+"Wake Forest, NC",35.98,-78.51,local,2051,"Raleigh–Durham and Greensboro: Raleigh–Wake Forest (metro, long-term)",estimated
+"Greensboro, NC",36.069,-79.787,local,2055,"Raleigh–Durham and Greensboro: Greensboro–High Point (metro, long-term)",estimated
+"Hunter Hills, NC",36.0475,-79.86,local,2055,"Raleigh–Durham and Greensboro: Greensboro–High Point (metro, long-term)",estimated
+"Sedgefield, NC",36.0175,-79.8961,local,2055,"Raleigh–Durham and Greensboro: Greensboro–High Point (metro, long-term)",estimated
+"Melborne Heights, NC",35.9725,-79.9575,local,2055,"Raleigh–Durham and Greensboro: Greensboro–High Point (metro, long-term)",estimated
+"High Point, NC",35.957,-80.005,local,2055,"Raleigh–Durham and Greensboro: Greensboro–High Point (metro, long-term)",estimated
+"Winston-Salem, NC",36.096,-80.243,local,2055,"Raleigh–Durham and Greensboro: Winston-Salem–Burlington (metro, long-term)",estimated
+"Guilford, NC",36.075,-79.8975,local,2055,"Raleigh–Durham and Greensboro: Winston-Salem–Burlington (metro, long-term)",estimated
+"Lindley Park, NC",36.065,-79.8255,local,2055,"Raleigh–Durham and Greensboro: Winston-Salem–Burlington (metro, long-term)",estimated
+"Greensboro, NC",36.069,-79.787,local,2055,"Raleigh–Durham and Greensboro: Winston-Salem–Burlington (metro, long-term)",estimated
+"Bessemer, NC",36.085,-79.743,local,2055,"Raleigh–Durham and Greensboro: Winston-Salem–Burlington (metro, long-term)",estimated
+"Gibsonville, NC",36.105,-79.5405,local,2055,"Raleigh–Durham and Greensboro: Winston-Salem–Burlington (metro, long-term)",estimated
+"Burlington, NC",36.096,-79.437,local,2055,"Raleigh–Durham and Greensboro: Winston-Salem–Burlington (metro, long-term)",estimated
+"Surprise, AZ",33.638,-112.368,local,2053,"Phoenix and Tucson: Surprise–Phoenix (metro, long-term)",estimated
+"El Mirage, AZ",33.623,-112.331,local,2053,"Phoenix and Tucson: Surprise–Phoenix (metro, long-term)",estimated
+"White Tanks, AZ",33.605,-112.29,local,2053,"Phoenix and Tucson: Surprise–Phoenix (metro, long-term)",estimated
+"Peoria, AZ",33.58,-112.237,local,2053,"Phoenix and Tucson: Surprise–Phoenix (metro, long-term)",estimated
+"Glendale, AZ",33.538,-112.186,local,2053,"Phoenix and Tucson: Surprise–Phoenix (metro, long-term)",estimated
+"Alhambra, AZ",33.4984,-112.1343,local,2053,"Phoenix and Tucson: Surprise–Phoenix (metro, long-term)",estimated
+"West Phoenix, AZ",33.4483,-112.1068,local,2053,"Phoenix and Tucson: Surprise–Phoenix (metro, long-term)",estimated
+"Phoenix Union Station, AZ",33.446,-112.068,local,2053,"Phoenix and Tucson: Surprise–Phoenix (metro, long-term)",estimated
+"Buckeye, AZ",33.37,-112.584,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Liberty, AZ",33.384,-112.49,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Goodyear, AZ",33.435,-112.358,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Cashion, AZ",33.435,-112.3139,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Tolleson, AZ",33.445,-112.25,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Fowler, AZ",33.445,-112.2,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Capri Village, AZ",33.445,-112.14,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Phoenix Union Station, AZ",33.446,-112.068,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Sky Harbor, AZ",33.434,-112.008,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Tempe, AZ",33.423,-111.94,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Tempe Cascade, AZ",33.415,-111.89,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Mesa, AZ",33.415,-111.831,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Sagewood, AZ",33.3842,-111.835,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Gilbert, AZ",33.353,-111.789,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"East Gilbert, AZ",33.3325,-111.7562,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Higley, AZ",33.315,-111.725,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Mesa Gateway, AZ",33.307,-111.668,local,2051,"Phoenix and Tucson: Buckeye–Mesa Gateway (metro, long-term)",estimated
+"Phoenix Union Station, AZ",33.446,-112.068,local,2056,"Phoenix and Tucson: Phoenix–Chandler (metro, long-term)",estimated
+"Rancho Hermoso, AZ",33.445,-112.015,local,2056,"Phoenix and Tucson: Phoenix–Chandler (metro, long-term)",estimated
+"Tempe, AZ",33.423,-111.94,local,2056,"Phoenix and Tucson: Phoenix–Chandler (metro, long-term)",estimated
+"Normal Junction, AZ",33.415,-111.905,local,2056,"Phoenix and Tucson: Phoenix–Chandler (metro, long-term)",estimated
+"West Mesa, AZ",33.415,-111.86,local,2056,"Phoenix and Tucson: Phoenix–Chandler (metro, long-term)",estimated
+"McQueen, AZ",33.3925,-111.835,local,2056,"Phoenix and Tucson: Phoenix–Chandler (metro, long-term)",estimated
+"Tremaine, AZ",33.3642,-111.8274,local,2056,"Phoenix and Tucson: Phoenix–Chandler (metro, long-term)",estimated
+"Stonegate Crossing, AZ",33.3354,-111.8338,local,2056,"Phoenix and Tucson: Phoenix–Chandler (metro, long-term)",estimated
+"Chandler, AZ",33.303,-111.841,local,2056,"Phoenix and Tucson: Phoenix–Chandler (metro, long-term)",estimated
+"Marana, AZ",32.437,-111.226,local,2060,"Phoenix and Tucson: Marana–Sahuarita (metro, long-term)",estimated
+"East Marana, AZ",32.4301,-111.1911,local,2060,"Phoenix and Tucson: Marana–Sahuarita (metro, long-term)",estimated
+"West Tortolita, AZ",32.3721,-111.1021,local,2060,"Phoenix and Tucson: Marana–Sahuarita (metro, long-term)",estimated
+"Kino, AZ",32.329,-111.053,local,2060,"Phoenix and Tucson: Marana–Sahuarita (metro, long-term)",estimated
+"Jaynes, AZ",32.305,-111.0317,local,2060,"Phoenix and Tucson: Marana–Sahuarita (metro, long-term)",estimated
+"Stockham, AZ",32.2713,-111.0037,local,2060,"Phoenix and Tucson: Marana–Sahuarita (metro, long-term)",estimated
+"Tucson, AZ",32.222,-110.966,local,2060,"Phoenix and Tucson: Marana–Sahuarita (metro, long-term)",estimated
+"South Tucson, AZ",32.1875,-110.965,local,2060,"Phoenix and Tucson: Marana–Sahuarita (metro, long-term)",estimated
+"South Tucson Park, AZ",32.157,-110.965,local,2060,"Phoenix and Tucson: Marana–Sahuarita (metro, long-term)",estimated
+"Tucson Airport, AZ",32.116,-110.941,local,2060,"Phoenix and Tucson: Marana–Sahuarita (metro, long-term)",estimated
+"Summit, AZ",32.067,-110.951,local,2060,"Phoenix and Tucson: Marana–Sahuarita (metro, long-term)",estimated
+"Sahuarita, AZ",31.958,-110.956,local,2060,"Phoenix and Tucson: Marana–Sahuarita (metro, long-term)",estimated
+Henderson NV,36.03,-114.98,local,2056,"Las Vegas: Henderson NV–North Las Vegas (metro, long-term)",estimated
+"West Henderson, NV",36.035,-115.03,local,2056,"Las Vegas: Henderson NV–North Las Vegas (metro, long-term)",estimated
+"South Whitney, NV",36.0467,-115.0642,local,2056,"Las Vegas: Henderson NV–North Las Vegas (metro, long-term)",estimated
+"South Paradise, NV",36.0579,-115.1236,local,2056,"Las Vegas: Henderson NV–North Las Vegas (metro, long-term)",estimated
+"Las Vegas, NV",36.08,-115.16,local,2056,"Las Vegas: Henderson NV–North Las Vegas (metro, long-term)",estimated
+"Las Vegas Strip, NV",36.11,-115.17,local,2056,"Las Vegas: Henderson NV–North Las Vegas (metro, long-term)",estimated
+"West Winchester, NV",36.1417,-115.1683,local,2056,"Las Vegas: Henderson NV–North Las Vegas (metro, long-term)",estimated
+"Downtown Las Vegas, NV",36.17,-115.15,local,2056,"Las Vegas: Henderson NV–North Las Vegas (metro, long-term)",estimated
+"North Las Vegas, NV",36.2,-115.12,local,2056,"Las Vegas: Henderson NV–North Las Vegas (metro, long-term)",estimated
+"Summerville, SC",33.02,-80.18,local,2062,"Charleston, South Carolina: Summerville–Charleston Peninsula (metro, long-term)",estimated
+"Ladson, SC",32.98,-80.11,local,2062,"Charleston, South Carolina: Summerville–Charleston Peninsula (metro, long-term)",estimated
+"Charleston, SC",32.876,-79.999,local,2062,"Charleston, South Carolina: Summerville–Charleston Peninsula (metro, long-term)",estimated
+"Charleston Peninsula, SC",32.79,-79.94,local,2062,"Charleston, South Carolina: Summerville–Charleston Peninsula (metro, long-term)",estimated
+"Iowa City, IA",41.656,-91.534,local,2060,"Iowa City and Cedar Rapids: Iowa City–Cedar Rapids (metro, long-term)",estimated
+"North Liberty, IA",41.75,-91.6,local,2060,"Iowa City and Cedar Rapids: Iowa City–Cedar Rapids (metro, long-term)",estimated
+"Cedar Rapids Airport, IA",41.88,-91.71,local,2060,"Iowa City and Cedar Rapids: Iowa City–Cedar Rapids (metro, long-term)",estimated
+"Cedar Rapids, IA",41.98,-91.67,local,2060,"Iowa City and Cedar Rapids: Iowa City–Cedar Rapids (metro, long-term)",estimated
+"Provo, UT",40.2254,-111.6606,local,2054,"Salt Lake City: Provo–Payson (metro, long-term)",estimated
+"Spanish Fork, UT",40.11,-111.654,local,2054,"Salt Lake City: Provo–Payson (metro, long-term)",estimated
+"Payson, UT",40.044,-111.732,local,2054,"Salt Lake City: Provo–Payson (metro, long-term)",estimated
+"Ogden, UT",41.2243,-111.9806,local,2058,"Salt Lake City: Ogden–Pleasant View (metro, long-term)",estimated
+"Pleasant View, UT",41.318,-111.993,local,2058,"Salt Lake City: Ogden–Pleasant View (metro, long-term)",estimated
+"Boise, ID",43.615,-116.202,local,2053,"Boise: Boise–Caldwell (metro, long-term)",estimated
+"Boise Junction, ID",43.605,-116.255,local,2053,"Boise: Boise–Caldwell (metro, long-term)",estimated
+"West Garden City, ID",43.605,-116.295,local,2053,"Boise: Boise–Caldwell (metro, long-term)",estimated
+"Beatty, ID",43.605,-116.335,local,2053,"Boise: Boise–Caldwell (metro, long-term)",estimated
+Meridian ID,43.61,-116.39,local,2053,"Boise: Boise–Caldwell (metro, long-term)",estimated
+"West Meridian, ID",43.605,-116.435,local,2053,"Boise: Boise–Caldwell (metro, long-term)",estimated
+"Nampa, ID",43.58,-116.56,local,2053,"Boise: Boise–Caldwell (metro, long-term)",estimated
+"Caldwell, ID",43.66,-116.69,local,2053,"Boise: Boise–Caldwell (metro, long-term)",estimated
+"Tampa, FL",27.953,-82.451,local,2050,"Tampa Bay: Tampa–Lakeland (metro, long-term)",estimated
+"Bunchville, FL",27.965,-82.3785,local,2050,"Tampa Bay: Tampa–Lakeland (metro, long-term)",estimated
+"Dixie View, FL",27.9713,-82.3435,local,2050,"Tampa Bay: Tampa–Lakeland (metro, long-term)",estimated
+"Orangewood, FL",27.977,-82.2919,local,2050,"Tampa Bay: Tampa–Lakeland (metro, long-term)",estimated
+"Wheeler Crossings, FL",27.985,-82.2552,local,2050,"Tampa Bay: Tampa–Lakeland (metro, long-term)",estimated
+"Jenson Heights, FL",28.005,-82.167,local,2050,"Tampa Bay: Tampa–Lakeland (metro, long-term)",estimated
+"Plant City, FL",28.012,-82.119,local,2050,"Tampa Bay: Tampa–Lakeland (metro, long-term)",estimated
+"Youmans, FL",28.023,-82.0675,local,2050,"Tampa Bay: Tampa–Lakeland (metro, long-term)",estimated
+"East Winston, FL",28.035,-81.9905,local,2050,"Tampa Bay: Tampa–Lakeland (metro, long-term)",estimated
+"Lakeland, FL",28.045,-81.956,local,2050,"Tampa Bay: Tampa–Lakeland (metro, long-term)",estimated
+"Tampa, FL",27.953,-82.451,local,2056,"Tampa Bay: Tampa–Clearwater (metro, long-term)",estimated
+"Villa St. Louis, FL",27.9627,-82.4853,local,2056,"Tampa Bay: Tampa–Clearwater (metro, long-term)",estimated
+"Tampa Airport, FL",27.976,-82.533,local,2056,"Tampa Bay: Tampa–Clearwater (metro, long-term)",estimated
+"West Park, FL",28.02,-82.5255,local,2056,"Tampa Bay: Tampa–Clearwater (metro, long-term)",estimated
+"Pebblebrook, FL",28.035,-82.5822,local,2056,"Tampa Bay: Tampa–Clearwater (metro, long-term)",estimated
+"Country Chase, FL",28.035,-82.6159,local,2056,"Tampa Bay: Tampa–Clearwater (metro, long-term)",estimated
+"Oldsmar, FL",28.035,-82.6715,local,2056,"Tampa Bay: Tampa–Clearwater (metro, long-term)",estimated
+"Safety Harbor, FL",28.0063,-82.6948,local,2056,"Tampa Bay: Tampa–Clearwater (metro, long-term)",estimated
+"West Safety Harbor, FL",27.975,-82.7295,local,2056,"Tampa Bay: Tampa–Clearwater (metro, long-term)",estimated
+"South Greenbriar, FL",27.983,-82.7632,local,2056,"Tampa Bay: Tampa–Clearwater (metro, long-term)",estimated
+"Clearwater, FL",27.965,-82.8,local,2056,"Tampa Bay: Tampa–Clearwater (metro, long-term)",estimated
+"Tampa, FL",27.953,-82.451,local,2060,"Tampa Bay: Tampa–St. Petersburg (metro, long-term)",estimated
+"Villa St. Louis, FL",27.9627,-82.4853,local,2060,"Tampa Bay: Tampa–St. Petersburg (metro, long-term)",estimated
+"Tampa Airport, FL",27.976,-82.533,local,2060,"Tampa Bay: Tampa–St. Petersburg (metro, long-term)",estimated
+"Jean Place, FL",27.9278,-82.5018,local,2060,"Tampa Bay: Tampa–St. Petersburg (metro, long-term)",estimated
+"Gandy Gardens, FL",27.8825,-82.5202,local,2060,"Tampa Bay: Tampa–St. Petersburg (metro, long-term)",estimated
+"St. Petersburg, FL",27.771,-82.679,local,2060,"Tampa Bay: Tampa–St. Petersburg (metro, long-term)",estimated
+"Tampa, FL",27.953,-82.451,local,2065,"Tampa Bay: Tampa–Brooksville (metro, long-term)",estimated
+"Belmont Heights, FL",27.995,-82.4295,local,2065,"Tampa Bay: Tampa–Brooksville (metro, long-term)",estimated
+"Sulphur Hill, FL",28.0317,-82.4428,local,2065,"Tampa Bay: Tampa–Brooksville (metro, long-term)",estimated
+"University, FL",28.0739,-82.439,local,2065,"Tampa Bay: Tampa–Brooksville (metro, long-term)",estimated
+"Chapman Manors, FL",28.1063,-82.4554,local,2065,"Tampa Bay: Tampa–Brooksville (metro, long-term)",estimated
+"Lutz, FL",28.15,-82.46,local,2065,"Tampa Bay: Tampa–Brooksville (metro, long-term)",estimated
+"Land O'Lakes, FL",28.22,-82.46,local,2065,"Tampa Bay: Tampa–Brooksville (metro, long-term)",estimated
+"West Connerton, FL",28.2935,-82.5069,local,2065,"Tampa Bay: Tampa–Brooksville (metro, long-term)",estimated
+"Masaryktown, FL",28.442,-82.457,local,2065,"Tampa Bay: Tampa–Brooksville (metro, long-term)",estimated
+"Brooksville, FL",28.55,-82.39,local,2065,"Tampa Bay: Tampa–Brooksville (metro, long-term)",estimated
+"Orlando, FL",28.54,-81.38,local,2059,"Orlando: Orlando–Tavares (metro, long-term)",estimated
+"Lockhart, FL",28.62,-81.44,local,2059,"Orlando: Orlando–Tavares (metro, long-term)",estimated
+"Apopka, FL",28.677,-81.511,local,2059,"Orlando: Orlando–Tavares (metro, long-term)",estimated
+"Zellwood, FL",28.73,-81.6,local,2059,"Orlando: Orlando–Tavares (metro, long-term)",estimated
+"Mount Dora, FL",28.8,-81.645,local,2059,"Orlando: Orlando–Tavares (metro, long-term)",estimated
+"Tavares, FL",28.8,-81.73,local,2059,"Orlando: Orlando–Tavares (metro, long-term)",estimated
+"Jacksonville, FL",30.326,-81.664,local,2060,"Jacksonville, Fort Myers and South Florida: Jacksonville–Green Cove Springs (metro, long-term)",estimated
+"Ortega, FL",30.27,-81.7,local,2060,"Jacksonville, Fort Myers and South Florida: Jacksonville–Green Cove Springs (metro, long-term)",estimated
+"Naval Air Station, FL",30.235,-81.7,local,2060,"Jacksonville, Fort Myers and South Florida: Jacksonville–Green Cove Springs (metro, long-term)",estimated
+"Orange Park, FL",30.166,-81.706,local,2060,"Jacksonville, Fort Myers and South Florida: Jacksonville–Green Cove Springs (metro, long-term)",estimated
+"Doctors Inlet, FL",30.1,-81.73,local,2060,"Jacksonville, Fort Myers and South Florida: Jacksonville–Green Cove Springs (metro, long-term)",estimated
+"Green Cove Springs, FL",29.99,-81.68,local,2060,"Jacksonville, Fort Myers and South Florida: Jacksonville–Green Cove Springs (metro, long-term)",estimated
+"MiamiCentral, FL",25.781,-80.196,local,2050,"Jacksonville, Fort Myers and South Florida: Miami–Jupiter (metro, long-term)",estimated
+"North Miami, FL",25.8901,-80.1867,local,2050,"Jacksonville, Fort Myers and South Florida: Miami–Jupiter (metro, long-term)",estimated
+"Aventura, FL",25.954,-80.142,local,2050,"Jacksonville, Fort Myers and South Florida: Miami–Jupiter (metro, long-term)",estimated
+"Hollywood, FL",26.0124,-80.1677,local,2050,"Jacksonville, Fort Myers and South Florida: Miami–Jupiter (metro, long-term)",estimated
+"Sheridan Street, FL",26.0322,-80.1681,local,2050,"Jacksonville, Fort Myers and South Florida: Miami–Jupiter (metro, long-term)",estimated
+"Fort Lauderdale Airport, FL",26.0617,-80.1657,local,2050,"Jacksonville, Fort Myers and South Florida: Miami–Jupiter (metro, long-term)",estimated
+"Fort Lauderdale, FL",26.122,-80.146,local,2050,"Jacksonville, Fort Myers and South Florida: Miami–Jupiter (metro, long-term)",estimated
+"Oakland Park, FL",26.1723,-80.132,local,2050,"Jacksonville, Fort Myers and South Florida: Miami–Jupiter (metro, long-term)",estimated
+"Cypress Creek, FL",26.2012,-80.1504,local,2050,"Jacksonville, Fort Myers and South Florida: Miami–Jupiter (metro, long-term)",estimated
+"Pompano Beach, FL",26.2723,-80.1348,local,2050,"Jacksonville, Fort Myers and South Florida: Miami–Jupiter (metro, long-term)",estimated
+"Boca Raton, FL",26.35,-80.088,local,2050,"Jacksonville, Fort Myers and South Florida: Miami–Jupiter (metro, long-term)",estimated
+"Boynton Beach, FL",26.5538,-80.0706,local,2050,"Jacksonville, Fort Myers and South Florida: Miami–Jupiter (metro, long-term)",estimated
+"Lake Worth Beach, FL",26.6161,-80.0691,local,2050,"Jacksonville, Fort Myers and South Florida: Miami–Jupiter (metro, long-term)",estimated
+"West Palm Beach, FL",26.7133,-80.0625,local,2050,"Jacksonville, Fort Myers and South Florida: Miami–Jupiter (metro, long-term)",estimated
+"Jupiter, FL",26.934,-80.094,local,2050,"Jacksonville, Fort Myers and South Florida: Miami–Jupiter (metro, long-term)",estimated
+"St. Augustine, FL",29.894,-81.314,local,2054,"Jacksonville, Fort Myers and South Florida: St. Augustine–Yulee (metro, long-term)",estimated
+"Palencia, FL",29.99,-81.39,local,2054,"Jacksonville, Fort Myers and South Florida: St. Augustine–Yulee (metro, long-term)",estimated
+"Nocatee, FL",30.1,-81.44,local,2054,"Jacksonville, Fort Myers and South Florida: St. Augustine–Yulee (metro, long-term)",estimated
+"North St. Johns, FL",30.14,-81.5155,local,2054,"Jacksonville, Fort Myers and South Florida: St. Augustine–Yulee (metro, long-term)",estimated
+"Sunbeam, FL",30.2071,-81.5791,local,2054,"Jacksonville, Fort Myers and South Florida: St. Augustine–Yulee (metro, long-term)",estimated
+"San Jose, FL",30.2469,-81.607,local,2054,"Jacksonville, Fort Myers and South Florida: St. Augustine–Yulee (metro, long-term)",estimated
+"Philips, FL",30.295,-81.6405,local,2054,"Jacksonville, Fort Myers and South Florida: St. Augustine–Yulee (metro, long-term)",estimated
+"Jacksonville, FL",30.326,-81.664,local,2054,"Jacksonville, Fort Myers and South Florida: St. Augustine–Yulee (metro, long-term)",estimated
+"North Jacksonville, FL",30.349,-81.6435,local,2054,"Jacksonville, Fort Myers and South Florida: St. Augustine–Yulee (metro, long-term)",estimated
+"Phoenix Park, FL",30.381,-81.6455,local,2054,"Jacksonville, Fort Myers and South Florida: St. Augustine–Yulee (metro, long-term)",estimated
+"Duval, FL",30.479,-81.6295,local,2054,"Jacksonville, Fort Myers and South Florida: St. Augustine–Yulee (metro, long-term)",estimated
+"Yulee, FL",30.632,-81.606,local,2054,"Jacksonville, Fort Myers and South Florida: St. Augustine–Yulee (metro, long-term)",estimated
+"Tice, FL",26.67,-81.826,local,2059,"Jacksonville, Fort Myers and South Florida: Tice–Bonita Springs (metro, long-term)",estimated
+"Fort Myers, FL",26.64,-81.872,local,2059,"Jacksonville, Fort Myers and South Florida: Tice–Bonita Springs (metro, long-term)",estimated
+"Page Park, FL",26.575,-81.856,local,2059,"Jacksonville, Fort Myers and South Florida: Tice–Bonita Springs (metro, long-term)",estimated
+"Biggar, FL",26.525,-81.855,local,2059,"Jacksonville, Fort Myers and South Florida: Tice–Bonita Springs (metro, long-term)",estimated
+"San Carlos Park, FL",26.468,-81.824,local,2059,"Jacksonville, Fort Myers and South Florida: Tice–Bonita Springs (metro, long-term)",estimated
+"Estero, FL",26.435,-81.806,local,2059,"Jacksonville, Fort Myers and South Florida: Tice–Bonita Springs (metro, long-term)",estimated
+"Council, FL",26.395,-81.805,local,2059,"Jacksonville, Fort Myers and South Florida: Tice–Bonita Springs (metro, long-term)",estimated
+"Bonita Springs, FL",26.34,-81.781,local,2059,"Jacksonville, Fort Myers and South Florida: Tice–Bonita Springs (metro, long-term)",estimated
+"Ann Arbor, MI",42.287,-83.743,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"Ypsilanti, MI",42.243,-83.614,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"South Canton, MI",42.265,-83.4605,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"Wayne, MI",42.277,-83.3763,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"Inkster, MI",42.289,-83.3099,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"East Inkster, MI",42.295,-83.2715,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"Dearborn, MI",42.307,-83.235,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"West Dearborn, MI",42.315,-83.1875,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"East Dearborn, MI",42.325,-83.1365,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"Detroit, MI",42.328,-83.077,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"North Detroit, MI",42.3576,-83.0702,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"Hamtramck, MI",42.395,-83.0685,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"North Highland Park, MI",42.425,-83.0945,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"Ferndale, MI",42.4617,-83.1225,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"Royal Oak, MI",42.489,-83.146,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"Berkley, MI",42.515,-83.1655,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"Troy, MI",42.542,-83.191,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"Charing Cross, MI",42.5717,-83.219,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"North Bloomfield Hills, MI",42.6079,-83.2594,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"Pontiac, MI",42.637,-83.292,local,2049,"Detroit: Ann Arbor–Pontiac (metro, long-term)",estimated
+"Detroit, MI",42.328,-83.077,local,2058,"Detroit: Detroit–Port Huron (metro, long-term)",estimated
+"South Hamtramck, MI",42.3683,-83.0662,local,2058,"Detroit: Detroit–Port Huron (metro, long-term)",estimated
+"North Hamtramck, MI",42.4036,-83.0399,local,2058,"Detroit: Detroit–Port Huron (metro, long-term)",estimated
+"South Center Line, MI",42.445,-83.0055,local,2058,"Detroit: Detroit–Port Huron (metro, long-term)",estimated
+"Warren, MI",42.4904,-83.013,local,2058,"Detroit: Detroit–Port Huron (metro, long-term)",estimated
+"Roseville, MI",42.4973,-82.9371,local,2058,"Detroit: Detroit–Port Huron (metro, long-term)",estimated
+"Fraser, MI",42.5317,-82.941,local,2058,"Detroit: Detroit–Port Huron (metro, long-term)",estimated
+"South Clinton Township, MI",42.5675,-82.9163,local,2058,"Detroit: Detroit–Port Huron (metro, long-term)",estimated
+"Mount Clemens, MI",42.597,-82.879,local,2058,"Detroit: Detroit–Port Huron (metro, long-term)",estimated
+"Chesterfield, MI",42.6517,-82.852,local,2058,"Detroit: Detroit–Port Huron (metro, long-term)",estimated
+"Milton, MI",42.685,-82.8295,local,2058,"Detroit: Detroit–Port Huron (metro, long-term)",estimated
+"New Haven, MI",42.7383,-82.7942,local,2058,"Detroit: Detroit–Port Huron (metro, long-term)",estimated
+"Richmond, MI",42.813,-82.7425,local,2058,"Detroit: Detroit–Port Huron (metro, long-term)",estimated
+"Smiths Creek, MI",42.917,-82.594,local,2058,"Detroit: Detroit–Port Huron (metro, long-term)",estimated
+"Port Huron, MI",42.961,-82.443,local,2058,"Detroit: Detroit–Port Huron (metro, long-term)",estimated
+"Cleveland, OH",41.508,-81.692,local,2055,"Cleveland and Akron: Cleveland–Elyria (metro, long-term)",estimated
+"Cudell, OH",41.4813,-81.7548,local,2055,"Cleveland and Akron: Cleveland–Elyria (metro, long-term)",estimated
+"Lakewood, OH",41.482,-81.7982,local,2055,"Cleveland and Akron: Cleveland–Elyria (metro, long-term)",estimated
+"Westpark, OH",41.4517,-81.7968,local,2055,"Cleveland and Akron: Cleveland–Elyria (metro, long-term)",estimated
+"North Brook Park, OH",41.425,-81.8215,local,2055,"Cleveland and Akron: Cleveland–Elyria (metro, long-term)",estimated
+"West Berea, OH",41.375,-81.8734,local,2055,"Cleveland and Akron: Cleveland–Elyria (metro, long-term)",estimated
+"Olmsted Falls, OH",41.375,-81.9153,local,2055,"Cleveland and Akron: Cleveland–Elyria (metro, long-term)",estimated
+"North Ridgeville Park, OH",41.375,-81.9676,local,2055,"Cleveland and Akron: Cleveland–Elyria (metro, long-term)",estimated
+"Elyria, OH",41.368,-82.108,local,2055,"Cleveland and Akron: Cleveland–Elyria (metro, long-term)",estimated
+"Cleveland, OH",41.508,-81.692,local,2055,"Cleveland and Akron: Cleveland–Painesville (metro, long-term)",estimated
+"Doans Corners, OH",41.495,-81.6165,local,2055,"Cleveland and Akron: Cleveland–Painesville (metro, long-term)",estimated
+"Little Italy, OH",41.5183,-81.593,local,2055,"Cleveland and Akron: Cleveland–Painesville (metro, long-term)",estimated
+"Collinwood, OH",41.5575,-81.5548,local,2055,"Cleveland and Akron: Cleveland–Painesville (metro, long-term)",estimated
+"Euclid, OH",41.5931,-81.5268,local,2055,"Cleveland and Akron: Cleveland–Painesville (metro, long-term)",estimated
+"Mentor, OH",41.6662,-81.3396,local,2055,"Cleveland and Akron: Cleveland–Painesville (metro, long-term)",estimated
+"Painesville, OH",41.724,-81.246,local,2055,"Cleveland and Akron: Cleveland–Painesville (metro, long-term)",estimated
+"Cleveland, OH",41.508,-81.692,local,2053,"Cleveland and Akron: Cleveland–Berea (metro, long-term)",estimated
+"Detroit-Shoreway, OH",41.4917,-81.7288,local,2053,"Cleveland and Akron: Cleveland–Berea (metro, long-term)",estimated
+"Birds Nest, OH",41.4763,-81.7755,local,2053,"Cleveland and Akron: Cleveland–Berea (metro, long-term)",estimated
+"Kamms Corner, OH",41.4383,-81.8095,local,2053,"Cleveland and Akron: Cleveland–Berea (metro, long-term)",estimated
+"Cleveland Airport, OH",41.41,-81.849,local,2053,"Cleveland and Akron: Cleveland–Berea (metro, long-term)",estimated
+"Berea, OH",41.366,-81.854,local,2053,"Cleveland and Akron: Cleveland–Berea (metro, long-term)",estimated
+"Cleveland, OH",41.508,-81.692,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"Hough, OH",41.5017,-81.6505,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"Miles, OH",41.449,-81.6267,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"Henry, OH",41.43,-81.5915,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"Maple Heights, OH",41.4079,-81.5612,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"Bedford, OH",41.385,-81.5355,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"Northfield, OH",41.3386,-81.5158,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"East Boston Heights, OH",41.28,-81.4795,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"Hudson, OH",41.24,-81.441,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"Silver Lake, OH",41.1713,-81.4709,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"Cuyahoga Falls, OH",41.1339,-81.4846,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"Akron, OH",41.081,-81.519,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"East Akron, OH",41.065,-81.4825,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"Krumroy, OH",41.015,-81.4735,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"Millheim, OH",40.9917,-81.4442,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"Greenfield Farms, OH",40.96,-81.428,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"Canton, OH",40.799,-81.378,local,2057,"Cleveland and Akron: Cleveland–Canton (metro, long-term)",estimated
+"Delaware, OH",40.299,-83.068,local,2055,"Columbus: Delaware–Newark OH (metro, long-term)",estimated
+"Lewis Center, OH",40.198,-83.01,local,2055,"Columbus: Delaware–Newark OH (metro, long-term)",estimated
+"Flint, OH",40.131,-83.0053,local,2055,"Columbus: Delaware–Newark OH (metro, long-term)",estimated
+"Worthington, OH",40.0842,-83.0017,local,2055,"Columbus: Delaware–Newark OH (metro, long-term)",estimated
+"South Riverlea, OH",40.0325,-82.9975,local,2055,"Columbus: Delaware–Newark OH (metro, long-term)",estimated
+"East Grandview Heights, OH",40.0033,-82.9952,local,2055,"Columbus: Delaware–Newark OH (metro, long-term)",estimated
+"Columbus, OH",39.969,-83.004,local,2055,"Columbus: Delaware–Newark OH (metro, long-term)",estimated
+"East Columbus, OH",39.985,-82.9282,local,2055,"Columbus: Delaware–Newark OH (metro, long-term)",estimated
+"Taylor Station, OH",39.9886,-82.8439,local,2055,"Columbus: Delaware–Newark OH (metro, long-term)",estimated
+"Waggoner Park, OH",39.995,-82.7862,local,2055,"Columbus: Delaware–Newark OH (metro, long-term)",estimated
+"Pataskala, OH",39.996,-82.674,local,2055,"Columbus: Delaware–Newark OH (metro, long-term)",estimated
+"Heath, OH",40.02,-82.445,local,2055,"Columbus: Delaware–Newark OH (metro, long-term)",estimated
+Newark OH,40.058,-82.401,local,2055,"Columbus: Delaware–Newark OH (metro, long-term)",estimated
+"Cincinnati, OH",39.11,-84.537,local,2051,"Cincinnati and Dayton: Cincinnati–Dayton (metro, long-term)",estimated
+"Knowltons Corner, OH",39.155,-84.5345,local,2051,"Cincinnati and Dayton: Cincinnati–Dayton (metro, long-term)",estimated
+"Ivorydale Junction, OH",39.175,-84.5075,local,2051,"Cincinnati and Dayton: Cincinnati–Dayton (metro, long-term)",estimated
+"Valleydale, OH",39.205,-84.4775,local,2051,"Cincinnati and Dayton: Cincinnati–Dayton (metro, long-term)",estimated
+"Park Place, OH",39.2406,-84.4647,local,2051,"Cincinnati and Dayton: Cincinnati–Dayton (metro, long-term)",estimated
+"Glendale, OH",39.287,-84.4621,local,2051,"Cincinnati and Dayton: Cincinnati–Dayton (metro, long-term)",estimated
+"Fairfield, OH",39.3459,-84.5605,local,2051,"Cincinnati and Dayton: Cincinnati–Dayton (metro, long-term)",estimated
+"Hamilton, OH",39.399,-84.561,local,2051,"Cincinnati and Dayton: Cincinnati–Dayton (metro, long-term)",estimated
+Middletown OH,39.515,-84.398,local,2051,"Cincinnati and Dayton: Cincinnati–Dayton (metro, long-term)",estimated
+"Miamisburg, OH",39.6375,-84.287,local,2051,"Cincinnati and Dayton: Cincinnati–Dayton (metro, long-term)",estimated
+"West Carrollton, OH",39.67,-84.2588,local,2051,"Cincinnati and Dayton: Cincinnati–Dayton (metro, long-term)",estimated
+"Dwyer, OH",39.685,-84.224,local,2051,"Cincinnati and Dayton: Cincinnati–Dayton (metro, long-term)",estimated
+"Dayton, OH",39.759,-84.191,local,2051,"Cincinnati and Dayton: Cincinnati–Dayton (metro, long-term)",estimated
+"Cincinnati, OH",39.11,-84.537,local,2061,"Cincinnati and Dayton: Cincinnati–Milford (metro, long-term)",estimated
+"Mount Adams, OH",39.1136,-84.4992,local,2061,"Cincinnati and Dayton: Cincinnati–Milford (metro, long-term)",estimated
+"Tusculum, OH",39.118,-84.4245,local,2061,"Cincinnati and Dayton: Cincinnati–Milford (metro, long-term)",estimated
+"Madisonville, OH",39.16,-84.3875,local,2061,"Cincinnati and Dayton: Cincinnati–Milford (metro, long-term)",estimated
+"Madeira, OH",39.185,-84.365,local,2061,"Cincinnati and Dayton: Cincinnati–Milford (metro, long-term)",estimated
+"Milford, OH",39.175,-84.294,local,2061,"Cincinnati and Dayton: Cincinnati–Milford (metro, long-term)",estimated
+"Pittsburgh, PA",40.445,-79.993,local,2055,"Pittsburgh: Pittsburgh–Latrobe (metro, long-term)",estimated
+"Oakland, PA",40.442,-79.955,local,2055,"Pittsburgh: Pittsburgh–Latrobe (metro, long-term)",estimated
+"Wilkinsburg, PA",40.443,-79.882,local,2055,"Pittsburgh: Pittsburgh–Latrobe (metro, long-term)",estimated
+"Greensburg, PA",40.301,-79.539,local,2055,"Pittsburgh: Pittsburgh–Latrobe (metro, long-term)",estimated
+"Latrobe, PA",40.317,-79.385,local,2055,"Pittsburgh: Pittsburgh–Latrobe (metro, long-term)",estimated
+"Pittsburgh, PA",40.445,-79.993,local,2060,"Pittsburgh: Pittsburgh–Washington PA (metro, long-term)",estimated
+"Carnegie, PA",40.409,-80.086,local,2060,"Pittsburgh: Pittsburgh–Washington PA (metro, long-term)",estimated
+"Bridgeville, PA",40.356,-80.11,local,2060,"Pittsburgh: Pittsburgh–Washington PA (metro, long-term)",estimated
+"Canonsburg, PA",40.262,-80.187,local,2060,"Pittsburgh: Pittsburgh–Washington PA (metro, long-term)",estimated
+Washington PA,40.174,-80.246,local,2060,"Pittsburgh: Pittsburgh–Washington PA (metro, long-term)",estimated
+"Pittsburgh, PA",40.445,-79.993,local,2062,"Pittsburgh: Pittsburgh–New Kensington (metro, long-term)",estimated
+"Penn Hills, PA",40.5012,-79.8392,local,2062,"Pittsburgh: Pittsburgh–New Kensington (metro, long-term)",estimated
+"New Kensington, PA",40.57,-79.765,local,2062,"Pittsburgh: Pittsburgh–New Kensington (metro, long-term)",estimated
+La Grange KY,38.408,-85.379,local,2059,"Louisville and Indianapolis: La Grange KY–Orell (metro, long-term)",estimated
+"Buckner, KY",38.385,-85.438,local,2059,"Louisville and Indianapolis: La Grange KY–Orell (metro, long-term)",estimated
+"Pewee Valley, KY",38.312,-85.488,local,2059,"Louisville and Indianapolis: La Grange KY–Orell (metro, long-term)",estimated
+"Anchorage, KY",38.266,-85.538,local,2059,"Louisville and Indianapolis: La Grange KY–Orell (metro, long-term)",estimated
+"Lyndon, KY",38.265,-85.6,local,2059,"Louisville and Indianapolis: La Grange KY–Orell (metro, long-term)",estimated
+"St. Matthews, KY",38.255,-85.647,local,2059,"Louisville and Indianapolis: La Grange KY–Orell (metro, long-term)",estimated
+"Crescent Hill, KY",38.255,-85.691,local,2059,"Louisville and Indianapolis: La Grange KY–Orell (metro, long-term)",estimated
+"Louisville, KY",38.255,-85.759,local,2059,"Louisville and Indianapolis: La Grange KY–Orell (metro, long-term)",estimated
+"Shively, KY",38.205,-85.8,local,2059,"Louisville and Indianapolis: La Grange KY–Orell (metro, long-term)",estimated
+"Parkwood, KY",38.157,-85.82,local,2059,"Louisville and Indianapolis: La Grange KY–Orell (metro, long-term)",estimated
+"Valley Station, KY",38.107,-85.86,local,2059,"Louisville and Indianapolis: La Grange KY–Orell (metro, long-term)",estimated
+"Orell, KY",38.075,-85.873,local,2059,"Louisville and Indianapolis: La Grange KY–Orell (metro, long-term)",estimated
+"Indianapolis, IN",39.762,-86.162,local,2056,"Louisville and Indianapolis: Indianapolis–Muncie (metro, long-term)",estimated
+"Woodruff Place, IN",39.7817,-86.1318,local,2056,"Louisville and Indianapolis: Indianapolis–Muncie (metro, long-term)",estimated
+"East Rocky Ripple, IN",39.8175,-86.124,local,2056,"Louisville and Indianapolis: Indianapolis–Muncie (metro, long-term)",estimated
+"East Broad Ripple, IN",39.8475,-86.116,local,2056,"Louisville and Indianapolis: Indianapolis–Muncie (metro, long-term)",estimated
+"Mayflower Meadows, IN",39.8828,-86.0786,local,2056,"Louisville and Indianapolis: Indianapolis–Muncie (metro, long-term)",estimated
+"Castleton, IN",39.905,-86.0515,local,2056,"Louisville and Indianapolis: Indianapolis–Muncie (metro, long-term)",estimated
+"Fishers, IN",39.9556,-86.0139,local,2056,"Louisville and Indianapolis: Indianapolis–Muncie (metro, long-term)",estimated
+"Noblesville, IN",40.046,-86.008,local,2056,"Louisville and Indianapolis: Indianapolis–Muncie (metro, long-term)",estimated
+"Anderson, IN",40.1053,-85.6803,local,2056,"Louisville and Indianapolis: Indianapolis–Muncie (metro, long-term)",estimated
+"Muncie, IN",40.193,-85.386,local,2056,"Louisville and Indianapolis: Indianapolis–Muncie (metro, long-term)",estimated
+"Indianapolis, IN",39.762,-86.162,local,2063,"Louisville and Indianapolis: Indianapolis–Bloomington IN (metro, long-term)",estimated
+"West Homecroft, IN",39.6958,-86.1775,local,2063,"Louisville and Indianapolis: Indianapolis–Bloomington IN (metro, long-term)",estimated
+"South Homecroft, IN",39.6613,-86.1801,local,2063,"Louisville and Indianapolis: Indianapolis–Bloomington IN (metro, long-term)",estimated
+"Mooresville, IN",39.613,-86.374,local,2063,"Louisville and Indianapolis: Indianapolis–Bloomington IN (metro, long-term)",estimated
+"Martinsville, IN",39.428,-86.428,local,2063,"Louisville and Indianapolis: Indianapolis–Bloomington IN (metro, long-term)",estimated
+Bloomington IN,39.165,-86.526,local,2063,"Louisville and Indianapolis: Indianapolis–Bloomington IN (metro, long-term)",estimated
+"Milwaukee, WI",43.034,-87.917,local,2049,"Milwaukee: Milwaukee–Oconomowoc (metro, long-term)",estimated
+"West Milwaukee Park, WI",43.035,-87.961,local,2049,"Milwaukee: Milwaukee–Oconomowoc (metro, long-term)",estimated
+"West Allis, WI",43.0167,-88.007,local,2049,"Milwaukee: Milwaukee–Oconomowoc (metro, long-term)",estimated
+"Elm Grove, WI",43.045,-88.059,local,2049,"Milwaukee: Milwaukee–Oconomowoc (metro, long-term)",estimated
+"Brookfield, WI",43.061,-88.107,local,2049,"Milwaukee: Milwaukee–Oconomowoc (metro, long-term)",estimated
+"Waukesha, WI",43.011,-88.231,local,2049,"Milwaukee: Milwaukee–Oconomowoc (metro, long-term)",estimated
+"Pewaukee, WI",43.081,-88.261,local,2049,"Milwaukee: Milwaukee–Oconomowoc (metro, long-term)",estimated
+"Hartland, WI",43.105,-88.342,local,2049,"Milwaukee: Milwaukee–Oconomowoc (metro, long-term)",estimated
+"Nashotah, WI",43.098,-88.402,local,2049,"Milwaukee: Milwaukee–Oconomowoc (metro, long-term)",estimated
+"Oconomowoc, WI",43.111,-88.499,local,2049,"Milwaukee: Milwaukee–Oconomowoc (metro, long-term)",estimated
+"Minneapolis, MN",44.983,-93.277,local,2054,"Twin Cities: Minneapolis–St. Cloud (metro, long-term)",estimated
+"West Saint Anthony, MN",45.01,-93.2545,local,2054,"Twin Cities: Minneapolis–St. Cloud (metro, long-term)",estimated
+"Fridley, MN",45.08,-93.26,local,2054,"Twin Cities: Minneapolis–St. Cloud (metro, long-term)",estimated
+"Coon Rapids, MN",45.17,-93.32,local,2054,"Twin Cities: Minneapolis–St. Cloud (metro, long-term)",estimated
+"Anoka, MN",45.2,-93.39,local,2054,"Twin Cities: Minneapolis–St. Cloud (metro, long-term)",estimated
+"Elk River, MN",45.304,-93.567,local,2054,"Twin Cities: Minneapolis–St. Cloud (metro, long-term)",estimated
+"Big Lake, MN",45.333,-93.746,local,2054,"Twin Cities: Minneapolis–St. Cloud (metro, long-term)",estimated
+"St. Cloud, MN",45.561,-94.163,local,2054,"Twin Cities: Minneapolis–St. Cloud (metro, long-term)",estimated
+"Minneapolis, MN",44.983,-93.277,local,2059,"Twin Cities: Minneapolis–Northfield (metro, long-term)",estimated
+"East Minneapolis, MN",44.985,-93.2345,local,2059,"Twin Cities: Minneapolis–Northfield (metro, long-term)",estimated
+"West Falcon Heights, MN",44.975,-93.1895,local,2059,"Twin Cities: Minneapolis–Northfield (metro, long-term)",estimated
+"East Luella Anderson Subdivision, MN",44.9475,-93.163,local,2059,"Twin Cities: Minneapolis–Northfield (metro, long-term)",estimated
+"North Lilydale, MN",44.935,-93.1225,local,2059,"Twin Cities: Minneapolis–Northfield (metro, long-term)",estimated
+"Burnsville, MN",44.7677,-93.2777,local,2059,"Twin Cities: Minneapolis–Northfield (metro, long-term)",estimated
+"Apple Valley, MN",44.7319,-93.2177,local,2059,"Twin Cities: Minneapolis–Northfield (metro, long-term)",estimated
+"Lakeville, MN",44.6497,-93.2427,local,2059,"Twin Cities: Minneapolis–Northfield (metro, long-term)",estimated
+"Northfield, MN",44.458,-93.161,local,2059,"Twin Cities: Minneapolis–Northfield (metro, long-term)",estimated
+"St. Louis, MO",38.624,-90.205,local,2062,"St. Louis: St. Louis–Wentzville (metro, long-term)",estimated
+"Jennings, MO",38.7188,-90.2591,local,2062,"St. Louis: St. Louis–Wentzville (metro, long-term)",estimated
+"Ferguson, MO",38.7417,-90.2972,local,2062,"St. Louis: St. Louis–Wentzville (metro, long-term)",estimated
+"Berkeley, MO",38.755,-90.3313,local,2062,"St. Louis: St. Louis–Wentzville (metro, long-term)",estimated
+St. Charles MO,38.78,-90.48,local,2062,"St. Louis: St. Louis–Wentzville (metro, long-term)",estimated
+"Saint Peters, MO",38.8003,-90.6265,local,2062,"St. Louis: St. Louis–Wentzville (metro, long-term)",estimated
+O'Fallon MO,38.81,-90.7,local,2062,"St. Louis: St. Louis–Wentzville (metro, long-term)",estimated
+"Wentzville, MO",38.81,-90.85,local,2062,"St. Louis: St. Louis–Wentzville (metro, long-term)",estimated
+"Lee's Summit, MO",38.91,-94.382,local,2056,"Kansas City: Lee's Summit–Olathe (metro, long-term)",estimated
+"East Raytown, MO",39.032,-94.4192,local,2056,"Kansas City: Lee's Summit–Olathe (metro, long-term)",estimated
+"South Independence, MO",39.064,-94.4165,local,2056,"Kansas City: Lee's Summit–Olathe (metro, long-term)",estimated
+"Maywood, MO",39.095,-94.4495,local,2056,"Kansas City: Lee's Summit–Olathe (metro, long-term)",estimated
+"North Kansas City Park, MO",39.103,-94.5205,local,2056,"Kansas City: Lee's Summit–Olathe (metro, long-term)",estimated
+"Kansas City, MO",39.085,-94.586,local,2056,"Kansas City: Lee's Summit–Olathe (metro, long-term)",estimated
+"Overland Park, KS",38.9822,-94.6708,local,2056,"Kansas City: Lee's Summit–Olathe (metro, long-term)",estimated
+"Lenexa, KS",38.9536,-94.7336,local,2056,"Kansas City: Lee's Summit–Olathe (metro, long-term)",estimated
+"Olathe, KS",38.881,-94.819,local,2056,"Kansas City: Lee's Summit–Olathe (metro, long-term)",estimated
+"Edmond, OK",35.653,-97.478,local,2054,"Oklahoma City and Tulsa: Edmond–Norman (metro, long-term)",estimated
+"South Edmond, OK",35.6225,-97.4843,local,2054,"Oklahoma City and Tulsa: Edmond–Norman (metro, long-term)",estimated
+"North The Village, OK",35.595,-97.513,local,2054,"Oklahoma City and Tulsa: Edmond–Norman (metro, long-term)",estimated
+"Britton, OK",35.565,-97.5295,local,2054,"Oklahoma City and Tulsa: Edmond–Norman (metro, long-term)",estimated
+"East Nichols Hills, OK",35.53,-97.519,local,2054,"Oklahoma City and Tulsa: Edmond–Norman (metro, long-term)",estimated
+"North Oklahoma City, OK",35.4988,-97.5131,local,2054,"Oklahoma City and Tulsa: Edmond–Norman (metro, long-term)",estimated
+"Oklahoma City, OK",35.468,-97.514,local,2054,"Oklahoma City and Tulsa: Edmond–Norman (metro, long-term)",estimated
+"South Oklahoma City, OK",35.435,-97.509,local,2054,"Oklahoma City and Tulsa: Edmond–Norman (metro, long-term)",estimated
+"Flynn, OK",35.405,-97.4925,local,2054,"Oklahoma City and Tulsa: Edmond–Norman (metro, long-term)",estimated
+"Moore, OK",35.3395,-97.4867,local,2054,"Oklahoma City and Tulsa: Edmond–Norman (metro, long-term)",estimated
+"Norman, OK",35.222,-97.443,local,2054,"Oklahoma City and Tulsa: Edmond–Norman (metro, long-term)",estimated
+"Sapulpa, OK",35.999,-96.114,local,2060,"Oklahoma City and Tulsa: Sapulpa–Broken Arrow (metro, long-term)",estimated
+"Red Fork, OK",36.1017,-96.0315,local,2060,"Oklahoma City and Tulsa: Sapulpa–Broken Arrow (metro, long-term)",estimated
+"Tulsa, OK",36.154,-95.993,local,2060,"Oklahoma City and Tulsa: Sapulpa–Broken Arrow (metro, long-term)",estimated
+"East Tulsa, OK",36.1717,-95.9495,local,2060,"Oklahoma City and Tulsa: Sapulpa–Broken Arrow (metro, long-term)",estimated
+"North Tulsa, OK",36.1583,-95.9132,local,2060,"Oklahoma City and Tulsa: Sapulpa–Broken Arrow (metro, long-term)",estimated
+"South Tulsa, OK",36.1317,-95.8983,local,2060,"Oklahoma City and Tulsa: Sapulpa–Broken Arrow (metro, long-term)",estimated
+"West Broken Arrow, OK",36.103,-95.8797,local,2060,"Oklahoma City and Tulsa: Sapulpa–Broken Arrow (metro, long-term)",estimated
+"North Broken Arrow, OK",36.0692,-95.8204,local,2060,"Oklahoma City and Tulsa: Sapulpa–Broken Arrow (metro, long-term)",estimated
+"Broken Arrow, OK",36.052,-95.791,local,2060,"Oklahoma City and Tulsa: Sapulpa–Broken Arrow (metro, long-term)",estimated
+"Nashville, TN",36.158,-86.782,local,2054,"Nashville and Memphis: Nashville–Murfreesboro (metro, long-term)",estimated
+"North Berry Hill, TN",36.135,-86.757,local,2054,"Nashville and Memphis: Nashville–Murfreesboro (metro, long-term)",estimated
+"Glencliff, TN",36.1159,-86.7199,local,2054,"Nashville and Memphis: Nashville–Murfreesboro (metro, long-term)",estimated
+"Nashville Airport, TN",36.124,-86.678,local,2054,"Nashville and Memphis: Nashville–Murfreesboro (metro, long-term)",estimated
+"Antioch, TN",36.061,-86.6735,local,2054,"Nashville and Memphis: Nashville–Murfreesboro (metro, long-term)",estimated
+"West La Vergne, TN",36.035,-86.6311,local,2054,"Nashville and Memphis: Nashville–Murfreesboro (metro, long-term)",estimated
+"La Vergne, TN",36.0238,-86.5924,local,2054,"Nashville and Memphis: Nashville–Murfreesboro (metro, long-term)",estimated
+"Smyrna, TN",35.9828,-86.5186,local,2054,"Nashville and Memphis: Nashville–Murfreesboro (metro, long-term)",estimated
+"Murfreesboro, TN",35.846,-86.39,local,2054,"Nashville and Memphis: Nashville–Murfreesboro (metro, long-term)",estimated
+"Nashville, TN",36.158,-86.782,local,2056,"Nashville and Memphis: Nashville–Columbia (metro, long-term)",estimated
+"Berry Hill, TN",36.1283,-86.7732,local,2056,"Nashville and Memphis: Nashville–Columbia (metro, long-term)",estimated
+"Crieve Hall, TN",36.0815,-86.7612,local,2056,"Nashville and Memphis: Nashville–Columbia (metro, long-term)",estimated
+"Brentwood, TN",36.0331,-86.7828,local,2056,"Nashville and Memphis: Nashville–Columbia (metro, long-term)",estimated
+"Cool Springs, TN",35.96,-86.82,local,2056,"Nashville and Memphis: Nashville–Columbia (metro, long-term)",estimated
+"Franklin, TN",35.925,-86.869,local,2056,"Nashville and Memphis: Nashville–Columbia (metro, long-term)",estimated
+"Thompson’s Station, TN",35.802,-86.911,local,2056,"Nashville and Memphis: Nashville–Columbia (metro, long-term)",estimated
+"Spring Hill, TN",35.751,-86.93,local,2056,"Nashville and Memphis: Nashville–Columbia (metro, long-term)",estimated
+"Columbia, TN",35.615,-87.035,local,2056,"Nashville and Memphis: Nashville–Columbia (metro, long-term)",estimated
+"Clarksville, TN",36.53,-87.359,local,2059,"Nashville and Memphis: Clarksville–Nashville (metro, long-term)",estimated
+Pleasant View TN,36.394,-87.036,local,2059,"Nashville and Memphis: Clarksville–Nashville (metro, long-term)",estimated
+"Joelton, TN",36.318,-86.868,local,2059,"Nashville and Memphis: Clarksville–Nashville (metro, long-term)",estimated
+"South Goodlettsville, TN",36.305,-86.706,local,2059,"Nashville and Memphis: Clarksville–Nashville (metro, long-term)",estimated
+"Madison, TN",36.2614,-86.7147,local,2059,"Nashville and Memphis: Clarksville–Nashville (metro, long-term)",estimated
+"Inglewood, TN",36.2217,-86.7278,local,2059,"Nashville and Memphis: Clarksville–Nashville (metro, long-term)",estimated
+"North Nashville, TN",36.191,-86.7573,local,2059,"Nashville and Memphis: Clarksville–Nashville (metro, long-term)",estimated
+"Nashville, TN",36.158,-86.782,local,2059,"Nashville and Memphis: Clarksville–Nashville (metro, long-term)",estimated
+"Memphis, TN",35.137,-90.054,local,2064,"Nashville and Memphis: Memphis–Collierville (metro, long-term)",estimated
+"East Memphis, TN",35.115,-90.0025,local,2064,"Nashville and Memphis: Memphis–Collierville (metro, long-term)",estimated
+"Buntyn, TN",35.115,-89.956,local,2064,"Nashville and Memphis: Memphis–Collierville (metro, long-term)",estimated
+"Brookfield, TN",35.1075,-89.8882,local,2064,"Nashville and Memphis: Memphis–Collierville (metro, long-term)",estimated
+"White Station, TN",35.0983,-89.8502,local,2064,"Nashville and Memphis: Memphis–Collierville (metro, long-term)",estimated
+Germantown TN,35.09,-89.81,local,2064,"Nashville and Memphis: Memphis–Collierville (metro, long-term)",estimated
+"Forest Hill, TN",35.0669,-89.7679,local,2064,"Nashville and Memphis: Memphis–Collierville (metro, long-term)",estimated
+"West Collierville, TN",35.045,-89.7133,local,2064,"Nashville and Memphis: Memphis–Collierville (metro, long-term)",estimated
+"Collierville, TN",35.04,-89.66,local,2064,"Nashville and Memphis: Memphis–Collierville (metro, long-term)",estimated
+"Zachary, LA",30.648,-91.156,local,2054,"New Orleans and Baton Rouge: Zachary–Gonzales (metro, long-term)",estimated
+"Baker Hills, LA",30.589,-91.1681,local,2054,"New Orleans and Baton Rouge: Zachary–Gonzales (metro, long-term)",estimated
+"Scotlandville, LA",30.53,-91.1795,local,2054,"New Orleans and Baton Rouge: Zachary–Gonzales (metro, long-term)",estimated
+"Baton Rouge, LA",30.45,-91.187,local,2054,"New Orleans and Baton Rouge: Zachary–Gonzales (metro, long-term)",estimated
+"Eastland, LA",30.4283,-91.1605,local,2054,"New Orleans and Baton Rouge: Zachary–Gonzales (metro, long-term)",estimated
+"Quail Run, LA",30.41,-91.1297,local,2054,"New Orleans and Baton Rouge: Zachary–Gonzales (metro, long-term)",estimated
+"Baton Rouge South, LA",30.385,-91.09,local,2054,"New Orleans and Baton Rouge: Zachary–Gonzales (metro, long-term)",estimated
+"Village Saint George, LA",30.3617,-91.0485,local,2054,"New Orleans and Baton Rouge: Zachary–Gonzales (metro, long-term)",estimated
+"North Prairieville, LA",30.334,-91.0032,local,2054,"New Orleans and Baton Rouge: Zachary–Gonzales (metro, long-term)",estimated
+"Gonzales, LA",30.238,-90.92,local,2054,"New Orleans and Baton Rouge: Zachary–Gonzales (metro, long-term)",estimated
+"New Orleans, LA",29.946,-90.078,local,2056,"New Orleans and Baton Rouge: New Orleans–New Orleans Airport (metro, long-term)",estimated
+"Metairie, LA",29.9785,-90.164,local,2056,"New Orleans and Baton Rouge: New Orleans–New Orleans Airport (metro, long-term)",estimated
+"River Ridge, LA",29.975,-90.2165,local,2056,"New Orleans and Baton Rouge: New Orleans–New Orleans Airport (metro, long-term)",estimated
+"New Orleans Airport, LA",29.993,-90.259,local,2056,"New Orleans and Baton Rouge: New Orleans–New Orleans Airport (metro, long-term)",estimated
+"Denver Union Station, CO",39.753,-105.0,local,2051,"Front Range: Denver–Castle Rock (metro, long-term)",estimated
+"Broadway Denver, CO",39.701,-104.99,local,2051,"Front Range: Denver–Castle Rock (metro, long-term)",estimated
+"Englewood, CO",39.664,-104.999,local,2051,"Front Range: Denver–Castle Rock (metro, long-term)",estimated
+"Littleton, CO",39.613,-105.016,local,2051,"Front Range: Denver–Castle Rock (metro, long-term)",estimated
+"South Columbine Valley, CO",39.5701,-105.0122,local,2051,"Front Range: Denver–Castle Rock (metro, long-term)",estimated
+"Highlands Ranch, CO",39.5539,-104.9694,local,2051,"Front Range: Denver–Castle Rock (metro, long-term)",estimated
+"Sterling Ranch, CO",39.5,-105.03,local,2051,"Front Range: Denver–Castle Rock (metro, long-term)",estimated
+"Sedalia, CO",39.437,-104.96,local,2051,"Front Range: Denver–Castle Rock (metro, long-term)",estimated
+"Castle Rock, CO",39.372,-104.856,local,2051,"Front Range: Denver–Castle Rock (metro, long-term)",estimated
+"Fort Collins, CO",40.588,-105.077,local,2062,"Front Range: Fort Collins–Greeley (metro, long-term)",estimated
+"Windsor, CO",40.477,-104.901,local,2062,"Front Range: Fort Collins–Greeley (metro, long-term)",estimated
+"Greeley, CO",40.423,-104.709,local,2062,"Front Range: Fort Collins–Greeley (metro, long-term)",estimated
+Mission TX,26.22,-98.33,local,2054,"El Paso and the Rio Grande Valley: Mission TX–Brownsville (metro, long-term)",estimated
+"McAllen, TX",26.2,-98.23,local,2054,"El Paso and the Rio Grande Valley: Mission TX–Brownsville (metro, long-term)",estimated
+"Pharr, TX",26.19,-98.18,local,2054,"El Paso and the Rio Grande Valley: Mission TX–Brownsville (metro, long-term)",estimated
+"Weslaco, TX",26.16,-97.99,local,2054,"El Paso and the Rio Grande Valley: Mission TX–Brownsville (metro, long-term)",estimated
+"Mercedes, TX",26.15,-97.91,local,2054,"El Paso and the Rio Grande Valley: Mission TX–Brownsville (metro, long-term)",estimated
+"Harlingen, TX",26.19,-97.7,local,2054,"El Paso and the Rio Grande Valley: Mission TX–Brownsville (metro, long-term)",estimated
+"San Benito, TX",26.13,-97.63,local,2054,"El Paso and the Rio Grande Valley: Mission TX–Brownsville (metro, long-term)",estimated
+"Brownsville, TX",25.9,-97.5,local,2054,"El Paso and the Rio Grande Valley: Mission TX–Brownsville (metro, long-term)",estimated
+"Las Cruces, NM",32.312,-106.779,local,2058,"El Paso and the Rio Grande Valley: Las Cruces–El Paso (metro, long-term)",estimated
+"Anthony, TX",31.9975,-106.605,local,2058,"El Paso and the Rio Grande Valley: Las Cruces–El Paso (metro, long-term)",estimated
+"Canutillo, TX",31.9225,-106.605,local,2058,"El Paso and the Rio Grande Valley: Las Cruces–El Paso (metro, long-term)",estimated
+"Borderland, TX",31.8859,-106.5977,local,2058,"El Paso and the Rio Grande Valley: Las Cruces–El Paso (metro, long-term)",estimated
+"Montoya, TX",31.857,-106.585,local,2058,"El Paso and the Rio Grande Valley: Las Cruces–El Paso (metro, long-term)",estimated
+"South Canutillo, TX",31.8283,-106.5767,local,2058,"El Paso and the Rio Grande Valley: Las Cruces–El Paso (metro, long-term)",estimated
+"Smeltertown, TX",31.779,-106.513,local,2058,"El Paso and the Rio Grande Valley: Las Cruces–El Paso (metro, long-term)",estimated
+"El Paso, TX",31.758,-106.487,local,2058,"El Paso and the Rio Grande Valley: Las Cruces–El Paso (metro, long-term)",estimated
+"Everett, WA",47.975,-122.198,local,2064,"Puget Sound: Everett–Monroe (metro, long-term)",estimated
+"Snohomish, WA",47.913,-122.098,local,2064,"Puget Sound: Everett–Monroe (metro, long-term)",estimated
+"Monroe, WA",47.856,-121.971,local,2064,"Puget Sound: Everett–Monroe (metro, long-term)",estimated
+"Richland, WA",46.286,-119.284,local,2060,"Portland, Spokane and the Tri-Cities: Richland–Pasco (metro, long-term)",estimated
+"Kennewick, WA",46.211,-119.137,local,2060,"Portland, Spokane and the Tri-Cities: Richland–Pasco (metro, long-term)",estimated
+"Pasco, WA",46.238,-119.088,local,2060,"Portland, Spokane and the Tri-Cities: Richland–Pasco (metro, long-term)",estimated
+"Portland, OR",45.529,-122.677,local,2055,"Portland, Spokane and the Tri-Cities: Portland–McMinnville (metro, long-term)",estimated
+"Brooklyn, OR",45.491,-122.643,local,2055,"Portland, Spokane and the Tri-Cities: Portland–McMinnville (metro, long-term)",estimated
+"Ardenwald, OR",45.46,-122.635,local,2055,"Portland, Spokane and the Tri-Cities: Portland–McMinnville (metro, long-term)",estimated
+"Lakewood, OR",45.415,-122.6725,local,2055,"Portland, Spokane and the Tri-Cities: Portland–McMinnville (metro, long-term)",estimated
+"Bryant, OR",45.4075,-122.7163,local,2055,"Portland, Spokane and the Tri-Cities: Portland–McMinnville (metro, long-term)",estimated
+"Newberg, OR",45.3,-122.973,local,2055,"Portland, Spokane and the Tri-Cities: Portland–McMinnville (metro, long-term)",estimated
+"McMinnville, OR",45.21,-123.198,local,2055,"Portland, Spokane and the Tri-Cities: Portland–McMinnville (metro, long-term)",estimated
+Vancouver WA,45.63,-122.685,local,2066,"Portland, Spokane and the Tri-Cities: Vancouver WA–Battle Ground (metro, long-term)",estimated
+"Hidden, WA",45.6717,-122.6383,local,2066,"Portland, Spokane and the Tri-Cities: Vancouver WA–Battle Ground (metro, long-term)",estimated
+"Barberton, WA",45.6925,-122.5988,local,2066,"Portland, Spokane and the Tri-Cities: Vancouver WA–Battle Ground (metro, long-term)",estimated
+"Battle Ground, WA",45.781,-122.533,local,2066,"Portland, Spokane and the Tri-Cities: Vancouver WA–Battle Ground (metro, long-term)",estimated
+"Spokane, WA",47.657,-117.411,local,2063,"Portland, Spokane and the Tri-Cities: Spokane–Coeur d'Alene (metro, long-term)",estimated
+"Spokane Valley, WA",47.673,-117.239,local,2063,"Portland, Spokane and the Tri-Cities: Spokane–Coeur d'Alene (metro, long-term)",estimated
+"Liberty Lake, WA",47.676,-117.112,local,2063,"Portland, Spokane and the Tri-Cities: Spokane–Coeur d'Alene (metro, long-term)",estimated
+"Post Falls, ID",47.712,-116.949,local,2063,"Portland, Spokane and the Tri-Cities: Spokane–Coeur d'Alene (metro, long-term)",estimated
+"Coeur d'Alene, ID",47.678,-116.78,local,2063,"Portland, Spokane and the Tri-Cities: Spokane–Coeur d'Alene (metro, long-term)",estimated
+"Davis, CA",38.544,-121.738,local,2054,"Bay Area and Sacramento: Davis–Auburn (metro, long-term)",estimated
+"Sacramento, CA",38.584,-121.501,local,2054,"Bay Area and Sacramento: Davis–Auburn (metro, long-term)",estimated
+"North Highlands, CA",38.6857,-121.3722,local,2054,"Bay Area and Sacramento: Davis–Auburn (metro, long-term)",estimated
+"Citrus Heights, CA",38.7071,-121.2811,local,2054,"Bay Area and Sacramento: Davis–Auburn (metro, long-term)",estimated
+"Roseville, CA",38.751,-121.287,local,2054,"Bay Area and Sacramento: Davis–Auburn (metro, long-term)",estimated
+"Rocklin, CA",38.7907,-121.2358,local,2054,"Bay Area and Sacramento: Davis–Auburn (metro, long-term)",estimated
+"Loomis, CA",38.821,-121.193,local,2054,"Bay Area and Sacramento: Davis–Auburn (metro, long-term)",estimated
+"Newcastle, CA",38.874,-121.133,local,2054,"Bay Area and Sacramento: Davis–Auburn (metro, long-term)",estimated
+"Auburn, CA",38.903,-121.083,local,2054,"Bay Area and Sacramento: Davis–Auburn (metro, long-term)",estimated
+"Redwood City, CA",37.486,-122.232,local,2055,"Bay Area and Sacramento: Redwood City–Fremont (metro, long-term)",estimated
+"Newark, CA",37.5297,-122.0402,local,2055,"Bay Area and Sacramento: Redwood City–Fremont (metro, long-term)",estimated
+"Fremont, Union City, CA",37.5591,-122.0074,local,2055,"Bay Area and Sacramento: Redwood City–Fremont (metro, long-term)",estimated
+"Fremont, CA",37.56,-121.977,local,2055,"Bay Area and Sacramento: Redwood City–Fremont (metro, long-term)",estimated
+"Santa Cruz, CA",36.973,-122.026,local,2060,"Bay Area and Sacramento: Santa Cruz–Salinas (metro, long-term)",estimated
+"Watsonville, CA",36.904,-121.749,local,2060,"Bay Area and Sacramento: Santa Cruz–Salinas (metro, long-term)",estimated
+"Castroville, CA",36.766,-121.757,local,2060,"Bay Area and Sacramento: Santa Cruz–Salinas (metro, long-term)",estimated
+"Salinas, CA",36.679,-121.657,local,2060,"Bay Area and Sacramento: Santa Cruz–Salinas (metro, long-term)",estimated
+"Vallejo, CA",38.101,-122.258,local,2062,"Bay Area and Sacramento: Vallejo–Napa (metro, long-term)",estimated
+"American Canyon, CA",38.175,-122.26,local,2062,"Bay Area and Sacramento: Vallejo–Napa (metro, long-term)",estimated
+"South Napa, CA",38.215,-122.27,local,2062,"Bay Area and Sacramento: Vallejo–Napa (metro, long-term)",estimated
+"Napa, CA",38.297,-122.287,local,2062,"Bay Area and Sacramento: Vallejo–Napa (metro, long-term)",estimated
+"Guadalupe, CA",34.97,-120.57,local,2056,"Los Angeles, the Central Coast and the Central Valley: Guadalupe–Santa Maria (metro, long-term)",estimated
+"Santa Maria, CA",34.95,-120.43,local,2056,"Los Angeles, the Central Coast and the Central Valley: Guadalupe–Santa Maria (metro, long-term)",estimated
+"Perris, CA",33.7853,-117.2298,local,2053,"Los Angeles, the Central Coast and the Central Valley: Perris–Hemet (metro, long-term)",estimated
+"San Jacinto, CA",33.78,-116.96,local,2053,"Los Angeles, the Central Coast and the Central Valley: Perris–Hemet (metro, long-term)",estimated
+"Hemet, CA",33.75,-116.97,local,2053,"Los Angeles, the Central Coast and the Central Valley: Perris–Hemet (metro, long-term)",estimated
+"Los Angeles Union Station, CA",34.056,-118.235,local,2057,"Los Angeles, the Central Coast and the Central Valley: Los Angeles–Torrance (metro, long-term)",estimated
+"Vermont Square, CA",34.002,-118.299,local,2057,"Los Angeles, the Central Coast and the Central Valley: Los Angeles–Torrance (metro, long-term)",estimated
+"LAX, CA",33.944,-118.39,local,2057,"Los Angeles, the Central Coast and the Central Valley: Los Angeles–Torrance (metro, long-term)",estimated
+"Torrance, CA",33.835,-118.34,local,2057,"Los Angeles, the Central Coast and the Central Valley: Los Angeles–Torrance (metro, long-term)",estimated
+"Fresno, CA",36.737,-119.791,local,2058,"Los Angeles, the Central Coast and the Central Valley: Fresno–Visalia (metro, long-term)",estimated
+"Calwa, CA",36.713,-119.769,local,2058,"Los Angeles, the Central Coast and the Central Valley: Fresno–Visalia (metro, long-term)",estimated
+"Fowler, CA",36.635,-119.685,local,2058,"Los Angeles, the Central Coast and the Central Valley: Fresno–Visalia (metro, long-term)",estimated
+"Selma, CA",36.57,-119.6175,local,2058,"Los Angeles, the Central Coast and the Central Valley: Fresno–Visalia (metro, long-term)",estimated
+"Kingsburg, CA",36.5207,-119.5607,local,2058,"Los Angeles, the Central Coast and the Central Valley: Fresno–Visalia (metro, long-term)",estimated
+"Goshen, CA",36.355,-119.425,local,2058,"Los Angeles, the Central Coast and the Central Valley: Fresno–Visalia (metro, long-term)",estimated
+"West Visalia, CA",36.3407,-119.3321,local,2058,"Los Angeles, the Central Coast and the Central Valley: Fresno–Visalia (metro, long-term)",estimated
+"Visalia, CA",36.33,-119.292,local,2058,"Los Angeles, the Central Coast and the Central Valley: Fresno–Visalia (metro, long-term)",estimated
+"Bakersfield, CA",35.374,-119.009,local,2061,"Los Angeles, the Central Coast and the Central Valley: Bakersfield–Gosford (metro, long-term)",estimated
+"East Bakersfield, CA",35.375,-118.982,local,2061,"Los Angeles, the Central Coast and the Central Valley: Bakersfield–Gosford (metro, long-term)",estimated
+"Wible Orchard, CA",35.325,-119.015,local,2061,"Los Angeles, the Central Coast and the Central Valley: Bakersfield–Gosford (metro, long-term)",estimated
+"Venola, CA",35.315,-119.065,local,2061,"Los Angeles, the Central Coast and the Central Valley: Bakersfield–Gosford (metro, long-term)",estimated
+"Gosford, CA",35.315,-119.115,local,2061,"Los Angeles, the Central Coast and the Central Valley: Bakersfield–Gosford (metro, long-term)",estimated
+"Bakersfield, CA",35.374,-119.009,local,2061,"Los Angeles, the Central Coast and the Central Valley: Bakersfield–Arvin (metro, long-term)",estimated
+"East Bakersfield, CA",35.375,-118.982,local,2061,"Los Angeles, the Central Coast and the Central Valley: Bakersfield–Arvin (metro, long-term)",estimated
+"Magunden, CA",35.362,-118.932,local,2061,"Los Angeles, the Central Coast and the Central Valley: Bakersfield–Arvin (metro, long-term)",estimated
+"Lamont, CA",35.255,-118.918,local,2061,"Los Angeles, the Central Coast and the Central Valley: Bakersfield–Arvin (metro, long-term)",estimated
+"Arvin, CA",35.215,-118.825,local,2061,"Los Angeles, the Central Coast and the Central Valley: Bakersfield–Arvin (metro, long-term)",estimated
+"Binghamton, NY",42.099,-75.918,local,2062,"Upstate New York: Binghamton–Endicott (metro, long-term)",estimated
+"Endicott, NY",42.098,-76.05,local,2062,"Upstate New York: Binghamton–Endicott (metro, long-term)",estimated
+"Syracuse, NY",43.075,-76.152,local,2064,"Upstate New York: Syracuse–Skytop (metro, long-term)",estimated
+"East Syracuse, NY",43.0483,-76.1335,local,2064,"Upstate New York: Syracuse–Skytop (metro, long-term)",estimated
+"Skytop, NY",43.0217,-76.115,local,2064,"Upstate New York: Syracuse–Skytop (metro, long-term)",estimated
+"Rochester, NY",43.164,-77.609,local,2065,"Upstate New York: Rochester–Canandaigua (metro, long-term)",estimated
+"Cobbs Hill, NY",43.145,-77.558,local,2065,"Upstate New York: Rochester–Canandaigua (metro, long-term)",estimated
+"Harper Park Rochester, NY",43.125,-77.5175,local,2065,"Upstate New York: Rochester–Canandaigua (metro, long-term)",estimated
+"Victor, NY",42.982,-77.409,local,2065,"Upstate New York: Rochester–Canandaigua (metro, long-term)",estimated
+Farmington NY,42.98,-77.33,local,2065,"Upstate New York: Rochester–Canandaigua (metro, long-term)",estimated
+"Canandaigua, NY",42.888,-77.281,local,2065,"Upstate New York: Rochester–Canandaigua (metro, long-term)",estimated
+"Syracuse, NY",43.075,-76.152,local,2066,"Upstate New York: Syracuse–Oswego (metro, long-term)",estimated
+"North Galeville, NY",43.1183,-76.1749,local,2066,"Upstate New York: Syracuse–Oswego (metro, long-term)",estimated
+"West Clay, NY",43.165,-76.2285,local,2066,"Upstate New York: Syracuse–Oswego (metro, long-term)",estimated
+Phoenix NY,43.231,-76.301,local,2066,"Upstate New York: Syracuse–Oswego (metro, long-term)",estimated
+"Fulton, NY",43.322,-76.417,local,2066,"Upstate New York: Syracuse–Oswego (metro, long-term)",estimated
+"Oswego, NY",43.455,-76.511,local,2066,"Upstate New York: Syracuse–Oswego (metro, long-term)",estimated
+"Niagara Falls, NY",43.11,-79.055,local,2051,"Upstate New York: Niagara Falls–Buffalo-Depew (metro, long-term)",estimated
+"North Tonawanda, NY",43.039,-78.865,local,2051,"Upstate New York: Niagara Falls–Buffalo-Depew (metro, long-term)",estimated
+"Tonawanda, NY",43.005,-78.883,local,2051,"Upstate New York: Niagara Falls–Buffalo-Depew (metro, long-term)",estimated
+"Buffalo, NY",42.878,-78.873,local,2051,"Upstate New York: Niagara Falls–Buffalo-Depew (metro, long-term)",estimated
+"Sloan, NY",42.895,-78.8145,local,2051,"Upstate New York: Niagara Falls–Buffalo-Depew (metro, long-term)",estimated
+"Cheektowaga, NY",42.9034,-78.7548,local,2051,"Upstate New York: Niagara Falls–Buffalo-Depew (metro, long-term)",estimated
+"Buffalo-Depew, NY",42.906,-78.693,local,2051,"Upstate New York: Niagara Falls–Buffalo-Depew (metro, long-term)",estimated
+"Amsterdam, NY",42.939,-74.19,local,2052,"Upstate New York: Amsterdam–Troy (metro, long-term)",estimated
+"Schenectady, NY",42.815,-73.943,local,2052,"Upstate New York: Amsterdam–Troy (metro, long-term)",estimated
+"West Albany, NY",42.6831,-73.7785,local,2052,"Upstate New York: Amsterdam–Troy (metro, long-term)",estimated
+"Albany, NY",42.641,-73.741,local,2052,"Upstate New York: Amsterdam–Troy (metro, long-term)",estimated
+"Troy, NY",42.728,-73.692,local,2052,"Upstate New York: Amsterdam–Troy (metro, long-term)",estimated
+"Brockport, NY",43.214,-77.939,local,2054,"Upstate New York: Brockport–Newark (metro, long-term)",estimated
+"Spencerport, NY",43.186,-77.804,local,2054,"Upstate New York: Brockport–Newark (metro, long-term)",estimated
+"West Gates-North Gates, NY",43.12,-77.773,local,2054,"Upstate New York: Brockport–Newark (metro, long-term)",estimated
+"Coldwater, NY",43.1325,-77.7269,local,2054,"Upstate New York: Brockport–Newark (metro, long-term)",estimated
+"Lincoln Park, NY",43.1533,-77.6503,local,2054,"Upstate New York: Brockport–Newark (metro, long-term)",estimated
+"Rochester, NY",43.164,-77.609,local,2054,"Upstate New York: Brockport–Newark (metro, long-term)",estimated
+"West Brighton, NY",43.1536,-77.5698,local,2054,"Upstate New York: Brockport–Newark (metro, long-term)",estimated
+"East Brighton, NY",43.1364,-77.5324,local,2054,"Upstate New York: Brockport–Newark (metro, long-term)",estimated
+"East Rochester, NY",43.115,-77.4895,local,2054,"Upstate New York: Brockport–Newark (metro, long-term)",estimated
+"Fairport, NY",43.099,-77.442,local,2054,"Upstate New York: Brockport–Newark (metro, long-term)",estimated
+"East Fairport, NY",43.085,-77.4015,local,2054,"Upstate New York: Brockport–Newark (metro, long-term)",estimated
+"Macedon, NY",43.069,-77.299,local,2054,"Upstate New York: Brockport–Newark (metro, long-term)",estimated
+"Palmyra, NY",43.063,-77.233,local,2054,"Upstate New York: Brockport–Newark (metro, long-term)",estimated
+"Newark, NY",43.047,-77.095,local,2054,"Upstate New York: Brockport–Newark (metro, long-term)",estimated
+"Auburn, NY",42.932,-76.566,local,2056,"Upstate New York: Auburn–Minoa (metro, long-term)",estimated
+"Camillus, NY",43.0379,-76.3014,local,2056,"Upstate New York: Auburn–Minoa (metro, long-term)",estimated
+"Fairmount, NY",43.055,-76.2335,local,2056,"Upstate New York: Auburn–Minoa (metro, long-term)",estimated
+"Solvay, NY",43.065,-76.194,local,2056,"Upstate New York: Auburn–Minoa (metro, long-term)",estimated
+"Syracuse, NY",43.075,-76.152,local,2056,"Upstate New York: Auburn–Minoa (metro, long-term)",estimated
+"Eastwood, NY",43.075,-76.1035,local,2056,"Upstate New York: Auburn–Minoa (metro, long-term)",estimated
+"Minoa, NY",43.075,-76.0187,local,2056,"Upstate New York: Auburn–Minoa (metro, long-term)",estimated
+"Buffalo, NY",42.878,-78.873,local,2063,"Upstate New York: Buffalo–Lockport (metro, long-term)",estimated
+"West Sloan, NY",42.9059,-78.8126,local,2063,"Upstate New York: Buffalo–Lockport (metro, long-term)",estimated
+"South Eggertsville, NY",42.9349,-78.8075,local,2063,"Upstate New York: Buffalo–Lockport (metro, long-term)",estimated
+"Amherst, NY",42.9784,-78.7998,local,2063,"Upstate New York: Buffalo–Lockport (metro, long-term)",estimated
+"Brighton, NY",42.9994,-78.8348,local,2063,"Upstate New York: Buffalo–Lockport (metro, long-term)",estimated
+"East Tonawanda, NY",43.018,-78.8658,local,2063,"Upstate New York: Buffalo–Lockport (metro, long-term)",estimated
+"Lockport, NY",43.17,-78.69,local,2063,"Upstate New York: Buffalo–Lockport (metro, long-term)",estimated
+"Westfield, MA",42.121,-72.75,local,2062,"Mid-Atlantic and Southern New England: Westfield–Amherst (metro, long-term)",estimated
+"Springfield, MA",42.106,-72.593,local,2062,"Mid-Atlantic and Southern New England: Westfield–Amherst (metro, long-term)",estimated
+"Chicopee, MA",42.1487,-72.6079,local,2062,"Mid-Atlantic and Southern New England: Westfield–Amherst (metro, long-term)",estimated
+"Holyoke, MA",42.207,-72.604,local,2062,"Mid-Atlantic and Southern New England: Westfield–Amherst (metro, long-term)",estimated
+"Northampton, MA",42.319,-72.627,local,2062,"Mid-Atlantic and Southern New England: Westfield–Amherst (metro, long-term)",estimated
+"Amherst, MA",42.379,-72.524,local,2062,"Mid-Atlantic and Southern New England: Westfield–Amherst (metro, long-term)",estimated
+"York, PA",39.962,-76.728,local,2068,"Mid-Atlantic and Southern New England: York–Harrisburg (metro, long-term)",estimated
+"Harrisburg, PA",40.262,-76.878,local,2068,"Mid-Atlantic and Southern New England: York–Harrisburg (metro, long-term)",estimated
+"Camden, NJ",39.945,-75.121,local,2053,"Mid-Atlantic and Southern New England: Camden–Millville (metro, long-term)",estimated
+"Glassboro, NJ",39.702,-75.112,local,2053,"Mid-Atlantic and Southern New England: Camden–Millville (metro, long-term)",estimated
+"Vineland, NJ",39.486,-75.026,local,2053,"Mid-Atlantic and Southern New England: Camden–Millville (metro, long-term)",estimated
+"Millville, NJ",39.402,-75.039,local,2053,"Mid-Atlantic and Southern New England: Camden–Millville (metro, long-term)",estimated
+"Wilkes-Barre, PA",41.246,-75.881,local,2053,"Mid-Atlantic and Southern New England: Wilkes-Barre–Scranton (metro, long-term)",estimated
+"Pittston, PA",41.326,-75.789,local,2053,"Mid-Atlantic and Southern New England: Wilkes-Barre–Scranton (metro, long-term)",estimated
+"Scranton, PA",41.408,-75.665,local,2053,"Mid-Atlantic and Southern New England: Wilkes-Barre–Scranton (metro, long-term)",estimated
+"Matawan, NJ",40.42,-74.223,local,2055,"Mid-Atlantic and Southern New England: Matawan–Toms River (metro, long-term)",estimated
+"Marlboro, NJ",40.3154,-74.2463,local,2055,"Mid-Atlantic and Southern New England: Matawan–Toms River (metro, long-term)",estimated
+"Freehold, NJ",40.26,-74.274,local,2055,"Mid-Atlantic and Southern New England: Matawan–Toms River (metro, long-term)",estimated
+"Lakewood, NJ",40.096,-74.218,local,2055,"Mid-Atlantic and Southern New England: Matawan–Toms River (metro, long-term)",estimated
+"Toms River, NJ",39.954,-74.198,local,2055,"Mid-Atlantic and Southern New England: Matawan–Toms River (metro, long-term)",estimated
+"Washington, DC",38.897,-77.006,local,2064,"Mid-Atlantic and Southern New England: Washington–La Plata MD (metro, long-term)",estimated
+"Branch Avenue, MD",38.83,-76.91,local,2064,"Mid-Atlantic and Southern New England: Washington–La Plata MD (metro, long-term)",estimated
+"Brandywine, MD",38.7,-76.85,local,2064,"Mid-Atlantic and Southern New England: Washington–La Plata MD (metro, long-term)",estimated
+"Waldorf, MD",38.62,-76.94,local,2064,"Mid-Atlantic and Southern New England: Washington–La Plata MD (metro, long-term)",estimated
+La Plata MD,38.53,-76.98,local,2064,"Mid-Atlantic and Southern New England: Washington–La Plata MD (metro, long-term)",estimated
+"Providence, RI",41.829,-71.413,local,2061,"Mid-Atlantic and Southern New England: Providence–Worcester (metro, long-term)",estimated
+"Pawtucket, RI",41.879,-71.392,local,2061,"Mid-Atlantic and Southern New England: Providence–Worcester (metro, long-term)",estimated
+"Woonsocket, RI",42.002,-71.515,local,2061,"Mid-Atlantic and Southern New England: Providence–Worcester (metro, long-term)",estimated
+"Worcester, MA",42.262,-71.795,local,2061,"Mid-Atlantic and Southern New England: Providence–Worcester (metro, long-term)",estimated
+"Howell, MI",42.53,-83.78,few,2057,Detroit–Lansing–Grand Rapids (long-term),estimated
+"Lansing, MI",42.73,-84.55,few,2057,Detroit–Lansing–Grand Rapids (long-term),estimated
