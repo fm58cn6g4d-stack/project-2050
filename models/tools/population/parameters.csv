@@ -1,0 +1,15 @@
+id,value,unit,year,kind,source,low,high,note
+residents,341.784857,million people,2025,evidence,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/,,,Residents of the states and DC
+cbo_population,349,million people,2026,evidence,https://www.cbo.gov/system/files/2026-01/61879-Demographic-Outlook.pdf,,,Used only for the growth rate; counts territories and some Americans abroad
+cbo_population,357,million people,2035,evidence,https://www.cbo.gov/system/files/2026-01/61879-Demographic-Outlook.pdf,,,
+cbo_population,364,million people,2055,evidence,https://www.cbo.gov/system/files/2026-01/61879-Demographic-Outlook.pdf,,,
+cbo_population,364,million people,2070,assumption,CBO's total held level after 2055; CBO itself expects a slow decline,350,364,Text for the range: about a 4% decline by 2070 is our judgment
+growth_seen_by_2024,0.4,share of 2020-30 growth,none,assumption,Four of the ten years had passed,0.3,0.5,"Taken out of each county projection's growth, since the model starts from real 2024 counts"
+state_shift_after_2050,0.5,share of the 2040s pace,none,assumption,UVA's state projections end in 2050; state shares keep shifting at half their 2040s pace,0,1,
+immigration_expected,0,people a year against trend,none,assumption,The trend already carries CBO's immigration,0,0,
+immigration_lower,-703800,people a year against trend,none,evidence,https://www.brookings.edu/wp-content/uploads/2026/11/202606_Sheiner-Weil.pdf,,,"Derived from the paper's Table 1A: 342.6 million people in 2056 if net migration settles at 0.5 million a year, against 364.1 million at about 1.2 million. The gap is scaled to residents (0.982) and spread evenly over 30 years; continued at that pace to 2070 (ours)"
+immigration_higher,821600,people a year against trend,none,evidence,https://www.brookings.edu/wp-content/uploads/2026/11/202606_Sheiner-Weil.pdf,,,"Derived from the same table: 389.2 million people if net migration settles at 2 million a year. A change in population, not a count of immigrants"
+steered_share,0.25,share of growth moved,none,assumption,Invented. No study says how much growth policy could steer between counties; 1 is an upper limit and not a policy,0.1,1,people.csv uses 0.25; the _full columns use 1
+receiving_limit,0.25,share of the county's trend population,none,assumption,Invented. Most a county can gain at full steering,0.15,0.4,
+danger_ratio,1.5,times the average FEMA loss per person,none,assumption,Invented cutoff for a county whose growth is moved away,1.25,2,
+heat_guard_days,90,days a year above 95F by midcentury,none,assumption,Invented cutoff for a county that can't receive growth,75,105,
