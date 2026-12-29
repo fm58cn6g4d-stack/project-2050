@@ -35,3 +35,5 @@ DEC-2026-12-22-11,changed,DEC-2026-12-24-05,(e) overtaken
 DEC-2026-12-25-01,changed,DEC-2026-12-28-01,Checkpoints (#798)
 DEC-2026-12-28-01,changed,DEC-2026-12-29-01,Checkpoints (#803)
 DEC-2026-12-29-01,changed,DEC-2026-12-29-02,Checkpoints (#816)
+DEC-2026-12-29-02,changed,DEC-2026-12-29-07,Checkpoints (#824)
+DEC-2026-12-05-03,changed,DEC-2026-12-29-08,Line-worker goal 45k to 70k
