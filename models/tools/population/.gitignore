@@ -1,0 +1,4 @@
+results/
+__pycache__/
+# UVA gives no license to pass this file on (see DATA-REGISTER.md): never commit it
+data/states.csv
