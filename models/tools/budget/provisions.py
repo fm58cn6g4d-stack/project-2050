@@ -81,7 +81,10 @@ provision-splits.csv and is scored in its own kind, category and vehicle, so a m
 reconciliation and a discretionary part in regular appropriations land on their own lines),
 "climate"
 (the climate package's exact annual accounts, climate-integration.py, added to the profile path
-of the row's pre-package amount), "dynamic" (the DY rows' summed midpoints on one profile; only
+of the row's pre-package amount; a climate row may also list parts in provision-splits.csv, a
+vehicle reading only: each part takes a fixed share of the row's path, or its own FY2030-39 path
+in billions, and one part, on the row's own vehicle, takes the rest, so the row's path, totals and
+category never move and each part's money is shown on its own bill in the bill windows), "dynamic" (the DY rows' summed midpoints on one profile; only
 scenario DEC-DYN uses it) and "not_scored" (rows the fiscal model leaves out).
 
 Sign convention (ASM-SIGN): a positive deficit effect raises the deficit. Outlays and budget
@@ -177,8 +180,8 @@ def problems(S):
             bad("revenue has no budget authority")
         if s["parent"] and s["parent"] not in S:
             bad("parent %s has no spec" % s["parent"])
-        if s["table"] == "part" and S.get(s["parent"], {}).get("method") != "split":
-            bad("a part's parent must have method split")
+        if s["table"] == "part" and S.get(s["parent"], {}).get("method") not in ("split", "climate"):
+            bad("a part's parent must have method split or climate")
         for a in s["asm_ids"]:
             if not a.startswith("ASM-"):
                 bad("asm_ids entry %r" % a)
@@ -209,17 +212,80 @@ def split_problems(S, splits=None):
     for parent in splits:
         if parent not in S or S[parent]["method"] != "split":
             errs.append("provision-splits.csv: %s is not a split provision" % parent)
+    return errs + climate_split_problems(S)
+
+
+def climate_split_problems(S, rows=None):
+    """A climate row's vehicle parts: real part rows of the same category and kind, numeric shares
+    under one, year paths of ten numbers, exactly one rest part, and the rest on the parent's own
+    vehicle (provisions.csv's vehicle_source), every other part on another."""
+    rows = read_split_rows() if rows is None else rows
+    errs = []
+    for parent, parts in rows.items():
+        if parent not in S or S[parent]["method"] != "climate":
+            continue
+        p = S[parent]
+        rest = [r for r in parts if r["share"] == "rest"]
+        if len(rest) != 1:
+            errs.append("%s: a climate row's split needs exactly one rest part" % parent)
+        if sum(r["share"] for r in parts if isinstance(r["share"], float)) >= 1.0:
+            errs.append("%s: fixed shares must leave something for the rest part" % parent)
+        for r in parts:
+            pid = r["part"]
+            if pid not in S or S[pid]["table"] != "part" or S[pid]["parent"] != parent:
+                errs.append("%s: part %s has no part row in provisions.csv" % (parent, pid))
+                continue
+            q = S[pid]
+            if q["method"] != "climate" or q["in_model"] != "no":
+                errs.append("%s: part %s must be method climate and in_model no (a reading of its parent)" % (parent, pid))
+            if (q["category"], q["kind"]) != (p["category"], p["kind"]):
+                errs.append("%s: part %s must keep its parent's category and kind" % (parent, pid))
+            if r["share"] == "years" and (not r["years"] or len(r["years"]) != W1 - W0 + 1):
+                errs.append("%s: part %s needs %d years of path" % (parent, pid, W1 - W0 + 1))
+            same = q["vehicle_source"] == p["vehicle_source"]
+            if same != (r["share"] == "rest"):
+                errs.append("%s: part %s: the rest part, and only it, rides the parent's vehicle" % (parent, pid))
     return errs
 
 
 def read_splits(path=None):
-    """{parent: [(part id, share of the parent's amount)]} from provision-splits.csv."""
+    """{parent: [(part id, share of the parent's amount)]} from provision-splits.csv, for the split
+    method's parents. A climate row's vehicle parts (a rest part, read_split_rows) are left out."""
+    rows = read_split_rows(path)
+    return {p: [(r["part"], r["share"]) for r in rs] for p, rs in rows.items()
+            if all(isinstance(r["share"], float) for r in rs)}
+
+
+def read_split_rows(path=None):
+    """{parent: [dict(part, share, years)]} from provision-splits.csv, for any parent: share is a
+    float, "rest" or "years" (the part's own FY2030-39 path, $B, space-separated in years)."""
     out, path = {}, path or SPLITS
     if not os.path.exists(path):
         return out
     with open(path, newline="") as f:
         for r in csv.DictReader(f):
-            out.setdefault(r["parent"], []).append((r["part"], float(r["share"])))
+            sh = r["share"].strip()
+            share = sh if sh in ("rest", "years") else float(sh)
+            years = [float(v) for v in (r.get("years") or "").split()]
+            out.setdefault(r["parent"], []).append(dict(part=r["part"], share=share, years=years))
+    return out
+
+
+def climate_parts(spec, gf, S=None):
+    """A climate row's vehicle parts, {part id: path} (billions, FY2026-56), from its path gf: a
+    fixed share of every year, or its own path in FY2030-39 and nothing outside it; the rest part
+    is the path less the others, so the parts add to the row. {} for an unsplit row."""
+    rows = read_split_rows().get(spec["id"])
+    if not rows or spec["method"] != "climate":
+        return {}
+    out = {}
+    for r in rows:
+        if isinstance(r["share"], float):
+            out[r["part"]] = {y: r["share"] * gf[y] for y in gf}
+        elif r["share"] == "years":
+            out[r["part"]] = {y: (r["years"][y - W0] if W0 <= y <= W1 else 0.0) for y in gf}
+    rest = next(r["part"] for r in rows if r["share"] == "rest")
+    out[rest] = {y: gf[y] - sum(p[y] for p in out.values()) for y in gf}
     return out
 
 
@@ -562,9 +628,11 @@ def score(spec, amounts, S=None, B=None):
             have = [p[k] for p in parts if p[k] is not None]
             out[k] = {y: sum(h[y] for h in have) for y in range(Y0, Y1 + 1)} if have else None
         return out
+    vparts = {}
     if spec["method"] == "climate":
         gf = climate_path(spec, S, B)
         uni = dict(gf)
+        vparts = climate_parts(spec, uni, S)
     else:
         a_gf, a_uni = amounts["DYN" if spec["method"] == "dynamic" else i]
         gf = deficit_path(spec, a_gf, S, B)
@@ -584,6 +652,8 @@ def score(spec, amounts, S=None, B=None):
         parts = [p for p in (out["ba_mandatory"], out["ba_discretionary"]) if p is not None]
         if parts:
             out["budget_authority"] = {y: sum(p[y] for p in parts) for y in range(Y0, Y1 + 1)}
+    if vparts:
+        out["vehicle_parts"] = vparts   # a reading for the bill windows; by_category and the totals use the row
     return out
 
 
@@ -666,7 +736,15 @@ def bill_windows(scores, ledger_path, fy2029=None):
     'priced', 'unpriced' or ''."""
     L = json.load(open(ledger_path))
     F = fy2029_rows() if fy2029 is None else fy2029
+    S = specs()
     out = {}
+
+    def one(path, rail, y0, parent=None):
+        win = range(y0, y0 + 10)
+        return dict(rail=rail, first=y0, window=sum(path.get(y, 0.0) for y in win),
+                    out_years=sum(path.get(y, 0.0) for y in range(y0 + 10, min(y0 + 20, Y1 + 1))),
+                    path=path, parent=parent)
+
     for b in L["bills"]:
         sc = scores.get(b["id"])
         y0 = first_year(b)
@@ -678,10 +756,37 @@ def bill_windows(scores, ledger_path, fy2029=None):
             path[2029] = path.get(2029, 0.0) + amt
             if treat == "shift_from_2030":
                 path[2030] -= amt
-        win = range(y0, y0 + 10)
-        out[b["id"]] = dict(rail=b["rail"], first=y0, window=sum(path.get(y, 0.0) for y in win),
-                            out_years=sum(path.get(y, 0.0) for y in range(y0 + 10, min(y0 + 20, Y1 + 1))),
+        # a split climate row (vehicle parts): each part other than the rest is scored on its own bill's
+        # window, and the row keeps the rest (its FY2029 line included) on its ledger rail
+        for pid, ppath in (sc.get("vehicle_parts") or {}).items():
+            rail = S[pid]["vehicle_source"].split()[-1]
+            if rail == b["rail"]:
+                continue
+            py0 = first_year(dict(b, rail=rail))
+            out[pid] = dict(one(ppath, rail, py0, parent=b["id"]), fy2029="")
+            path = {y: v - ppath.get(y, 0.0) for y, v in path.items()}
+        out[b["id"]] = dict(one(path, b["rail"], y0),
                             fy2029="" if b["id"] not in F else ("priced" if amt is not None else "unpriced"))
+    return out
+
+
+def byrd_net(scores, windows, S=None):
+    """Each reconciliation act's out-years, year by year: its spending rows (bill_windows) and the
+    revenue rows votes-bills.csv assigns to its package (provisions.csv vehicle_source), unified $B,
+    a deficit effect. The Byrd rule's test is each single year after the window, so this shows the
+    thinnest year. {rail: dict(years={year: (spending, revenue, net)}, revenue_rows=[ids])}."""
+    S = S or specs()
+    out = {}
+    for rail, y0 in RAIL_FIRST_YEAR.items():
+        rows = [w for w in windows.values() if w["rail"] == rail]
+        rev = [i for i, s in S.items() if s["vehicle_source"] == "votes-bills.csv package " + rail
+               and s["in_model"] == "yes" and s["kind"] == "revenue" and i in scores]
+        yrs = range(y0 + 10, min(y0 + 20, Y1 + 1))
+        ys = {}
+        for y in yrs:
+            a, b = sum(w["path"].get(y, 0.0) for w in rows), sum(scores[i]["unified"][y] for i in rev)
+            ys[y] = (a, b, a + b)
+        out[rail] = dict(years=ys, revenue_rows=rev)
     return out
 
 
