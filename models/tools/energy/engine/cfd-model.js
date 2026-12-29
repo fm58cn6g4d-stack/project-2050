@@ -479,7 +479,14 @@ const CFD = (() => {
       const vfS = clamp(1 - w.vfSolar * (1 - w.pmValue * phi) * d.solShare + 3 * d.storShift / G, 0.25, 1), vfW = clamp(1 - w.vfWind * (1 - w.pmValue * phi) * d.windShare, 0.4, 1);
       const ctFirm = (w.capex.ct * w.fcr + w.fom.ct) / 8.76; // $/MWh-equivalent of firming one average kW
       const mc = 1 - Math.min(0.8, 2 * d.curtNet); // marginal curtailment is about twice the average
-      const effS = lc(cS, w.fom.solar, w.cf.newSolar) / vfS / mc + 0.25 * ctFirm, effW = (lc(cW, w.fom.wind, w.cf.newWind) - ptcLev) / vfW / mc + 0.3 * ctFirm;
+      const durN = y + 1 <= 2038 ? 4 + (w.storDur38 - 4) * clamp((y + 1 - 2028) / 10, 0, 1) : w.storDur38 + (w.storDurEnd - w.storDur38) * (y + 1 - 2038) / 12, durF0 = 0.28 + 0.72 * durN / 4, durF = 0.28 + 0.72 * durN / 4 * (1 - w.storChem * clamp((y + 1 - 2030) / 10, 0, 1)), // new chemistries cut the cost of the energy part below NREL's lithium-ion path
+         stCN = Math.min(0.85, 0.6 + 0.05 * (durN - 4)); // new batteries get longer; cost per kW rises with the energy added
+      // M4 (demand response): stCurt, storage built with solar rises when wind and solar output is wasted (above c0, a times each 5 points, to max)
+      const stR = w.stCurt ? Math.min(w.stCurt.max, 0.35 * (1 + w.stCurt.a * Math.max(0, d.curtNet - w.stCurt.c0) / 0.05)) : 0.35;
+      // Project 2050 M4 (0.6.0): stR GW of batteries are built with each GW of solar (below). vfS counts what they do for solar's value, so solar's cost
+      // counts what they cost, less what a turbine giving the same firm capacity would cost. battShare: the share of that net cost charged; off, none is, as before
+      const stKW = stR * durF0 / durF, battNet = w.battShare ? w.battShare * Math.max(0, stKW * (cSt * durF * w.fcr + w.fom.stor) - stKW * stCN * (w.capex.ct * w.fcr + w.fom.ct) / 0.9) / (w.cf.newSolar * 8.76) : 0;
+      const effS = lc(cS, w.fom.solar, w.cf.newSolar) / vfS / mc + 0.25 * ctFirm + battNet, effW = (lc(cW, w.fom.wind, w.cf.newWind) - ptcLev) / vfW / mc + 0.3 * ctFirm;
       const capt = 7.124 * EF.gas * 0.9, incE = capInc(w, Pe, y + 1 <= S.q45End ? w.q45 : 0);
       const effCC0 = lc(w.capex.cc, w.fom.cc, 0.6) + 6.37 * w.gasPower + 2.1 + Pe * 6.37 * EF.gas;
       const effCCS = lc(w.capex.ccs * w.ccsCostMult, w.fom.ccs, 0.8) + 7.124 * w.gasPower + 6.6 + w.ts * capt + Pe * 7.124 * EF.gas - incE * capt;
@@ -615,10 +622,6 @@ const CFD = (() => {
       const mL = y + 1 < L.start ? 0 : Math.min(KL, Math.min(w.dispSpeed * dfL, room) / (0.25 * 8.76));
       if (y + 1 >= L.start) KL = Math.min(L.kMax, KL * (1 + L.kGrow * busy(mL / KL)));
       S.ldes += mL;
-      const durN = y + 1 <= 2038 ? 4 + (w.storDur38 - 4) * clamp((y + 1 - 2028) / 10, 0, 1) : w.storDur38 + (w.storDurEnd - w.storDur38) * (y + 1 - 2038) / 12, durF0 = 0.28 + 0.72 * durN / 4, durF = 0.28 + 0.72 * durN / 4 * (1 - w.storChem * clamp((y + 1 - 2030) / 10, 0, 1)), // new chemistries cut the cost of the energy part below NREL's lithium-ion path
-         stCN = Math.min(0.85, 0.6 + 0.05 * (durN - 4)); // new batteries get longer; cost per kW rises with the energy added
-      // M4 (demand response): stCurt, storage built with solar rises when wind and solar output is wasted (above c0, a times each 5 points, to max)
-      const stR = w.stCurt ? Math.min(w.stCurt.max, 0.35 * (1 + w.stCurt.a * Math.max(0, d.curtNet - w.stCurt.c0) / 0.05)) : 0.35;
       let mSt = mS * stR * durF0 / durF, mCT = 0; // the same spending buys more storage when it is cheaper
       // 0.2.1: with dcLoad, next year's peak counts next year's data-center growth too (it is not in loadGrowth), so firm capacity is planned for the load that is coming
       const peakN = (G * (1 + w.loadGrowth) + (w.dcLoad ? Math.max(0, dcAt(y + 1) - dcAt(y)) : 0)) / 8.76 * 1.5, credS2 = clamp(0.35 - 1.2 * d.solShare, 0.04, 0.35);
