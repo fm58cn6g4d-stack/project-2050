@@ -152,6 +152,18 @@ PJM's own study (October 2026) has 2.7 GW short in 2029, 11.6 in 2030, 14.1 in 2
 
 ## Limits
 
+- **The plan run goes beyond the records its growth rule was set from.** Each chain's response was set where q was about 1 to 3. In the plan run q for wind factories reaches 21, for wind developers 73 and for connection studies over 400. `gridsim/held.py` repeats the plan with growth held to what each chain has shown, and changes nothing else (`data/results/held.json`, money in 2026 dollars):
+
+  | The plan | Clean, 2035 | Clean, 2040 | Clean, 2050 | New wind and solar, 2035, GW a year | Cost, 2050 |
+  | --- | --: | --: | --: | --: | --: |
+  | As published | 74.2% | 89.8% | 92.7% | 63 wind + 74 solar | $447B |
+  | Wind factories held to the top of their record (q 3.2) | 74.4% | 89.8% | 92.7% | 62 + 83 | $447B |
+  | Wind developers too (17% a year) | 73.4% | 89.0% | 92.7% | 41 + 100 | $467B |
+  | Both at their usual record (27% and 11% a year) | 73.7% | 88.8% | 93.0% | 37 + 106 | $476B |
+  | Wind, solar developers (43%), crews (24%) and transformers (22%) | 73.6% | 89.1% | 93.0% | 42 + 97 | $485B |
+  | The same, and connection studies (20%) | 72.8% | 88.4% | 92.8% | 42 + 79 | $480B |
+
+  Solar takes most of wind's place, so the clean share falls by 1.4 points at most in 2035. Building in 2035 falls from 138 GW a year to 122 once connection studies are held, below the plan's goal of 140. Battery and solar factories aren't held, lead times stay at their central values, and the records are single figures, not ranges. The slow set below changes more things at once and does more harm.
 - **How fast industry answers prices** is the assumption that matters most for the plan. With slow answers and long lead times everywhere, 2035 is 70% clean; with fast ones, 79%. The response is fitted to each industry's own past booms, and a rule fitted to wind predicts the other industries badly, so it is weakest for industries that haven't had a boom.
 - **Connections** follow signed agreements, but how fast the waiting pile clears under the permitting law (four years, tested at three to seven) is a judgment. One range test gives a result we can't explain: if a larger share of agreements gets built, the plan's 2035 clean share falls by half a point.
 - **Small differences between runs mean little.** The model decides one year at a time, so a small change early can shift what gets built later. Several tests that should lower the plan's 2035 clean share raise it by 0.3 to 0.6 point (a later carbon price, credits that start in 2031, no restaffing). Read nothing into a difference under about half a point.
