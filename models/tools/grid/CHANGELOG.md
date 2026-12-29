@@ -4,7 +4,7 @@ Role: the version history of `MOD-grid`, newest first. Status: current.
 
 ## Since 0.6.1
 
-No run changed. `tests/yearly.py` now lists batteries and long storage apart; `yearly.csv` had added them together under batteries. New: what wind and solar earn beside the average price (`tests/solar_value.py`, `data/results/solar_value.json`).
+No existing run changed. The population model is now in the repository (`models/tools/population`), so the "outside the project repository" label is gone. One new check run asks whether Florida's shortage rests on one source for state populations (`gridsim/people_states.py`); it doesn't. The Southeast's loss near trains is no longer presented as a finding, because it depends on which lines the draft network counts as hourly. `tests/yearly.py` now lists batteries and long storage apart; `yearly.csv` had added them together under batteries. New: what wind and solar earn beside the average price (`tests/solar_value.py`, `data/results/solar_value.json`).
 
 ## 0.6.1 (2026-12-29)
 
