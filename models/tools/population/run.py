@@ -15,7 +15,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 import runlog  # noqa: E402
 YEARS = [2030, 2040, 2050, 2060, 2070]
-MODEL_ID, VERSION, STATUS = "MOD-population", "0.1.0", "exploratory"
+MODEL_ID, VERSION, STATUS = "MOD-population", "0.2.0", "exploratory"
 INPUTS = [HERE / "parameters.csv"] + [HERE / "data" / f for f in ("counties.csv", "moves.csv", "people_per_home.csv", "states-source.json")]
 
 
@@ -109,15 +109,17 @@ def served(C, net): return {y: C[f"served_{net}_{50 if y <= 2050 else 70}"] == 1
 def build(data=HERE / "data", states="uva"):
     C, M, S, H, p = load(data, states); P = trend(C, S, p); cap = p["receiving_limit", "none"]; high, low = danger(C, p)
     T = pd.DataFrame({y: whole(P[y], round(P[y].sum())) for y in YEARS})
-    moves = {"stations": steer(C, M, P, cap, served(C, "official_draft")), "maxnetwork": steer(C, M, P, cap, served(C, "maximum")), "danger": steer(C, M, P, cap, {y: low for y in YEARS}, high)}
-    moves = {k: pd.DataFrame({y: whole(d[y], 0) for y in YEARS}) for k, d in moves.items()}
+    net = {"stations": served(C, "official_draft"), "maxnetwork": served(C, "maximum"), "danger": {y: low for y in YEARS}}
+    def moved(k, extra):   # moves are worked out from each immigration level's own growth
+        d = steer(C, M, pd.DataFrame({2024: P[2024], **{y: P[y] + extra[y] for y in YEARS}}), cap, net[k], high if k == "danger" else None); return pd.DataFrame({y: whole(d[y], 0) for y in YEARS})
     share = p["steered_share", "none"]; O = C[["name"]].copy(); O["state_fips"] = C.index.str[:2]; O["people_2024"] = C.people_2024.round().astype(int)
     for level in ("expected", "lower", "higher"):
         extra = {y: p[f"immigration_{level}", "none"] * (y - 2026) * C.arrivals_per_10m.values / 1e7 for y in YEARS}
         for setting in ("trend", "stations", "danger"):
+            m = None if setting == "trend" else moved(setting, extra)
             for y in YEARS:
-                v = T[y] + extra[y] + (0 if setting == "trend" else share * moves[setting][y]); O[f"{level}_{setting}_{y}"] = whole(v, int(round(v.sum())))
-    I = C[["name"]].copy()
+                v = T[y] + extra[y] + (0 if m is None else share * m[y]); O[f"{level}_{setting}_{y}"] = whole(v, int(round(v.sum())))
+    I = C[["name"]].copy(); moves = {k: moved(k, {y: 0 for y in YEARS}) for k in net}
     for c in H: I[c] = H[c]
     for name, k, x in (("stations_full", "stations", 1), ("stations_maxnetwork", "maxnetwork", share), ("stations_maxnetwork_full", "maxnetwork", 1), ("danger_full", "danger", 1)):
         for y in (2030, 2040, 2050): I[f"expected_{name}_{y}"] = whole(T[y] + x * moves[k][y], T[y].sum())
@@ -136,6 +138,7 @@ def summary(O, I):
     return {"people_million": {"2024": m(now.sum()), **{k: {str(y): m(O[f"{k}_trend_{y}"].sum()) for y in YEARS} for k in ("expected", "lower", "higher")}},
             "counties": {"all": len(O), "smaller_than_2024_on_trend": {str(y): int((T[y] < now).sum()) for y in YEARS}},
             "placed_differently_from_trend_million": placed,
+            "placed_differently_by_immigration_million": {k: {s: {str(y): m((O[f"{k}_{s}_{y}"] - O[f"{k}_trend_{y}"]).clip(lower=0).sum()) for y in YEARS} for s in ("stations", "danger")} for k in ("lower", "expected", "higher")},
             "output_sha256": {"people.csv": hashlib.sha256(csv_text(O).encode()).hexdigest(), "grid_inputs.csv": hashlib.sha256(csv_text(I).encode()).hexdigest()}}
 
 
