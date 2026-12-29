@@ -16,7 +16,7 @@ import clean_power_path as c  # noqa: E402
 # model years. 2030's own closures are not in the table, so none are counted for 2030.
 OPEN = {2030: 139.4, 2031: 137.1, 2032: 113.4, 2033: 102.8, 2034: 96.5, 2035: 94.7, 2037: 93.3, 2040: 0.0}
 YEARS, LAST = range(2030, 2041), range(2030, 2057)
-BOOKED = dict(c.PROFILE)
+BOOKED = dict(c.PROFILE_BEFORE)         # as booked when this test was made, before memo 11 moved the plant workers
 PLANT = round(139.4e3 * 0.18 * 1.25)      # plant workers: 0.18 a MW, plus a quarter for contractors (clean_power_path.py's own arithmetic)
 
 
@@ -44,13 +44,13 @@ def cost(p):
     for y in LAST:
         pay = 0.5 * (c.guarantee_per_cohort(p.get(y, 0)) + c.guarantee_per_cohort(p.get(y - 1, 0))) * 1.03 ** (y - 2030)
         place = sum(c.G['tax_per_year'] * n / 8000 * max(0.0, 1 - 0.1 * (y - k)) for k, n in p.items() if k <= y) * 1.02 ** (y - 2030)
-        out[y] = pay + place + (c.G['refi_subsidy'] / 10 if y <= 2039 else 0.0)
+        out[y] = pay + place + (0.25 / 10 if y <= 2039 else 0.0)
     return out
 
 
 def main():
     base = cost(BOOKED)
-    m7 = c.memo7()
+    m7 = c.memo7(BOOKED, refi_total=0.25)
     assert all(abs(base[y] - m7[y]) < 1e-9 for y in YEARS), 'the copy of memo7() has drifted'
     f, b, old, u = K.m.load()
 

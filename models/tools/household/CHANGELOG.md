@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.31.0 (2026-12-28)
+
+The worker guarantee on the coal closing years of MOD-energy 0.5.0 and memo 11 (`DEC-2026-12-28-03`): the row CLI11, with its 2029 closures, $12.8B over FY2030-39 (was $15.1B). No code or interface change.
+- **Results:** Q-G over FY2030-39, a household a year: Q1 +$14,909 (was +$14,910), Q2 +$12,750 (+$12,752), Q3 +$10,521 (+$10,523), Q4 +$4,406 (+$4,408). B3 6.7% (unchanged); F2's thinnest gain +$244 (+$247).
+
 ## 0.30.0 (2026-12-25)
 
 The energy model's owners' decisions (MOD-energy 0.5.0): the row CES follows the rebooked C3A ($15B to $42B over FY2030-39), PH3 and E1h follow the rebooked CLI-1. No code or interface change.
