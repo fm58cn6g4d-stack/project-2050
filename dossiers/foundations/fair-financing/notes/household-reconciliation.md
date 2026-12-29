@@ -255,8 +255,8 @@ Fiscal context first: the booked plan runs an overall federal deficit of about $
 | Education (EDU-1, -3, -4, -5) | benefit | 830.0 | 830.0 | 1.00 | EDU, EDU3, EDU4 |
 | Scholarship credit repealed (EDU-7) | cost | 40.0 | 40.0 | 1.00 | EDU7 |
 | Housing (HOU-1) | benefit | 688.0 | 688.0 | 1.00 | HOU |
-| Clean-energy credits, household share (30% of CLI-1) | benefit | 252.0 | 252.0 | 1.00 | E1h, PH3 |
-| Work: apprenticeships, service, UI, wage insurance | benefit | 136.4 | 136.4 | 1.00 | LAB8, LAB9, LAB11, LAB18 |
+| Clean-energy credits, household share (30% of CLI-1) | benefit | 252.0 | 255.2 | 1.01 | E1h, PH3 |
+| Work: apprenticeships, service, UI, wage insurance | benefit | 136.4 | 136.6 | 1.00 | LAB8, LAB9, LAB11, LAB18 |
 | AI and work transition support (AI-4) | benefit | 200.0 | 200.0 | 1.00 | E12 |
 | Low-income energy: retrofits and bill protection (CLI-5W, CLI-5L) | benefit | 91.2 | 91.2 | 1.00 | CLIW, CLIL |
 | Carbon, border, methane and process fees (matched) | cost | 1,303.6 | 1,303.6 | 1.00 | C1, C2, C3, C1P, CB1 |
@@ -317,10 +317,10 @@ Bounded, not keyed:
 
 | | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q-G without them | +$14,053 | +$12,395 | +$10,656 | +$5,083 | −$68,544 | −$954,316 |
+| Q-G without them | +$14,054 | +$12,397 | +$10,659 | +$5,086 | −$68,541 | −$954,312 |
 | The E rows | +$441 | +$192 | −$100 | −$452 | −$1,082 | +$2,252 |
 | The minimum wage (MW less MWc) | +$419 | +$168 | −$29 | −$217 | −$811 | −$5,895 |
-| **Q-G as booked now** | **+$14,913** | **+$12,755** | **+$10,527** | **+$4,413** | **−$70,437** | **−$957,959** |
+| **Q-G as booked now** | **+$14,914** | **+$12,757** | **+$10,530** | **+$4,416** | **−$70,434** | **−$957,955** |
 
 | E row, $ a household a year (FY2030-39) | Q1 | Q2 | Q3 | Q4 | Q5 | Top 1% |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -395,7 +395,7 @@ Who gains and who pays for LAB-4.01's steps ($9.50 in January 2030 to $17.00 in 
 
 ## 4. What it means
 
-- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$14,913, Q2 +$12,755, Q3 +$10,527, Q4 +$4,413 a household a year (without the E rows and the minimum wage: +$14,053, +$12,395, +$10,656, +$5,083).
+- **Every fifth below the top comes out ahead over FY2030-39** with every booked line counted: Q1 +$14,914, Q2 +$12,757, Q3 +$10,530, Q4 +$4,416 a household a year (without the E rows and the minimum wage: +$14,054, +$12,397, +$10,659, +$5,086).
 - **The SS-7.01 fallback is the E row reaching the middle most broadly**, a payroll rate booked from 2037: $112B over FY2030-39 and $79B in FY2040 (−$720 a Q4 household), rising to a full point of payroll, about $247B, in FY2046. D3 and the take-home test now count it.
 - **The states' long-term care payment (S05) is the largest E row.** Care does not change: S05 changes who pays. But D3's H9 is HLT-9's federal net cost, which nets the states' payment at 50%, so it implies relief to state budgets on the other half; S05 returns that to the Treasury. Keyed on state income taxes paid (the reading D3 now takes: the states raise the payment from their own taxpayers): −$5 a Q1 household and −$243 a Q4 household a year over FY2030-39 (−$16 and −$713 in FY2040). Read as a change of payer only, with no household effect at all, the row would be zero and the fifths that much higher.
 - **Housing stage 2, the latest housing change, nets to +$236 a Q1 household a year over FY2030-39** (+$646 in FY2040) after the S11 cap; D3 now carries it (HOU2, HOU2c).
