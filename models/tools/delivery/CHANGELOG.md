@@ -5,6 +5,7 @@ Role: the version history of `MOD-delivery`, newest first, one entry per version
 ## 0.37.0 (2026-12-29)
 
 The booked plan's outlays follow MOD-energy 0.8.0 and the larger line-worker training (LAB-8L) and FY2029 apprentices (LAB-8; `spending_sort.csv`). `demand_world_build.csv` carries the new version label with the same build: it keeps the grid people would want, unlimited by line workers, because this model measures that shortage. No code or interface change.
+- **Results:** the demand world's build, line-worker shortage and clean power don't move (71, 108 and 138 GW in 2030, 2033 and 2035). The rough inflation readings move by at most 0.001 point and the policy-rate readings by at most 0.006 point; business payments rise by up to $1.7B a year (FY2040).
 
 ## 0.36.0 (2026-12-29)
 
