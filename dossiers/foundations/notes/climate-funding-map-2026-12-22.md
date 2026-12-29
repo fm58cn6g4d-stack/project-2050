@@ -23,7 +23,7 @@ Where this map differs from the ledger, the ledger is the one to fix (part 4).
 | The methane fee (REV-C3.01), *moved from R3 (Dec 22)* | Revenue, charged on emissions from January 1, 2030; EPA's running costs as a small mandatory appropriation (working choice) | Calendar 2030 |
 | Moving America's 2029 act (MOV-29) | Revenue (permanent, indexed fuel taxes with their steps; the clean-vehicle per-mile charge from October 1, 2031); general-fund grants "to carry out" rail and transit package one, with obligation deadlines; renewal top-ups | Fuel rates from October 1, 2029 |
 
-### R2: the FY2030 reconciliation act (about October 2029 to January 2030)
+### R2: the FY2030 reconciliation act (planned for summer 2029, the ledger's target the bookings use; the calendar model's central runs finish it about October 2029 to January 2030)
 
 | Provision | Kind of money | From |
 | --- | --- | --- |
