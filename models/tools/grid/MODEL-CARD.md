@@ -1,6 +1,6 @@
 # Grid simulator: model card
 
-Role: the model card of `MOD-grid`, which shows how the plan's power policies work, together and apart, on a realistic U.S. grid from 2026 to 2050. It serves Espen's planning. Status: **exploratory** (a planning aid; not reviewed for release). It books nothing: no budget figure, result of record or dossier number comes from it, and the energy model (`MOD-energy`) stays the source for those. Owner: the Project 2050 lead session (Claude Code), through GitHub issues on this repository. Version: 0.6.0, see [`CHANGELOG.md`](CHANGELOG.md). Every output is analysis of the evidence, not an official score or a benefit determination.
+Role: the model card of `MOD-grid`, which shows how the plan's power policies work, together and apart, on a realistic U.S. grid from 2026 to 2050. It serves Espen's planning. Status: **exploratory** (a planning aid; not reviewed for release). It books nothing: no budget figure, result of record or dossier number comes from it, and the energy model (`MOD-energy`) stays the source for those. Owner: the Project 2050 lead session (Claude Code), through GitHub issues on this repository. Version: 0.6.1, see [`CHANGELOG.md`](CHANGELOG.md). Every output is analysis of the evidence, not an official score or a benefit determination.
 
 License: the code is Apache 2.0, this card and the model's other writing are CC BY 4.0, and its parameter and data files are CC0 (see [`LICENSES.md`](../../../LICENSES.md); `DEC-2026-11-25-33`), except data from others, which keeps the terms listed in [`DATA-REGISTER.md`](DATA-REGISTER.md). The page includes the HiGHS solver (`web/highs.js`, `web/highs.wasm`, version 1.16.1), under the MIT license in `web/highs.LICENSE.txt`.
 
@@ -66,6 +66,20 @@ Every number the model assumes is a row of [`data/assumptions.csv`](data/assumpt
 `gridsim/extras.py` adds things to the finished plan run from the outside, one at a time, so the main runs and their fingerprint don't change. With nothing added it reproduces the plan exactly. It covers more rooftop solar with home batteries, car charging that moves and cars that feed power back, better use of today's lines, solar and batteries sharing a gas plant's grid connection, new hydro and pumped storage (`data/new_hydro.csv`, from ReEDS's public supply curves), cheaper geothermal, cheaper small reactors, and states lifting reactor limits. Most amounts and dates are assumptions, stated in `EX` and on the page. Hydro, rooftop, cars and line tools are added on a fixed schedule whether or not they pay. The model chooses the rest on cost. Not tested: savings on local wires, and rated credit for flexible cars in PJM's own test.
 
 The same file reads what a steady clean source would be worth in each region: energy, storm hours and clean credits, less its place in the connection queue. That stands in for fusion, wave power and clean fuels, which have no cost record to model.
+
+### Demand that follows where people live
+
+**Modeled with code stored outside the project repository.** The population model is a page of its own; only its output, added up by zone, is here (`data/people_zone.csv`). For that reason these are separate runs, not the simulator's standard, though Espen allowed either (December 28, 2026).
+
+The main runs have no population in them: homes, businesses and industry grow 0.4% a year everywhere, car charging is placed by each zone's power use, and heat pumps by power use and cold. `gridsim/people.py` replaces that from the outside, like the added sources, so the main runs and their fingerprint don't change. It uses the project's population model (`people.csv` and `grid_inputs.csv`, expected immigration; trend is the default). Zones are made of whole counties, so no county is split, and people add up exactly (`etl/p1_people.py`).
+
+- **Moves with people:** homes, local businesses, car charging (people times miles driven per person by state) and heat pumps (people times cold). Use per person is the same across a state.
+- **Stays:** data centers, industry, freight trucks, transit and rooftop panels.
+- **National demand is held** at the main run's, year by year and after prices, so a difference shows only the effect of location.
+- **`stations` and `danger` are tests, not goals.** `stations` asks whether people would choose to live elsewhere if they had access to train travel, on an early draft of the project's rail plan, a placeholder until the project has its own station list. Power for those trains, and less driving near stations, aren't counted. Each moves 25% of the growth that could be steered; `stations_full` and `danger_full` move all of it. Both shares are invented, and 100% is an upper limit, not a forecast.
+- **Fourteen runs:** the plan with cars and heat pumps placed with people but nobody moving; trend and the four tests, on the plan and on today's law; and three random shifts the size of `stations`, to show what chance alone does.
+
+On trend, the plan is 74.8% clean in 2035 (74.2% in the main run) and costs 1.4% less in 2050. Florida uses 19% more power in 2050 and is 14 GW short, for 33 hours, in a week with the weather of the December 2022 storm; the main run isn't short there. The 25% tests change little: the clearest effect is 11 TWh (1.2%) less power use in the Southeast in 2050 with stations. At 100%, stations takes 44 TWh (5%) from the Southeast in 2050, mostly to Texas, the Mid-Atlantic and California. Danger takes 13 TWh (3%) from Florida and as much from Texas, and leaves Florida 12 GW short instead of 14. No test moves the plan's 2035 clean share by more than 0.2 point, or its 2050 cost by more than 1%. Results: `data/results/people_runs.json`.
 
 ### Results borrowed from the regional check
 
@@ -151,6 +165,8 @@ PJM's own study (October 2026) has 2.7 GW short in 2029, 11.6 in 2030, 14.1 in 2
 - **Existing wind, solar and batteries** are replaced in place at the end of their lives, at full cost.
 - **The 2025 test and the forward years differ.** The test adds plant start-up limits, coal that runs whatever the price, and running reserve. The forward years leave them out so that hundreds of runs can finish; at 2025 gas prices the forward model makes 755 TWh of coal power against 739 recorded.
 - **Pairs of policies.** 53 pairs were run, and 20 sets of three among the policies that overlap most. The rest involve a policy that changes little alone. A mix that wasn't run is estimated. Twelve random mixes that played no part in building the estimate were run in full to test it: its 2035 clean share was off by 0.3 points in the middle case and 0.7 at worst, and by up to 2.2 points in another year. Twelve earlier mixes were used to choose the sets of three, so they aren't counted. Run a mix in full before relying on it.
+- **Where people move isn't in the main results.** They place growth evenly, which understates Florida, Texas and the Carolinas and overstates the Mid-Atlantic and Midwest. See "Demand that follows where people live".
+- **Money** in this card, the model and its saved runs is in 2025 dollars. The page shows 2026 dollars: 3.4% more, from consumer prices in the ten months published for both years (`gridsim/dollars.py`).
 - **Lines** are drawn as point-to-point links with typical lengths and dates. The stall draw is fixed, so runs can be compared, but any one modeled line is an illustration.
 - **State prices and the federal carbon price.** The higher applies. The law's crediting rule isn't written yet in that detail.
 

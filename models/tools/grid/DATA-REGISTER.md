@@ -23,6 +23,10 @@ Every source, with its date, license and what was done to it. "Raw" files stay o
 | NYISO Summer 2026 study | 2026 | Public report; facts only | Limits into and out of Long Island and New York City | `limit_overrides.csv` |
 | HIFLD transmission lines (ArcGIS copy) | 2024 copy | Public domain | Map drawing and distance to the nearest line. Never used for how much a line can carry | `web/data/map.json` |
 | NATCARB saline formations (ArcGIS copy) | Atlas V | Public domain | Which plants are within 100 miles of rock that can store CO2 | `storage_geology.json`, `storage_zones.json`, `coal_storage_miles.csv` |
+| [Project 2050 population model](https://claude.ai/artifact/8TMWyLN6KoMhviZTqYW959), `people.csv` (sha256 `f6283c9d`) and `grid_inputs.csv` (`bb85bda2`) | December 2026 | Project file; estimated from public data | People by county to 2050, added up to zones | `people_zone.csv` |
+| [BLS consumer prices, CPI-U, all items, not seasonally adjusted](https://fred.stlouisfed.org/data/CPIAUCNS.txt) | December 10, 2026 | Public domain | Turns the page's money from 2025 to 2026 dollars | `cpi_monthly.csv` |
+| [FHWA Highway Statistics 2024, table VM-2](https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm) | October 17, 2025 | Public domain | Miles driven by state, to place car charging | `vehicle_miles_2024.csv` |
+| EIA Form 861M, 2025 sales by sector | 2026 | Public domain | Homes, businesses and industry by state | `sector_sales_2025.csv` |
 | U.S. Census county boundaries (us-atlas) | 2017 | Public domain; ISC for the package | Map | `web/data/map.json` |
 | Sargent & Lundy for EIA, unit cost study | May 2018 | U.S. government report | Yearly cost of keeping a coal unit | `assumptions.csv` |
 | Lazard; Berkeley Lab; EPRI; DOE; FERC | 2024 to 2026 | Public reports; facts only | Gas plant costs, queues, connection costs, turbine supply | `assumptions.csv`, `research/` |

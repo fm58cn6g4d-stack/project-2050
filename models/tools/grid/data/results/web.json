@@ -17,7 +17,7 @@
     "short": 0,
     "load": 4940050665.15
    },
-   "seconds": 1.1
+   "seconds": 1.2
   },
   {
    "case": "current",
@@ -35,7 +35,7 @@
     "short": 0,
     "load": 108015055.97
    },
-   "seconds": 0.8
+   "seconds": 1.0
   },
   {
    "case": "current",
@@ -53,7 +53,7 @@
     "short": 0,
     "load": 98169476.25
    },
-   "seconds": 0.8
+   "seconds": 0.9
   },
   {
    "case": "plan",
@@ -71,7 +71,7 @@
     "short": 0,
     "load": 5252451158.97
    },
-   "seconds": 0.5
+   "seconds": 0.8
   },
   {
    "case": "plan",
@@ -107,7 +107,7 @@
     "short": 0,
     "load": 109255259.53
    },
-   "seconds": 0.6
+   "seconds": 0.9
   },
   {
    "case": "plan",
@@ -125,7 +125,7 @@
     "short": 0,
     "load": 6863080080.18
    },
-   "seconds": 0.5
+   "seconds": 0.7
   },
   {
    "case": "plan",
@@ -143,7 +143,7 @@
     "short": 457.19,
     "load": 184508733.15
    },
-   "seconds": 0.8
+   "seconds": 1.2
   },
   {
    "case": "plan",
@@ -161,7 +161,7 @@
     "short": 0,
     "load": 156627078.08
    },
-   "seconds": 0.8
+   "seconds": 1.2
   }
  ]
 }
