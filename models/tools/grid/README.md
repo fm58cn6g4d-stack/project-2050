@@ -38,6 +38,7 @@ python3 tests/coal_dates.py  # closing dates for coal plants that take a loan
 python3 etl/p1_people.py people.csv grid_inputs.csv ; python3 -m gridsim.people check ; python3 -m gridsim.people run ; python3 -m gridsim.people_compare   # demand that follows where people live
 python3 -m gridsim.people_states people people-without-uva.csv ; python3 -m gridsim.people_states run ; python3 -m gridsim.people_states compare   # the same trend with another source for state totals. All three people files come from ../population/run.py
 python3 -m gridsim.held run ; python3 -m gridsim.held compare   # the plan with supply chains held to growth they have shown before
+python3 -m gridsim.orders run ; python3 -m gridsim.orders compare   # the same with early wind turbine orders
 python3 -m gridsim.dollars       # last: the page's money, from 2025 to 2026 dollars
 python3 tests/yearly.py  # yearly figures for the comparison with MOD-energy
 python3 tests/solar_value.py ; python3 tests/solar_value.py batteries  # what wind and solar earn beside the average price
