@@ -1,0 +1,1514 @@
+{
+ "runs": {
+  "plan": {
+   "2030": {
+    "solar": {
+     "national": {
+      "average": 45.9044,
+      "delivered": 38.1944,
+      "available": 38.1762,
+      "share_delivered": 0.832,
+      "share_available": 0.8316,
+      "twh": 715.3916,
+      "waste": 0.0005,
+      "average_all": 56.7076,
+      "available_all": 39.9878,
+      "share_all": 0.7052
+     },
+     "ERCOT": {
+      "average": 34.9532,
+      "delivered": 32.1725,
+      "available": 32.1725,
+      "share_delivered": 0.9204,
+      "share_available": 0.9204,
+      "twh": 161.8616,
+      "waste": 0.0,
+      "average_all": 74.6816,
+      "available_all": 35.7121,
+      "share_all": 0.4782
+     },
+     "CAISO": {
+      "average": 53.5933,
+      "delivered": 44.5201,
+      "available": 44.5201,
+      "share_delivered": 0.8307,
+      "share_available": 0.8307,
+      "twh": 97.5837,
+      "waste": 0.0,
+      "average_all": 54.0595,
+      "available_all": 44.7743,
+      "share_all": 0.8282
+     },
+     "MISO": {
+      "average": 40.917,
+      "delivered": 37.5918,
+      "available": 37.5918,
+      "share_delivered": 0.9187,
+      "share_available": 0.9187,
+      "twh": 93.6902,
+      "waste": 0.0,
+      "average_all": 41.4535,
+      "available_all": 37.9632,
+      "share_all": 0.9158
+     },
+     "WestConnect": {
+      "average": 34.103,
+      "delivered": 26.3556,
+      "available": 26.3556,
+      "share_delivered": 0.7728,
+      "share_available": 0.7728,
+      "twh": 89.3553,
+      "waste": 0.0,
+      "average_all": 34.4989,
+      "available_all": 26.6082,
+      "share_all": 0.7713
+     },
+     "SERTP": {
+      "average": 51.5478,
+      "delivered": 50.4154,
+      "available": 50.4154,
+      "share_delivered": 0.978,
+      "share_available": 0.978,
+      "twh": 59.7421,
+      "waste": 0.0,
+      "average_all": 52.1078,
+      "available_all": 50.8559,
+      "share_all": 0.976
+     }
+    },
+    "wind": {
+     "national": {
+      "average": 45.9044,
+      "delivered": 35.7508,
+      "available": 35.6278,
+      "share_delivered": 0.7788,
+      "share_available": 0.7761,
+      "twh": 589.897,
+      "waste": 0.0034,
+      "average_all": 56.7076,
+      "available_all": 40.7603,
+      "share_all": 0.7188
+     },
+     "ERCOT": {
+      "average": 34.9532,
+      "delivered": 35.4162,
+      "available": 35.4162,
+      "share_delivered": 1.0132,
+      "share_available": 1.0132,
+      "twh": 132.2791,
+      "waste": 0.0,
+      "average_all": 74.6816,
+      "available_all": 49.4088,
+      "share_all": 0.6616
+     },
+     "CAISO": {
+      "average": 53.5933,
+      "delivered": 50.1278,
+      "available": 50.1278,
+      "share_delivered": 0.9353,
+      "share_available": 0.9353,
+      "twh": 17.0144,
+      "waste": 0.0,
+      "average_all": 54.0595,
+      "available_all": 50.5378,
+      "share_all": 0.9349
+     },
+     "MISO": {
+      "average": 40.917,
+      "delivered": 37.8603,
+      "available": 37.8603,
+      "share_delivered": 0.9253,
+      "share_available": 0.9253,
+      "twh": 128.0015,
+      "waste": 0.0,
+      "average_all": 41.4535,
+      "available_all": 38.2887,
+      "share_all": 0.9237
+     },
+     "WestConnect": {
+      "average": 34.103,
+      "delivered": 30.7301,
+      "available": 30.7301,
+      "share_delivered": 0.9011,
+      "share_available": 0.9011,
+      "twh": 57.5429,
+      "waste": 0.0,
+      "average_all": 34.4989,
+      "available_all": 31.0185,
+      "share_all": 0.8991
+     },
+     "SERTP": {
+      "average": 51.5478,
+      "delivered": 54.6991,
+      "available": 54.6991,
+      "share_delivered": 1.0611,
+      "share_available": 1.0611,
+      "twh": 2.8688,
+      "waste": 0.0,
+      "average_all": 52.1078,
+      "available_all": 55.679,
+      "share_all": 1.0685
+     }
+    },
+    "mix": {
+     "solar_share": 0.1441,
+     "battery_gw": 126.9,
+     "long_storage_gw": 0.8
+    }
+   },
+   "2035": {
+    "solar": {
+     "national": {
+      "average": 54.106,
+      "delivered": 21.0707,
+      "available": 20.1974,
+      "share_delivered": 0.3894,
+      "share_available": 0.3733,
+      "twh": 1625.3869,
+      "waste": 0.0414,
+      "average_all": 63.066,
+      "available_all": 20.5921,
+      "share_all": 0.3265
+     },
+     "ERCOT": {
+      "average": 29.3772,
+      "delivered": 5.8914,
+      "available": 5.668,
+      "share_delivered": 0.2005,
+      "share_available": 0.1929,
+      "twh": 418.3415,
+      "waste": 0.0379,
+      "average_all": 29.9676,
+      "available_all": 5.9583,
+      "share_all": 0.1988
+     },
+     "MISO": {
+      "average": 52.0428,
+      "delivered": 29.3026,
+      "available": 29.1048,
+      "share_delivered": 0.563,
+      "share_available": 0.5592,
+      "twh": 260.3934,
+      "waste": 0.0068,
+      "average_all": 58.7823,
+      "available_all": 29.6887,
+      "share_all": 0.5051
+     },
+     "CAISO": {
+      "average": 36.4224,
+      "delivered": 3.8003,
+      "available": 3.5642,
+      "share_delivered": 0.1043,
+      "share_available": 0.0979,
+      "twh": 188.9217,
+      "waste": 0.0621,
+      "average_all": 36.953,
+      "available_all": 3.8527,
+      "share_all": 0.1043
+     },
+     "WestConnect": {
+      "average": 27.2166,
+      "delivered": 1.7427,
+      "available": 1.5549,
+      "share_delivered": 0.064,
+      "share_available": 0.0571,
+      "twh": 141.5354,
+      "waste": 0.1078,
+      "average_all": 27.7111,
+      "available_all": 1.8666,
+      "share_all": 0.0674
+     },
+     "SPP": {
+      "average": 28.0723,
+      "delivered": 17.6426,
+      "available": 15.7614,
+      "share_delivered": 0.6285,
+      "share_available": 0.5615,
+      "twh": 125.2271,
+      "waste": 0.1066,
+      "average_all": 39.2834,
+      "available_all": 16.5178,
+      "share_all": 0.4205
+     }
+    },
+    "wind": {
+     "national": {
+      "average": 54.106,
+      "delivered": 34.9474,
+      "available": 33.9472,
+      "share_delivered": 0.6459,
+      "share_available": 0.6274,
+      "twh": 1211.4357,
+      "waste": 0.0286,
+      "average_all": 63.066,
+      "available_all": 37.4849,
+      "share_all": 0.5944
+     },
+     "ERCOT": {
+      "average": 29.3772,
+      "delivered": 22.7805,
+      "available": 22.4027,
+      "share_delivered": 0.7754,
+      "share_available": 0.7626,
+      "twh": 243.9372,
+      "waste": 0.0166,
+      "average_all": 29.9676,
+      "available_all": 22.7635,
+      "share_all": 0.7596
+     },
+     "MISO": {
+      "average": 52.0428,
+      "delivered": 32.4894,
+      "available": 32.059,
+      "share_delivered": 0.6243,
+      "share_available": 0.616,
+      "twh": 290.195,
+      "waste": 0.0132,
+      "average_all": 58.7823,
+      "available_all": 35.1324,
+      "share_all": 0.5977
+     },
+     "CAISO": {
+      "average": 36.4224,
+      "delivered": 27.2727,
+      "available": 26.6576,
+      "share_delivered": 0.7488,
+      "share_available": 0.7319,
+      "twh": 21.9447,
+      "waste": 0.0226,
+      "average_all": 36.953,
+      "available_all": 27.1256,
+      "share_all": 0.7341
+     },
+     "WestConnect": {
+      "average": 27.2166,
+      "delivered": 21.0514,
+      "available": 20.0025,
+      "share_delivered": 0.7735,
+      "share_available": 0.7349,
+      "twh": 77.7419,
+      "waste": 0.0498,
+      "average_all": 27.7111,
+      "available_all": 20.3371,
+      "share_all": 0.7339
+     },
+     "SPP": {
+      "average": 28.0723,
+      "delivered": 23.8509,
+      "available": 21.9743,
+      "share_delivered": 0.8496,
+      "share_available": 0.7828,
+      "twh": 231.1871,
+      "waste": 0.0787,
+      "average_all": 39.2834,
+      "available_all": 23.7058,
+      "share_all": 0.6035
+     }
+    },
+    "mix": {
+     "solar_share": 0.305,
+     "battery_gw": 195.3,
+     "long_storage_gw": 6.6
+    }
+   },
+   "2040": {
+    "solar": {
+     "national": {
+      "average": 43.5244,
+      "delivered": 22.2777,
+      "available": 21.1493,
+      "share_delivered": 0.5118,
+      "share_available": 0.4859,
+      "twh": 2119.3586,
+      "waste": 0.0506,
+      "average_all": 51.7179,
+      "available_all": 22.5146,
+      "share_all": 0.4353
+     },
+     "ERCOT": {
+      "average": 37.3946,
+      "delivered": 22.168,
+      "available": 21.3796,
+      "share_delivered": 0.5928,
+      "share_available": 0.5717,
+      "twh": 419.3623,
+      "waste": 0.0356,
+      "average_all": 50.1834,
+      "available_all": 22.7752,
+      "share_all": 0.4538
+     },
+     "MISO": {
+      "average": 44.0554,
+      "delivered": 27.2263,
+      "available": 25.9042,
+      "share_delivered": 0.618,
+      "share_available": 0.588,
+      "twh": 380.7837,
+      "waste": 0.0486,
+      "average_all": 53.5182,
+      "available_all": 27.6997,
+      "share_all": 0.5176
+     },
+     "SERTP": {
+      "average": 49.9426,
+      "delivered": 27.473,
+      "available": 27.0365,
+      "share_delivered": 0.5501,
+      "share_available": 0.5414,
+      "twh": 301.7834,
+      "waste": 0.0159,
+      "average_all": 51.8504,
+      "available_all": 27.4824,
+      "share_all": 0.53
+     },
+     "PJM": {
+      "average": 52.231,
+      "delivered": 27.5508,
+      "available": 26.6253,
+      "share_delivered": 0.5275,
+      "share_available": 0.5098,
+      "twh": 227.7353,
+      "waste": 0.0336,
+      "average_all": 66.0214,
+      "available_all": 30.895,
+      "share_all": 0.468
+     },
+     "FRCC": {
+      "average": 55.3523,
+      "delivered": 26.5072,
+      "available": 26.1091,
+      "share_delivered": 0.4789,
+      "share_available": 0.4717,
+      "twh": 217.0964,
+      "waste": 0.015,
+      "average_all": 55.8082,
+      "available_all": 26.4185,
+      "share_all": 0.4734
+     }
+    },
+    "wind": {
+     "national": {
+      "average": 43.5244,
+      "delivered": 34.8001,
+      "available": 33.0714,
+      "share_delivered": 0.7996,
+      "share_available": 0.7598,
+      "twh": 2067.4681,
+      "waste": 0.0497,
+      "average_all": 51.7179,
+      "available_all": 37.8544,
+      "share_all": 0.7319
+     },
+     "ERCOT": {
+      "average": 37.3946,
+      "delivered": 31.8359,
+      "available": 31.2781,
+      "share_delivered": 0.8514,
+      "share_available": 0.8364,
+      "twh": 337.7285,
+      "waste": 0.0175,
+      "average_all": 50.1834,
+      "available_all": 35.9077,
+      "share_all": 0.7155
+     },
+     "MISO": {
+      "average": 44.0554,
+      "delivered": 31.6426,
+      "available": 29.1777,
+      "share_delivered": 0.7182,
+      "share_available": 0.6623,
+      "twh": 407.4646,
+      "waste": 0.0779,
+      "average_all": 53.5182,
+      "available_all": 33.1837,
+      "share_all": 0.62
+     },
+     "SERTP": {
+      "average": 49.9426,
+      "delivered": 48.6124,
+      "available": 48.3691,
+      "share_delivered": 0.9734,
+      "share_available": 0.9685,
+      "twh": 111.4753,
+      "waste": 0.005,
+      "average_all": 51.8504,
+      "available_all": 54.4118,
+      "share_all": 1.0494
+     },
+     "PJM": {
+      "average": 52.231,
+      "delivered": 45.0461,
+      "available": 44.8181,
+      "share_delivered": 0.8624,
+      "share_available": 0.8581,
+      "twh": 478.3928,
+      "waste": 0.0051,
+      "average_all": 66.0214,
+      "available_all": 54.0503,
+      "share_all": 0.8187
+     },
+     "FRCC": {
+      "average": 55.3523,
+      "delivered": 55.3481,
+      "available": 55.2088,
+      "share_delivered": 0.9999,
+      "share_available": 0.9974,
+      "twh": 4.7283,
+      "waste": 0.0025,
+      "average_all": 55.8082,
+      "available_all": 55.8785,
+      "share_all": 1.0013
+     }
+    },
+    "mix": {
+     "solar_share": 0.3531,
+     "battery_gw": 350.2,
+     "long_storage_gw": 22.4
+    }
+   },
+   "2050": {
+    "solar": {
+     "national": {
+      "average": 44.3346,
+      "delivered": 24.0504,
+      "available": 21.7188,
+      "share_delivered": 0.5425,
+      "share_available": 0.4899,
+      "twh": 2149.2537,
+      "waste": 0.0969,
+      "average_all": 53.3986,
+      "available_all": 23.0086,
+      "share_all": 0.4309
+     },
+     "ERCOT": {
+      "average": 41.489,
+      "delivered": 24.6002,
+      "available": 22.6455,
+      "share_delivered": 0.5929,
+      "share_available": 0.5458,
+      "twh": 483.5403,
+      "waste": 0.0795,
+      "average_all": 54.2545,
+      "available_all": 23.9919,
+      "share_all": 0.4422
+     },
+     "MISO": {
+      "average": 41.3198,
+      "delivered": 24.4555,
+      "available": 22.1084,
+      "share_delivered": 0.5919,
+      "share_available": 0.5351,
+      "twh": 375.2065,
+      "waste": 0.096,
+      "average_all": 50.7721,
+      "available_all": 23.6073,
+      "share_all": 0.465
+     },
+     "SERTP": {
+      "average": 43.6884,
+      "delivered": 25.5273,
+      "available": 24.3926,
+      "share_delivered": 0.5843,
+      "share_available": 0.5583,
+      "twh": 324.6815,
+      "waste": 0.0445,
+      "average_all": 47.2472,
+      "available_all": 24.9361,
+      "share_all": 0.5278
+     },
+     "PJM": {
+      "average": 52.0728,
+      "delivered": 29.4834,
+      "available": 27.0242,
+      "share_delivered": 0.5662,
+      "share_available": 0.519,
+      "twh": 222.1508,
+      "waste": 0.0834,
+      "average_all": 62.857,
+      "available_all": 29.2363,
+      "share_all": 0.4651
+     },
+     "FRCC": {
+      "average": 52.8409,
+      "delivered": 26.7339,
+      "available": 25.4105,
+      "share_delivered": 0.5059,
+      "share_available": 0.4809,
+      "twh": 211.8125,
+      "waste": 0.0495,
+      "average_all": 56.083,
+      "available_all": 26.1785,
+      "share_all": 0.4668
+     }
+    },
+    "wind": {
+     "national": {
+      "average": 44.3346,
+      "delivered": 37.0228,
+      "available": 34.8344,
+      "share_delivered": 0.8351,
+      "share_available": 0.7857,
+      "twh": 2869.8502,
+      "waste": 0.0591,
+      "average_all": 53.3986,
+      "available_all": 40.7375,
+      "share_all": 0.7629
+     },
+     "ERCOT": {
+      "average": 41.489,
+      "delivered": 36.6181,
+      "available": 34.8777,
+      "share_delivered": 0.8826,
+      "share_available": 0.8406,
+      "twh": 378.2681,
+      "waste": 0.0475,
+      "average_all": 54.2545,
+      "available_all": 39.6262,
+      "share_all": 0.7304
+     },
+     "MISO": {
+      "average": 41.3198,
+      "delivered": 31.0957,
+      "available": 29.1717,
+      "share_delivered": 0.7526,
+      "share_available": 0.706,
+      "twh": 601.5112,
+      "waste": 0.0619,
+      "average_all": 50.7721,
+      "available_all": 35.2186,
+      "share_all": 0.6937
+     },
+     "SERTP": {
+      "average": 43.6884,
+      "delivered": 37.8832,
+      "available": 36.6313,
+      "share_delivered": 0.8671,
+      "share_available": 0.8385,
+      "twh": 309.2803,
+      "waste": 0.033,
+      "average_all": 47.2472,
+      "available_all": 44.4922,
+      "share_all": 0.9417
+     },
+     "PJM": {
+      "average": 52.0728,
+      "delivered": 45.0325,
+      "available": 44.176,
+      "share_delivered": 0.8648,
+      "share_available": 0.8484,
+      "twh": 596.0984,
+      "waste": 0.019,
+      "average_all": 62.857,
+      "available_all": 52.0193,
+      "share_all": 0.8276
+     },
+     "FRCC": {
+      "average": 52.8409,
+      "delivered": 41.84,
+      "available": 41.0007,
+      "share_delivered": 0.7918,
+      "share_available": 0.7759,
+      "twh": 10.763,
+      "waste": 0.0201,
+      "average_all": 56.083,
+      "available_all": 48.6968,
+      "share_all": 0.8683
+     }
+    },
+    "mix": {
+     "solar_share": 0.3129,
+     "battery_gw": 358.9,
+     "long_storage_gw": 72.7
+    }
+   }
+  },
+  "current": {
+   "2030": {
+    "solar": {
+     "national": {
+      "average": 45.8434,
+      "delivered": 38.2555,
+      "available": 38.2392,
+      "share_delivered": 0.8345,
+      "share_available": 0.8341,
+      "twh": 710.7579,
+      "waste": 0.0004,
+      "average_all": 55.5498,
+      "available_all": 39.8607,
+      "share_all": 0.7176
+     },
+     "ERCOT": {
+      "average": 35.26,
+      "delivered": 32.5613,
+      "available": 32.5613,
+      "share_delivered": 0.9235,
+      "share_available": 0.9235,
+      "twh": 159.3417,
+      "waste": 0.0,
+      "average_all": 66.5214,
+      "available_all": 35.411,
+      "share_all": 0.5323
+     },
+     "CAISO": {
+      "average": 52.9844,
+      "delivered": 44.1915,
+      "available": 44.1915,
+      "share_delivered": 0.834,
+      "share_available": 0.834,
+      "twh": 97.5837,
+      "waste": 0.0,
+      "average_all": 53.4462,
+      "available_all": 44.4448,
+      "share_all": 0.8316
+     },
+     "MISO": {
+      "average": 40.9153,
+      "delivered": 37.6226,
+      "available": 37.6226,
+      "share_delivered": 0.9195,
+      "share_available": 0.9195,
+      "twh": 96.3825,
+      "waste": 0.0,
+      "average_all": 41.4462,
+      "available_all": 37.9912,
+      "share_all": 0.9166
+     },
+     "WestConnect": {
+      "average": 33.9937,
+      "delivered": 26.476,
+      "available": 26.476,
+      "share_delivered": 0.7789,
+      "share_available": 0.7789,
+      "twh": 88.9108,
+      "waste": 0.0,
+      "average_all": 34.3873,
+      "available_all": 26.7281,
+      "share_all": 0.7773
+     },
+     "SERTP": {
+      "average": 51.4517,
+      "delivered": 50.3767,
+      "available": 50.3767,
+      "share_delivered": 0.9791,
+      "share_available": 0.9791,
+      "twh": 59.9544,
+      "waste": 0.0,
+      "average_all": 52.0037,
+      "available_all": 50.813,
+      "share_all": 0.9771
+     }
+    },
+    "wind": {
+     "national": {
+      "average": 45.8434,
+      "delivered": 35.8554,
+      "available": 35.73,
+      "share_delivered": 0.7821,
+      "share_available": 0.7794,
+      "twh": 588.7908,
+      "waste": 0.0035,
+      "average_all": 55.5498,
+      "available_all": 40.2851,
+      "share_all": 0.7252
+     },
+     "ERCOT": {
+      "average": 35.26,
+      "delivered": 35.7269,
+      "available": 35.7269,
+      "share_delivered": 1.0132,
+      "share_available": 1.0132,
+      "twh": 132.1076,
+      "waste": 0.0,
+      "average_all": 66.5214,
+      "available_all": 47.0325,
+      "share_all": 0.707
+     },
+     "CAISO": {
+      "average": 52.9844,
+      "delivered": 49.8162,
+      "available": 49.8162,
+      "share_delivered": 0.9402,
+      "share_available": 0.9402,
+      "twh": 20.6797,
+      "waste": 0.0,
+      "average_all": 53.4462,
+      "available_all": 50.2275,
+      "share_all": 0.9398
+     },
+     "MISO": {
+      "average": 40.9153,
+      "delivered": 37.7043,
+      "available": 37.7043,
+      "share_delivered": 0.9215,
+      "share_available": 0.9215,
+      "twh": 125.7931,
+      "waste": 0.0,
+      "average_all": 41.4462,
+      "available_all": 38.1238,
+      "share_all": 0.9198
+     },
+     "WestConnect": {
+      "average": 33.9937,
+      "delivered": 30.6441,
+      "available": 30.6441,
+      "share_delivered": 0.9015,
+      "share_available": 0.9015,
+      "twh": 57.5429,
+      "waste": 0.0,
+      "average_all": 34.3873,
+      "available_all": 30.932,
+      "share_all": 0.8995
+     },
+     "SERTP": {
+      "average": 51.4517,
+      "delivered": 54.5605,
+      "available": 54.5605,
+      "share_delivered": 1.0604,
+      "share_available": 1.0604,
+      "twh": 2.6234,
+      "waste": 0.0,
+      "average_all": 52.0037,
+      "available_all": 55.5253,
+      "share_all": 1.0677
+     }
+    },
+    "mix": {
+     "solar_share": 0.1435,
+     "battery_gw": 124.5,
+     "long_storage_gw": 0.8
+    }
+   },
+   "2035": {
+    "solar": {
+     "national": {
+      "average": 43.3606,
+      "delivered": 33.2108,
+      "available": 33.1374,
+      "share_delivered": 0.7659,
+      "share_available": 0.7642,
+      "twh": 1035.5742,
+      "waste": 0.0022,
+      "average_all": 48.361,
+      "available_all": 33.7068,
+      "share_all": 0.697
+     },
+     "ERCOT": {
+      "average": 35.0218,
+      "delivered": 31.0012,
+      "available": 31.0012,
+      "share_delivered": 0.8852,
+      "share_available": 0.8852,
+      "twh": 257.0286,
+      "waste": 0.0,
+      "average_all": 47.7867,
+      "available_all": 32.3365,
+      "share_all": 0.6767
+     },
+     "CAISO": {
+      "average": 43.8639,
+      "delivered": 23.9009,
+      "available": 23.8666,
+      "share_delivered": 0.5449,
+      "share_available": 0.5441,
+      "twh": 131.6356,
+      "waste": 0.0014,
+      "average_all": 44.3672,
+      "available_all": 24.1336,
+      "share_all": 0.544
+     },
+     "SERTP": {
+      "average": 48.3192,
+      "delivered": 42.3347,
+      "available": 42.3347,
+      "share_delivered": 0.8761,
+      "share_available": 0.8761,
+      "twh": 121.2321,
+      "waste": 0.0,
+      "average_all": 57.5175,
+      "available_all": 42.7198,
+      "share_all": 0.7427
+     },
+     "MISO": {
+      "average": 41.7349,
+      "delivered": 37.7149,
+      "available": 37.7149,
+      "share_delivered": 0.9037,
+      "share_available": 0.9037,
+      "twh": 105.4108,
+      "waste": 0.0,
+      "average_all": 43.9368,
+      "available_all": 38.0743,
+      "share_all": 0.8666
+     },
+     "FRCC": {
+      "average": 43.982,
+      "delivered": 35.5432,
+      "available": 35.5432,
+      "share_delivered": 0.8081,
+      "share_available": 0.8081,
+      "twh": 103.4028,
+      "waste": 0.0,
+      "average_all": 44.4242,
+      "available_all": 35.8324,
+      "share_all": 0.8066
+     }
+    },
+    "wind": {
+     "national": {
+      "average": 43.3606,
+      "delivered": 38.3594,
+      "available": 38.2644,
+      "share_delivered": 0.8847,
+      "share_available": 0.8825,
+      "twh": 857.7367,
+      "waste": 0.0025,
+      "average_all": 48.361,
+      "available_all": 41.1144,
+      "share_all": 0.8502
+     },
+     "ERCOT": {
+      "average": 35.0218,
+      "delivered": 35.1416,
+      "available": 35.1416,
+      "share_delivered": 1.0034,
+      "share_available": 1.0034,
+      "twh": 235.9779,
+      "waste": 0.0,
+      "average_all": 47.7867,
+      "available_all": 39.781,
+      "share_all": 0.8325
+     },
+     "CAISO": {
+      "average": 43.8639,
+      "delivered": 40.5919,
+      "available": 40.5461,
+      "share_delivered": 0.9254,
+      "share_available": 0.9244,
+      "twh": 21.9966,
+      "waste": 0.0011,
+      "average_all": 44.3672,
+      "available_all": 40.9866,
+      "share_all": 0.9238
+     },
+     "SERTP": {
+      "average": 48.3192,
+      "delivered": 50.0003,
+      "available": 50.0003,
+      "share_delivered": 1.0348,
+      "share_available": 1.0348,
+      "twh": 10.747,
+      "waste": 0.0,
+      "average_all": 57.5175,
+      "available_all": 77.1616,
+      "share_all": 1.3415
+     },
+     "MISO": {
+      "average": 41.7349,
+      "delivered": 38.5394,
+      "available": 38.5394,
+      "share_delivered": 0.9234,
+      "share_available": 0.9234,
+      "twh": 138.3728,
+      "waste": 0.0,
+      "average_all": 43.9368,
+      "available_all": 41.0275,
+      "share_all": 0.9338
+     }
+    },
+    "mix": {
+     "solar_share": 0.1954,
+     "battery_gw": 126.1,
+     "long_storage_gw": 5.3
+    }
+   },
+   "2040": {
+    "solar": {
+     "national": {
+      "average": 42.0976,
+      "delivered": 30.8022,
+      "available": 30.4714,
+      "share_delivered": 0.7317,
+      "share_available": 0.7238,
+      "twh": 1221.5886,
+      "waste": 0.0107,
+      "average_all": 47.9864,
+      "available_all": 31.1882,
+      "share_all": 0.6499
+     },
+     "ERCOT": {
+      "average": 35.1036,
+      "delivered": 28.8122,
+      "available": 28.7673,
+      "share_delivered": 0.8208,
+      "share_available": 0.8195,
+      "twh": 284.6267,
+      "waste": 0.0016,
+      "average_all": 47.8727,
+      "available_all": 30.088,
+      "share_all": 0.6285
+     },
+     "SERTP": {
+      "average": 45.6323,
+      "delivered": 33.9632,
+      "available": 33.949,
+      "share_delivered": 0.7443,
+      "share_available": 0.744,
+      "twh": 177.8704,
+      "waste": 0.0004,
+      "average_all": 52.066,
+      "available_all": 34.4254,
+      "share_all": 0.6612
+     },
+     "MISO": {
+      "average": 41.7345,
+      "delivered": 35.3863,
+      "available": 35.3863,
+      "share_delivered": 0.8479,
+      "share_available": 0.8479,
+      "twh": 147.3629,
+      "waste": 0.0,
+      "average_all": 47.2962,
+      "available_all": 36.2851,
+      "share_all": 0.7672
+     },
+     "PJM": {
+      "average": 45.536,
+      "delivered": 34.8405,
+      "available": 34.7627,
+      "share_delivered": 0.7651,
+      "share_available": 0.7634,
+      "twh": 146.0009,
+      "waste": 0.0022,
+      "average_all": 52.0184,
+      "available_all": 35.2982,
+      "share_all": 0.6786
+     },
+     "CAISO": {
+      "average": 44.5376,
+      "delivered": 23.1734,
+      "available": 22.0748,
+      "share_delivered": 0.5203,
+      "share_available": 0.4956,
+      "twh": 125.5759,
+      "waste": 0.0474,
+      "average_all": 45.0784,
+      "available_all": 22.3514,
+      "share_all": 0.4958
+     }
+    },
+    "wind": {
+     "national": {
+      "average": 42.0976,
+      "delivered": 37.8021,
+      "available": 37.7029,
+      "share_delivered": 0.898,
+      "share_available": 0.8956,
+      "twh": 1124.4054,
+      "waste": 0.0026,
+      "average_all": 47.9864,
+      "available_all": 41.9986,
+      "share_all": 0.8752
+     },
+     "ERCOT": {
+      "average": 35.1036,
+      "delivered": 35.6532,
+      "available": 35.6296,
+      "share_delivered": 1.0157,
+      "share_available": 1.015,
+      "twh": 280.7162,
+      "waste": 0.0007,
+      "average_all": 47.8727,
+      "available_all": 40.2007,
+      "share_all": 0.8397
+     },
+     "SERTP": {
+      "average": 45.6323,
+      "delivered": 46.2978,
+      "available": 46.2952,
+      "share_delivered": 1.0146,
+      "share_available": 1.0145,
+      "twh": 44.9246,
+      "waste": 0.0001,
+      "average_all": 52.066,
+      "available_all": 60.1399,
+      "share_all": 1.1551
+     },
+     "MISO": {
+      "average": 41.7345,
+      "delivered": 37.9016,
+      "available": 37.9016,
+      "share_delivered": 0.9082,
+      "share_available": 0.9082,
+      "twh": 173.1116,
+      "waste": 0.0,
+      "average_all": 47.2962,
+      "available_all": 42.8648,
+      "share_all": 0.9063
+     },
+     "PJM": {
+      "average": 45.536,
+      "delivered": 45.2505,
+      "available": 45.2389,
+      "share_delivered": 0.9937,
+      "share_available": 0.9935,
+      "twh": 166.8592,
+      "waste": 0.0003,
+      "average_all": 52.0184,
+      "available_all": 53.2014,
+      "share_all": 1.0227
+     },
+     "CAISO": {
+      "average": 44.5376,
+      "delivered": 42.0423,
+      "available": 41.195,
+      "share_delivered": 0.944,
+      "share_available": 0.9249,
+      "twh": 21.5777,
+      "waste": 0.0202,
+      "average_all": 45.0784,
+      "available_all": 41.6618,
+      "share_all": 0.9242
+     }
+    },
+    "mix": {
+     "solar_share": 0.2177,
+     "battery_gw": 126.1,
+     "long_storage_gw": 8.4
+    }
+   },
+   "2050": {
+    "solar": {
+     "national": {
+      "average": 37.3433,
+      "delivered": 25.7907,
+      "available": 25.4393,
+      "share_delivered": 0.6906,
+      "share_available": 0.6812,
+      "twh": 1340.134,
+      "waste": 0.0136,
+      "average_all": 46.3209,
+      "available_all": 26.5327,
+      "share_all": 0.5728
+     },
+     "ERCOT": {
+      "average": 31.1705,
+      "delivered": 24.843,
+      "available": 24.6926,
+      "share_delivered": 0.797,
+      "share_available": 0.7922,
+      "twh": 330.5738,
+      "waste": 0.0061,
+      "average_all": 44.086,
+      "available_all": 25.9919,
+      "share_all": 0.5896
+     },
+     "SERTP": {
+      "average": 40.7062,
+      "delivered": 28.2176,
+      "available": 28.2087,
+      "share_delivered": 0.6932,
+      "share_available": 0.693,
+      "twh": 200.3642,
+      "waste": 0.0003,
+      "average_all": 48.0745,
+      "available_all": 29.0594,
+      "share_all": 0.6045
+     },
+     "MISO": {
+      "average": 36.4099,
+      "delivered": 29.6452,
+      "available": 29.6452,
+      "share_delivered": 0.8142,
+      "share_available": 0.8142,
+      "twh": 170.6485,
+      "waste": 0.0,
+      "average_all": 46.5673,
+      "available_all": 30.9408,
+      "share_all": 0.6644
+     },
+     "PJM": {
+      "average": 38.6148,
+      "delivered": 29.1075,
+      "available": 29.1075,
+      "share_delivered": 0.7538,
+      "share_available": 0.7538,
+      "twh": 165.9219,
+      "waste": 0.0,
+      "average_all": 49.6376,
+      "available_all": 31.5241,
+      "share_all": 0.6351
+     },
+     "CAISO": {
+      "average": 43.5682,
+      "delivered": 18.5534,
+      "available": 16.5792,
+      "share_delivered": 0.4258,
+      "share_available": 0.3805,
+      "twh": 117.7979,
+      "waste": 0.1064,
+      "average_all": 44.1873,
+      "available_all": 16.8585,
+      "share_all": 0.3815
+     }
+    },
+    "wind": {
+     "national": {
+      "average": 37.3433,
+      "delivered": 34.0761,
+      "available": 34.0142,
+      "share_delivered": 0.9125,
+      "share_available": 0.9109,
+      "twh": 1493.6634,
+      "waste": 0.0018,
+      "average_all": 46.3209,
+      "available_all": 38.7376,
+      "share_all": 0.8363
+     },
+     "ERCOT": {
+      "average": 31.1705,
+      "delivered": 30.8887,
+      "available": 30.8276,
+      "share_delivered": 0.991,
+      "share_available": 0.989,
+      "twh": 343.2253,
+      "waste": 0.002,
+      "average_all": 44.086,
+      "available_all": 35.4383,
+      "share_all": 0.8038
+     },
+     "SERTP": {
+      "average": 40.7062,
+      "delivered": 39.801,
+      "available": 39.7999,
+      "share_delivered": 0.9778,
+      "share_available": 0.9777,
+      "twh": 115.7281,
+      "waste": 0.0,
+      "average_all": 48.0745,
+      "available_all": 46.3354,
+      "share_all": 0.9638
+     },
+     "MISO": {
+      "average": 36.4099,
+      "delivered": 33.7168,
+      "available": 33.7168,
+      "share_delivered": 0.926,
+      "share_available": 0.926,
+      "twh": 225.1585,
+      "waste": 0.0,
+      "average_all": 46.5673,
+      "available_all": 37.0647,
+      "share_all": 0.7959
+     },
+     "PJM": {
+      "average": 38.6148,
+      "delivered": 38.3083,
+      "available": 38.3083,
+      "share_delivered": 0.9921,
+      "share_available": 0.9921,
+      "twh": 259.32,
+      "waste": 0.0,
+      "average_all": 49.6376,
+      "available_all": 47.5217,
+      "share_all": 0.9574
+     },
+     "CAISO": {
+      "average": 43.5682,
+      "delivered": 42.8552,
+      "available": 41.0511,
+      "share_delivered": 0.9836,
+      "share_available": 0.9422,
+      "twh": 21.0945,
+      "waste": 0.0421,
+      "average_all": 44.1873,
+      "available_all": 41.5933,
+      "share_all": 0.9413
+     }
+    },
+    "mix": {
+     "solar_share": 0.2208,
+     "battery_gw": 130.6,
+     "long_storage_gw": 8.4
+    }
+   }
+  }
+ },
+ "batteries": [
+  {
+   "run": "plan",
+   "year": 2040,
+   "batteries": 0.75,
+   "solar": {
+    "average": 50.5092,
+    "delivered": 23.2498,
+    "available": 20.711,
+    "share_delivered": 0.4603,
+    "share_available": 0.41,
+    "twh": 1992.8141,
+    "waste": 0.1092
+   },
+   "wind": {
+    "average": 50.5092,
+    "delivered": 42.7436,
+    "available": 40.1074,
+    "share_delivered": 0.8463,
+    "share_available": 0.7941,
+    "twh": 2100.9092,
+    "waste": 0.0617
+   }
+  },
+  {
+   "run": "plan",
+   "year": 2040,
+   "batteries": 1.0,
+   "solar": {
+    "average": 48.0881,
+    "delivered": 28.6461,
+    "available": 26.5924,
+    "share_delivered": 0.5957,
+    "share_available": 0.553,
+    "twh": 2076.7134,
+    "waste": 0.0717
+   },
+   "wind": {
+    "average": 48.0881,
+    "delivered": 39.245,
+    "available": 36.7806,
+    "share_delivered": 0.8161,
+    "share_available": 0.7649,
+    "twh": 2098.4051,
+    "waste": 0.0628
+   }
+  },
+  {
+   "run": "plan",
+   "year": 2040,
+   "batteries": 1.25,
+   "solar": {
+    "average": 45.8424,
+    "delivered": 35.2967,
+    "available": 33.2657,
+    "share_delivered": 0.77,
+    "share_available": 0.7257,
+    "twh": 2108.3691,
+    "waste": 0.0575
+   },
+   "wind": {
+    "average": 45.8424,
+    "delivered": 36.8992,
+    "available": 34.5756,
+    "share_delivered": 0.8049,
+    "share_available": 0.7542,
+    "twh": 2098.0067,
+    "waste": 0.063
+   }
+  },
+  {
+   "run": "plan",
+   "year": 2050,
+   "batteries": 0.75,
+   "solar": {
+    "average": 46.7075,
+    "delivered": 18.577,
+    "available": 16.1698,
+    "share_delivered": 0.3977,
+    "share_available": 0.3462,
+    "twh": 2075.8409,
+    "waste": 0.1296
+   },
+   "wind": {
+    "average": 46.7075,
+    "delivered": 38.9365,
+    "available": 36.4619,
+    "share_delivered": 0.8336,
+    "share_available": 0.7806,
+    "twh": 2973.2305,
+    "waste": 0.0636
+   }
+  },
+  {
+   "run": "plan",
+   "year": 2050,
+   "batteries": 1.0,
+   "solar": {
+    "average": 41.0242,
+    "delivered": 23.379,
+    "available": 21.0129,
+    "share_delivered": 0.5699,
+    "share_available": 0.5122,
+    "twh": 2143.5041,
+    "waste": 0.1012
+   },
+   "wind": {
+    "average": 41.0242,
+    "delivered": 33.4876,
+    "available": 31.2491,
+    "share_delivered": 0.8163,
+    "share_available": 0.7617,
+    "twh": 2962.794,
+    "waste": 0.0668
+   }
+  },
+  {
+   "run": "plan",
+   "year": 2050,
+   "batteries": 1.25,
+   "solar": {
+    "average": 39.1957,
+    "delivered": 28.1026,
+    "available": 25.5811,
+    "share_delivered": 0.717,
+    "share_available": 0.6527,
+    "twh": 2170.8908,
+    "waste": 0.0897
+   },
+   "wind": {
+    "average": 39.1957,
+    "delivered": 31.8302,
+    "available": 29.6124,
+    "share_delivered": 0.8121,
+    "share_available": 0.7555,
+    "twh": 2953.8047,
+    "waste": 0.0697
+   }
+  },
+  {
+   "run": "current",
+   "year": 2040,
+   "batteries": 0.75,
+   "solar": {
+    "average": 44.1708,
+    "delivered": 31.4069,
+    "available": 30.8847,
+    "share_delivered": 0.711,
+    "share_available": 0.6992,
+    "twh": 1213.8481,
+    "waste": 0.0166
+   },
+   "wind": {
+    "average": 44.1708,
+    "delivered": 39.7494,
+    "available": 39.6143,
+    "share_delivered": 0.8999,
+    "share_available": 0.8968,
+    "twh": 1135.4842,
+    "waste": 0.0034
+   }
+  },
+  {
+   "run": "current",
+   "year": 2040,
+   "batteries": 1.0,
+   "solar": {
+    "average": 44.6172,
+    "delivered": 33.4034,
+    "available": 33.0451,
+    "share_delivered": 0.7487,
+    "share_available": 0.7406,
+    "twh": 1221.1305,
+    "waste": 0.0107
+   },
+   "wind": {
+    "average": 44.6172,
+    "delivered": 40.1466,
+    "available": 40.0478,
+    "share_delivered": 0.8998,
+    "share_available": 0.8976,
+    "twh": 1136.551,
+    "waste": 0.0025
+   }
+  },
+  {
+   "run": "current",
+   "year": 2040,
+   "batteries": 1.25,
+   "solar": {
+    "average": 44.646,
+    "delivered": 34.0714,
+    "available": 33.8957,
+    "share_delivered": 0.7631,
+    "share_available": 0.7592,
+    "twh": 1228.0021,
+    "waste": 0.0052
+   },
+   "wind": {
+    "average": 44.646,
+    "delivered": 40.2453,
+    "available": 40.1662,
+    "share_delivered": 0.9014,
+    "share_available": 0.8997,
+    "twh": 1137.1182,
+    "waste": 0.002
+   }
+  },
+  {
+   "run": "current",
+   "year": 2050,
+   "batteries": 0.75,
+   "solar": {
+    "average": 38.7196,
+    "delivered": 25.5493,
+    "available": 24.9758,
+    "share_delivered": 0.6599,
+    "share_available": 0.645,
+    "twh": 1327.5365,
+    "waste": 0.0224
+   },
+   "wind": {
+    "average": 38.7196,
+    "delivered": 35.2377,
+    "available": 35.1358,
+    "share_delivered": 0.9101,
+    "share_available": 0.9074,
+    "twh": 1518.625,
+    "waste": 0.0029
+   }
+  },
+  {
+   "run": "current",
+   "year": 2050,
+   "batteries": 1.0,
+   "solar": {
+    "average": 38.8326,
+    "delivered": 26.9444,
+    "available": 26.5638,
+    "share_delivered": 0.6939,
+    "share_available": 0.6841,
+    "twh": 1338.8351,
+    "waste": 0.0141
+   },
+   "wind": {
+    "average": 38.8326,
+    "delivered": 34.805,
+    "available": 34.7381,
+    "share_delivered": 0.8963,
+    "share_available": 0.8946,
+    "twh": 1520.0963,
+    "waste": 0.0019
+   }
+  },
+  {
+   "run": "current",
+   "year": 2050,
+   "batteries": 1.25,
+   "solar": {
+    "average": 39.0948,
+    "delivered": 28.7128,
+    "available": 28.4848,
+    "share_delivered": 0.7344,
+    "share_available": 0.7286,
+    "twh": 1347.2369,
+    "waste": 0.0079
+   },
+   "wind": {
+    "average": 39.0948,
+    "delivered": 35.0376,
+    "available": 34.9916,
+    "share_delivered": 0.8962,
+    "share_available": 0.895,
+    "twh": 1521.0298,
+    "waste": 0.0013
+   }
+  }
+ ]
+}

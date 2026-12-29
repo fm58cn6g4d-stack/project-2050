@@ -2,6 +2,10 @@
 
 Role: the version history of `MOD-grid`, newest first. Status: current.
 
+## Since 0.6.1
+
+No run changed. `tests/yearly.py` now lists batteries and long storage apart; `yearly.csv` had added them together under batteries. New: what wind and solar earn beside the average price (`tests/solar_value.py`, `data/results/solar_value.json`).
+
 ## 0.6.1 (2026-12-29)
 
 No run and no result of the main cases changed.
