@@ -12,7 +12,7 @@ Sources: the energy model's figures come from `model_comparison.py`. The simulat
 - **The coal gap has mostly closed.** In 2035 the energy model has 99 GW open and the simulator 81. The old versions had 0 and 95. Both have none left without carbon capture in 2040.
 - **The clean standard costs suppliers less in the simulator.** Payments over 2031-39, in 2025 dollars, are about $35 billion in the energy model and $11 billion in the simulator. With slow building they are $163 billion and $67 billion.
 - **The last comparison's advice on the budget range no longer holds.** It said the simulator pointed to the upper half of the range for those payments. Now it points to the lower half. The booked middle figure should stay where it is (part 5).
-- **The biggest gap left is after 2040, and it is about solar.** By 2050 the energy model builds nearly twice as much solar and more than two and a half times as many batteries. Costs don't explain it: on the simulator's costs the gap grows. The likely reason is how well solar keeps its value as more is built, and how much batteries help it do so (part 4).
+- **The biggest gap left is after 2040, and it is about solar.** By 2050 the energy model builds nearly twice as much solar and more than two and a half times as many batteries. Costs don't explain it: on the simulator's costs the gap grows. Part of the reason is that the energy model builds batteries along with solar without charging solar for them (part 4 and `solar-value.md`).
 
 ## 1. What each model is for
 
@@ -93,9 +93,10 @@ The simulator skips some years after 2035; its totals fill them on a straight li
 | **The simulator** | 74 / 90 / 93% | 195 / 359 | 2,199 | 2,852 | 11 |
 
 - **Costs work the other way.** The simulator's solar is cheaper: $875 a kilowatt in 2035 and $640 in 2050, against about $1,100 and $815 in the energy model. Its new wind plants also run less of the time. Put those costs in the energy model and it builds more solar, not less.
-- **What solar is worth is the likely reason.** Each new solar plant is worth less, because it sells at the same sunny hours as the others. In the energy model batteries give much of that value back, by a fixed amount we assumed. Take that away, on the simulator's costs, and the energy model's 2050 solar lands near the simulator's (2,330 against 2,199 TWh). Its batteries fall by about half, to 502 GW, which is still well above the simulator's 359, or 432 with long-duration storage.
-- **This is a test of our model, not the simulator's.** The simulator has no such setting. It works out value zone by zone and hour by hour, and wastes about 8% of its wind and solar in 2050. Its session reads its own results the same way but hasn't isolated the cause.
-- **The change doesn't make the two models match.** It moves 2035 and 2040 away from the simulator and raises payments to about $139 billion. So it isn't a value to adopt.
+- **What solar is worth matters most.** Each new solar plant is worth less, because it sells at the same sunny hours as the others. In the energy model batteries give much of that value back, by a fixed amount we assumed. Take that away, on the simulator's costs, and the energy model's 2050 solar lands near the simulator's (2,330 against 2,199 TWh). Its batteries fall by about half, to 502 GW, which is still well above the simulator's 359, or 432 with long-duration storage.
+- **This is a test of our model, not the simulator's.** The simulator has no such setting. It works out value zone by zone and hour by hour, and wastes about 8% of its wind and solar in 2050. Its session has since measured what solar earns there (`solar-value.md`).
+- **A follow-up found a flaw behind it (`solar-value.md`).** The rule for what batteries give back is roughly right at the simulator's mix. But the energy model leaves the cost of those batteries out when it chooses how much solar to build. Charging solar for them takes current law in 2050 from 74% to 67% clean, the same as the simulator, and the plan from 99% to 98%. It closes part of the gap in solar.
+- **Giving solar no value back doesn't make the two models match.** It moves 2035 and 2040 away from the simulator and raises payments to about $139 billion. So it isn't a value to adopt.
 - **The clean standard doesn't explain it.** The standard counts power sold, so it is met with the grid about 92% clean. The energy model passes that without the standard, on cost and the carbon price.
 
 Under current law the energy model reaches 74% clean in 2050 and the simulator 67%, and the same thing drives it:
@@ -117,7 +118,7 @@ This matters because the plan's gains are measured against current law. Which mo
 
 - **Budget range: keep it, and keep the middle figure.** The simulator's usual run ($11 billion) is below the energy model's fast case ($17 billion), and its slow run ($67 billion) is well inside the range. That makes the slow case's $163 billion look less likely. It isn't enough to lower the booked middle: part 4 shows that less favorable assumptions about solar raise the payments, as the simulator lowers them. If the simulator is right, the budget collects less than booked, and debt ends slightly higher.
 - **Coal closures: no change.** The transition guarantee (`CLI-11`) was rebooked in #803 on the energy model's closing years. The simulator's fleet is smaller in 2035, but both show a rush at the end of 2039 if the loans carry no closing dates: 77 GW in the energy model and 64 GW in the simulator (memo 11).
-- **Next checks, in order:** the evidence on how fast solar loses value and how much of it batteries give back, since the energy model assumes both; why the simulator builds more wind before 2035; and how much of the battery gap the reserve requirement explains.
+- **Next checks, in order:** charging solar for its batteries in the next version of the energy model (`solar-value.md`); why the simulator builds more wind before 2035; and how much of the battery gap the reserve requirement explains.
 
 ## 6. The sales share
 
