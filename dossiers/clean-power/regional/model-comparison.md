@@ -4,7 +4,7 @@ Role: what the project's two power models agree on, where they differ and why, o
 
 Versions: the energy model is `MOD-energy` 0.5.0 (`models/tools/energy`); the grid simulator is `MOD-grid` 0.6.0 (`models/tools/grid`). Written December 29, 2026. It replaces the comparison of 0.4.0 with 0.5.0, which is in this file's history at commit `54bc38f8`. Compare them again after each major update of either.
 
-Sources: the energy model's figures come from `model_comparison.py`. The simulator's come from its yearly results file, `models/tools/grid/data/results/yearly.csv` (added in #808; the runs are 0.6.0's).
+Sources: the energy model's figures come from `model_comparison.py`. The simulator's come from its yearly results file, `models/tools/grid/data/results/yearly.csv` (added in #808; the runs are 0.6.0's). That file adds long-duration storage to batteries. The simulator's session sent the two apart, and this page uses batteries alone.
 
 ## In brief
 
@@ -12,7 +12,7 @@ Sources: the energy model's figures come from `model_comparison.py`. The simulat
 - **The coal gap has mostly closed.** In 2035 the energy model has 99 GW open and the simulator 81. The old versions had 0 and 95. Both have none left without carbon capture in 2040.
 - **The clean standard costs suppliers less in the simulator.** Payments over 2031-39, in 2025 dollars, are about $35 billion in the energy model and $11 billion in the simulator. With slow building they are $163 billion and $67 billion.
 - **The last comparison's advice on the budget range no longer holds.** It said the simulator pointed to the upper half of the range for those payments. Now it points to the lower half. The booked middle figure should stay where it is (part 5).
-- **The biggest gap left is after 2040, and it is about solar.** By 2050 the energy model builds nearly twice as much solar and more than twice as many batteries. Costs don't explain it: on the simulator's costs the gap grows. The likely reason is how well solar keeps its value as more is built, and how much batteries help it do so (part 4).
+- **The biggest gap left is after 2040, and it is about solar.** By 2050 the energy model builds nearly twice as much solar and more than two and a half times as many batteries. Costs don't explain it: on the simulator's costs the gap grows. The likely reason is how well solar keeps its value as more is built, and how much batteries help it do so (part 4).
 
 ## 1. What each model is for
 
@@ -41,10 +41,10 @@ The adopted plan:
 
 | Year | Wind, GW: energy model | Simulator | Solar, GW: energy model | Simulator | Batteries, GW: energy model | Simulator |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2030 | 205 | 201 | 320 | 333 | 103 | 128 |
-| 2035 | 310 | 406 | 758 | 749 | 269 | 202 |
-| 2040 | 511 | 728 | 1,245 | 998 | 483 | 373 |
-| 2050 | 588 | 1,055 | 1,996 | 1,061 | 975 | 432 |
+| 2030 | 205 | 201 | 320 | 333 | 103 | 127 |
+| 2035 | 310 | 406 | 758 | 749 | 269 | 195 |
+| 2040 | 511 | 728 | 1,245 | 998 | 483 | 350 |
+| 2050 | 588 | 1,055 | 1,996 | 1,061 | 975 | 359 |
 
 Current law:
 
@@ -73,7 +73,7 @@ The simulator skips some years after 2035; its totals fill them on a straight li
 1. **Building before 2035.** Solar is about the same in both. The simulator builds about 100 GW more wind by 2035, which is most of its lead that year.
 2. **The standard's payments.** They are a small gap between two large numbers. In 2035 each point of clean power a supplier falls short costs about $2.2 billion. So three points of difference between the models are enough to turn payments on or off.
 3. **Coal in 2035.** The simulator has 18 GW less. The refinancing loans don't explain it: without them it has 88 GW and the energy model 116, a wider gap. What is left is how each model's owners decide. Little of it shows up in emissions, because the simulator's coal plants barely run by then (7 TWh in 2035).
-4. **Batteries in 2035.** The energy model has 67 GW more. Solar doesn't explain it, since the two build about the same amount. The energy model must meet a national reserve requirement (`storage.md`); the simulator tests four two-day stress events in every zone, and only the Mid-Atlantic has a reserve requirement. It also builds long-duration storage, 7 GW in 2035 and 73 GW in 2050, which the battery columns leave out. We haven't tested how much of the gap the reserve rules explain.
+4. **Batteries in 2035.** The energy model has 74 GW more. Solar doesn't explain it, since the two build about the same amount. The energy model must meet a national reserve requirement (`storage.md`); the simulator tests four two-day stress events in every zone, and only the Mid-Atlantic has a reserve requirement. It also builds long-duration storage, 7 GW in 2035 and 73 GW in 2050, which the battery columns leave out; counting it, the 2035 gap is 67 GW. We haven't tested how much of the gap the reserve rules explain.
 5. **After 2040.** The energy model keeps adding solar and batteries. The simulator adds wind, and keeps 583 GW of gas plants to 2050, mostly as backup.
 
 ## 4. What drives the gap after 2040
@@ -90,10 +90,10 @@ The simulator skips some years after 2035; its totals fill them on a straight li
 | Solar loses value faster as more is built | 67 / 90 / 97% | 231 / 790 | 3,233 | 2,506 | 88 |
 | Batteries give solar no value back | 66 / 85 / 95% | 216 / 446 | 2,009 | 3,639 | 129 |
 | *The simulator's costs, and batteries give solar no value back* | 66 / 82 / 95% | 279 / 502 | 2,330 | 3,265 | 139 |
-| **The simulator** | 74 / 90 / 93% | 202 / 432 | 2,199 | 2,852 | 11 |
+| **The simulator** | 74 / 90 / 93% | 195 / 359 | 2,199 | 2,852 | 11 |
 
 - **Costs work the other way.** The simulator's solar is cheaper: $875 a kilowatt in 2035 and $640 in 2050, against about $1,100 and $815 in the energy model. Its new wind plants also run less of the time. Put those costs in the energy model and it builds more solar, not less.
-- **What solar is worth is the likely reason.** Each new solar plant is worth less, because it sells at the same sunny hours as the others. In the energy model batteries give much of that value back, by a fixed amount we assumed. Take that away, on the simulator's costs, and the energy model's 2050 solar and batteries land near the simulator's.
+- **What solar is worth is the likely reason.** Each new solar plant is worth less, because it sells at the same sunny hours as the others. In the energy model batteries give much of that value back, by a fixed amount we assumed. Take that away, on the simulator's costs, and the energy model's 2050 solar lands near the simulator's (2,330 against 2,199 TWh). Its batteries fall by about half, to 502 GW, which is still well above the simulator's 359, or 432 with long-duration storage.
 - **This is a test of our model, not the simulator's.** The simulator has no such setting. It works out value zone by zone and hour by hour, and wastes about 8% of its wind and solar in 2050. Its session reads its own results the same way but hasn't isolated the cause.
 - **The change doesn't make the two models match.** It moves 2035 and 2040 away from the simulator and raises payments to about $139 billion. So it isn't a value to adopt.
 - **The clean standard doesn't explain it.** The standard counts power sold, so it is met with the grid about 92% clean. The energy model passes that without the standard, on cost and the carbon price.
