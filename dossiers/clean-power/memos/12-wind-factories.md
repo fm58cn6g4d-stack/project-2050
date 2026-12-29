@@ -56,7 +56,7 @@ So the existing plan comes within 6% of each goal in the main case, but it depen
 - *Cost:* the orders are worth about $21 billion in all, at about $1,050 a kilowatt. Nearly all of it comes back when the parts are sold. The federal cost is what can't be sold at full price: about $2 billion if a third sold at 30% off, up to about $6 billion if all of them did (judgment). More building also means about $20 billion more in credits over 2030-39 in the main case.
 - *What it buys:* insurance. It adds little if factories move quickly, and 17 to 21 GW a year in 2035 if they don't.
 - *What it gives up:* the government takes the risk of misjudging which turbines developers want.
-- *Timing:* waiting until 2030 to start gives 104 GW in 2033 instead of 108 with slow factories, and about the same in 2035.
+- *Timing:* with slow factories, starting a year later gives 104 GW in 2033 instead of 108, and slightly more in 2035 (120 instead of 116). Starting early serves the 2033 goal, not the 2035 one.
 
 **C. Guarantees instead of orders.** The government backs manufacturers' bank guarantees, as Europe does: the European Investment Bank set aside €5 billion in guarantees in 2023, meant to help build 32 GW [2].
 - *Cost:* smaller, and paid only on defaults.
@@ -79,6 +79,10 @@ So the existing plan comes within 6% of each goal in the main case, but it depen
 - **Crews and transformers still follow a yearly ceiling set from sources and judgment.** They are the next part to make responsive.
 - **The price of scarce turbines isn't in power bills here.** Buyers would pay up to about $1,000 a kilowatt extra in 2031-35, about double. Orders shorten that shortage.
 - **Areas are treated as one national pool** in this check. The grid simulator, which handles them one by one, finds developers the main limit by 2034-35. Starting with a third fewer gives 126 GW in 2035.
+- **The grid simulator agrees on the total, but not on the mix.** Its session tested its plan run on December 29 with the same limits (not yet published). It connects 142 GW in 2035, but only 41 GW is wind; more solar fills in. This check has 57 GW of wind.
+- **Connection studies could be the next limit.** When the simulator also holds solar developers, crews, transformers and connection studies to about their past growth, 2035 falls to 122 GW, mostly because of the studies. Here, the grid's room for new connections stays above what gets built in 2030-35.
+- **2030 could be lower.** The simulator connects 56 GW that year, because construction crews run out.
+- **The simulator hasn't tested early turbine orders yet.** That run has been asked for.
 - The line-worker shortage in the 2030s (`DEC-2026-12-05-01`) wasn't rechecked against the higher build.
 
 ## Sources

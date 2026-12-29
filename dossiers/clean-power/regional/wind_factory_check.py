@@ -57,7 +57,7 @@ PATCH = [
           const on45 = pol.credits && yb >= M.credit && yb <= 2039, old = yb > T.credit_ends ? 0 : ({ 2030: .75, 2031: .5, 2032: .25 }[yb] || 1), cr = (T.credit || 0) * (on45 ? 1 : old), pub = on45 && T.credit ? M.pub : 0;
           const yrs = law ? M.yearsLaw : M.yearsMkt, ann = (1 - Math.pow(1.12, -yrs)) / 0.12, left = Math.max(0, k.rent - T.price * T.slope * open / k.K);
           k.q = (left + cr) * ann / (T.capacity_cost * (1 - pub)); const g = Math.min((M.gmax && M.gmax[nm]) || 9, busy * T.response * Math.log(Math.max(1, Math.min(k.q, (M.qmax && M.qmax[nm]) || 1e9)))), plan = k.K + open;
-          const up = Math.max(plan, Math.min(plan * (1 + g), nm === 'windzone' ? 1e9 : Math.max(plan, used * T.ahead))); k.coming[yb + Math.max(1, Math.round(lead))] = up - plan;
+          const up = Math.max(plan, Math.min(plan * (1 + g), nm === 'windzone' ? 1e9 : Math.max(plan, used * T.ahead))); const on = yb + Math.max(1, Math.round(lead)); k.coming[on] = (k.coming[on] || 0) + up - plan;
           if (M.pool && M.pool[nm]) { const p = M.pool[nm][String(yb)]; if (p) { const t = yb + Math.round(lead); k.coming[t] = (k.coming[t] || 0) + p; } }
           if (yb >= 2030) k.K = Math.max(k.K * (1 - T.idle_close * Math.max(0, 0.8 - util)), Math.min(k.K, 0.5 * (nm === 'windzone' ? M.areas : T.start / 1000)));
           k.K += k.coming[yb + 1] || 0; delete k.coming[yb + 1]; };
