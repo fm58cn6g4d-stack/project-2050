@@ -16,7 +16,7 @@ New wind and solar need new power lines, and power lines need line workers. Ther
 
 How short depends on who builds the lines that today's law already brings, from the 2026 permitting law and data centers:
 - **If those lines find their own workers,** the plan needs about 45,000 more than trend by 2036. Your current goal covers that.
-- **If they need the same workers,** the need is about 68,000. We think this is closer to the truth, because there is one trade and the trend figure leaves little room for that much new work (judgment).
+- **If they need the same workers,** the need is about 68,000. We think this is closer to the truth, because there is one trade and the trend figure leaves little room for that much new work (judgment). *(Clarified December 29, after the decision: 68,000 is the delivery model's count of the workers the grid work takes in 2036 (`models/tools/delivery/results.json`, `demand_world`, reading B, central). It is not enough to keep the 138 GW booked for 2035: in the table below, about 70,000 by 2036 gives 134 GW in 2035, 4 below the booked figure and 6 below the goal, and keeping 138 takes about 86,000.)*
 
 | Line workers above trend by 2036, if today's law's lines need them too | GW in 2030 | 2033 | 2035 | Clean power in 2035 |
 | --- | ---: | ---: | ---: | ---: |
