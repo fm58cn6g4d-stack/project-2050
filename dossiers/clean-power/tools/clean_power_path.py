@@ -97,11 +97,11 @@ def acp_offset():
 PROFILE_BEFORE = {y: (14000 if y <= 2034 else 2000) for y in range(2030, 2041)}   # as booked until memo 11 (coal gone by 2035)
 
 # Memo 11 (option B, version 2): the coal plant workers inside that count move to the energy model's own closing years (MOD-energy
-# 0.5.0's decided set); mines, refineries and gas processing stay as counted. GW of coal by the first year without the plant, and the
+# 0.6.0's decided set); mines, refineries and gas processing stay as counted. GW of coal by the first year without the plant, and the
 # part of 2040's that utilities, co-ops and public owners hold. dossiers/clean-power/regional/coal_loan_options.py's closings()
 # computes them; test_fiscal_clean_power.py checks that they still match.
-CLOSINGS = {2030: 11.44, 2031: 16.28, 2032: 9.64, 2033: 7.83, 2034: 8.48, 2035: 6.51, 2036: 6.30, 2037: 4.51, 2038: 4.03, 2039: 7.81, 2040: 76.68}
-CLOSINGS_2040_UTILITY = 54.70
+CLOSINGS = {2030: 11.44, 2031: 16.29, 2032: 9.66, 2033: 7.82, 2034: 8.51, 2035: 6.55, 2036: 6.30, 2037: 4.47, 2038: 2.90, 2039: 3.42, 2040: 82.16}
+CLOSINGS_2040_UTILITY = 60.10
 DATED = 0.5                 # share of those utility plants whose owners take a loan and its last closing date (judgment; 0 and 1 are the ends)
 WORKERS_PER_GW = 180 * 1.25 # 0.18 jobs a MW, plus a quarter for contractors
 PLANT_BEFORE = round(139.4 * WORKERS_PER_GW)   # the coal plant workers inside PROFILE_BEFORE, all in 2030-34
