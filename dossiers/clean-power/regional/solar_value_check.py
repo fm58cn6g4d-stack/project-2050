@@ -11,8 +11,13 @@ import model_comparison as c      # noqa: E402
 import energy_model_timing as t   # noqa: E402  (only its Debt class, which reads the budget as booked now)
 
 m = c.m
-TESTS = {'as it is': {}, 'solar earns at most 80% of the average price': {'vfCap': 0.8}, 'at most 70%': {'vfCap': 0.7}, 'at most 65%': {'vfCap': 0.65},
-         'batteries give back a third as much': {'shiftBack': 1}, 'batteries give nothing back': {'shiftBack': 0}}
+TESTS = {'as it is': {}, 'solar is charged for the batteries built with it': {'payBatt': 1}, 'the same, and solar earns at most 80% of the average price': {'payBatt': 1, 'vfCap': 0.8},
+         'solar earns at most 80% of the average price': {'vfCap': 0.8}, 'at most 65%': {'vfCap': 0.65}, 'batteries give nothing back': {'shiftBack': 0},
+         'the simulator\'s costs': c.COSTS, 'the simulator\'s costs, and solar is charged for its batteries': {**c.COSTS, 'payBatt': 1}}
+# The simulator (MOD-grid 0.6.0; solar_value.json at commit 5e182a3f, not on main): solar's share of generation, batteries in GW, and what solar earned per MWh delivered against the average price
+SIMULATOR = {('Plan', 2030): (0.144, 126.9, 0.832), ('Plan', 2035): (0.305, 195.3, 0.389), ('Plan', 2040): (0.353, 350.2, 0.512), ('Plan', 2050): (0.313, 358.9, 0.543),
+             ('Current law', 2030): (0.143, 124.5, 0.835), ('Current law', 2035): (0.195, 126.1, 0.766), ('Current law', 2040): (0.218, 126.1, 0.732), ('Current law', 2050): (0.221, 130.6, 0.691)}
+MOVED = {('Plan', 2030): 0.037, ('Plan', 2035): 0.053, ('Plan', 2040): 0.084, ('Plan', 2050): 0.075, ('Current law', 2030): 0.037, ('Current law', 2035): 0.035, ('Current law', 2040): 0.033, ('Current law', 2050): 0.031}   # share of a year's power that 4-hour batteries used daily can move
 # California's grid operator: solar's share of load, batteries in GW (middle of the year, about), and solar's value against the average, read off a chart (Berkeley Lab, 2026)
 CALIFORNIA = {2019: (0.15, 0.2, 0.65), 2022: (0.22, 4, 0.55), 2023: (0.26, 7, 0.40), 2024: (0.30, 11, 0.35), 2025: (0.34, 14.5, 0.65)}
 LOAD = 215      # TWh a year, rounded (assumption); 4-hour batteries used once a day
@@ -23,6 +28,10 @@ def engine(tmp):
     f = os.path.join(here, 'engine', 'cfd-model.js')
     s = open(f, encoding='utf-8').read()
     for old, new in (('* d.storShift / G, 0.25, 1), vfW = clamp(', '* d.storShift / G, 0.25, w.vfCap || 1); S.solarValue = vfS; const vfW = clamp('),
+                     # the battery cost the engine adds with each GW of solar (0.35 GW, as built below in the engine), less what the same firm capacity would cost from a gas turbine, per MWh of solar
+                     ('const effS = lc(cS,', '''const pD = y + 1 <= 2038 ? 4 + (w.storDur38 - 4) * clamp((y + 1 - 2028) / 10, 0, 1) : w.storDur38 + (w.storDurEnd - w.storDur38) * (y + 1 - 2038) / 12,
+        p0 = 0.28 + 0.72 * pD / 4, p1 = 0.28 + 0.72 * pD / 4 * (1 - w.storChem * clamp((y + 1 - 2030) / 10, 0, 1)), pK = 0.35 * p0 / p1;
+      const effS = (w.payBatt || 0) * Math.max(0, pK * (cSt * p1 * w.fcr + w.fom.stor) - pK * Math.min(0.85, 0.6 + 0.05 * (pD - 4)) * (w.capex.ct * w.fcr + w.fom.ct) / 0.9) / (w.cf.newSolar * 8.76) + lc(cS,'''),
                      ('rows.push({ year: y,', 'rows.push({ year: y, solarValue: S.solarValue,')):
         assert s.count(old) == 1, 'the engine changed: ' + old
         s = s.replace(old, new)
@@ -35,6 +44,9 @@ def main():
     for y, (share, gw, seen) in CALIFORNIA.items():
         rule = lambda back: min(1, max(0.25, 1 - 2.2 * share + back * gw * 4 * 0.365 / LOAD))   # noqa: E731
         print(f'| {y} | {share:.0%} | {gw} | {rule(3):.0%} | {rule(0):.0%} | {seen:.0%} |')
+    print('\n| Simulator | Solar share | Batteries, GW | The energy model\'s rule at that mix | The simulator |')
+    for k, (share, gw, seen) in SIMULATOR.items():
+        print(f'| {k[0]}, {k[1]} | {share:.0%} | {gw:.0f} | {min(1, max(0.25, 1 - 2.2 * share + 3 * MOVED[k])):.0%} | {seen:.0%} |')
     cfg = m.config()
     base = {x['id']: {k: v for k, v in x.items() if k not in ('mc', 'households')} for x in cfg['cases'] if x['id'] in ('decided', 'cl')}
     cases = []

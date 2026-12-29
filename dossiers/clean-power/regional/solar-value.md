@@ -1,14 +1,15 @@
 # How well does solar keep its value? The energy model's rule against the evidence
 
-Role: tests the assumption that `model-comparison.md` (part 4) found behind most of the gap between the two power models after 2040. Status: a check, December 29, 2026. It books nothing and changes no model. Script: `solar_value_check.py` (`MOD-energy` 0.5.0).
+Role: tests the assumption that `model-comparison.md` (part 4) found behind most of the gap between the two power models after 2040. Status: a check, December 29, 2026. It books nothing and changes no model. Script: `solar_value_check.py` (`MOD-energy` 0.5.0). This version replaces the first one, which blamed the rule for how much value batteries give back. The simulator's figures show that rule is about right at the mixes the simulator reaches.
 
 ## In brief
 
-- **The rule for solar losing value fits California well.** So does our 2.2 setting.
-- **The rule for batteries giving value back is too strong in the long run.** By 2050 the model has each new solar plant earning 100% of the average power price, with solar at 55% of all power. No U.S. grid with a high solar share has done that. In California solar earned about 65% in 2025, at 33% of load, after a large battery build-out.
-- **The plan and the budget barely depend on it.** With a lower value, the plan is still 95-98% clean in 2050, and 2056 debt is the same or up to 0.6 point lower.
-- **The current-law forecast does depend on it.** It falls from 74% clean in 2050 to 64-67%, close to the simulator's 67%.
-- **Recommended: replace the rule,** as its own change, once the simulator has measured what one more solar plant earns in 2035, 2040 and 2050. Don't pick a number by hand.
+- **The rule itself holds up.** Put in California's figures, or the simulator's, and it gives about the values they show.
+- **The problem is who pays for the batteries.** The energy model adds about a third of a gigawatt of batteries with each gigawatt of solar. It counts what they do for solar's value, but leaves their cost out when it decides how much solar to build. So solar looks cheaper than it is, and more solar brings more batteries, which make solar look better still.
+- **That carries the model past any evidence.** By 2050 a new solar plant earns 100% of the average power price, with solar at 55% of all power. The simulator never has it above 84%, and California was at about 65% in 2025.
+- **Charging solar for its batteries fixes much of the current-law gap.** Current law falls from 74% clean in 2050 to 67%, the same as the simulator.
+- **The plan and the budget barely move.** The plan is 98% clean in 2050, not 99%. Payments under the standard rise from $35 billion to $51 billion over 2031-39, and 2056 debt is about 0.1 point lower.
+- **Recommended: make this fix in the next version of the energy model,** and rebook with it. The booking needs Espen's approval.
 
 ## What the model assumes
 
@@ -21,9 +22,9 @@ A new solar plant's value, as a share of the average price, is 100%, less 2.2 po
 | 2040 | 45% | 83% | 21% | 89% |
 | 2050 | 55% | 100% | 37% | 100% |
 
-## What the evidence says
+## The rule against two sets of figures
 
-Berkeley Lab measures solar's value each year against a plant that runs all the time [1]. The national figure was 82% in 2025, at 9% of load. The model's rule gives 80% there. California is the test at high shares:
+**California.** Berkeley Lab measures solar's value each year against a plant that runs all the time [1]. The national figure was 82% in 2025, at 9% of load; the rule gives 80% there without batteries.
 
 | California's grid | Solar share | Batteries, GW | The model's rule | The rule without batteries | Observed, about |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -33,29 +34,50 @@ Berkeley Lab measures solar's value each year against a plant that runs all the 
 | 2024 | 30% | 11 | 56% | 34% | 35% |
 | 2025 | 34% | 14.5 | 55% | 25% | 65% |
 
-- **Batteries did little for solar's value until 2025, and then it jumped.** Berkeley Lab credits large storage additions and changes in how California counts capacity. Most of the jump was in capacity value, not energy value.
-- **Utilities with even more solar earn less.** Solar's value was 39% in the Imperial Irrigation District, at 37% of load, and 43% at Public Service New Mexico, at 35% [1].
-- **More batteries help less and less.** A study of two U.S.-style grids found each added battery is worth less as storage grows, because batteries compete for the same work [2]. The model's rule adds the same value for every battery until it reaches 100%.
+Batteries did little for solar's value until 2025, and then it jumped. Berkeley Lab credits large storage additions and changes in how California counts capacity. Most of the jump was in capacity value.
 
-## What a lower value would change
+**The simulator.** It has no such rule. It works out prices zone by zone and hour by hour, and its session measured what solar earned:
+
+| Simulator run | Solar share | Batteries, GW | The energy model's rule at that mix | What the simulator found |
+| --- | ---: | ---: | ---: | ---: |
+| Plan, 2030 | 14% | 127 | 79% | 83% |
+| Plan, 2035 | 30% | 195 | 49% | 39% |
+| Plan, 2040 | 35% | 350 | 48% | 51% |
+| Plan, 2050 | 31% | 359 | 54% | 54% |
+| Current law, 2030 | 14% | 124 | 80% | 84% |
+| Current law, 2035 | 20% | 126 | 68% | 77% |
+| Current law, 2040 | 22% | 126 | 62% | 73% |
+| Current law, 2050 | 22% | 131 | 61% | 69% |
+
+- With 25% more batteries and all else fixed, solar's value in the simulator's plan rises from 60% to 77% in 2040, and from 57% to 72% in 2050. So batteries do give solar a lot of value back. The lasting effect is smaller, because better prices would bring in more solar.
+- The rule was never tested where the energy model ends up: solar at 55% and 975 GW of batteries. Neither California nor the simulator gets there.
+
+## What a fix would change
+
+"Charged for its batteries" adds the cost of the batteries built with solar to solar's own cost, less what a gas turbine giving the same backup would cost. That comes to $6 to $11 a megawatt-hour in the plan.
 
 | Test | Clean share, plan 2035 / 2040 / 2050 | Clean share, current law 2050 | Payments 2031-39, 2025 $ billion | Greenhouse gases avoided 2030-50, Mt | Debt FY2056, points |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | As it is | 71 / 94 / 99% | 74% | 35 | 30,798 | |
+| **Solar is charged for its batteries** | 69 / 93 / 98% | 67% | 51 | 31,252 | −0.11 |
+| The same, and solar earns at most 80% of the average price | 68 / 92 / 97% | 64% | 73 | 30,876 | −0.21 |
 | Solar earns at most 80% of the average price | 71 / 94 / 98% | 67% | 34 | 31,785 | +0.01 |
-| At most 70% | 68 / 92 / 97% | 64% | 71 | 30,972 | −0.21 |
 | At most 65% | 64 / 88 / 96% | 64% | 145 | 29,630 | −0.58 |
-| Batteries give back a third as much | 67 / 88 / 96% | 65% | 96 | 30,492 | −0.35 |
 | Batteries give nothing back | 66 / 85 / 95% | 64% | 129 | 29,712 | −0.53 |
+| The simulator's costs | 69 / 93 / 99% | 84% | 52 | 26,236 | −0.13 |
+| The simulator's costs, and solar is charged for its batteries | 68 / 92 / 99% | 73% | 70 | 30,705 | −0.18 |
 
-Debt falls in the slower cases because suppliers pay more under the standard, the carbon price raises more, and fewer tax credits are paid. Slower clean power isn't a gain: in most of these cases the plan avoids less pollution.
+Debt falls in the slower cases because suppliers pay more under the standard, the carbon price raises more, and fewer tax credits are paid. Slower clean power isn't a gain in itself.
+
+The fix doesn't close the whole gap. The energy model still builds 1,764 GW of solar by 2050 in the plan, against the simulator's 1,061. On the simulator's costs, current law is still 73% clean.
 
 ## Limits
 
 - California's values and shares are read off a chart, to about 5 points. Battery sizes are rough mid-year figures from the grid operator's and industry counts [3, 4], and load is rounded to 215 TWh.
-- One grid and seven years can't settle what happens at 50% solar. California also sells surplus solar to its neighbors, which a whole country can't do.
+- The simulator's values are averages over its solar fleet, not a new plant's, and leave out credits. Its 2035 prices are unsettled because it is building fast that year. The figures are in `solar_value.json`, at commit `5e182a3f` on its own branch, not on main yet.
+- The two models share many inputs, so the simulator is weaker evidence than California.
+- An earlier study also found that each added battery is worth less as storage grows [2]. It was read in summary, not in full.
 - Debt moves only the standard's payments, the credits and the carbon price.
-- The study in [2] was read in summary, not in full.
 
 ## Sources
 
