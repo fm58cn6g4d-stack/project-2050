@@ -1,6 +1,6 @@
 # Memo 12: Closing the wind and solar gap
 
-Role: decision memo for Espen, who decided on December 29, 2026 to "keep the wind and solar goals and work on closing the gap" (`DEC-2026-12-04-47`: about 70 GW a year connected in 2030, 110 in 2033 and 140 from 2035). Status: **decided**: choice 1 yes (`DEC-2026-12-29-04`; the rebooking is a later tier-3 PR) and choice 2 A, not yet (`DEC-2026-12-29-05`); Espen, December 29: "Both memo 12 choices as recommended". It books nothing. It would amend `CLI-14.03`. Arithmetic: `../regional/wind_factory_check.py`, on a copy of `MOD-energy` 0.6.0.
+Role: decision memo for Espen, who decided on December 29, 2026 to "keep the wind and solar goals and work on closing the gap" (`DEC-2026-12-04-47`: about 70 GW a year connected in 2030, 110 in 2033 and 140 from 2035). Status: **decided**: choice 1 yes (`DEC-2026-12-29-04`; the rebooking is a later tier-3 PR) and choice 2 A, not yet (`DEC-2026-12-29-05`); Espen, December 29: "Both memo 12 choices as recommended". It books nothing, and `CLI-14.03` stays as decided. Arithmetic: `../regional/wind_factory_check.py`, on a copy of `MOD-energy` 0.6.0.
 
 **Decision line.** Two choices:
 

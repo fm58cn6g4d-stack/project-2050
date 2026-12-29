@@ -42,7 +42,7 @@ Asked for by Espen's December 4 decisions. Each books nothing until the R07-R17 
 | --- | --- | --- |
 | [12. Closing the wind and solar gap](12-wind-factories.md) | **Yes** to letting turbine factories respond to demand in the energy model; **A** for now on early federal orders for wind turbine parts, because the two models disagree on what they would add | the model: about +0.24 point of FY2056 debt; the orders, if chosen later: about $2B once ($0 to $6B), and about +0.1 point through more credits |
 
-**From the work on memo 12; open.** It books nothing.
+**From the work on memo 12; decided December 29: A** (`DEC-2026-12-29-06`). It books nothing.
 
 | Memo | Recommended | Quick estimate |
 | --- | --- | --- |

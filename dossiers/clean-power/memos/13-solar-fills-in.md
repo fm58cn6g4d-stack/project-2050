@@ -1,6 +1,6 @@
 # Memo 13: Let solar fill in for wind in the energy model
 
-Role: decision memo for Espen; follows memo 12, decided December 29 (recorded in #821). Status: **open: one choice**. It books nothing and changes no policy. Arithmetic: `../regional/solar_fills_in_check.py`, on a copy of `MOD-energy` 0.6.0.
+Role: decision memo for Espen; follows memo 12, decided December 29 (`DEC-2026-12-29-04`, `-05`). Status: **decided: A** (`DEC-2026-12-29-06`; Espen, December 29: "Sure"; the rebooking is a later tier-3 PR). It books nothing and changes no policy. Arithmetic: `../regional/solar_fills_in_check.py`, on a copy of `MOD-energy` 0.6.0.
 
 **Decision line.** Recommended: **A, make this second fix in the same rebooking as the turbine factory rule.** Together they put the plan at 71, 108 and 138 GW of wind and solar in 2030, 2033 and 2035, against goals of 70, 110 and 140. FY2056 debt rises about 0.23 point, about the same as the factory rule alone (0.24).
 
