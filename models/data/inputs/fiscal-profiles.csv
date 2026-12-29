@@ -39,7 +39,7 @@ bill,HOU-1,,out_other_mandatory,,2,gdp,,0.55,,,Component paths in fiscal-compone
 bill,HOU-7,,out_other_mandatory,,1,gdp,,,,,
 bill,LAB-1,,out_other_mandatory,,1,gdp,,0.999975,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-5,,out_other_mandatory,2031,1,gdp,2036,0.000000,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
-bill,LAB-8,,out_disc_nondefense,,2,gdp,,0.983518,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
+bill,LAB-8,,out_disc_nondefense,,2,gdp,,0.993302,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-9,,out_other_mandatory,,4,gdp,,0.987073,,,Section 6's central path (fiscal-years.csv); perm fitted so FY2040 is the path's (work booking)
 bill,LAB-9D,,out_other_mandatory,,1,gdp,,,,,Authorization only; its cost sits in LAB-9
 bill,COM-1,,out_disc_nondefense,,1,gdp,,,,,

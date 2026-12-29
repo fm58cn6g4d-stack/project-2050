@@ -382,8 +382,10 @@ line("wi_admin", "Wage insurance administration, including the monthly statement
 # judgment) plus 90% of the growth. Up to $12,000 (2030 dollars, indexed): $4,000 in the
 # year of the start, $4,000 the next year for the about 75% still in training, $4,000 at
 # completion three years on for the about 45% who complete [EV-WRK-350]; less about 2%
-# for care training already paid by HLT-10.06 (LAB-8.07).
-def _apprenticeship(per=12.0, share=0.55, growth_share=0.9, retain=0.75, complete=0.45):
+# for care training already paid by HLT-10.06 (LAB-8.07). A first intake in energy and construction starts in FY2029
+# (DEC-2026-12-29-10): half as many starts as FY2030's, the half our guess at those trades' share. Its first payment is
+# FY2029's line (models/data/inputs/fiscal-fy2029.csv); its later payments fall in FY2030 and FY2032, below.
+def _apprenticeship(per=12.0, share=0.55, growth_share=0.9, retain=0.75, complete=0.45, early=0.5, years=YEARS):
     starts = {}
     for y in range(2027, 2041):
         if y < 2030:
@@ -393,14 +395,18 @@ def _apprenticeship(per=12.0, share=0.55, growth_share=0.9, retain=0.75, complet
         else:
             total = 600 * 1.005 ** (y - 2034)
         starts[y] = share * 311.035 + growth_share * (total - 311.035) if y >= 2030 else 0.0
+    starts[2029] = early * starts[2030]
     out = []
-    for y in YEARS:
+    for y in years:
         idx = (1 + PRICE_G) ** (y - 2030)
         third = per / 3
         v = starts[y] * third + starts.get(y - 1, 0) * third * retain \
             + starts.get(y - 3, 0) * third * complete
         out.append(v * idx / 1000 * 0.98)
     return out
+
+
+APP_FY2029 = _apprenticeship(years=[2029])[0]   # $B, the first intake's first payment
 
 
 _app = _apprenticeship()

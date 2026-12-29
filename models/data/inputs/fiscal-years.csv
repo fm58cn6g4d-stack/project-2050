@@ -89,7 +89,7 @@ CLI-4R,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.28,0.47,0.58,CLI-4R: the retrofit credit on
 CXA,-0.0,-0.0,-2.03,-1.68,-1.0,-0.02,-0.0,-0.0,-0.0,-0.0,"CXA: 24.4% of C3A, revenue lost; $B"
 LAB-1,0.3,0.8,1.5,2.3,3.2,4,4.6,4.9,5.1,5.3,"work_booking.py: section 6's central path (dossiers/work/tools/work_path.py), $B by federal fiscal year"
 LAB-5,0.0687,0.4568,1.2225,0.3593,0,0,0,0,0,0,"work_booking.py: section 6's central path (dossiers/work/tools/work_path.py), $B by federal fiscal year"
-LAB-8,0.8745,1.7776,2.1969,3.0599,3.6315,4.0111,4.2393,4.4765,4.6171,4.7621,"work_booking.py: section 6's central path (dossiers/work/tools/work_path.py), $B by federal fiscal year"
+LAB-8,1.2024,1.7776,2.4036,3.0599,3.6315,4.0111,4.2393,4.4765,4.6171,4.7621,"work_booking.py: section 6's central path (dossiers/work/tools/work_path.py), $B by federal fiscal year"
 LAB-9,0.549,1.1831,1.819,2.486,3.1852,3.2648,3.3465,3.4301,3.5159,3.6038,"work_booking.py: section 6's central path (dossiers/work/tools/work_path.py), $B by federal fiscal year"
 LAB-4.09,0.4,0.4,0.4,0.4,0.4,0,0,0,0,0,"work_booking.py: section 6's central path (dossiers/work/tools/work_path.py), $B by federal fiscal year"
 LAB-3,0.1,0.1913,0.2625,0.2288,0.1911,0.2033,0.2157,0.2281,0.2405,0.243,"work_booking.py: section 6's central path (dossiers/work/tools/work_path.py), $B by federal fiscal year"

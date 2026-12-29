@@ -52,6 +52,7 @@ RAILS = {
 EXACT_ROWS = {"RST-HS", "RST-LIHEAP", "RST-TANF", "RST-SSBG",
               "LAB-7P", "LAB-8L", "CLI-14P", "HOU-ADM",   # R07-R17 stage 2 batch 5: small new rows kept to $0.1B
               "EDU-5", "LAB-9",   # batch 7: the phased Pell line (P4 row 33) and the halved service year (row 32)
+              "LAB-8",   # memo 14, choice 3 (DEC-2026-12-29-10): the first intake a year sooner adds $0.5B to the window
               "EDU-8", "EDU-5.02", "EDU-5.04", "EDU-5.06", "EDU-6", "EDU-10.03",   # the education booking (stage I step I-4)
               "RST-NIH", "RST-NSF", "RST-CORPS",   # the program stances' restores (DEC-2026-12-19-01, -03)
               "XP-CORPS-REG", "XP-CORPS-BLD"}   # the Corps' expansion, option C (DEC-2026-12-20-02)
