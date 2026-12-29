@@ -43,12 +43,12 @@
   "DEC+ENV.debt_pct.2039": {
    "kind": "pct1",
    "label": "DEC+ENV: debt held by the public, % of GDP, FY2039",
-   "value": 127.8
+   "value": 127.7
   },
   "DEC+ENV.debt_pct.2056": {
    "kind": "pct1",
    "label": "DEC+ENV: debt held by the public, % of GDP, FY2056",
-   "value": 186.5
+   "value": 186.4
   },
   "DEC+ENV.envelope_room": {
    "kind": "tn2",
@@ -78,12 +78,12 @@
   "DEC+FY29.debt_pct.2039": {
    "kind": "pct1",
    "label": "DEC+FY29: debt held by the public, % of GDP, FY2039",
-   "value": 127.3
+   "value": 127.1
   },
   "DEC+FY29.debt_pct.2056": {
    "kind": "pct1",
    "label": "DEC+FY29: debt held by the public, % of GDP, FY2056",
-   "value": 185.9
+   "value": 185.8
   },
   "DEC+FY29.envelope_room": {
    "kind": "tn2",
@@ -93,7 +93,7 @@
   "DEC+FY29.fiscal_gap": {
    "kind": "pct2",
    "label": "DEC+FY29: fiscal gap, % of GDP (hold the 2029 debt ratio)",
-   "value": 2.67
+   "value": 2.66
   },
   "DEC+FY29.gf_worst": {
    "kind": "pct2",
@@ -113,12 +113,12 @@
   "DEC+TRIMS.debt_pct.2039": {
    "kind": "pct1",
    "label": "DEC+TRIMS: debt held by the public, % of GDP, FY2039",
-   "value": 125.5
+   "value": 125.3
   },
   "DEC+TRIMS.debt_pct.2056": {
    "kind": "pct1",
    "label": "DEC+TRIMS: debt held by the public, % of GDP, FY2056",
-   "value": 182.4
+   "value": 182.3
   },
   "DEC+TRIMS.envelope_room": {
    "kind": "tn2",
@@ -128,7 +128,7 @@
   "DEC+TRIMS.fiscal_gap": {
    "kind": "pct2",
    "label": "DEC+TRIMS: fiscal gap, % of GDP (hold the 2029 debt ratio)",
-   "value": 2.56
+   "value": 2.55
   },
   "DEC+TRIMS.gf_worst": {
    "kind": "pct2",
@@ -148,12 +148,12 @@
   "DEC-CAUT.debt_pct.2039": {
    "kind": "pct1",
    "label": "DEC-CAUT: debt held by the public, % of GDP, FY2039",
-   "value": 160.2
+   "value": 160.0
   },
   "DEC-CAUT.debt_pct.2056": {
    "kind": "pct1",
    "label": "DEC-CAUT: debt held by the public, % of GDP, FY2056",
-   "value": 309.4
+   "value": 309.2
   },
   "DEC-CAUT.envelope_room": {
    "kind": "tn2",
@@ -163,7 +163,7 @@
   "DEC-CAUT.fiscal_gap": {
    "kind": "pct2",
    "label": "DEC-CAUT: fiscal gap, % of GDP (hold the 2029 debt ratio)",
-   "value": 6.88
+   "value": 6.87
   },
   "DEC-CAUT.gf_worst": {
    "kind": "pct2",
@@ -183,12 +183,12 @@
   "DEC-DYN.debt_pct.2039": {
    "kind": "pct1",
    "label": "DEC-DYN: debt held by the public, % of GDP, FY2039",
-   "value": 127.9
+   "value": 127.7
   },
   "DEC-DYN.debt_pct.2056": {
    "kind": "pct1",
    "label": "DEC-DYN: debt held by the public, % of GDP, FY2056",
-   "value": 189.2
+   "value": 189.1
   },
   "DEC-DYN.envelope_room": {
    "kind": "tn2",
@@ -198,7 +198,7 @@
   "DEC-DYN.fiscal_gap": {
    "kind": "pct2",
    "label": "DEC-DYN: fiscal gap, % of GDP (hold the 2029 debt ratio)",
-   "value": 2.79
+   "value": 2.78
   },
   "DEC-DYN.gf_worst": {
    "kind": "pct2",
@@ -218,12 +218,12 @@
   "DEC-R1.debt_pct.2039": {
    "kind": "pct1",
    "label": "DEC-R1: debt held by the public, % of GDP, FY2039",
-   "value": 134.7
+   "value": 134.6
   },
   "DEC-R1.debt_pct.2056": {
    "kind": "pct1",
    "label": "DEC-R1: debt held by the public, % of GDP, FY2056",
-   "value": 222.4
+   "value": 222.2
   },
   "DEC-R1.envelope_room": {
    "kind": "tn2",
@@ -253,12 +253,12 @@
   "DEC.debt_pct.2039": {
    "kind": "pct1",
    "label": "DEC: debt held by the public, % of GDP, FY2039",
-   "value": 127.1
+   "value": 126.9
   },
   "DEC.debt_pct.2056": {
    "kind": "pct1",
    "label": "DEC: debt held by the public, % of GDP, FY2056",
-   "value": 185.7
+   "value": 185.6
   },
   "DEC.envelope_room": {
    "kind": "tn2",
@@ -268,7 +268,7 @@
   "DEC.fiscal_gap": {
    "kind": "pct2",
    "label": "DEC: fiscal gap, % of GDP (hold the 2029 debt ratio)",
-   "value": 2.67
+   "value": 2.66
   },
   "DEC.gf_worst": {
    "kind": "pct2",
@@ -288,12 +288,12 @@
   "GROSS.debt_pct.2039": {
    "kind": "pct1",
    "label": "GROSS: debt held by the public, % of GDP, FY2039",
-   "value": 134.6
+   "value": 134.5
   },
   "GROSS.debt_pct.2056": {
    "kind": "pct1",
    "label": "GROSS: debt held by the public, % of GDP, FY2056",
-   "value": 207.7
+   "value": 207.6
   },
   "GROSS.envelope_room": {
    "kind": "tn2",
@@ -303,7 +303,7 @@
   "GROSS.fiscal_gap": {
    "kind": "pct2",
    "label": "GROSS: fiscal gap, % of GDP (hold the 2029 debt ratio)",
-   "value": 3.42
+   "value": 3.41
   },
   "GROSS.gf_worst": {
    "kind": "pct2",
@@ -323,12 +323,12 @@
   "PB+S.debt_pct.2039": {
    "kind": "pct1",
    "label": "PB+S: debt held by the public, % of GDP, FY2039",
-   "value": 128.7
+   "value": 128.6
   },
   "PB+S.debt_pct.2056": {
    "kind": "pct1",
    "label": "PB+S: debt held by the public, % of GDP, FY2056",
-   "value": 190.7
+   "value": 190.5
   },
   "PB+S.envelope_room": {
    "kind": "tn2",
@@ -338,7 +338,7 @@
   "PB+S.fiscal_gap": {
    "kind": "pct2",
    "label": "PB+S: fiscal gap, % of GDP (hold the 2029 debt ratio)",
-   "value": 2.84
+   "value": 2.83
   },
   "PB+S.gf_worst": {
    "kind": "pct2",
@@ -358,12 +358,12 @@
   "PB.debt_pct.2039": {
    "kind": "pct1",
    "label": "PB: debt held by the public, % of GDP, FY2039",
-   "value": 130.8
+   "value": 130.6
   },
   "PB.debt_pct.2056": {
    "kind": "pct1",
    "label": "PB: debt held by the public, % of GDP, FY2056",
-   "value": 196.8
+   "value": 196.7
   },
   "PB.envelope_room": {
    "kind": "tn2",
@@ -373,7 +373,7 @@
   "PB.fiscal_gap": {
    "kind": "pct2",
    "label": "PB: fiscal gap, % of GDP (hold the 2029 debt ratio)",
-   "value": 3.05
+   "value": 3.04
   },
   "PB.gf_worst": {
    "kind": "pct2",
@@ -475,7 +475,7 @@
   "DEC+FY29.debt_pct.2056": {
    "kind": "pct1",
    "label": "DEC+FY29: debt held by the public, % of GDP, FY2056",
-   "value": 186.0
+   "value": 185.9
   },
   "DEC+FY29.envelope_room": {
    "kind": "tn2",
