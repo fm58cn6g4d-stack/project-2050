@@ -10,7 +10,7 @@ import pandas as pd
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import run
 
-SHA = {"people.csv": "f6283c9d", "grid_inputs.csv": "bb85bda2"}
+SHA = {"people.csv": "20d818d6", "grid_inputs.csv": "bb85bda2"}
 
 
 def lookback(C):
@@ -50,6 +50,10 @@ def main():
     for y in run.YEARS:
         for k in ("expected", "lower", "higher"):
             t = [int(O[f"{k}_{s}_{y}"].sum()) for s in ("trend", "stations", "danger")]; bad += [(k, y)] if max(t) - min(t) > 1 else []
+    # only future growth moves: no county ends below both today's people and its own trend, at any immigration level (one person of rounding)
+    now = O.people_2024; checks = [(f"{k}_{s}_{y}", O[f"{k}_{s}_{y}"], O[f"{k}_trend_{y}"]) for k in ("expected", "lower", "higher") for s in ("stations", "danger") for y in run.YEARS]
+    checks += [(c, I[c], O[f"expected_trend_{c[-4:]}"]) for c in I if c.startswith("expected_")]; short = {n: int((np.minimum(now, t) - v).max()) for n, v, t in checks}
+    worst = max(short.values()); print(f"Most any county falls below today's people or its own trend, whichever is smaller: {max(worst, 0)} person(s), over {len(checks)} columns"); bad += [n for n, v in short.items() if v > 1]
     bad += ["negative"] if (O.iloc[:, 2:] < 0).any().any() else []
     C, M, S, H, p = run.load(); print("\nLook-back, 2020-24: match (1 is perfect), typical miss in points a year")
     for n, (c, e) in lookback(C).items(): print(f"  {n}: {'-' if c is None else round(c, 2)}, {e:.2f}")
