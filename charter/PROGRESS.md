@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 29, 2026, about 03:30 UTC, by the Claude lead `session_01UQzgBwzPPdjmr5QwDf72tj` (lead picture below; handoff #794). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 29, 2026, about 08:00 UTC, by the Claude lead `session_01UQzgBvzM8taekrbjU8t462` (lead picture below; handoff #815). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
@@ -11,6 +11,22 @@ Updated December 29, 2026, about 03:30 UTC, by the Claude lead `session_01UQzgBw
 | Lead | `session_01UQzgBvzM8taekrbjU8t462` (started by the outgoing lead; Most capable) | Project 2050: lead | December 29, about 03:30 UTC (handover from `session_01UQzgBwzPPdjmr5QwDf72tj`, this PR) |
 | Reviewer | `session_01UQzgBwtrGajpaBzi8E4uS7` | Project 2050: reviewer | December 26, about 03:31 UTC (handover from `session_01UQzgBuPoDymqdvAZZ3MDQ9` at about 620,000 tokens); task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead picture: December 29, about 08:00 UTC
+
+**Where we are:** merged since the handoff below: #815 (the handoff), #810 (the model comparison's battery correction and the solar-value check), #814 (the simulator cites the population model; the Florida check without UVA, 11 GW short) #816 (on Espen's label, 07:48 UTC: MOD-energy 0.6.0 booked as a re-estimate) and #817 (memo 12, closing the wind and solar gap: two choices for Espen, books nothing). Booked: **FY2056 debt 102.379%**, FY2040 112.779%, FY2050 106.183% (the checkpoints, `DEC-2026-12-29-02`, this PR). The wind and solar goals stay (`DEC-2026-12-29-03`); the model now reaches about 63, 96 and 111 GW in 2030, 2033 and 2035 against 70, 110 and 140. The scenario app is still at `1798506566-e1f1`: it needs #816's figures.
+
+- **Open PRs:** this one (tier 3: `DEC-2026-12-29-02` and `-03`, and the board).
+- **Active sessions:** the lead `session_01UQzgBvzM8taekrbjU8t462`; the reviewer `session_01UQzgBwtrGajpaBzi8E4uS7`. Espen's own, both idle with nothing open: the regional grid session `session_01UQzgBv5h5KpyDPdK7Ljbza` and the grid simulator `session_01UQzgBt22G3bVFU8Xsrtpev`.
+- **Scheduled:** the lead's safety net (one-shot, re-armed every three hours; latest `trig_01UJhnLwgfJLcMZiickPWvzG`, 09:31 UTC); the reviewer's task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ`. Disabled or fired, never deleted: `trig_014hmEp4szGSskS7YjoqwNs4`, `trig_01G9p5hTDi69LPWp6PFMtALd`.
+- **Waiting on Espen:** this PR's label.
+
+**Owed, in order** (replaces the 02:30 list below):
+1. **The scenario app** on #816's figures (read the live page first; only the data block changes).
+2. **What would close the wind and solar gap** to the goals (`DEC-2026-12-29-03`).
+3. **The permitting assumption** (#816's open risk): faster permitting props up what solar earns in MOD-energy, with no direct evidence; without it FY2056 debt is about 0.4 point lower.
+4. **R3's revenue and out-years**, **R2's timing for paid leave and child care**, and **Florida's supply** (now 11 GW short without UVA, #814): items 1 to 3 of the 02:30 list.
+5. The 02:30 list's items 6 to 8: the brief's pin, the farm bill, the next rightsizing.
 
 ### Lead handoff: December 29, about 03:30 UTC
 
