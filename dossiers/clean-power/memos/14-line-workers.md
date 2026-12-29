@@ -6,7 +6,7 @@ Role: decision memo for Espen, who decided on December 29, 2026 to "keep the win
 
 1. **The goal.** Recommended: **B, raise the line-worker goal from about 45,000 to about 70,000 above the current trend by 2036.** Training costs about $0.8 billion more, once.
 2. **The model.** Recommended: **yes, make the energy model count line workers,** at whatever goal you choose in 1.
-3. **Building crews.** Recommended: **yes, pay for the first year of energy and construction apprenticeships in 2029, not 2030.** You already set early training as a goal, but the budget has no money for it before 2030. It costs about $0.4 billion, once.
+3. **Building crews.** Recommended: **yes, pay for the first year of energy and construction apprenticeships in 2029, not 2030.** You already set early training as a goal, but the budget has no money for it before 2030. It costs about $0.4 billion, once. *(Corrected after your answer: about $1.0 billion; see choice 3.)*
 
 If you say yes to all three, the plan connects 74, 111 and 134 GW of wind and solar in 2030, 2033 and 2035, against goals of 70, 110 and 140. FY2056 debt rises about 0.07 point.
 
@@ -54,7 +54,7 @@ If today's law's lines find their own workers, the current goal gives 138 GW in 
 The energy model assumes the building workforce grows 10% a year until 2029, and 15% once the plan's training starts in 2030. `CLI-14.03` says training starts before then, but apprenticeship money (`LAB-8`) begins in FY2030.
 
 **Yes (recommended).** Pay for a first intake of energy and construction apprentices in FY2029, alongside the line-worker money already booked for that year.
-- *Cost:* about $0.4 billion, once: half of the $0.9 billion booked for FY2030, the half being our guess at these trades' share. More building also means about $15 billion more in credits over FY2030-39, about 0.06 point of FY2056 debt.
+- *Cost:* about $0.4 billion, once: half of the $0.9 billion booked for FY2030, the half being our guess at these trades' share. *(Correction, December 29, after the decision: this counted only the first of three payments per apprentice. The same apprentices are paid for again in FY2030 and at completion in FY2032, so the full cost is about $1.0 billion: $0.4 billion in FY2029, $0.3 billion in FY2030 and $0.2 billion in FY2032. FY2056 debt moves by less than 0.01 point more. The booking uses the full cost.)* More building also means about $15 billion more in credits over FY2030-39, about 0.06 point of FY2056 debt.
 - *What it buys:* 74 GW in 2030 instead of 71, and 112 in 2033 instead of 108. If everything is slow, it adds 2 to 4 GW a year.
 - *Doubt:* new apprentices take time to become useful. The model counts them from the first year, so the 2030 gain is the upper end.
 
