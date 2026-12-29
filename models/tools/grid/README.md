@@ -35,7 +35,7 @@ python3 -m gridsim.pjm                                        # the Mid-Atlantic
 python3 -m gridsim.extras ; python3 -m gridsim.sources        # power sources and tools added to the plan, one at a time
 python3 -m gridsim.regional_bills                             # bills and Mid-Atlantic tables from the regional check
 python3 tests/coal_dates.py  # closing dates for coal plants that take a loan
-python3 etl/p1_people.py people.csv ; python3 -m gridsim.people check ; python3 -m gridsim.people run ; python3 -m gridsim.people_compare   # demand that follows where people live
+python3 etl/p1_people.py people.csv grid_inputs.csv ; python3 -m gridsim.people check ; python3 -m gridsim.people run ; python3 -m gridsim.people_compare   # demand that follows where people live
 python3 -m gridsim.dollars       # last: the page's money, from 2025 to 2026 dollars
 python3 tests/yearly.py  # yearly figures for the comparison with MOD-energy
 python3 -m gridsim.compare       # beside outside studies

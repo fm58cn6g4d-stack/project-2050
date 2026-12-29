@@ -1,9 +1,9 @@
 """People by zone, from Project 2050's population model, and what homes and businesses used in 2025, by state and sector.
-  python3 etl/p1_people.py <people.csv from the population model>
+  python3 etl/p1_people.py <people.csv> <grid_inputs.csv>, both from the population model. The second holds the 100% versions of stations and danger
 Writes data/people_zone.csv (people by zone, growth setting, immigration level and year) and data/sector_sales_2025.csv. Zones are made of whole counties, so no county is split."""
 import sys, hashlib, pandas as pd
 from common import *
-p = pd.read_csv(sys.argv[1], dtype={'fips': str, 'state_fips': str}); cz = pd.read_csv(DATA+'/county_zone.csv', dtype=str); assert not p.fips.duplicated().any() and not cz.FIPS.duplicated().any()
+p = pd.read_csv(sys.argv[1], dtype={'fips': str, 'state_fips': str}); g = pd.read_csv(sys.argv[2], dtype={'fips': str}); assert set(g.fips) == set(p.fips); p = p.merge(g[['fips', *[c for c in g.columns if c.startswith(('expected_stations_full_', 'expected_danger_full_'))]]], on='fips'); cz = pd.read_csv(DATA+'/county_zone.csv', dtype=str); assert not p.fips.duplicated().any() and not cz.FIPS.duplicated().any()
 z = p.fips.map(cz.set_index('FIPS').r); ct = p.fips.str[:2] == '09'; z[ct] = 'CT'      # the population model has Connecticut's eight old counties, the zone list its nine planning regions; all of either is one zone
 out = z.isna(); assert set(p.fips[out].str[:2]) == {'02', '15'}, 'only Alaska and Hawaii are off the map'
 num = [c for c in p.columns if c == 'people_2024' or c.rsplit('_', 1)[-1] in ('2030', '2040', '2050')]; t = p[num].groupby(z).sum(); assert (t.sum()+p.loc[out, num].sum() == p[num].sum()).all(), 'totals'

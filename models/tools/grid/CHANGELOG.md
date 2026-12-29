@@ -6,7 +6,7 @@ Role: the version history of `MOD-grid`, newest first. Status: current.
 
 No run and no result of the main cases changed.
 
-- **Demand that follows where people live** (`gridsim/people.py`), from the project's population model: ten runs, a section on the What if tab, and a finding on Florida.
+- **Demand that follows where people live** (`gridsim/people.py`), from the project's population model, whose code is stored outside this repository: fourteen separate runs, a section on the What if tab, and a finding on Florida. The main runs don't use it. The station runs use an early draft of the project's rail plan.
 - **Yearly figures** of the main runs and the slow and fast sets, for the comparison with `MOD-energy` (`tests/yearly.py`, `data/results/yearly.csv`, in 2025 dollars).
 - **The page's money is in 2026 dollars** (`gridsim/dollars.py`), 3.4% above the model's 2025 dollars. Announced lines keep their builders' figures, and laws keep the amounts they name.
 
