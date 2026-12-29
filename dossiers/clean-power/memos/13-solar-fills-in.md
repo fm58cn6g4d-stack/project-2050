@@ -1,6 +1,6 @@
 # Memo 13: Let solar fill in for wind in the energy model
 
-Role: decision memo for Espen; follows memo 12 (`DEC-2026-12-29-04`, `-05`). Status: **open: one choice**. It books nothing and changes no policy. Arithmetic: `../regional/solar_fills_in_check.py`, on a copy of `MOD-energy` 0.6.0.
+Role: decision memo for Espen; follows memo 12, decided December 29 (recorded in #821). Status: **open: one choice**. It books nothing and changes no policy. Arithmetic: `../regional/solar_fills_in_check.py`, on a copy of `MOD-energy` 0.6.0.
 
 **Decision line.** Recommended: **A, make this second fix in the same rebooking as the turbine factory rule.** Together they put the plan at 71, 108 and 138 GW of wind and solar in 2030, 2033 and 2035, against goals of 70, 110 and 140. FY2056 debt rises about 0.23 point, about the same as the factory rule alone (0.24).
 
@@ -37,7 +37,7 @@ Under current law nothing changes, because investors there don't want more wind 
 - **Through 2034 it is trained workers.** The model's yearly ceiling is the smaller of what the workforce and the supply of grid equipment can support. The workforce is the smaller one every year from 2029 to 2040. In the slow case for both, the plan reaches 74 GW in 2033 and 89 in 2035.
 - **From 2035 it is grid connections.** A fifth more crews doesn't raise 2035 at all; with 20 GW a year more connections as well, it reaches 158 GW.
 
-**Early turbine orders still look like "not yet"** (`DEC-2026-12-29-05`). With this fix, they add nothing to total building in the main case, as the grid simulator found. If factories are slow they still add about 15 GW in 2035 here (123 to 138), and none in the simulator.
+**Early turbine orders still look like "not yet,"** as you decided. With this fix, they add nothing to total building in the main case, as the grid simulator found. If factories are slow they still add about 15 GW in 2035 here (123 to 138), and none in the simulator.
 
 **Faster connection studies would help, but only later.** The grid simulator's session tested this on December 29 (not published), with every other supply chain held to about its past growth:
 
