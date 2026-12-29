@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 29, 2026, about 08:00 UTC, by the Claude lead `session_01UQzgBvzM8taekrbjU8t462` (lead picture below; handoff #815). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 29, 2026, about 21:45 UTC, by the Claude lead `session_01UQzgBvzM8taekrbjU8t462` (lead picture below; handoff #815). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
@@ -11,6 +11,24 @@ Updated December 29, 2026, about 08:00 UTC, by the Claude lead `session_01UQzgBv
 | Lead | `session_01UQzgBvzM8taekrbjU8t462` (started by the outgoing lead; Most capable) | Project 2050: lead | December 29, about 03:30 UTC (handover from `session_01UQzgBwzPPdjmr5QwDf72tj`, this PR) |
 | Reviewer | `session_01UQzgBwtrGajpaBzi8E4uS7` | Project 2050: reviewer | December 26, about 03:31 UTC (handover from `session_01UQzgBuPoDymqdvAZZ3MDQ9` at about 620,000 tokens); task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead picture: December 29, about 21:45 UTC
+
+**Where we are:** merged since 08:00: #817 and #819 (memo 12), #818 (`DEC-2026-12-29-02`, `-03`), #820 and #825 (grid simulator tests: supply chains held to past growth, early turbine orders, crews and faster connection studies), #821 (`-04` to `-06`: memo 12 as recommended, and the solar fix), #822 (memo 13), #823 (county population model 0.2.0), #824 (on Espen's label, 20:21 UTC: MOD-energy 0.7.0 booked as a re-estimate) and #826 (`-07` to `-10`: #824's checkpoints, and memo 14's line-worker goal, model limit and FY2029 apprenticeships, now about $1.0B). Booked: **FY2056 debt 102.562%**, FY2040 112.921%, FY2050 106.362% (the checkpoints, `-07`). That is just inside the debt rule in force (about 102.6%, `DEC-2026-12-25-01`), with almost no room left. Wind and solar: about 71, 108 and 138 GW in 2030, 2033 and 2035 as booked (goals 70, 110 and 140). The line-worker goal stays at 70,000 (`-11`, this PR), which gives about 134 GW in 2035 once the line-worker limit is booked.
+
+- **Open PRs:** this one (tier 3: `DEC-2026-12-29-11` and the board). #827 (memo 14) merged after this picture was written.
+- **Next:** the MOD-energy 0.8.0 booking (regional grid session, tier 3): the line-worker limit, building crews from 2029, and the training and apprenticeship rows (`-08` to `-10`). Memo 14 (#827) estimates about 74, 111 and 134 GW in 2030, 2033 and 2035 and about +0.07 point of FY2056 debt; the regional session's draft run on `claude/mod-energy-080` gives about 74, 112 and 135 GW. The PR will give the final figures. It opens from main after #827.
+- **Active sessions:** the lead `session_01UQzgBvzM8taekrbjU8t462` (about 450,000 tokens: hand over before 600,000); the reviewer `session_01UQzgBwtrGajpaBzi8E4uS7`. Espen's own: the regional grid session `session_01UQzgBv5h5KpyDPdK7Ljbza` (near its 400,000-token window) and the grid simulator `session_01UQzgBt22G3bVFU8Xsrtpev`.
+- **Open question from the grid simulator, for Espen when a later simulator version comes:** should its main runs use steady workforce growth, as the energy model does?
+- **Scheduled:** the lead's safety net (one-shot, re-armed every three hours); the reviewer's task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ`. Fired, never deleted: `trig_01UJhnLwgfJLcMZiickPWvzG`, `trig_01CX9VmxY88z7cZJy49cT9RL`, `trig_01GAvyAkqivNsjdcjM32AoCX`, `trig_01Awhc4otcXDWvnpCLK9vXwU`, `trig_01H8cNgjAgmuCkjUF31vLe1V`.
+- **Waiting on Espen:** this PR's label.
+
+**Owed, in order** (replaces the 08:00 list below):
+1. **The MOD-energy 0.8.0 booking** (above), with its checkpoint question.
+2. **The scenario app** on #816's, #824's and 0.8.0's figures (read the live page first; only the data block changes).
+3. **The next rightsizing:** FY2056 debt is at the edge of the rule in force; any new net cost needs its offset.
+4. **#816's permitting risk** (faster permitting propping up solar's value), now to be checked on 0.7.0 and later.
+5. The 08:00 list's items 4 and 5: R3's revenue and out-years, R2's timing for paid leave and child care, Florida's supply, the brief's pin, the farm bill.
 
 ### Lead picture: December 29, about 08:00 UTC
 
