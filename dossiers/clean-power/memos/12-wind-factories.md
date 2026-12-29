@@ -1,6 +1,6 @@
 # Memo 12: Closing the wind and solar gap
 
-Role: decision memo for Espen, who decided on December 29, 2026 to "keep the wind and solar goals and work on closing the gap" (`DEC-2026-12-04-47`: about 70 GW a year connected in 2030, 110 in 2033 and 140 from 2035). Status: **decided**: choice 1 yes (`DEC-2026-12-29-04`; the rebooking is a later tier-3 PR) and choice 2 A, not yet (`DEC-2026-12-29-05`); Espen, December 29: "Both memo 12 choices as recommended". It books nothing. It would amend `CLI-14.03`. Arithmetic: `../regional/wind_factory_check.py`, on a copy of `MOD-energy` 0.6.0.
+Role: decision memo for Espen, who decided on December 29, 2026 to "keep the wind and solar goals and work on closing the gap" (`DEC-2026-12-04-47`: about 70 GW a year connected in 2030, 110 in 2033 and 140 from 2035). Status: **decided**: choice 1 yes (`DEC-2026-12-29-04`; the rebooking is a later tier-3 PR) and choice 2 A, not yet (`DEC-2026-12-29-05`); Espen, December 29: "Both memo 12 choices as recommended". It books nothing, and `CLI-14.03` stays as decided. Arithmetic: `../regional/wind_factory_check.py`, on a copy of `MOD-energy` 0.6.0.
 
 **Decision line.** Two choices:
 
@@ -57,7 +57,7 @@ So the existing plan comes within 6% of each goal in the main case, but it depen
 | Slow supply chains | 104 | 122 | 30 | 69.6% |
 | The same, with orders | 106 | 121 | 49 | 70.5% |
 
-In the simulator, wind developers and connection studies limit building in each area, and solar takes up most of what wind can't. In this energy model, solar takes up little of it, so more turbines mean more building. Both agree that orders help clean power only when factories are slow: by about 1 point in 2035 in the simulator and 3.5 points here.
+In the simulator, wind developers and connection studies limit building in each area, and solar takes up most of what wind can't. In this energy model, solar takes up little of it, so more turbines mean more building. (Memo 13 finds why: the model never moved unmet wind demand to solar.) Both agree that orders help clean power mostly when factories are slow: by about 1 point in 2035 in the simulator and 3.5 points here.
 
 **A. Leave it as decided for now, and settle the disagreement first (recommended).** `CLI-14.03` already orders transformers, switchgear and inverters early, but not turbines.
 - *Cost:* none new.
