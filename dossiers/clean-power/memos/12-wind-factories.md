@@ -5,7 +5,7 @@ Role: decision memo for Espen, who decided on December 29, 2026 to "keep the win
 **Decision line.** Two choices:
 
 1. **The model.** Recommended: **yes, let turbine factories respond to demand in the energy model the budget uses.** This corrects the model; it changes no policy. The plan then connects 66, 107 and 134 GW, against 63, 96 and 111 as booked. FY2056 debt rises about 0.24 point, to about 102.6% of GDP.
-2. **The policy.** Recommended: **B, early federal orders for wind turbine parts: 10 GW a year, placed in 2029 and 2030, and sold on at cost.** If factories are slow, orders add 17 GW a year by 2035. Direct cost: about $2 billion once (range $0 to $6 billion, judgment). They also bring more building, so more tax credits: about 0.1 point of FY2056 debt, or about 0.3 if factories are slow.
+2. **The policy: early federal orders for wind turbine parts.** Recommended: **A, not yet.** The two models disagree on what orders would do. If factories are slow, this energy model says they add 17 GW a year of building by 2035. The grid simulator says they bring more wind but no more building overall, because solar falls by nearly as much. Orders would be placed from 2029, so there is time to find out which is right. If the gain holds, **B** (10 GW a year in 2029 and 2030, sold on at cost) would cost about $2 billion once (range $0 to $6 billion, judgment), plus more in tax credits.
 
 ## Why the plan falls short
 
@@ -48,13 +48,24 @@ So the existing plan comes within 6% of each goal in the main case, but it depen
 | Bigger factory grants (50% of cost, not 30%) | 107 / 134 | not run | 93 / 99 |
 | Opening wind areas early (3 GW a year) | 107 / 138 | not run | 93 / 99 |
 
-**A. Leave it as decided.** `CLI-14.03` already orders transformers, switchgear and inverters early, but not turbines.
-- *Cost:* none new.
-- *What it gives up:* the 2035 goal, if factories are slow.
+**The grid simulator's test of B** (December 29, not yet published):
 
-**B. Add wind turbine parts to the early orders (recommended).** In 2029 and 2030 the Department of Energy signs firm orders for 10 GW a year of turbines, blades and towers first, from plants that add capacity for them. It sells them at cost to projects that are ready to build.
+| Wind + utility solar, GW connected | 2033 | 2035 | of it wind, 2035 | Clean power in 2035 |
+| --- | ---: | ---: | ---: | ---: |
+| Growth held near past records | 133 | 122 | 42 | 72.8% |
+| The same, with orders | 134 | 120 | 42 | 72.5% |
+| Slow supply chains | 104 | 122 | 30 | 69.6% |
+| The same, with orders | 106 | 121 | 49 | 70.5% |
+
+In the simulator, wind developers and connection studies limit building in each area, and solar takes up most of what wind can't. In this energy model, solar takes up little of it, so more turbines mean more building. Both agree that orders help clean power only when factories are slow: by about 1 point in 2035 in the simulator and 3.5 points here.
+
+**A. Leave it as decided for now, and settle the disagreement first (recommended).** `CLI-14.03` already orders transformers, switchgear and inverters early, but not turbines.
+- *Cost:* none new.
+- *What it gives up:* little, if the answer comes before 2029.
+
+**B. Add wind turbine parts to the early orders.** In 2029 and 2030 the Department of Energy signs firm orders for 10 GW a year of turbines, blades and towers first, from plants that add capacity for them. It sells them at cost to projects that are ready to build.
 - *Cost:* the orders are worth about $21 billion in all, at about $1,050 a kilowatt. Nearly all of it comes back when the parts are sold. The federal cost is what can't be sold at full price: about $2 billion if a third sold at 30% off, up to about $6 billion if all of them did (judgment). More building also means about $20 billion more in credits over 2030-39 in the main case.
-- *What it buys:* insurance. It adds little if factories move quickly, and 17 to 21 GW a year in 2035 if they don't.
+- *What it buys:* insurance against slow factories. In this model, 17 to 21 GW a year more building in 2035; in the simulator, about 19 GW more wind and about 1 point more clean power, but no more building overall.
 - *What it gives up:* the government takes the risk of misjudging which turbines developers want.
 - *Timing:* with slow factories, starting a year later gives 104 GW in 2033 instead of 108, and slightly more in 2035 (120 instead of 116). Starting early serves the 2033 goal, not the 2035 one.
 
@@ -62,7 +73,7 @@ So the existing plan comes within 6% of each goal in the main case, but it depen
 - *Cost:* smaller, and paid only on defaults.
 - *What it gives up:* it helps makers finance orders they already have. It doesn't create the early orders that would get new factories started. Not tested here.
 
-**Why B, and not bigger grants.** Buyers would already pay far more than a new factory costs. What holds makers back is how long a plant takes and how many orders they can see today. Money for factories changes neither; orders change the second.
+**If something is done, why orders and not bigger grants.** Buyers would already pay far more than a new factory costs. What holds makers back is how long a plant takes and how many orders they can see today. Money for factories changes neither; orders change the second.
 
 **Cost to the goals** (quick estimate, not a model run): $2B once in FY2031 moves FY2056 debt by about 0.0 points. The added credits from more building are extra: about +0.08 point in the main case, about +0.3 if factories are slow.
 
@@ -82,7 +93,6 @@ So the existing plan comes within 6% of each goal in the main case, but it depen
 - **The grid simulator agrees on the total, but not on the mix.** Its session tested its plan run on December 29 with the same limits (not yet published). It connects 142 GW in 2035, but only 41 GW is wind; more solar fills in. This check has 57 GW of wind.
 - **Connection studies could be the next limit.** When the simulator also holds solar developers, crews, transformers and connection studies to about their past growth, 2035 falls to 122 GW, mostly because of the studies. Here, the grid's room for new connections stays above what gets built in 2030-35.
 - **2030 could be lower.** The simulator connects 56 GW that year, because construction crews run out.
-- **The simulator hasn't tested early turbine orders yet.** That run has been asked for.
 - The line-worker shortage in the 2030s (`DEC-2026-12-05-01`) wasn't rechecked against the higher build.
 
 ## Sources
