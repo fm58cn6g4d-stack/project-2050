@@ -2,6 +2,18 @@
 
 Role: the version history of `MOD-energy`, newest first, under the rule in `models/schema/README.md` ("Versions"). Status: current. The model's results of record (`results.json`) carry no results header yet, so the toolkit check cannot read their version (`rc_versioned` fails, as before); this file starts the record.
 
+## 0.6.0 (2026-12-29)
+
+Solar is charged for the batteries built with it.
+
+- **Fixed: a cost left out of solar's choice** (`battShare`, `solar_battery_share`). The engine builds about 0.35 GW of batteries with each GW of solar, and counts what they add to solar's value. But builders compared solar with other plants without the batteries' cost, so solar looked too cheap, and more solar brought more batteries that made it look better still. By 2050 a new solar plant earned 100% of the average price with solar at 55% of generation. Solar's cost now includes its batteries, less what a gas turbine giving the same firm capacity would cost. Power costs and prices always counted the batteries; only the choice left them out. Evidence and tests: `dossiers/clean-power/regional/solar-value.md`.
+- Off by default and in `LEGACY_WORLD`, so the legacy reproduction is unchanged. The case `batt_free` keeps the old rule.
+- **Results of record, the decided set, before and after:** clean power 71% to 69% in 2035, 94% to 93% in 2040, 99% to 97% in 2050; net greenhouse gases 41.3% to 40.5% below 2005 in 2035, 55.9% to 55.6% in 2040; carbon price receipts $1,170B to $1,211B over FY2030-39; the standard's payments $42B to $62B ($21B to $60B built fast, $205B to $200B built slowly); credits $1,177B to $1,120B. Coal closings barely change.
+- **Current law:** clean power 54% to 55% in 2035, 59% in both in 2040, 74% to 67% in 2050 (the grid simulator, `MOD-grid` 0.6.0, has 67%).
+- **Building fast no longer changes much.** Solar is now limited more by what it earns than by how fast it can be built, so the fast case is close to the middle one.
+- **Benchmarks:** no result changes between pass and fail.
+- **Booked with this version:** the rows that read the model (`dossiers/clean-power/6-cost.md`, part 6, 6j).
+
 ## 0.5.0 (2026-12-25)
 
 Owners and builders react to the law, not before it (Espen, December 25, 2026: "fix the issues wherever they appear", and "make sure we're able to simulate power plant owner behavior").

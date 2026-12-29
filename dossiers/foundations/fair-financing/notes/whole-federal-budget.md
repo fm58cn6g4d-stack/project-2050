@@ -2,35 +2,35 @@
 
 Role: the annual whole-federal-budget report for policy decisions. Status: generated from the booked `mixed` case, without changing any model input or result. Project arithmetic on exploratory models, not an official score. Dollar tables use nominal $B by federal fiscal year.
 
-**FY2040: the federal government runs an overall deficit of $2.07 trillion (3.81% of GDP), compared with an overall deficit of $3.90 trillion under current law.** The plan reduces the annual deficit by $1.84 trillion. The primary balance below excludes interest; the overall deficit includes it.
+**FY2040: the federal government runs an overall deficit of $2.07 trillion (3.82% of GDP), compared with an overall deficit of $3.90 trillion under current law.** The plan reduces the annual deficit by $1.83 trillion. The primary balance below excludes interest; the overall deficit includes it.
 
-Debt held by the public is 112.9% of GDP in FY2040 and 102.5% in FY2056, counting the trust funds’ surpluses as invested in Treasury bonds, which lowers what the Treasury borrows from the public. A what-if below shows what those surpluses carry: without them, 118.9% and 118.8%.
+Debt held by the public is 112.8% of GDP in FY2040 and 102.4% in FY2056, counting the trust funds’ surpluses as invested in Treasury bonds, which lowers what the Treasury borrows from the public. A what-if below shows what those surpluses carry: without them, 118.8% and 118.7%.
 
 **First-year coverage is incomplete.** FY2029 currently adds only the booked $5B capacity advance. It does not yet include all cash for the passage-effective 2029 child credit, enhanced ACA premium credits and Medicaid restoration, or a complete package of new existing-program appropriations. These omissions are unpriced, not zero; the tables are the booked case, not the completed cost of the latest timing instructions. See the [FY2029 coverage review](fy2029-coverage-review.md).
 
 | FY2040, nominal $B | Current law | Booked plan | Plan minus current law |
 | --- | ---: | ---: | ---: |
 | Revenue | 9,678.1 | 16,529.1 | 6,851.0 |
-| Primary spending | 10,806.3 | 16,215.3 | 5,409.0 |
-| Primary balance (+ surplus) | -1,128.2 | 313.8 | 1,442.0 |
-| Net interest | 2,773.0 | 2,380.0 | -393.0 |
-| Total spending | 13,579.3 | 18,595.3 | 5,016.0 |
-| Deficit (+ borrowing) | 3,901.2 | 2,066.2 | -1,835.0 |
-| Public debt | 71,920.4 | 61,162.5 | -10,758.0 |
+| Primary spending | 10,806.3 | 16,219.9 | 5,413.6 |
+| Primary balance (+ surplus) | -1,128.2 | 309.2 | 1,437.4 |
+| Net interest | 2,773.0 | 2,377.0 | -396.0 |
+| Total spending | 13,579.3 | 18,596.9 | 5,017.6 |
+| Deficit (+ borrowing) | 3,901.2 | 2,067.8 | -1,833.4 |
+| Public debt | 71,920.4 | 61,088.8 | -10,831.6 |
 
 ## How the primary balance reduces borrowing
 
 **A primary surplus reduces the annual deficit once.** The whole-government identity is net interest minus the primary balance = the overall deficit. A negative primary balance is a primary deficit and adds to borrowing. The agenda’s incremental general-fund margin is already part of the plan’s primary change; subtracting that margin again would double-count the saving.
 
-In FY2040: $2,380.0B net interest − ($313.8B primary balance) = $2,066.2B overall deficit.
+In FY2040: $2,377.0B net interest − ($309.2B primary balance) = $2,067.8B overall deficit.
 
 | FY2040 bridge from current law, nominal $B | Amount |
 | --- | ---: |
 | Current-law overall deficit | 3,901.2 |
-| Add the agenda’s general-fund primary change | -502.1 |
+| Add the agenda’s general-fund primary change | -497.6 |
 | Add other primary effects and account reallocations (residual) | -939.9 |
-| Add the change in net interest | -393.0 |
-| Equals the plan’s overall deficit | 2,066.2 |
+| Add the change in net interest | -396.0 |
+| Equals the plan’s overall deficit | 2,067.8 |
 
 Negative changes reduce borrowing; positive changes increase it. The other-primary row is the difference between the unified primary change and the incremental general-fund change; it does not independently rescore individual funds or treat transfers as new resources.
 
@@ -39,41 +39,41 @@ The deficit is the net budget financing requirement, not gross Treasury issuance
 | Annual bridge, nominal $B | Current-law deficit | GF primary change | Other primary residual | Interest change | Plan deficit |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 2029 | 2,104.4 | 78.4 | -0.0 | 1.5 | 2,184.3 |
-| 2030 | 2,285.2 | 122.8 | -181.3 | 2.0 | 2,228.7 |
-| 2031 | 2,375.9 | 39.7 | -772.6 | -13.3 | 1,629.8 |
-| 2032 | 2,535.5 | 72.5 | -721.5 | -40.6 | 1,846.0 |
-| 2033 | 2,883.2 | -23.2 | -690.3 | -68.7 | 2,101.0 |
-| 2034 | 2,927.8 | -114.9 | -773.2 | -103.0 | 1,936.7 |
-| 2035 | 2,895.5 | -120.7 | -679.1 | -140.5 | 1,955.1 |
-| 2036 | 3,239.5 | 171.9 | -768.6 | -174.3 | 2,468.4 |
-| 2037 | 3,380.9 | -186.5 | -801.6 | -218.1 | 2,174.6 |
-| 2038 | 3,559.0 | -221.1 | -838.1 | -269.2 | 2,230.6 |
-| 2039 | 3,730.6 | -279.5 | -886.0 | -325.8 | 2,239.3 |
-| 2040 | 3,901.2 | -502.1 | -939.9 | -393.0 | 2,066.2 |
-| 2041 | 4,103.1 | -560.4 | -987.6 | -471.4 | 2,083.8 |
-| 2042 | 4,353.7 | -622.1 | -1,036.5 | -559.2 | 2,135.8 |
-| 2043 | 4,581.1 | -688.4 | -1,150.5 | -656.5 | 2,085.7 |
-| 2044 | 4,835.4 | -742.4 | -1,201.5 | -762.9 | 2,128.7 |
-| 2045 | 5,091.2 | -804.0 | -1,273.0 | -878.7 | 2,135.4 |
-| 2046 | 5,358.7 | -870.2 | -1,334.8 | -1,006.4 | 2,147.3 |
-| 2047 | 5,652.7 | -937.3 | -1,458.7 | -1,144.9 | 2,111.7 |
-| 2048 | 5,951.8 | -999.5 | -1,504.4 | -1,294.9 | 2,153.0 |
-| 2049 | 6,279.2 | -1,062.7 | -1,561.9 | -1,455.3 | 2,199.3 |
-| 2050 | 6,603.9 | -1,110.5 | -1,604.8 | -1,627.5 | 2,261.1 |
-| 2051 | 6,968.3 | -1,149.4 | -1,649.8 | -1,811.6 | 2,357.5 |
-| 2052 | 7,361.0 | -1,191.5 | -1,695.0 | -2,007.7 | 2,466.8 |
-| 2053 | 7,720.4 | -1,236.6 | -1,739.6 | -2,214.0 | 2,530.1 |
-| 2054 | 8,136.7 | -1,286.0 | -1,789.1 | -2,433.0 | 2,628.5 |
-| 2055 | 8,574.4 | -1,332.3 | -1,842.1 | -2,666.0 | 2,734.0 |
-| 2056 | 9,016.8 | -1,387.9 | -1,955.4 | -2,916.6 | 2,756.9 |
+| 2030 | 2,285.2 | 122.9 | -181.3 | 2.0 | 2,228.8 |
+| 2031 | 2,375.9 | 39.4 | -772.6 | -13.3 | 1,629.4 |
+| 2032 | 2,535.5 | 72.1 | -721.5 | -40.6 | 1,845.5 |
+| 2033 | 2,883.2 | -31.7 | -690.3 | -68.9 | 2,092.3 |
+| 2034 | 2,927.8 | -131.0 | -773.2 | -103.7 | 1,919.8 |
+| 2035 | 2,895.5 | -133.3 | -679.1 | -141.8 | 1,941.2 |
+| 2036 | 3,239.5 | 161.1 | -768.6 | -176.1 | 2,455.9 |
+| 2037 | 3,380.9 | -194.3 | -801.6 | -220.4 | 2,164.5 |
+| 2038 | 3,559.0 | -224.6 | -838.1 | -271.8 | 2,224.5 |
+| 2039 | 3,730.6 | -283.0 | -886.0 | -328.7 | 2,232.9 |
+| 2040 | 3,901.2 | -497.6 | -939.9 | -396.0 | 2,067.8 |
+| 2041 | 4,103.1 | -557.0 | -987.6 | -474.4 | 2,084.2 |
+| 2042 | 4,353.7 | -619.0 | -1,036.5 | -562.2 | 2,136.0 |
+| 2043 | 4,581.1 | -685.7 | -1,150.5 | -659.4 | 2,085.5 |
+| 2044 | 4,835.4 | -740.5 | -1,201.5 | -765.9 | 2,127.5 |
+| 2045 | 5,091.2 | -802.7 | -1,273.0 | -881.8 | 2,133.7 |
+| 2046 | 5,358.7 | -869.5 | -1,334.8 | -1,009.5 | 2,144.9 |
+| 2047 | 5,652.7 | -937.3 | -1,458.7 | -1,148.2 | 2,108.5 |
+| 2048 | 5,951.8 | -999.5 | -1,504.4 | -1,298.3 | 2,149.6 |
+| 2049 | 6,279.2 | -1,062.7 | -1,561.9 | -1,458.8 | 2,195.7 |
+| 2050 | 6,603.9 | -1,110.5 | -1,604.8 | -1,631.2 | 2,257.4 |
+| 2051 | 6,968.3 | -1,149.4 | -1,649.8 | -1,815.4 | 2,353.6 |
+| 2052 | 7,361.0 | -1,191.5 | -1,695.0 | -2,011.7 | 2,462.8 |
+| 2053 | 7,720.4 | -1,236.6 | -1,739.6 | -2,218.2 | 2,525.9 |
+| 2054 | 8,136.7 | -1,286.0 | -1,789.1 | -2,437.4 | 2,624.2 |
+| 2055 | 8,574.4 | -1,332.3 | -1,842.1 | -2,670.5 | 2,729.4 |
+| 2056 | 9,016.8 | -1,387.9 | -1,955.4 | -2,921.4 | 2,752.2 |
 
 ## What if the trust funds only broke even: how much their surpluses lower public debt
 
-**The plan’s debt path is the booked one: 112.9% of GDP in FY2040 and 102.5% in FY2056.** It counts Social Security’s and the health fund’s surpluses as invested in Treasury bonds, as trust fund reserves are, so the Treasury borrows that much less from the public.
+**The plan’s debt path is the booked one: 112.8% of GDP in FY2040 and 102.4% in FY2056.** It counts Social Security’s and the health fund’s surpluses as invested in Treasury bonds, as trust fund reserves are, so the Treasury borrows that much less from the public.
 
-This section is a what-if beside that figure, not an alternative to it. It asks how much the trust funds’ surpluses lower public debt: if Social Security and the health fund each only broke even, debt held by the public would be 118.9% of GDP in FY2040 and 118.8% in FY2056. The difference is the part of the debt path the trust funds’ surpluses carry.
+This section is a what-if beside that figure, not an alternative to it. It asks how much the trust funds’ surpluses lower public debt: if Social Security and the health fund each only broke even, debt held by the public would be 118.8% of GDP in FY2040 and 118.7% in FY2056. The difference is the part of the debt path the trust funds’ surpluses carry.
 
-The health fund can be read two ways. Its reserve grows partly on the general fund’s transfer, which is itself borrowed; counting only the fund’s own surpluses (its sources less its spending, which run short from FY2035), the what-if is 118.3% of GDP in FY2040 and 117.9% in FY2056. Both readings are in the table and the CSV.
+The health fund can be read two ways. Its reserve grows partly on the general fund’s transfer, which is itself borrowed; counting only the fund’s own surpluses (its sources less its spending, which run short from FY2035), the what-if is 118.2% of GDP in FY2040 and 117.8% in FY2056. Both readings are in the table and the CSV.
 
 - **Social Security:** the plan’s income less its cost, before interest, read from the fund’s own path in the booked output. Its FY2029-30 shortfall, which draws on the reserve the fund already holds under current law, stays as booked.
 - **The health fund:** the yearly change in its reserve (its sources less its spending, plus the general fund’s transfer). A later draw first uses up what it set aside earlier.
@@ -85,11 +85,11 @@ The health fund can be read two ways. Its reserve grows partly on the general fu
 | 2029 | 107.6 | -338.5 | 0.0 | 0.0 | 0.0 | 107.6 | 6.07 | 107.6 |
 | 2030 | 109.5 | -354.2 | 116.4 | 116.4 | 116.4 | 109.9 | 6.27 | 109.9 |
 | 2031 | 109.6 | 176.5 | 107.4 | 400.3 | 404.7 | 110.7 | 4.94 | 110.7 |
-| 2035 | 111.4 | 252.5 | -82.8 | 1,288.9 | 1,418.7 | 114.6 | 4.83 | 114.3 |
-| 2040 | 112.9 | 311.8 | -0.0 | 2,692.1 | 3,242.8 | 118.9 | 4.60 | 118.3 |
-| 2045 | 110.2 | 432.8 | -0.6 | 4,589.3 | 6,002.5 | 119.4 | 4.28 | 118.9 |
-| 2050 | 106.3 | 463.7 | 40.1 | 7,101.0 | 10,054.9 | 119.2 | 4.04 | 118.4 |
-| 2056 | 102.5 | 367.3 | 44.9 | 9,633.7 | 15,618.1 | 118.8 | 3.94 | 117.9 |
+| 2035 | 111.3 | 252.5 | -82.8 | 1,288.9 | 1,418.7 | 114.5 | 4.80 | 114.2 |
+| 2040 | 112.8 | 311.8 | -0.0 | 2,692.1 | 3,242.7 | 118.8 | 4.60 | 118.2 |
+| 2045 | 110.1 | 432.8 | -0.6 | 4,589.3 | 6,002.5 | 119.3 | 4.28 | 118.8 |
+| 2050 | 106.2 | 463.7 | 40.1 | 7,101.0 | 10,054.8 | 119.1 | 4.04 | 118.3 |
+| 2056 | 102.4 | 367.3 | 44.9 | 9,633.7 | 15,617.9 | 118.7 | 3.93 | 117.8 |
 
 A positive balance is a surplus. Every year is in `models/data/whole-federal-debt-two-ways.csv`.
 
@@ -110,86 +110,86 @@ A positive balance is a surplus. Every year is in `models/data/whole-federal-deb
 | 2029 | Booked plan | 6,461.8 | 7,299.9 | -838.1 | 1,346.2 | 8,646.1 | 2,184.3 | 38,755.5 |
 | 2029 | Change | 200.9 | 279.3 | -78.4 | 1.5 | 280.8 | 79.9 | 79.9 |
 | 2030 | Current law | 6,533.8 | 7,363.8 | -830.0 | 1,455.2 | 8,819.0 | 2,285.2 | 40,937.0 |
-| 2030 | Booked plan | 7,345.1 | 8,116.6 | -771.5 | 1,457.2 | 9,573.8 | 2,228.7 | 40,960.4 |
-| 2030 | Change | 811.3 | 752.8 | 58.5 | 2.0 | 754.8 | -56.5 | 23.4 |
+| 2030 | Booked plan | 7,345.1 | 8,116.7 | -771.6 | 1,457.2 | 9,573.9 | 2,228.8 | 40,960.5 |
+| 2030 | Change | 811.3 | 752.9 | 58.4 | 2.0 | 754.9 | -56.4 | 23.5 |
 | 2031 | Current law | 6,806.0 | 7,606.8 | -800.8 | 1,575.1 | 9,181.9 | 2,375.9 | 43,276.0 |
-| 2031 | Booked plan | 8,741.0 | 8,809.0 | -67.9 | 1,561.8 | 10,370.8 | 1,629.8 | 42,553.2 |
-| 2031 | Change | 1,935.0 | 1,202.2 | 732.9 | -13.3 | 1,188.9 | -746.2 | -722.8 |
+| 2031 | Booked plan | 8,741.0 | 8,808.7 | -67.6 | 1,561.8 | 10,370.5 | 1,629.4 | 42,553.0 |
+| 2031 | Change | 1,935.0 | 1,201.9 | 733.2 | -13.3 | 1,188.5 | -746.5 | -723.0 |
 | 2032 | Current law | 7,063.8 | 7,898.7 | -834.9 | 1,700.7 | 9,599.3 | 2,535.5 | 45,766.3 |
-| 2032 | Booked plan | 9,283.4 | 9,469.3 | -185.9 | 1,660.1 | 11,129.4 | 1,846.0 | 44,353.9 |
-| 2032 | Change | 2,219.6 | 1,570.6 | 649.0 | -40.6 | 1,530.1 | -689.6 | -1,412.4 |
+| 2032 | Booked plan | 9,283.1 | 9,468.5 | -185.4 | 1,660.1 | 11,128.6 | 1,845.5 | 44,353.2 |
+| 2032 | Change | 2,219.3 | 1,569.8 | 649.5 | -40.6 | 1,529.2 | -690.1 | -1,413.1 |
 | 2033 | Current law | 7,323.1 | 8,387.8 | -1,064.7 | 1,818.4 | 10,206.3 | 2,883.2 | 48,590.4 |
-| 2033 | Booked plan | 10,189.3 | 10,540.5 | -351.2 | 1,749.8 | 12,290.3 | 2,101.0 | 46,395.9 |
-| 2033 | Change | 2,866.2 | 2,152.7 | 713.5 | -68.7 | 2,084.0 | -782.2 | -2,194.5 |
+| 2033 | Booked plan | 10,189.7 | 10,532.4 | -342.7 | 1,749.6 | 12,282.0 | 2,092.3 | 46,386.4 |
+| 2033 | Change | 2,866.6 | 2,144.5 | 722.0 | -68.9 | 2,075.7 | -790.9 | -2,203.9 |
 | 2034 | Current law | 7,598.0 | 8,583.7 | -985.7 | 1,942.1 | 10,525.7 | 2,927.8 | 51,449.3 |
-| 2034 | Booked plan | 11,307.8 | 11,405.4 | -97.6 | 1,839.1 | 13,244.5 | 1,936.7 | 48,263.7 |
-| 2034 | Change | 3,709.8 | 2,821.8 | 888.1 | -103.0 | 2,718.7 | -991.1 | -3,185.6 |
+| 2034 | Booked plan | 11,309.9 | 11,391.4 | -81.5 | 1,838.4 | 13,229.8 | 1,919.8 | 48,237.5 |
+| 2034 | Change | 3,712.0 | 2,807.7 | 904.2 | -103.7 | 2,704.0 | -1,007.9 | -3,211.9 |
 | 2035 | Current law | 7,898.2 | 8,731.8 | -833.6 | 2,061.9 | 10,793.7 | 2,895.5 | 54,275.1 |
-| 2035 | Booked plan | 12,711.0 | 12,744.7 | -33.7 | 1,921.4 | 14,666.1 | 1,955.1 | 50,149.1 |
-| 2035 | Change | 4,812.8 | 4,012.9 | 799.9 | -140.5 | 3,872.4 | -940.4 | -4,126.0 |
+| 2035 | Booked plan | 12,715.1 | 12,736.3 | -21.1 | 1,920.1 | 14,656.4 | 1,941.2 | 50,109.0 |
+| 2035 | Change | 4,816.9 | 4,004.5 | 812.4 | -141.8 | 3,862.7 | -954.2 | -4,166.1 |
 | 2036 | Current law | 8,224.3 | 9,271.8 | -1,047.5 | 2,192.0 | 11,463.8 | 3,239.5 | 57,448.4 |
-| 2036 | Booked plan | 13,518.8 | 13,969.5 | -450.7 | 2,017.7 | 15,987.2 | 2,468.4 | 52,551.3 |
-| 2036 | Change | 5,294.5 | 4,697.7 | 596.8 | -174.3 | 4,523.4 | -771.1 | -4,897.1 |
+| 2036 | Booked plan | 13,524.1 | 13,964.0 | -439.9 | 2,015.9 | 15,979.9 | 2,455.9 | 52,498.7 |
+| 2036 | Change | 5,299.7 | 4,692.2 | 607.5 | -176.1 | 4,516.1 | -783.6 | -4,949.7 |
 | 2037 | Current law | 8,566.0 | 9,620.9 | -1,055.0 | 2,325.9 | 11,946.8 | 3,380.9 | 60,780.0 |
-| 2037 | Booked plan | 14,489.0 | 14,555.8 | -66.8 | 2,107.8 | 16,663.6 | 2,174.6 | 54,676.6 |
-| 2037 | Change | 5,923.0 | 4,934.9 | 988.1 | -218.1 | 4,716.8 | -1,206.3 | -6,103.3 |
+| 2037 | Booked plan | 14,492.6 | 14,551.6 | -59.0 | 2,105.5 | 16,657.1 | 2,164.5 | 54,613.9 |
+| 2037 | Change | 5,926.6 | 4,930.7 | 995.9 | -220.4 | 4,710.3 | -1,216.3 | -6,166.1 |
 | 2038 | Current law | 8,920.4 | 10,011.6 | -1,091.2 | 2,467.8 | 12,479.4 | 3,559.0 | 64,306.4 |
-| 2038 | Booked plan | 15,119.7 | 15,151.7 | -32.0 | 2,198.6 | 17,350.3 | 2,230.6 | 56,874.7 |
-| 2038 | Change | 6,199.3 | 5,140.1 | 1,059.2 | -269.2 | 4,870.9 | -1,328.4 | -7,431.7 |
+| 2038 | Booked plan | 15,119.7 | 15,148.2 | -28.5 | 2,196.0 | 17,344.2 | 2,224.5 | 56,805.9 |
+| 2038 | Change | 6,199.3 | 5,136.6 | 1,062.7 | -271.8 | 4,864.8 | -1,334.5 | -7,500.5 |
 | 2039 | Current law | 9,294.0 | 10,408.9 | -1,114.9 | 2,615.7 | 13,024.6 | 3,730.6 | 68,019.5 |
-| 2039 | Booked plan | 15,786.2 | 15,735.6 | 50.5 | 2,289.9 | 18,025.5 | 2,239.3 | 59,096.5 |
-| 2039 | Change | 6,492.2 | 5,326.7 | 1,165.5 | -325.8 | 5,000.9 | -1,491.2 | -8,922.9 |
+| 2039 | Booked plan | 15,786.2 | 15,732.1 | 54.1 | 2,287.0 | 18,019.1 | 2,232.9 | 59,021.3 |
+| 2039 | Change | 6,492.2 | 5,323.2 | 1,169.0 | -328.7 | 4,994.5 | -1,497.6 | -8,998.2 |
 | 2040 | Current law | 9,678.1 | 10,806.3 | -1,128.2 | 2,773.0 | 13,579.3 | 3,901.2 | 71,920.4 |
-| 2040 | Booked plan | 16,529.1 | 16,215.3 | 313.8 | 2,380.0 | 18,595.3 | 2,066.2 | 61,162.5 |
-| 2040 | Change | 6,851.0 | 5,409.0 | 1,442.0 | -393.0 | 5,016.0 | -1,835.0 | -10,758.0 |
+| 2040 | Booked plan | 16,529.1 | 16,219.9 | 309.2 | 2,377.0 | 18,596.9 | 2,067.8 | 61,088.8 |
+| 2040 | Change | 6,851.0 | 5,413.6 | 1,437.4 | -396.0 | 5,017.6 | -1,833.4 | -10,831.6 |
 | 2041 | Current law | 10,084.2 | 11,245.4 | -1,161.2 | 2,941.9 | 14,187.3 | 4,103.1 | 76,025.1 |
-| 2041 | Booked plan | 17,243.0 | 16,856.3 | 386.7 | 2,470.4 | 19,326.8 | 2,083.8 | 63,247.8 |
-| 2041 | Change | 7,158.8 | 5,610.9 | 1,547.9 | -471.4 | 5,139.5 | -2,019.4 | -12,777.3 |
+| 2041 | Booked plan | 17,243.0 | 16,859.7 | 383.3 | 2,467.5 | 19,327.2 | 2,084.2 | 63,174.6 |
+| 2041 | Change | 7,158.8 | 5,614.3 | 1,544.6 | -474.4 | 5,139.9 | -2,018.9 | -12,850.5 |
 | 2042 | Current law | 10,501.7 | 11,729.7 | -1,228.0 | 3,125.7 | 14,855.4 | 4,353.7 | 80,378.6 |
-| 2042 | Booked plan | 17,979.2 | 17,548.6 | 430.6 | 2,566.5 | 20,115.0 | 2,135.8 | 65,383.4 |
-| 2042 | Change | 7,477.5 | 5,818.8 | 1,658.7 | -559.2 | 5,259.6 | -2,217.9 | -14,995.2 |
+| 2042 | Booked plan | 17,979.2 | 17,551.7 | 427.5 | 2,563.5 | 20,115.2 | 2,136.0 | 65,310.3 |
+| 2042 | Change | 7,477.5 | 5,821.9 | 1,655.6 | -562.2 | 5,259.8 | -2,217.8 | -15,068.3 |
 | 2043 | Current law | 10,938.0 | 12,202.2 | -1,264.2 | 3,316.9 | 15,519.1 | 4,581.1 | 84,960.4 |
-| 2043 | Booked plan | 18,801.4 | 18,226.7 | 574.7 | 2,660.4 | 20,887.1 | 2,085.7 | 67,469.8 |
-| 2043 | Change | 7,863.4 | 6,024.5 | 1,838.9 | -656.5 | 5,368.0 | -2,495.4 | -17,490.6 |
+| 2043 | Booked plan | 18,801.4 | 18,229.4 | 572.0 | 2,657.4 | 20,886.8 | 2,085.5 | 67,396.5 |
+| 2043 | Change | 7,863.4 | 6,027.2 | 1,836.2 | -659.4 | 5,367.7 | -2,495.6 | -17,563.9 |
 | 2044 | Current law | 11,375.8 | 12,699.0 | -1,323.2 | 3,512.2 | 16,211.2 | 4,835.4 | 89,795.2 |
-| 2044 | Booked plan | 19,576.3 | 18,955.7 | 620.6 | 2,749.3 | 21,705.0 | 2,128.7 | 69,598.0 |
-| 2044 | Change | 8,200.5 | 6,256.7 | 1,943.8 | -762.9 | 5,493.8 | -2,706.7 | -20,197.3 |
+| 2044 | Booked plan | 19,576.3 | 18,957.5 | 618.8 | 2,746.3 | 21,703.8 | 2,127.5 | 69,523.5 |
+| 2044 | Change | 8,200.5 | 6,258.5 | 1,942.0 | -765.9 | 5,492.6 | -2,707.9 | -20,271.7 |
 | 2045 | Current law | 11,830.7 | 13,204.6 | -1,373.9 | 3,717.2 | 16,921.9 | 5,091.2 | 94,886.1 |
-| 2045 | Booked plan | 20,379.4 | 19,676.3 | 703.1 | 2,838.5 | 22,514.7 | 2,135.4 | 71,733.0 |
-| 2045 | Change | 8,548.7 | 6,471.6 | 2,077.0 | -878.7 | 5,592.9 | -2,955.8 | -23,153.1 |
+| 2045 | Booked plan | 20,379.4 | 19,677.6 | 701.8 | 2,835.4 | 22,513.0 | 2,133.7 | 71,656.8 |
+| 2045 | Change | 8,548.7 | 6,473.0 | 2,075.7 | -881.8 | 5,591.2 | -2,957.5 | -23,229.2 |
 | 2046 | Current law | 12,308.7 | 13,729.3 | -1,420.5 | 3,938.2 | 17,667.4 | 5,358.7 | 100,245.2 |
-| 2046 | Booked plan | 21,209.2 | 20,424.8 | 784.5 | 2,931.8 | 23,356.6 | 2,147.3 | 73,880.7 |
-| 2046 | Change | 8,900.5 | 6,695.5 | 2,205.0 | -1,006.4 | 5,689.1 | -3,211.4 | -26,364.4 |
+| 2046 | Booked plan | 21,209.2 | 20,425.5 | 783.8 | 2,928.7 | 23,354.1 | 2,144.9 | 73,802.1 |
+| 2046 | Change | 8,900.5 | 6,696.2 | 2,204.3 | -1,009.5 | 5,686.7 | -3,213.8 | -26,443.1 |
 | 2047 | Current law | 12,788.2 | 14,275.7 | -1,487.5 | 4,165.2 | 18,440.9 | 5,652.7 | 105,899.3 |
-| 2047 | Booked plan | 22,098.1 | 21,189.6 | 908.6 | 3,020.3 | 24,209.8 | 2,111.7 | 75,993.8 |
-| 2047 | Change | 9,309.9 | 6,913.9 | 2,396.0 | -1,144.9 | 5,768.9 | -3,541.0 | -29,905.4 |
+| 2047 | Booked plan | 22,098.1 | 21,189.6 | 908.5 | 3,017.0 | 24,206.6 | 2,108.5 | 75,912.0 |
+| 2047 | Change | 9,309.9 | 6,913.9 | 2,396.0 | -1,148.2 | 5,765.7 | -3,544.2 | -29,987.3 |
 | 2048 | Current law | 13,287.4 | 14,837.3 | -1,549.9 | 4,402.0 | 19,239.2 | 5,951.8 | 111,851.9 |
-| 2048 | Booked plan | 22,948.6 | 21,994.5 | 954.1 | 3,107.1 | 25,101.5 | 2,153.0 | 78,147.7 |
-| 2048 | Change | 9,661.1 | 7,157.2 | 2,503.9 | -1,294.9 | 5,862.3 | -3,798.8 | -33,704.2 |
+| 2048 | Booked plan | 22,948.6 | 21,994.5 | 954.1 | 3,103.7 | 25,098.1 | 2,149.6 | 78,062.4 |
+| 2048 | Change | 9,661.1 | 7,157.2 | 2,503.9 | -1,298.3 | 5,858.9 | -3,802.2 | -33,789.5 |
 | 2049 | Current law | 13,786.0 | 15,415.5 | -1,629.6 | 4,649.6 | 20,065.2 | 6,279.2 | 118,131.6 |
-| 2049 | Booked plan | 23,811.6 | 22,816.5 | 995.1 | 3,194.4 | 26,010.8 | 2,199.3 | 80,347.4 |
-| 2049 | Change | 10,025.6 | 7,400.9 | 2,624.7 | -1,455.3 | 5,945.6 | -4,079.9 | -37,784.2 |
+| 2049 | Booked plan | 23,811.6 | 22,816.5 | 995.1 | 3,190.8 | 26,007.3 | 2,195.7 | 80,258.6 |
+| 2049 | Change | 10,025.6 | 7,400.9 | 2,624.7 | -1,458.8 | 5,942.1 | -4,083.5 | -37,873.0 |
 | 2050 | Current law | 14,305.2 | 15,996.0 | -1,690.8 | 4,913.1 | 20,909.1 | 6,603.9 | 124,735.6 |
-| 2050 | Booked plan | 24,703.3 | 23,678.8 | 1,024.5 | 3,285.5 | 26,964.3 | 2,261.1 | 82,608.6 |
-| 2050 | Change | 10,398.1 | 7,682.8 | 2,715.3 | -1,627.5 | 6,055.3 | -4,342.8 | -42,127.0 |
+| 2050 | Booked plan | 24,703.3 | 23,678.8 | 1,024.5 | 3,281.8 | 26,960.7 | 2,257.4 | 82,516.1 |
+| 2050 | Change | 10,398.1 | 7,682.8 | 2,715.3 | -1,631.2 | 6,051.6 | -4,346.5 | -42,219.5 |
 | 2051 | Current law | 14,855.6 | 16,631.3 | -1,775.8 | 5,192.5 | 21,823.8 | 6,968.3 | 131,703.2 |
-| 2051 | Booked plan | 25,637.3 | 24,613.8 | 1,023.4 | 3,380.9 | 27,994.7 | 2,357.5 | 84,965.4 |
-| 2051 | Change | 10,781.7 | 7,982.5 | 2,799.2 | -1,811.6 | 6,170.9 | -4,610.8 | -46,737.8 |
+| 2051 | Booked plan | 25,637.3 | 24,613.8 | 1,023.4 | 3,377.1 | 27,990.9 | 2,353.6 | 84,869.1 |
+| 2051 | Change | 10,781.7 | 7,982.5 | 2,799.2 | -1,815.4 | 6,167.1 | -4,614.6 | -46,834.1 |
 | 2052 | Current law | 15,429.1 | 17,301.0 | -1,871.9 | 5,489.1 | 22,790.1 | 7,361.0 | 139,063.8 |
-| 2052 | Booked plan | 26,601.6 | 25,587.0 | 1,014.6 | 3,481.4 | 29,068.4 | 2,466.8 | 87,431.8 |
-| 2052 | Change | 11,172.5 | 8,286.0 | 2,886.5 | -2,007.7 | 6,278.3 | -4,894.2 | -51,632.0 |
+| 2052 | Booked plan | 26,601.6 | 25,587.0 | 1,014.6 | 3,477.4 | 29,064.4 | 2,462.8 | 87,331.4 |
+| 2052 | Change | 11,172.5 | 8,286.0 | 2,886.5 | -2,011.7 | 6,274.3 | -4,898.2 | -51,732.3 |
 | 2053 | Current law | 16,013.2 | 17,935.7 | -1,922.4 | 5,798.0 | 23,733.7 | 7,720.4 | 146,786.3 |
-| 2053 | Booked plan | 27,588.8 | 26,534.9 | 1,053.8 | 3,584.0 | 30,118.9 | 2,530.1 | 89,964.0 |
-| 2053 | Change | 11,575.5 | 8,599.3 | 2,976.3 | -2,214.0 | 6,385.2 | -5,190.3 | -56,822.3 |
+| 2053 | Booked plan | 27,588.8 | 26,534.9 | 1,053.8 | 3,579.8 | 30,114.7 | 2,525.9 | 89,859.5 |
+| 2053 | Change | 11,575.5 | 8,599.3 | 2,976.3 | -2,218.2 | 6,381.1 | -5,194.5 | -56,926.8 |
 | 2054 | Current law | 16,629.9 | 18,645.1 | -2,015.1 | 6,121.5 | 24,766.6 | 8,136.7 | 154,924.3 |
-| 2054 | Booked plan | 28,625.0 | 27,565.0 | 1,060.0 | 3,688.5 | 31,253.5 | 2,628.5 | 92,593.9 |
-| 2054 | Change | 11,995.1 | 8,920.0 | 3,075.1 | -2,433.0 | 6,486.9 | -5,508.1 | -62,330.4 |
+| 2054 | Booked plan | 28,625.0 | 27,565.0 | 1,060.0 | 3,684.1 | 31,249.2 | 2,624.2 | 92,485.0 |
+| 2054 | Change | 11,995.1 | 8,920.0 | 3,075.1 | -2,437.4 | 6,482.6 | -5,512.5 | -62,439.3 |
 | 2055 | Current law | 17,247.6 | 19,358.7 | -2,111.0 | 6,463.3 | 25,822.0 | 8,574.4 | 163,497.9 |
-| 2055 | Booked plan | 29,673.8 | 28,610.4 | 1,063.4 | 3,797.3 | 32,407.8 | 2,734.0 | 95,327.1 |
-| 2055 | Change | 12,426.2 | 9,251.8 | 3,174.4 | -2,666.0 | 6,585.8 | -5,840.4 | -68,170.8 |
+| 2055 | Booked plan | 29,673.8 | 28,610.4 | 1,063.4 | 3,792.8 | 32,403.2 | 2,729.4 | 95,213.7 |
+| 2055 | Change | 12,426.2 | 9,251.8 | 3,174.4 | -2,670.5 | 6,581.2 | -5,844.9 | -68,284.3 |
 | 2056 | Current law | 17,909.5 | 20,096.8 | -2,187.3 | 6,829.6 | 26,926.4 | 9,016.8 | 172,515.2 |
-| 2056 | Booked plan | 30,853.4 | 29,697.3 | 1,156.0 | 3,913.0 | 33,610.3 | 2,756.9 | 98,084.5 |
-| 2056 | Change | 12,943.8 | 9,600.5 | 3,343.3 | -2,916.6 | 6,683.9 | -6,259.9 | -74,430.7 |
+| 2056 | Booked plan | 30,853.4 | 29,697.3 | 1,156.0 | 3,908.2 | 33,605.6 | 2,752.2 | 97,966.3 |
+| 2056 | Change | 12,943.8 | 9,600.5 | 3,343.3 | -2,921.4 | 6,679.2 | -6,264.6 | -74,548.9 |
 
 ## Every year, percent of GDP (change rows: percentage points)
 
@@ -199,90 +199,90 @@ A positive balance is a surplus. Every year is in `models/data/whole-federal-deb
 | 2029 | Booked plan | 17.94 | 20.27 | -2.33 | 3.74 | 24.01 | 6.07 | 107.62 |
 | 2029 | Change | 0.56 | 0.78 | -0.22 | 0.00 | 0.78 | 0.22 | 0.22 |
 | 2030 | Current law | 17.47 | 19.69 | -2.22 | 3.89 | 23.59 | 6.11 | 109.48 |
-| 2030 | Booked plan | 19.64 | 21.71 | -2.06 | 3.90 | 25.60 | 5.96 | 109.55 |
+| 2030 | Booked plan | 19.64 | 21.71 | -2.06 | 3.90 | 25.61 | 5.96 | 109.55 |
 | 2030 | Change | 2.17 | 2.01 | 0.16 | 0.01 | 2.02 | -0.15 | 0.06 |
 | 2031 | Current law | 17.54 | 19.60 | -2.06 | 4.06 | 23.66 | 6.12 | 111.50 |
-| 2031 | Booked plan | 22.52 | 22.70 | -0.18 | 4.02 | 26.72 | 4.20 | 109.64 |
+| 2031 | Booked plan | 22.52 | 22.70 | -0.17 | 4.02 | 26.72 | 4.20 | 109.64 |
 | 2031 | Change | 4.99 | 3.10 | 1.89 | -0.03 | 3.06 | -1.92 | -1.86 |
 | 2032 | Current law | 17.54 | 19.61 | -2.07 | 4.22 | 23.83 | 6.30 | 113.63 |
 | 2032 | Booked plan | 23.05 | 23.51 | -0.46 | 4.12 | 27.63 | 4.58 | 110.12 |
 | 2032 | Change | 5.51 | 3.90 | 1.61 | -0.10 | 3.80 | -1.71 | -3.51 |
 | 2033 | Current law | 17.52 | 20.07 | -2.55 | 4.35 | 24.42 | 6.90 | 116.26 |
-| 2033 | Booked plan | 24.38 | 25.22 | -0.84 | 4.19 | 29.41 | 5.03 | 111.01 |
-| 2033 | Change | 6.86 | 5.15 | 1.71 | -0.16 | 4.99 | -1.87 | -5.25 |
+| 2033 | Booked plan | 24.38 | 25.20 | -0.82 | 4.19 | 29.39 | 5.01 | 110.98 |
+| 2033 | Change | 6.86 | 5.13 | 1.73 | -0.16 | 4.97 | -1.89 | -5.27 |
 | 2034 | Current law | 17.52 | 19.79 | -2.27 | 4.48 | 24.27 | 6.75 | 118.62 |
-| 2034 | Booked plan | 26.07 | 26.30 | -0.23 | 4.24 | 30.54 | 4.47 | 111.28 |
-| 2034 | Change | 8.55 | 6.51 | 2.05 | -0.24 | 6.27 | -2.29 | -7.34 |
+| 2034 | Booked plan | 26.08 | 26.26 | -0.19 | 4.24 | 30.50 | 4.43 | 111.21 |
+| 2034 | Change | 8.56 | 6.47 | 2.08 | -0.24 | 6.23 | -2.32 | -7.41 |
 | 2035 | Current law | 17.55 | 19.40 | -1.85 | 4.58 | 23.98 | 6.43 | 120.58 |
-| 2035 | Booked plan | 28.24 | 28.31 | -0.07 | 4.27 | 32.58 | 4.34 | 111.41 |
-| 2035 | Change | 10.69 | 8.92 | 1.78 | -0.31 | 8.60 | -2.09 | -9.17 |
+| 2035 | Booked plan | 28.25 | 28.30 | -0.05 | 4.27 | 32.56 | 4.31 | 111.32 |
+| 2035 | Change | 10.70 | 8.90 | 1.80 | -0.32 | 8.58 | -2.12 | -9.26 |
 | 2036 | Current law | 17.61 | 19.85 | -2.24 | 4.69 | 24.54 | 6.93 | 122.98 |
-| 2036 | Booked plan | 28.94 | 29.91 | -0.96 | 4.32 | 34.23 | 5.28 | 112.50 |
-| 2036 | Change | 11.33 | 10.06 | 1.28 | -0.37 | 9.68 | -1.65 | -10.48 |
+| 2036 | Booked plan | 28.95 | 29.89 | -0.94 | 4.32 | 34.21 | 5.26 | 112.39 |
+| 2036 | Change | 11.35 | 10.04 | 1.30 | -0.38 | 9.67 | -1.68 | -10.60 |
 | 2037 | Current law | 17.67 | 19.85 | -2.18 | 4.80 | 24.65 | 6.97 | 125.39 |
-| 2037 | Booked plan | 29.89 | 30.03 | -0.14 | 4.35 | 34.38 | 4.49 | 112.80 |
-| 2037 | Change | 12.22 | 10.18 | 2.04 | -0.45 | 9.73 | -2.49 | -12.59 |
+| 2037 | Booked plan | 29.90 | 30.02 | -0.12 | 4.34 | 34.36 | 4.47 | 112.67 |
+| 2037 | Change | 12.23 | 10.17 | 2.05 | -0.45 | 9.72 | -2.51 | -12.72 |
 | 2038 | Current law | 17.73 | 19.90 | -2.17 | 4.91 | 24.81 | 7.08 | 127.84 |
-| 2038 | Booked plan | 30.06 | 30.12 | -0.06 | 4.37 | 34.49 | 4.43 | 113.07 |
-| 2038 | Change | 12.32 | 10.22 | 2.11 | -0.54 | 9.68 | -2.64 | -14.77 |
+| 2038 | Booked plan | 30.06 | 30.11 | -0.06 | 4.37 | 34.48 | 4.42 | 112.93 |
+| 2038 | Change | 12.32 | 10.21 | 2.11 | -0.54 | 9.67 | -2.65 | -14.91 |
 | 2039 | Current law | 17.81 | 19.94 | -2.14 | 5.01 | 24.95 | 7.15 | 130.32 |
-| 2039 | Booked plan | 30.24 | 30.15 | 0.10 | 4.39 | 34.53 | 4.29 | 113.22 |
-| 2039 | Change | 12.44 | 10.21 | 2.23 | -0.62 | 9.58 | -2.86 | -17.10 |
+| 2039 | Booked plan | 30.24 | 30.14 | 0.10 | 4.38 | 34.52 | 4.28 | 113.08 |
+| 2039 | Change | 12.44 | 10.20 | 2.24 | -0.63 | 9.57 | -2.87 | -17.24 |
 | 2040 | Current law | 17.87 | 19.95 | -2.08 | 5.12 | 25.07 | 7.20 | 132.78 |
-| 2040 | Booked plan | 30.52 | 29.94 | 0.58 | 4.39 | 34.33 | 3.81 | 112.91 |
-| 2040 | Change | 12.65 | 9.99 | 2.66 | -0.73 | 9.26 | -3.39 | -19.86 |
+| 2040 | Booked plan | 30.52 | 29.94 | 0.57 | 4.39 | 34.33 | 3.82 | 112.78 |
+| 2040 | Change | 12.65 | 9.99 | 2.65 | -0.73 | 9.26 | -3.38 | -20.00 |
 | 2041 | Current law | 17.94 | 20.00 | -2.07 | 5.23 | 25.24 | 7.30 | 135.24 |
-| 2041 | Booked plan | 30.67 | 29.98 | 0.69 | 4.39 | 34.38 | 3.71 | 112.51 |
-| 2041 | Change | 12.73 | 9.98 | 2.75 | -0.84 | 9.14 | -3.59 | -22.73 |
+| 2041 | Booked plan | 30.67 | 29.99 | 0.68 | 4.39 | 34.38 | 3.71 | 112.38 |
+| 2041 | Change | 12.73 | 9.99 | 2.75 | -0.84 | 9.14 | -3.59 | -22.86 |
 | 2042 | Current law | 18.01 | 20.11 | -2.11 | 5.36 | 25.47 | 7.46 | 137.81 |
-| 2042 | Booked plan | 30.83 | 30.09 | 0.74 | 4.40 | 34.49 | 3.66 | 112.10 |
-| 2042 | Change | 12.82 | 9.98 | 2.84 | -0.96 | 9.02 | -3.80 | -25.71 |
+| 2042 | Booked plan | 30.83 | 30.09 | 0.73 | 4.40 | 34.49 | 3.66 | 111.98 |
+| 2042 | Change | 12.82 | 9.98 | 2.84 | -0.96 | 9.02 | -3.80 | -25.83 |
 | 2043 | Current law | 18.08 | 20.17 | -2.09 | 5.48 | 25.65 | 7.57 | 140.41 |
-| 2043 | Booked plan | 31.07 | 30.12 | 0.95 | 4.40 | 34.52 | 3.45 | 111.50 |
-| 2043 | Change | 13.00 | 9.96 | 3.04 | -1.08 | 8.87 | -4.12 | -28.91 |
+| 2043 | Booked plan | 31.07 | 30.13 | 0.95 | 4.39 | 34.52 | 3.45 | 111.38 |
+| 2043 | Change | 13.00 | 9.96 | 3.03 | -1.09 | 8.87 | -4.12 | -29.03 |
 | 2044 | Current law | 18.12 | 20.23 | -2.11 | 5.60 | 25.83 | 7.70 | 143.06 |
-| 2044 | Booked plan | 31.19 | 30.20 | 0.99 | 4.38 | 34.58 | 3.39 | 110.88 |
-| 2044 | Change | 13.06 | 9.97 | 3.10 | -1.22 | 8.75 | -4.31 | -32.18 |
+| 2044 | Booked plan | 31.19 | 30.20 | 0.99 | 4.38 | 34.58 | 3.39 | 110.76 |
+| 2044 | Change | 13.06 | 9.97 | 3.09 | -1.22 | 8.75 | -4.31 | -32.30 |
 | 2045 | Current law | 18.18 | 20.29 | -2.11 | 5.71 | 26.00 | 7.82 | 145.79 |
-| 2045 | Booked plan | 31.31 | 30.23 | 1.08 | 4.36 | 34.59 | 3.28 | 110.21 |
-| 2045 | Change | 13.13 | 9.94 | 3.19 | -1.35 | 8.59 | -4.54 | -35.57 |
+| 2045 | Booked plan | 31.31 | 30.23 | 1.08 | 4.36 | 34.59 | 3.28 | 110.10 |
+| 2045 | Change | 13.13 | 9.95 | 3.19 | -1.35 | 8.59 | -4.54 | -35.69 |
 | 2046 | Current law | 18.25 | 20.35 | -2.11 | 5.84 | 26.19 | 7.94 | 148.60 |
-| 2046 | Booked plan | 31.44 | 30.28 | 1.16 | 4.35 | 34.62 | 3.18 | 109.52 |
-| 2046 | Change | 13.19 | 9.93 | 3.27 | -1.49 | 8.43 | -4.76 | -39.08 |
+| 2046 | Booked plan | 31.44 | 30.28 | 1.16 | 4.34 | 34.62 | 3.18 | 109.40 |
+| 2046 | Change | 13.19 | 9.93 | 3.27 | -1.50 | 8.43 | -4.76 | -39.20 |
 | 2047 | Current law | 18.29 | 20.42 | -2.13 | 5.96 | 26.38 | 8.09 | 151.49 |
-| 2047 | Booked plan | 31.61 | 30.31 | 1.30 | 4.32 | 34.63 | 3.02 | 108.71 |
-| 2047 | Change | 13.32 | 9.89 | 3.43 | -1.64 | 8.25 | -5.07 | -42.78 |
+| 2047 | Booked plan | 31.61 | 30.31 | 1.30 | 4.32 | 34.63 | 3.02 | 108.59 |
+| 2047 | Change | 13.32 | 9.89 | 3.43 | -1.64 | 8.25 | -5.07 | -42.90 |
 | 2048 | Current law | 18.35 | 20.49 | -2.14 | 6.08 | 26.56 | 8.22 | 154.43 |
-| 2048 | Booked plan | 31.68 | 30.37 | 1.32 | 4.29 | 34.66 | 2.97 | 107.89 |
-| 2048 | Change | 13.34 | 9.88 | 3.46 | -1.79 | 8.09 | -5.24 | -46.53 |
+| 2048 | Booked plan | 31.68 | 30.37 | 1.32 | 4.29 | 34.65 | 2.97 | 107.78 |
+| 2048 | Change | 13.34 | 9.88 | 3.46 | -1.79 | 8.09 | -5.25 | -46.65 |
 | 2049 | Current law | 18.37 | 20.55 | -2.17 | 6.20 | 26.74 | 8.37 | 157.44 |
-| 2049 | Booked plan | 31.73 | 30.41 | 1.33 | 4.26 | 34.67 | 2.93 | 107.08 |
-| 2049 | Change | 13.36 | 9.86 | 3.50 | -1.94 | 7.92 | -5.44 | -50.36 |
+| 2049 | Booked plan | 31.73 | 30.41 | 1.33 | 4.25 | 34.66 | 2.93 | 106.96 |
+| 2049 | Change | 13.36 | 9.86 | 3.50 | -1.94 | 7.92 | -5.44 | -50.48 |
 | 2050 | Current law | 18.41 | 20.58 | -2.18 | 6.32 | 26.91 | 8.50 | 160.51 |
-| 2050 | Booked plan | 31.79 | 30.47 | 1.32 | 4.23 | 34.70 | 2.91 | 106.30 |
-| 2050 | Change | 13.38 | 9.89 | 3.49 | -2.09 | 7.79 | -5.59 | -54.21 |
+| 2050 | Booked plan | 31.79 | 30.47 | 1.32 | 4.22 | 34.69 | 2.90 | 106.18 |
+| 2050 | Change | 13.38 | 9.89 | 3.49 | -2.10 | 7.79 | -5.59 | -54.33 |
 | 2051 | Current law | 18.46 | 20.67 | -2.21 | 6.45 | 27.12 | 8.66 | 163.67 |
-| 2051 | Booked plan | 31.86 | 30.59 | 1.27 | 4.20 | 34.79 | 2.93 | 105.59 |
-| 2051 | Change | 13.40 | 9.92 | 3.48 | -2.25 | 7.67 | -5.73 | -58.08 |
+| 2051 | Booked plan | 31.86 | 30.59 | 1.27 | 4.20 | 34.78 | 2.92 | 105.47 |
+| 2051 | Change | 13.40 | 9.92 | 3.48 | -2.26 | 7.66 | -5.73 | -58.20 |
 | 2052 | Current law | 18.52 | 20.77 | -2.25 | 6.59 | 27.35 | 8.84 | 166.92 |
-| 2052 | Booked plan | 31.93 | 30.71 | 1.22 | 4.18 | 34.89 | 2.96 | 104.94 |
-| 2052 | Change | 13.41 | 9.95 | 3.46 | -2.41 | 7.54 | -5.87 | -61.97 |
+| 2052 | Booked plan | 31.93 | 30.71 | 1.22 | 4.17 | 34.89 | 2.96 | 104.82 |
+| 2052 | Change | 13.41 | 9.95 | 3.46 | -2.41 | 7.53 | -5.88 | -62.09 |
 | 2053 | Current law | 18.57 | 20.79 | -2.23 | 6.72 | 27.52 | 8.95 | 170.18 |
-| 2053 | Booked plan | 31.99 | 30.76 | 1.22 | 4.16 | 34.92 | 2.93 | 104.30 |
-| 2053 | Change | 13.42 | 9.97 | 3.45 | -2.57 | 7.40 | -6.02 | -65.88 |
+| 2053 | Booked plan | 31.99 | 30.76 | 1.22 | 4.15 | 34.91 | 2.93 | 104.18 |
+| 2053 | Change | 13.42 | 9.97 | 3.45 | -2.57 | 7.40 | -6.02 | -66.00 |
 | 2054 | Current law | 18.62 | 20.88 | -2.26 | 6.86 | 27.74 | 9.11 | 173.50 |
-| 2054 | Booked plan | 32.06 | 30.87 | 1.19 | 4.13 | 35.00 | 2.94 | 103.70 |
-| 2054 | Change | 13.43 | 9.99 | 3.44 | -2.72 | 7.26 | -6.17 | -69.81 |
+| 2054 | Booked plan | 32.06 | 30.87 | 1.19 | 4.13 | 35.00 | 2.94 | 103.58 |
+| 2054 | Change | 13.43 | 9.99 | 3.44 | -2.73 | 7.26 | -6.17 | -69.93 |
 | 2055 | Current law | 18.66 | 20.94 | -2.28 | 6.99 | 27.94 | 9.28 | 176.88 |
-| 2055 | Booked plan | 32.10 | 30.95 | 1.15 | 4.11 | 35.06 | 2.96 | 103.13 |
-| 2055 | Change | 13.44 | 10.01 | 3.43 | -2.88 | 7.12 | -6.32 | -73.75 |
+| 2055 | Booked plan | 32.10 | 30.95 | 1.15 | 4.10 | 35.06 | 2.95 | 103.01 |
+| 2055 | Change | 13.44 | 10.01 | 3.43 | -2.89 | 7.12 | -6.32 | -73.87 |
 | 2056 | Current law | 18.72 | 21.00 | -2.29 | 7.14 | 28.14 | 9.42 | 180.29 |
-| 2056 | Booked plan | 32.24 | 31.03 | 1.21 | 4.09 | 35.12 | 2.88 | 102.50 |
-| 2056 | Change | 13.53 | 10.03 | 3.49 | -3.05 | 6.98 | -6.54 | -77.78 |
+| 2056 | Booked plan | 32.24 | 31.03 | 1.21 | 4.08 | 35.12 | 2.88 | 102.38 |
+| 2056 | Change | 13.53 | 10.03 | 3.49 | -3.05 | 6.98 | -6.55 | -77.91 |
 
 ## Separate reconciliation: the agenda’s incremental general-fund margin (primary, before interest)
 
-The FY2040 incremental general-fund margin is **$502.1B** (positive here means a margin). The whole federal budget has the **$2,066.2B overall deficit** shown above. The incremental margin measures the agenda’s general-fund effect against current law; it excludes the remaining current-law fiscal gap and is not an overall federal surplus. Dedicated-fund surpluses, transfers and reserves also need their own account labels.
+The FY2040 incremental general-fund margin is **$497.6B** (positive here means a margin). The whole federal budget has the **$2,067.8B overall deficit** shown above. The incremental margin measures the agenda’s general-fund effect against current law; it excludes the remaining current-law fiscal gap and is not an overall federal surplus. Dedicated-fund surpluses, transfers and reserves also need their own account labels.
 
 Use “surplus”, “balanced”, “paid for”, or “closes the gap” only with the account, year, baseline and interest treatment named. Read the [settlement account detail](booking-results.md) after this whole-budget view.
 
@@ -290,4 +290,4 @@ Use “surplus”, “balanced”, “paid for”, or “closes the gap” only 
 
 `python3 models/tools/whole_federal_report.py` generates this report and `models/data/whole-federal-budget.csv`, `models/data/whole-federal-borrowing-bridge.csv` and `models/data/whole-federal-debt-two-ways.csv` from `models/data/recovery-budget.json`. The common rebuild generates them from the newly rebuilt JSON and checks all four outputs for drift. No fiscal assumption is selected by the reporting command.
 
-Input SHA-256: `3155c6cd256f332914dc497c388ab217a69ed01f0780aa6f8f25f7bdbf42ef1f`. The source hash identifies the exact model output; a historical source_commit field inside that output is not a claim that the current report was calculated on that old policy snapshot.
+Input SHA-256: `d9a090ba57000379b431c2466cf89360f8db7c29bc49c7e2a8e3e3182467147e`. The source hash identifies the exact model output; a historical source_commit field inside that output is not a claim that the current report was calculated on that old policy snapshot.

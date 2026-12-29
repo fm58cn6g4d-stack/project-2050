@@ -2,6 +2,11 @@
 
 Role: the version history of `MOD-household`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.32.0 (2026-12-29)
+
+Solar pays for the batteries built with it (MOD-energy 0.6.0): the row CES follows the rebooked C3A ($42B to $62B over FY2030-39); PH3 and E1h follow the rebooked CLI-1; CLI11 follows the coal closing years. No code or interface change.
+- **Results:** Q-G over FY2030-39, a household a year: Q1 +$14,897 (was +$14,909), Q2 +$12,733 (+$12,750), Q3 +$10,496 (+$10,521), Q4 +$4,375 (+$4,406). B3 6.8% (was 6.7%); F2's thinnest gain +$244 (unchanged).
+
 ## 0.31.0 (2026-12-28)
 
 The worker guarantee on the coal closing years of MOD-energy 0.5.0 and memo 11 (`DEC-2026-12-28-03`): the row CLI11, with its 2029 closures, $12.8B over FY2030-39 (was $15.1B). No code or interface change.

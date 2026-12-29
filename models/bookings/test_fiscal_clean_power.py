@@ -155,8 +155,8 @@ class CleanPowerBooking(unittest.TestCase):
             change[y] = (sum(self.gf(k, y) - self.before[k][y] for k in CHANGED) +
                          sum(self.gf(k, y) for k in NEW))
         window = sum(change[y] for y in W)
-        self.assertEqual(round(t["change_window"] * 1000, 1), 41.2)      # 43.0 before memo 11 moved the guarantee to the coal closing years
-        self.assertEqual(round(t["change_fy2040"], 1), -50.6)               # -51.6 before memo 11
+        self.assertEqual(round(t["change_window"] * 1000, 1), 41.1)      # 41.2 before MOD-energy 0.6.0 (solar is charged for the batteries built with it); 43.0 before memo 11 moved the guarantee to the coal closing years
+        self.assertEqual(round(t["change_fy2040"], 1), -50.7)               # -50.6 before MOD-energy 0.6.0; -51.6 before memo 11
         # A3 (DEC-2026-12-02-05) adds its own change: CX without FY2030's offset on C1 and CLI-5's lost transition share
         self.assertAlmostEqual(window, 1000 * (t["change_window"] + t["acp_offset_window"] - t["acp_kept_window"] + t["cli4r_ledger_window"] / 1000)
                                + t["a3_change_window"], delta=0.5)

@@ -4,6 +4,8 @@ Role: findings for Espen on `DEC-2026-12-04-49`: the delivery-capacity model (`M
 
 **Whole budget first (unchanged):** FY2040 deficit $2,303.8 billion (4.25% of GDP); public debt 116.0% of GDP in FY2040 and 113.5% in FY2056, against the goal of under 100% (`DEC-2026-12-03-01`). Nothing here moves a booked figure.
 
+> **Update, December 29, 2026 (`MOD-energy` 0.6.0).** Solar now pays for the batteries built with it, so less of it is built. The plan connects about 63 GW of wind and solar in 2030 (goal about 70), 96 GW in 2033 (goal 110) and 111 GW in 2035 (goal 140), so 2033 is 13% under and 2035 is 21% under the goals in `DEC-2026-12-04-47`. The goals were set on an earlier version of the model. Whether they stay as goals to push for, or are restated, is Espen's decision.
+>
 > **Update, December 25, 2026 (`MOD-energy` 0.5.0).** The figures below are from December 5, when the energy model let builders act on the plan before it was law. Corrected, the plan connects about 62.5 GW of wind and solar in 2030, 11% under the goal of about 70 GW in `DEC-2026-12-04-47`; 2033 and 2035 stay within 10% of their goals. Whether 70 GW stays as a goal that depends on early equipment orders, or is restated, is Espen's decision. Current results are in `models/tools/delivery/results.json`.
 
 ## The short version

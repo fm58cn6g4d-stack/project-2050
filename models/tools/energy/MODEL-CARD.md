@@ -29,6 +29,8 @@ It cannot answer, by design (`survey.md`, 4.5):
 
 **Owners and builders (0.5.0, `CHANGELOG.md`).** No one counts on the plan before it can be law (`lawYear`, 2029). Coal owners decide unit by unit (`coalUnits`; settings in `coal_owners.py` and the `coal_*` rows of `assumptions.csv`): merchant, utility and public owners weigh earnings, the carbon price they expect, the value of firm capacity, upkeep, and loans. A closing unit switches to gas if that pays. Wind, solar, battery, gas and reactor builders compare costs at the average price over the next ten years, as before, from 2029.
 
+**Solar and batteries (0.6.0).** The engine builds batteries with each GW of solar. Solar's cost now includes them, less the cost of a gas turbine giving the same firm capacity (`battShare`; `solar_battery_share` in `assumptions.csv`). The rule for how much value solar loses, and how much batteries give back, is unchanged and still an assumption; under current law it lands within 4 points of the grid simulator's measured values, but in the plan from 2035 it is 15 to 25 points too high, because faster permitting is assumed to prop solar's value up (`pmValue`); without that assumption the booked FY2056 debt would be about 0.4 point lower; and it is up to about 20 points from California's (`dossiers/clean-power/regional/solar-value.md`).
+
 ## How it is built
 
 | Layer | File | What it does |

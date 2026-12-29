@@ -293,6 +293,15 @@ def _kept(share):   # the decided set if owners kept this share of announced coa
 _w = [_kept(x / 10) for x in range(5, 10)]
 ok("factories: wind built by 2040 moves smoothly with the coal closings kept", max(abs(b - a) for a, b in zip(_w, _w[1:])) < 0.01 * _w[0], str([round(x, 1) for x in _w]))
 
+# --- solar is charged for the batteries built with it (0.6.0, battShare)
+def _brun(**w):
+    return {x["year"]: x for x in m.run_engine(dict(cases=[_dcase], mcDraws=0, mcSeed=1, world=dict(m.config()["world"], **w)))["cases"]["decided"]}
+_cx = {"solar": 1350, "wind": 1900, "cc": 1400, "ct": 1000, "ccs": 3450, "stor": 1, "nuc": 8500}   # the engine's costs, with batteries nearly free
+_b = {k: _brun(**w) for k, w in dict(off=dict(battShare=0), half=dict(battShare=0.5), on={}, cheap=dict(capex=_cx), cheapoff=dict(capex=_cx, battShare=0)).items()}
+ok("batteries: the more of their cost solar is charged, the less solar is built", _b["off"][2050]["cap"]["solar"] > _b["half"][2050]["cap"]["solar"] > _b["on"][2050]["cap"]["solar"],
+   str([round(_b[k][2050]["cap"]["solar"]) for k in ("off", "half", "on")]))
+ok("batteries: when they cost less than the backup they give, solar is charged nothing", all(abs(_b["cheap"][y]["cap"]["solar"] - _b["cheapoff"][y]["cap"]["solar"]) < 1e-6 for y in (2035, 2050)))
+
 # --- switching coal units to gas: its costs reach the owner's decision and yearly power costs (Codex on #798)
 def _drun(**w):
     return {x["year"]: x for x in m.run_engine(dict(cases=[_dcase], mcDraws=0, mcSeed=1, world=dict(m.config()["world"], **w), keep=["coalOwners"]))["cases"]["decided"]}
