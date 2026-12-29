@@ -35,3 +35,9 @@ Asked for by Espen's December 4 decisions. Each books nothing until the R07-R17 
 | Memo | Recommended | Quick estimate |
 | --- | --- | --- |
 | [11. Spreading out coal plant closures](11-coal-closing-dates.md) | **B**: a last closing date, spread over 2033-39, for each plant that takes one of `CLI-11.07`'s refinancing loans; plants that switch to gas qualify for the coal equipment they shut | about $0.26B (to $1.6B), against $0.25B booked; about 0.0 point of FY2056 debt |
+
+**Asked for by Espen on December 29, 2026 (keep the wind and solar goals and close the gap); open.** It books nothing.
+
+| Memo | Recommended | Quick estimate |
+| --- | --- | --- |
+| [12. Closing the wind and solar gap](12-wind-factories.md) | **Yes** to letting turbine factories respond to demand in the energy model; **A** for now on early federal orders for wind turbine parts, because the two models disagree on what they would add | the model: about +0.24 point of FY2056 debt; the orders, if chosen later: about $2B once ($0 to $6B), and about +0.1 point through more credits |
