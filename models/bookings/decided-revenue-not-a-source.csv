@@ -104,3 +104,5 @@ DEC-2026-12-25-01,"accepts FY2056 debt at about 102.6% with no offset now and re
 DEC-2026-12-25-02,"corrects decision records; no new source, and no booked figure moves"
 DEC-2026-12-28-03,"memo 11 B and version 2: conditions and eligibility of CLI-11.07's refinancing loans (an FFB credit program, not revenue); the carbon price and clean standard it mentions are already booked; CLI-11's cost is rebooked in a later PR"
 DEC-2026-12-29-01,"resets the FY2040 and FY2050 checkpoints to #803's path; no source"
+DEC-2026-12-29-02,"books MOD-energy 0.6.0 as a re-estimate and resets the FY2040 and FY2050 checkpoints to its path; no new source"
+DEC-2026-12-29-03,"keeps the wind and solar connection goals; no source, and no booked figure moves"
