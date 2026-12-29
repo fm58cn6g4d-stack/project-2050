@@ -30,9 +30,9 @@ def engine(tmp):
     s = open(f, encoding='utf-8').read()
     for old, new in (('w.vfSolar * (1 - w.pmValue * phi)', 'w.vfSolar * (1 - (w.pmSolar === undefined ? w.pmValue : w.pmSolar) * phi)'),
                      ('* d.storShift / G, 0.25, 1), vfW = clamp(', '* d.storShift / G, 0.25, w.vfCap || 1); S.solarValue = vfS; S.easing = w.pmValue * phi; const vfW = clamp('),
-                     # the battery cost the engine adds with each GW of solar (0.35 GW, as built below in the engine), less what the same firm capacity would cost from a gas turbine, per MWh of solar
+                     # the battery cost the engine adds with each GW of solar (0.35 GW, more when wind and solar output is wasted, as built below in the engine), less what the same firm capacity would cost from a gas turbine, per MWh of solar
                      ('const effS = lc(cS,', '''const pD = y + 1 <= 2038 ? 4 + (w.storDur38 - 4) * clamp((y + 1 - 2028) / 10, 0, 1) : w.storDur38 + (w.storDurEnd - w.storDur38) * (y + 1 - 2038) / 12,
-        p0 = 0.28 + 0.72 * pD / 4, p1 = 0.28 + 0.72 * pD / 4 * (1 - w.storChem * clamp((y + 1 - 2030) / 10, 0, 1)), pK = 0.35 * p0 / p1;
+        p0 = 0.28 + 0.72 * pD / 4, p1 = 0.28 + 0.72 * pD / 4 * (1 - w.storChem * clamp((y + 1 - 2030) / 10, 0, 1)), pK = (w.stCurt ? Math.min(w.stCurt.max, 0.35 * (1 + w.stCurt.a * Math.max(0, d.curtNet - w.stCurt.c0) / 0.05)) : 0.35) * p0 / p1;
       const effS = (w.payBatt || 0) * Math.max(0, pK * (cSt * p1 * w.fcr + w.fom.stor) - pK * Math.min(0.85, 0.6 + 0.05 * (pD - 4)) * (w.capex.ct * w.fcr + w.fom.ct) / 0.9) / (w.cf.newSolar * 8.76) + lc(cS,'''),
                      ('rows.push({ year: y,', 'rows.push({ year: y, solarValue: S.solarValue, easing: S.easing,')):
         assert s.count(old) == 1, 'the engine changed: ' + old
