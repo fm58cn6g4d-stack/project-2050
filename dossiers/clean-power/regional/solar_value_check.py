@@ -52,7 +52,7 @@ def main():
     for k in base:
         for n, w in TESTS.items():
             x = copy.deepcopy(base[k])
-            x['id'], x['world'] = f'{k}|{n}', {**(x.get('world') or {}), **w}
+            x['id'], x['world'] = f'{k}|{n}', {**(x.get('world') or {}), 'battShare': 0, **w}   # from the model as it was before 0.6.0, which charges solar for its batteries itself
             cases.append(x)
     here = m.HERE
     with tempfile.TemporaryDirectory() as tmp:
