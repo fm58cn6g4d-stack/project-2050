@@ -43,6 +43,7 @@ python3 -m gridsim.crews run ; python3 -m gridsim.crews compare   # the same wit
 python3 -m gridsim.orders run ; python3 -m gridsim.orders compare   # the same with early wind turbine orders
 python3 -m gridsim.drivers run ; python3 -m gridsim.drivers_decided run ; python3 -m gridsim.drivers_compare   # hiring, line workers, the permitting law and agreements built, in every combination (the Building tab). About 6 hours on four cores
 python3 etl/r1_rail_lines.py ; python3 -m gridsim.rail   # power for the high-speed rail lines, and a second supply for each
+python3 etl/x5_snake_hourly.py ; python3 -m gridsim.dams plan ; python3 -m gridsim.dams   # the Northwest without the four lower Snake River dams
 python3 -m gridsim.dollars       # last: the page's money, from 2025 to 2026 dollars
 python3 tests/yearly.py  # yearly figures for the comparison with MOD-energy
 python3 tests/solar_value.py ; python3 tests/solar_value.py batteries  # what wind and solar earn beside the average price

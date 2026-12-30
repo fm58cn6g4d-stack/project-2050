@@ -8,6 +8,8 @@ No existing run changed. The population model is now in the repository (`models/
 
 **What holds building back, in any combination** (`gridsim/drivers.py`, `gridsim/drivers_decided.py`, and a Building tab): how crews are hired, a new limit on line workers, what the permitting law does, and how many agreements get built. With the line-worker goal decided on December 29, 2026 (about 70,000 above the trend by 2036), the plan builds 80, 126 and 117 GW of wind and solar in 2030, 2033 and 2035 and is 72.2% clean in 2035. If line workers grow only at about their best past pace, that is 28, 94 and 108 GW and 66.9%.
 
+**The Northwest without the four lower Snake River dams** (`gridsim/dams.py`, `etl/x5_snake_hourly.py`): what they make in cold spells, a cold and dry January week with and without them, the cheapest replacements, and the whole plan without them from 2037. National clean power doesn't move; costs rise by about $0.5 billion a year.
+
 **Also new, apart from the main runs:** power and second supplies for the high-speed rail lines (`gridsim/rail.py`); how past federal lists of planned plants turned out (`etl/x4_list_record.py`); and a test of whether more long lines raise what wind and solar earn (`tests/solar_value.py lines`): 25% more cuts solar's shortfall by 6 to 13% in the plan and wind's by about 19%.
 
 ## 0.6.1 (2026-12-29)
