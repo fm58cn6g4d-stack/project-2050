@@ -80,7 +80,7 @@ async function run(b, w, h, scheme) {
   for (const k of ['ArrowLeft', '+', '-', '0']) await p.keyboard.press(k);
   for (const z of ['#zin', '#zout', '#zfit']) await p.click(z);
 
-  for (const t of ['interactions', 'assume', 'compare', 'midatlantic', 'ideas', 'sources', 'bills', 'week', 'sure', 'design', 'about']) { await tab(t); await look(t); await shot(t); }
+  for (const t of ['interactions', 'assume', 'compare', 'midatlantic', 'ideas', 'limits', 'sources', 'bills', 'week', 'sure', 'design', 'about']) { await tab(t); await look(t); await shot(t); }
   await tab('interactions');
   for (const q of await p.$$eval('[data-seed]', e => e.map(x => x.dataset.seed))) { await p.click(`[data-seed="${q}"]`); await wait(60); await look('seed '+q); if (await p.$('#ixbox .warn')) bad.push(`${tag} seed ${q} has no result`); }
   await shot('seed');
@@ -98,7 +98,11 @@ async function run(b, w, h, scheme) {
   for (const s of ['full', 'part']) for (const b of ['current', 'plan']) { await p.selectOption('#pp-s', s); await p.selectOption('#pp-b', b); for (const k of ['load', 'short', 'lines', 'spend']) { await p.selectOption('#pp-k', k); for (const y of await values('#pp-y')) { await p.selectOption('#pp-y', y); await look(`people ${s} ${b} ${k} ${y}`); } } }
   const ideas = await p.$$eval('[data-idea]', e => e.map(x => x.dataset.idea)); if (ideas.length !== 9) bad.push(`${tag} ${ideas.length} cards of changes, not 9`);
   for (const i of ideas) { await tab('ideas'); await p.click(`[data-idea="${i}"]`); await wait(900); await look('change '+i); if (!/The plan, with/.test(await p.innerText('#main-panel'))) bad.push(`${tag} change ${i} did not reach the map`); }
-  await shot('change'); await tab('week');
+  await shot('change');
+  await tab('limits');      // every combination of the four settings must be a run the page holds, and every control must work
+  const gone = await p.evaluate(() => { const o = DRQ.map(q => Object.keys(q[1])), all = o.reduce((a, b) => a.flatMap(x => b.map(y => [...x, y])), [[]]).map(x => x.join('.')); return all.concat(Object.keys(DRONE).map(k => 'one.'+k)).filter(k => !D.drivers.runs[k]); }); for (const k of gone) bad.push(`${tag} Building offers a run the page doesn’t have: ${k}`);
+  if (!gone.length) { for (let i = 0; i < 4; i++) for (const v of await values('#dr-'+i)) { await p.selectOption('#dr-'+i, v); await wait(40); await look(`building ${i} ${v}`); } await p.click('#v-limits [data-dr]'); await wait(40); await look('building change'); await p.click('#dr-mid'); if (await p.$('#dr-mid')) bad.push(tag+' Building did not go back to the middle case'); }
+  await tab('week');
   for (const c of ['plan', 'current']) for (const y of await values('#wy')) { await p.selectOption('#wc', c); await p.selectOption('#wy', y); await wait(250); await look(`week ${c} ${y}`); }
   for (const r of ['-1', '3', '5']) { await p.selectOption('#wr', r); await wait(100); await look('week region '+r); }
   await tab('sure'); await p.click('#sb-cur'); await look('sure today'); await p.fill('#asq', 'coal'); await look('assumptions');

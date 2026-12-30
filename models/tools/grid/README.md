@@ -9,7 +9,7 @@ It is a planning aid. **Nothing here changes a booked figure or a result of reco
 | `gridsim/` | The model: 55 zones, unit-level coal, line-by-line transmission, yearly building and running at least cost |
 | `etl/` | Turns public data into the files in `data/` |
 | `data/` | Processed inputs, `assumptions.csv` and `industries.csv` (every number the model assumes, tagged sourced, project or assumption), `research/` (dated, linked research tables), `results/` (test results) |
-| `web/` | The page: map, policy switches, pairs, sets of assumptions, comparisons, shortages, sources, bills, storm weeks, design mode. Its data (`web/data/`) is made by the scripts and not committed, except the policy list |
+| `web/` | The page: map, policy switches, pairs, sets of assumptions, comparisons, shortages, what holds building back, sources, bills, storm weeks, design mode. Its data (`web/data/`) is made by the scripts and not committed, except the policy list |
 | `tests/` | Logic tests, page-against-model test, estimate test, a test of the connection limit on 2015-2025, a test of every control on the page |
 
 Read [`MODEL-CARD.md`](MODEL-CARD.md) for what it can and can't show, and [`DATA-REGISTER.md`](DATA-REGISTER.md) for every source.
@@ -41,6 +41,8 @@ python3 -m gridsim.held run ; python3 -m gridsim.held compare   # the plan with 
 python3 -m gridsim.reform run ; python3 -m gridsim.reform compare   # the same with connection studies made faster for good, and with fewer agreements built
 python3 -m gridsim.crews run ; python3 -m gridsim.crews compare   # the same with building crews that grow every year
 python3 -m gridsim.orders run ; python3 -m gridsim.orders compare   # the same with early wind turbine orders
+python3 -m gridsim.drivers run ; python3 -m gridsim.drivers_decided run ; python3 -m gridsim.drivers_compare   # hiring, line workers, the permitting law and agreements built, in every combination (the Building tab). About 6 hours on four cores
+python3 etl/r1_rail_lines.py ; python3 -m gridsim.rail   # power for the high-speed rail lines, and a second supply for each
 python3 -m gridsim.dollars       # last: the page's money, from 2025 to 2026 dollars
 python3 tests/yearly.py  # yearly figures for the comparison with MOD-energy
 python3 tests/solar_value.py ; python3 tests/solar_value.py batteries  # what wind and solar earn beside the average price
