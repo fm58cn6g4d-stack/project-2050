@@ -25,14 +25,14 @@ def pay(case, credit, coal=0):
     return [(credit * (p['Cs'][i] + p['Cw'][i] + p['Co'][i]) + sum(p[k][i] for k in ('Cc', 'Ct', 'Cf', 'Cb')) + p['run'][i] + coal * fl[r] / t * COAL_FOM + p['buy'][i], p['demand'][i]) for i, r in enumerate(REG)]
 
 def delta(year, plan, credit=.7, scale=False):
-    a, b = pay(plan, credit, KEPT[year]), pay(f'{year}_law_none_now', 1.0, COAL[year])
+    a, b = pay(plan, credit, KEPT[year]), pay(f'{year}_law_none', 1.0, COAL[year])
     raw = [100 * (x[0] / x[1] - y[0] / y[1]) for x, y in zip(a, b)]; L = [x[1] for x in a]; m = sum(p * q for p, q in zip(raw, L)) / sum(L)
     return dict(zip(REG, [r * NAT[year] / m if scale else r - m + NAT[year] for r in raw])), m
 
 if __name__ == '__main__':
     d = pd.read_excel(XLS, header=None).dropna(); d = {str(r[0]).strip(): (float(r[1]), float(r[2]), float(r[4])) for r in d.values if str(r[1]).replace('.', '').isdigit()}
     n = {r: sum(d[s][0] for s in ST[r]) for r in REG}; kwh = {r: sum(d[s][0] * d[s][1] for s in ST[r]) / n[r] for r in REG}; bill = {r: sum(d[s][0] * d[s][2] for s in ST[r]) / n[r] for r in REG}
-    V = {'2035': (2035, '2035_plan_phase_now'), '2035, scaled': (2035, '2035_plan_phase_now', .7, True), '2035, no lines': (2035, '2035_plan_none_now'), '2040': (2040, '2040_plan_policy35_now'), '2040, scaled': (2040, '2040_plan_policy35_now', .7, True), '2040, no lines': (2040, '2040_plan_none_now')}
+    V = {'2035': (2035, '2035_plan_phase'), '2035, scaled': (2035, '2035_plan_phase', .7, True), '2035, no lines': (2035, '2035_plan_none'), '2040': (2040, '2040_plan_policy35'), '2040, scaled': (2040, '2040_plan_policy35', .7, True), '2040, no lines': (2040, '2040_plan_none')}
     D = {k: delta(*v) for k, v in V.items()}; print('average before the shift, cents a kWh:', {k: round(v[1], 2) for k, v in D.items()})
     out = {k: {r: v[0][r] * kwh[r] / 100 for r in REG} for k, v in D.items()}
     print('| Region | Use, kWh a month | Bill, 2024 | ' + ' | '.join(out) + ' |'); print('| --- |' + ' ---: |' * (2 + len(out)))
