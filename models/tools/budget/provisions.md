@@ -15,8 +15,8 @@ Ten-year amounts are FY2030-39 deficit effects in trillions on the unified basis
 | Kind | Rows | Scored | Bills and base revenue | FY2030-39, $T |
 | --- | --- | --- | --- | --- |
 | Discretionary appropriation | 44 | 44 | 42 | 1.41 |
-| Mandatory (direct) spending | 69 | 69 | 65 | 23.65 |
-| Revenue | 105 | 59 | 40 | -21.87 |
+| Mandatory (direct) spending | 69 | 69 | 65 | 23.70 |
+| Revenue | 105 | 59 | 40 | -21.84 |
 | Interest-neutral transfer (self-funded) | 2 | 2 | 2 | 0 |
 | No direct budget effect | 22 | 15 | 15 | 0 |
 
@@ -93,21 +93,21 @@ Budget choice 3 (DEC-2026-11-08-05, `ASM-BILL-WINDOW`): plan totals and the D4 t
 
 | Vehicle | Bills | Window | Over its window ($B) | Ten years after it ($B) | FY2029 unpriced |
 | --- | --- | --- | --- | --- | --- |
-| R1 | 24 | FY2029-2038 | 3731 | 3557 | MOV-29 |
-| R2 | 35 | FY2030-2039 | 4491 | 5346 | none |
+| R1 | 24 | FY2029-2038 | 3725 | 3546 | MOV-29 |
+| R2 | 35 | FY2030-2039 | 4546 | 5393 | none |
 | R3 | 6 | FY2031-2040 | 572 | 431 | none |
 | FLOOR | 31 | FY2029-2038, FY2030-2039 | 15270 | 41943 | none |
-| APPROPS | 27 | FY2029-2038, FY2030-2039, FY2031-2040 | 639 | 956 | none |
+| APPROPS | 27 | FY2029-2038, FY2030-2039, FY2031-2040 | 640 | 956 | none |
 
 The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill from adding to the deficit in any single year after its window; the test is year by year, so the last column, the sum of the ten years after the window, only shows where to look. It counts the bill's spending rows alone; the year-by-year test with the revenue each act carries is below. A row written `ID/part` is the part of a split climate row enacted in another act (`provision-splits.csv`); its parent keeps the rest:
 
 | Row | Vehicle | Window | Over its window ($B) | Ten years after it ($B) |
 | --- | --- | --- | --- | --- |
 | CAP-7S | R1 | FY2029-2038 | 560.0 | 0.0 |
-| CLI-11 | R1 | FY2029-2038 | 10.9 | 10.0 |
+| CLI-11 | R1 | FY2029-2038 | 11.0 | 9.9 |
 | CLI-11R1 | R1 | FY2029-2038 | 1.2 | 0.0 |
 | CLI-1HC | R1 | FY2029-2038 | 3.0 | 0.0 |
-| CLI-1R1 | R1 | FY2029-2038 | 12.0 | 13.1 |
+| CLI-1R1 | R1 | FY2029-2038 | 6.7 | 2.6 |
 | CLI-5/R1 | R1 | FY2029-2038 | 70.7 | 9.7 |
 | CLI-5H | R1 | FY2029-2038 | 0.0 | 97.8 |
 | CLI-5H1 | R1 | FY2029-2038 | 8.0 | 0.0 |
@@ -128,13 +128,13 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | INC-5 | R1 | FY2029-2038 | 17.5 | 27.9 |
 | MOV-29 | R1 | FY2029-2038 | 265.0 | 0.0 (FY2029 unpriced) |
 | AI-9 | R2 | FY2030-2039 | 0.0 | 0.0 |
-| CLI-1 | R2 | FY2030-2039 | 828.3 | 153.4 |
+| CLI-1 | R2 | FY2030-2039 | 884.5 | 202.5 |
 | CLI-10G | R2 | FY2030-2039 | 39.4 | 0.0 |
 | CLI-13A | R2 | FY2030-2039 | 30.8 | 38.3 |
 | CLI-13F | R2 | FY2030-2039 | 24.6 | 0.0 |
 | CLI-2 | R2 | FY2030-2039 | 0.0 | 0.0 |
 | CLI-2O | R2 | FY2030-2039 | -83.6 | -102.1 |
-| CLI-4R | R2 | FY2030-2039 | 2.0 | 10.7 |
+| CLI-4R | R2 | FY2030-2039 | 1.0 | 8.9 |
 | CLI-7/R2 | R2 | FY2030-2039 | 51.7 | 68.9 |
 | CLI-7C | R2 | FY2030-2039 | 3.4 | 4.6 |
 | CLI-7K | R2 | FY2030-2039 | 112.5 | 0.0 |
@@ -157,7 +157,7 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 | LAB-18 | R2 | FY2030-2039 | 17.0 | 39.7 |
 | LAB-4.09 | R2 | FY2030-2039 | 2.0 | 0.0 |
 | LAB-5 | R2 | FY2030-2039 | 2.0 | 0.0 |
-| LAB-8 | R2 | FY2030-2039 | 34.0 | 58.2 |
+| LAB-8 | R2 | FY2030-2039 | 34.2 | 58.2 |
 | LAB-9 | R2 | FY2030-2039 | 26.4 | 43.8 |
 | NSC-10 | R2 | FY2030-2039 | 0.0 | 0.0 |
 | RST-SSBG | R2 | FY2030-2039 | 3.4 | 8.2 |
@@ -173,11 +173,11 @@ The reconciliation bills, row by row. The Byrd rule bars a reconciliation bill f
 
 | Act | Its revenue rows | Years | Spending ($B) | Revenue ($B) | Net ($B) | Thinnest year (net, $B) | Lowers the deficit every year |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 | G1, G7, G9 | FY2039-2048 | 3557 | -4150 | -594 | FY2039, -16.7 | yes |
-| R2 | G3, G11, G5, G6, G10, C18, C19b, C38, C20, C35, C39, C40, C41, C43, G6D | FY2040-2049 | 5346 | -8212 | -2866 | FY2040, -163.1 | yes |
+| R1 | G1, G7, G9 | FY2039-2048 | 3546 | -4150 | -604 | FY2039, -16.7 | yes |
+| R2 | G3, G11, G5, G6, G10, C18, C19b, C38, C20, C35, C39, C40, C41, C43, G6D | FY2040-2049 | 5393 | -8212 | -2819 | FY2040, -153.6 | yes |
 | R3 | none | FY2041-2050 | 431 | 0 | 431 | FY2050, +51.9 | no: FY2041, FY2042, FY2043, FY2044, FY2045, FY2046, FY2047, FY2048, FY2049, FY2050 |
 
-Not assigned to a bill, in the decided program (scenario DEC): 52 rows (base revenue, the decided options and later-Congress bills: DEM-3, DEM-4, MOV-31, G1, H1a, H1b, HX, IMM-EV, IF1T, G3, G11, G5, G6, G7, G8, G9, G10, GX, CX, MR6, CXP, C18, C19b, C38, C20, C35, C39, C40, C41, C43, C1T, C3A, CXA, HCU, HCW, HCA, HCP, HCH, HEC, HEX, HS1, HS2, HS3, HS4, LAB-11T, LAB-18T, LAB-2P, G8P, G31P, EDU-5.05, G6D, HS3L), a deficit effect of -21.13 trillion dollars over FY2029-38 and -24.90 trillion over FY2030-39 (negative: revenue and savings). The declined options are left out.
+Not assigned to a bill, in the decided program (scenario DEC): 52 rows (base revenue, the decided options and later-Congress bills: DEM-3, DEM-4, MOV-31, G1, H1a, H1b, HX, IMM-EV, IF1T, G3, G11, G5, G6, G7, G8, G9, G10, GX, CX, MR6, CXP, C18, C19b, C38, C20, C35, C39, C40, C41, C43, C1T, C3A, CXA, HCU, HCW, HCA, HCP, HCH, HEC, HEX, HS1, HS2, HS3, HS4, LAB-11T, LAB-18T, LAB-2P, G8P, G31P, EDU-5.05, G6D, HS3L), a deficit effect of -21.09 trillion dollars over FY2029-38 and -24.87 trillion over FY2030-39 (negative: revenue and savings). The declined options are left out.
 
 ## Where the files disagree
 

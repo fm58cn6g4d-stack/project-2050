@@ -63,17 +63,18 @@ def site_share(cap='value'):
     return {str(y): round(s1 if y >= 2033 else s0 + (s1 - s0) * (y - 2025) / 8, 6) for y in range(2025, 2051)}   # states and developers act now: linear from 2025
 
 
-def vre_cap(cap='value', early=0, sited=False, work_2026_29=None):
+def vre_cap(cap='value', early=0, sited=False, work_2026_29=None, crews=2030):
     """The most wind and solar that can be connected in a year (GW): the smaller of what equipment and workforce can support.
     Siting is not in the ceiling (0.2.1): it thins the pool of ready projects (`site_share`), and crews and equipment move to
     the projects that have sites. `sited=True` gives 0.2.0's form, the ceiling times the siting share, as a reference.
+    `crews`: the first year of the faster growth the plan's apprenticeships allow (0.8.0; memo 14, choice 3).
     `cap='history'` gives the reference ceiling grown at a constant past rate."""
     if cap == 'history':
         return {str(y): round(dv('vre_cap_2025') * (1 + dv('vre_cap_hist_growth')) ** (y - 2025), 3) for y in range(2026, 2051)}
     out, eq, wk, site = {}, dv('cap_equip_2025', cap), dv('cap_work_2025', cap), site_share(cap)
     for y in range(2026, 2051):
         eq *= 1 + dv('cap_equip_growth_2026_28' if y <= 2028 - early else 'cap_equip_growth_from_2029', cap)
-        wk *= 1 + (work_2026_29 if work_2026_29 is not None and y <= 2029 - early else dv('cap_work_growth_2026_29' if y <= 2029 - early else 'cap_work_growth_from_2030', cap))
+        wk *= 1 + (work_2026_29 if work_2026_29 is not None and y <= crews - 1 - early else dv('cap_work_growth_2026_29' if y <= crews - 1 - early else 'cap_work_growth_from_2030', cap))
         out[str(y)] = round(min(eq, wk) * (site[str(y)] if sited else 1), 3)
     return out
 

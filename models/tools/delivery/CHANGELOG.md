@@ -2,6 +2,16 @@
 
 Role: the version history of `MOD-delivery`, newest first, one entry per version under the rule in `models/schema/README.md` ("Versions"). Each entry says how far the headline results moved. Status: current.
 
+## 0.37.0 (2026-12-29)
+
+The booked plan's outlays follow MOD-energy 0.8.0 and the larger line-worker training (LAB-8L) and FY2029 apprentices (LAB-8; `spending_sort.csv`). `demand_world_build.csv` carries the new version label with the same build: it keeps the grid people would want, unlimited by line workers, because this model measures that shortage. No code or interface change.
+- **Results:** the demand world's build, line-worker shortage and clean power don't move (71, 108 and 138 GW in 2030, 2033 and 2035). The rough inflation readings move by at most 0.001 point and the policy-rate readings by at most 0.006 point; business payments rise by up to $1.7B a year (FY2040).
+
+## 0.36.0 (2026-12-29)
+
+The demand world's build path (`demand_world_build.csv`) and the booked plan's outlays follow MOD-energy 0.7.0: factories grow with orders, and solar takes up what wind can't meet. No code or interface change.
+- **Results:** the plan connects about 71 GW of wind and solar in 2030, 108 GW in 2033 and 138 GW in 2035 (63, 96 and 111 before), all within 2% of the goals (about 70, 110 and 140, `DEC-2026-12-04-47`). `test_delivery.py` holds all three years to within 10% again. Clean power in the demand world 73% in 2035 (was 69%) and 94% in 2040 (93%).
+
 ## 0.35.0 (2026-12-29)
 
 The demand world's build path (`demand_world_build.csv`) and the booked plan's outlays follow MOD-energy 0.6.0: solar is charged for the batteries built with it. No code or interface change.

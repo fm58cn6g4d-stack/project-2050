@@ -4,6 +4,7 @@ Role: the arithmetic behind memo 12 (../memos/12-wind-factories.md). Runs a temp
 The rule (models/tools/grid/gridsim/industry.py; values read from models/tools/grid/data/industries.csv): makers add capacity when what buyers would pay for one more
 unit, times the years of orders they can count on, is worth more than the factory. What buyers would pay comes from this engine's own demand: the extra cost at which
 they would want no more than factories can make. The response is held to the range it was fitted on (QMAX), because the plan's prices go far beyond that record.
+Status: a finished check on MOD-energy 0.6.0. MOD-energy 0.7.0 has the rule inside the model (makers.py), so this no longer runs on main: check out commit a86e82ac first.
 Run: python3 dossiers/clean-power/regional/wind_factory_check.py [--years]
 """
 import copy, csv, os, sys, tempfile
@@ -73,7 +74,7 @@ def engine(tmp):
     f = os.path.join(here, 'engine', 'cfd-model.js')
     s = open(f, encoding='utf-8').read()
     for old, new in PATCH:
-        assert s.count(old) == 1, 'the engine changed: ' + old
+        assert s.count(old) == 1, 'this check runs on MOD-energy 0.6.0 (commit a86e82ac) only; 0.7.0 has its factory rule. The engine changed: ' + old
         s = s.replace(old, new)
     open(f, 'w', encoding='utf-8').write(s)
     return here

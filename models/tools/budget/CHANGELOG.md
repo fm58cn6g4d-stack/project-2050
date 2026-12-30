@@ -2,6 +2,16 @@
 
 Role: the version history of `MOD-budget` (`models/schema/README.md`, "Versions"), newest first. Status: current.
 
+## 0.42.0 (2026-12-29)
+
+Line workers limit the grid, and training starts sooner (MOD-energy 0.8.0; `DEC-2026-12-29-08` to `-10`). CLI-1's window is $10.4B higher, and its tail follows; C3A, the standard's payments, are $19.4B over FY2030-39 (was $28.9B) and none from FY2036, with its offset CXA; CLI-1R1 is $6.7B (was $6.9B), $0.6B in FY2040 and $2.1B over FY2041-47. LAB-8L is $2.4B over FY2029-35 (was $1.55B). LAB-8 has a first intake in FY2029 ($1.0B over FY2029-32), and the ledger keeps it to $0.1B. No interface change.
+- **Results:** the plan's FY2056 debt 102.628% of GDP (was 102.562%), FY2040 112.959% (112.921%), FY2050 106.425% (106.362%); the FY2040 deficit +4.7B, to $2,078.2B.
+
+## 0.41.0 (2026-12-29)
+
+More clean power gets built (MOD-energy 0.7.0: factories grow with orders, and solar takes up what wind can't meet). CLI-1's window $45.8B higher and its tail $48.4B in FY2040 (was $42.5B); C3A, the standard's payments, $28.9B over FY2030-39 (was $62.2B) and none from FY2036, with its offset CXA; PH-3's hold $34.0B (was $28.8B); CLI-1R1 $6.9B (was $12.0B), $0.4B in FY2040 and $1.3B over FY2041-47; CLI-4R $1.0B (was $2.0B); CLI-11 moves by less than $0.1B. No code or interface change.
+- **Results:** the plan's FY2056 debt 102.562% of GDP (was 102.379%), FY2040 112.921% (112.779%), FY2050 106.362% (106.183%); the FY2040 deficit +$5.7B, to $2,073.5B.
+
 ## 0.40.0 (2026-12-29)
 
 Solar pays for the batteries built with it (MOD-energy 0.6.0). C3A, the standard's payments, $62.2B over FY2030-39 (was $42.3B) and none from FY2038, with its offset CXA; CLI-1's window $42.5B lower and its tail $42.5B in FY2040 (was $39.2B); PH-3's hold $28.8B (was $18.9B); CLI-1R1 $12.0B (was $8.1B), $3.4B in FY2040 and $9.8B over FY2041-47; CLI-4R and CLI-11 move by less than $0.2B. No code or interface change.

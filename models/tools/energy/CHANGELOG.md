@@ -2,6 +2,34 @@
 
 Role: the version history of `MOD-energy`, newest first, under the rule in `models/schema/README.md` ("Versions"). Status: current. The model's results of record (`results.json`) carry no results header yet, so the toolkit check cannot read their version (`rc_versioned` fails, as before); this file starts the record.
 
+## 0.8.0 (2026-12-29)
+
+The grid grows only as fast as the plan trains line workers, and building crews train a year sooner (Espen, December 29, 2026: `DEC-2026-12-29-08`, `-09` and `-10`; `dossiers/clean-power/memos/14-line-workers.md`).
+
+- **Added: line workers limit the grid** (`lineCrew`, `line_workers.py`). Before, the model checked building crews, equipment and sites, but took it that there were always enough line workers. Now the grid grows no faster than the workers added by the plan's goal can build: 70,000 above the BLS trend by 2036, then held there. The lines today's law brings draw on the same workers. The limit follows the goal, not the trade's past growth. The rates are the delivery model's (`models/tools/delivery/parameters.csv`, now an input).
+- **Changed: building crews grow at the plan's faster pace from 2029, not 2030** (`crew_training_from`), because apprenticeships are now paid for from FY2029. New apprentices count from the first year, so 2030's gain is the upper end.
+- **Range cases** move with it: built slowly, training reaches only the earlier goal of 45,000; built fast, 86,000. New cases: `lines_free` (no limit), `lines_45` and `crews_2030`.
+- Both apply to the plan's cases. Current law gives the same results with the limit on.
+- The staffing-path runs (`baaja_run.py`) and the delivery model's demand world, which reads them, keep the grid people would want: they measure the shortage of workers, so they don't assume it away.
+- Off in `LEGACY_WORLD`, so the legacy reproduction is unchanged.
+- **Results of record, the decided set, before and after:** wind and solar connected 71, 108 and 138 GW to 74, 112 and 135 in 2030, 2033 and 2035 (110 in 2035 if training reaches only 45,000 line workers, 93 if everything is slow); clean power 73% to 74% in 2035, 94% in both in 2040, 97% in both in 2050; carbon price receipts $1,131B to $1,114B over FY2030-39; the standard's payments $29B to $19B ($7B to $8B built fast, $209B to $161B built slowly); credits $1,182B to $1,196B.
+- **Booked with this version:** the rows that read the model (`dossiers/clean-power/6-cost.md`, part 6, 6l).
+- **Benchmarks:** no result changes between pass and fail.
+
+## 0.7.0 (2026-12-29)
+
+Factories and wind developers grow with demand, and solar takes up demand that wind can't meet (Espen, December 29, 2026: `DEC-2026-12-29-04` and `-06`; `dossiers/clean-power/memos/12-wind-factories.md` and `13-solar-fills-in.md`).
+
+- **Changed: turbine and module factories no longer grow at a fixed rate** (`makers`, `makers.py`). Wind makers grew 15% a year, 20% with the credits, however many turbines were wanted. Now makers add capacity when what buyers would pay for one more unit, times the years of orders they can count on, is worth more than the plant costs; new plants open after a lead time and idle ones close. The rule and its numbers are the grid simulator's (`models/tools/grid/data/industries.csv`, now an input). What buyers would pay comes from this engine's own demand. The response is held to the range it was fitted on, U.S. wind in 2004-2012.
+- **Added: wind developers have a limit of their own,** from what 55 areas have built before, pooled into one national figure. Permitting reform halves the time leases and permits take.
+- **Fixed: solar takes up demand that wind can't meet** (`fillIn`, `solar_fills_in`). When turbines are short, wind gets dearer until buyers want no more than can be built, and solar competes for the rest. Before, unmet wind demand went only to gas, carbon capture and nuclear.
+- Both are off in `LEGACY_WORLD`, so the legacy reproduction is unchanged. New cases: `makers_fixed` (the factory rule before), `makers_slow` and `fill_off` (solar as before).
+- **Results of record, the decided set, before and after:** wind and solar connected 63, 96 and 111 GW to 71, 108 and 138 in 2030, 2033 and 2035 (123 in 2035 if factories are slow); clean power 69% to 73% in 2035, 93% to 94% in 2040, 97% in both in 2050; carbon price receipts $1,211B to $1,131B over FY2030-39; the standard's payments $62B to $29B ($60B to $7B built fast, $200B to $209B built slowly); credits $1,120B to $1,182B.
+- **Booked with this version:** the rows that read the model (`dossiers/clean-power/6-cost.md`, part 6, 6k).
+- **Current law doesn't change:** investors there want less wind than can be built.
+- **Monte Carlo:** its draws of the fixed growth rates no longer matter, so its range leaves out how fast factories respond.
+- **Benchmarks:** no result changes between pass and fail.
+
 ## 0.6.0 (2026-12-29)
 
 Solar is charged for the batteries built with it.

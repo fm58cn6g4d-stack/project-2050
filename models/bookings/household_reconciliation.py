@@ -364,6 +364,7 @@ TIMING = ['2029 delivery advance from 2030 surge', 'FY2029 line: HLT-1E (fiscal-
           'FY2029 line: HLT-4 (fiscal-fy2029.csv)', 'FY2029 line: DEM-11 (fiscal-fy2029.csv)',
           'FY2029 line: LAB-8L (fiscal-fy2029.csv)', 'FY2029 line: CLI-14P (fiscal-fy2029.csv)',
           # the December 22 climate answers: FY2029 cash outside the window
+          'FY2029 line: LAB-8 (fiscal-fy2029.csv)',   # memo 14, choice 3 (DEC-2026-12-29-10): the first intake a year sooner
           'FY2029 line: CLI-11R1 (fiscal-fy2029.csv)', 'FY2029 line: CLI-5HA (fiscal-fy2029.csv)',
           'Settlement S12: The SALT-workaround fix (outside screen; G19 B\'s step, kept in G24 B), from FY2037',
           'Settlement S13: Limits on itemized deductions beyond C39 (G19 B\'s step, kept in G24 B), from FY2037',

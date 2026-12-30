@@ -18,6 +18,8 @@ import moving_america as ma  # noqa: E402
 import data  # noqa: E402
 import baaja_world as bw  # noqa: E402
 import coal_owners as co  # noqa: E402
+import makers as mk  # noqa: E402
+import line_workers as lw  # noqa: E402
 
 YRS = range(2025, 2051)
 WINDOW = range(2030, 2040)
@@ -99,7 +101,7 @@ WORLD = {"cesAcp": P["ces_acp"], "gsTx": P["grid_statute_tx"], "wxHomes": P["wea
          "crPhase": True,  # without a schedule, the power credits phase out over three years after the trigger, as the IRA provides
          "crPowSched": {"full": int(a("power_credit_full_through")), "part": a("power_credit_part"), "partEnd": int(a("power_credit_part_through")),
                         "firm": int(a("storage_credit_full_through"))},
-         "lawYear": int(a("law_year")), "coalUnits": co.world(A), "floorFade": [int(a("floor_fade_from")), int(a("floor_fade_to"))], "kSmooth": a("factory_smooth"), "battShare": a("solar_battery_share"),   # solar is charged for the batteries built with it (0.6.0); no one counts on the plan before it can be law; coal owners decide unit by unit (0.5.0)
+         "lawYear": int(a("law_year")), "coalUnits": co.world(A), "floorFade": [int(a("floor_fade_from")), int(a("floor_fade_to"))], "kSmooth": a("factory_smooth"), "battShare": a("solar_battery_share"), "makers": mk.world(A), "fillIn": a("solar_fills_in"),   # factories and wind developers grow with demand (0.7.0); solar is charged for the batteries built with it (0.6.0); no one counts on the plan before it can be law; coal owners decide unit by unit (0.5.0)
          "retro": retro(RETRO["scale"])}  # the decided step-down (CLI-1A.02), not the IRA's emissions trigger
 
 
@@ -170,7 +172,10 @@ def config():
         return out
     def lawful(c, path=bw.RECORD_PATH, col="value", cap="value"):
         """BAAJA is law (P.L. 119-155): every case carries it, on a staffing path and a building pace."""
-        return dict(c, policy=dict(c["policy"], **bw.policy(path, bool(c["policy"].get("grid")))), world=dict(bw.world(col, cap), **c.get("world", {})))
+        w = bw.world(col, cap)
+        if not c["id"].startswith("cl"):   # the plan's training: line workers limit the grid, and building crews grow faster from 2029 (0.8.0, memo 14)
+            w.update(lineCrew=lw.world(A, {"low": A["line_worker_goal"]["low"], "high": A["line_worker_goal"]["high"]}.get(cap)), vreCap=bw.vre_cap(cap, crews=int(a("crew_training_from"))))
+        return dict(c, policy=dict(c["policy"], **bw.policy(path, bool(c["policy"].get("grid")))), world=dict(w, **c.get("world", {})))
     cases = [case(*x) for x in L + O]
     dec = next(c for c in cases if c["id"] == "decided")
     vary = [lawful(dict(dec, id="decided_slow", label="Range: the decided set, plants built slowly (equipment, workforce and siting at their low ends)"), cap="low"),
@@ -184,7 +189,13 @@ def config():
              lawful(dict(dec, id="coal_noswitch", label="Coal owners: the loans don't reach a unit that switches to gas", world=own(refiSwitch=False))),
              lawful(dict(dec, id="coal_britain", label="Coal owners: they answer large losses no faster than Britain's did after 2015", world=own(most=A["coal_most"]["low"], ramp=60))),
              lawful(dict(dec, id="coal_lowcap", label="Coal owners: firm capacity earns at most $60/kW-yr", world=own(capMax=60))),
-             lawful(dict(dec, id="batt_free", label="Solar and batteries: solar isn't charged for the batteries built with it, as before 0.6.0", world={"battShare": 0}))]
+             lawful(dict(dec, id="batt_free", label="Solar and batteries: solar isn't charged for the batteries built with it, as before 0.6.0", world={"battShare": 0})),
+             lawful(dict(dec, id="makers_fixed", label="Factories: they grow at a fixed rate however much is wanted, as before 0.7.0 (solar still fills in)", world={"makers": None})),
+             lawful(dict(dec, id="makers_slow", label="Factories: slow on every measure (response, time to open, stretch, planning ahead)", world={"makers": mk.world(A, slow=True)})),
+             lawful(dict(dec, id="fill_off", label="Factories: solar can't take up demand that wind can't meet, as before 0.7.0 (memo 13)", world={"fillIn": 0})),
+             lawful(dict(dec, id="lines_free", label="Line workers: no limit, as before 0.8.0", world={"lineCrew": None})),
+             lawful(dict(dec, id="lines_45", label="Line workers: training reaches the earlier goal, 45,000 above trend by 2036, not 70,000", world={"lineCrew": lw.world(A, 45)})),
+             lawful(dict(dec, id="crews_2030", label="Building crews: apprenticeships start in 2030, not 2029", world={"vreCap": bw.vre_cap()}))]
     cases = [lawful(c) for c in cases] + vary
     for c in cases:
         if c["id"] == "decided":

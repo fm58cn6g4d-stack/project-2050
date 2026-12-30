@@ -302,6 +302,48 @@ ok("batteries: the more of their cost solar is charged, the less solar is built"
    str([round(_b[k][2050]["cap"]["solar"]) for k in ("off", "half", "on")]))
 ok("batteries: when they cost less than the backup they give, solar is charged nothing", all(abs(_b["cheap"][y]["cap"]["solar"] - _b["cheapoff"][y]["cap"]["solar"]) < 1e-6 for y in (2035, 2050)))
 
+# --- turbine factories and wind developers grow with demand (0.7.0, makers), and solar can take up demand wind can't meet (fillIn)
+import makers as mk  # noqa: E402
+_ids = {c["id"]: {k: v for k, v in c.items() if k not in ("mc", "households")} for c in m.config()["cases"]}
+def _mrun(**cs):   # name=(case, world settings)
+    todo = [dict(_ids[c], id=n, world=dict(_ids[c].get("world", {}), **w)) for n, (c, w) in cs.items()]
+    return {k: {x["year"]: x for x in v} for k, v in m.run_engine(dict(cases=todo, mcDraws=0, mcSeed=1, world=m.config()["world"], keep=["build"]))["cases"].items()}
+_mw = m.config()["world"]["makers"]
+def _mset(**ch):   # the makers' settings with some rows changed, as chain__key=value
+    w = json.loads(json.dumps(_mw))
+    for k, v in ch.items(): c, r = k.split("__"); w[c][r] = v
+    return dict(makers=w)
+_mr = _mrun(on=("decided", {"fillIn": 0}), fixed=("decided", {"makers": None, "fillIn": 0}), slow=("decided", {"makers": mk.world(m.A, slow=True), "fillIn": 0}), late=("decided", dict(_mset(wind__lead=3), fillIn=0)), none=("decided", dict(_mset(wind__response=0), fillIn=0)),
+            cl=("cl", {}), clf=("cl", {"makers": None}), clb=("cl", {"fillIn": 0}), fill=("decided", {"fillIn": 1}), slowfill=("decided", {"makers": mk.world(m.A, slow=True), "fillIn": 1}))
+_wd = lambda k, y: _mr[k][y]["build"]["wind"]
+_mkrows = m.run_engine(dict(cases=[dict([c for c in m.config()["cases"] if c["id"] == "decided"][0], mc=None, households=None)], mcDraws=0, mcSeed=1, world=m.config()["world"]))["cases"]["decided"]
+_mk = {int(r["year"]): r["cap"]["mk"]["wind"]["K"] for r in _mkrows if "mk" in r["cap"]}   # 2025, the start, has none
+ok("factories: each year records its own factory capacity (Codex on #824)", len({round(v, 3) for v in _mk.values()}) > 10 and _mk[2035] > 1.5 * _mk[2027], str({y: round(_mk[y], 1) for y in (2027, 2035, 2050)}))
+ok("factories: under the plan, more wind is built when makers answer demand than at a fixed rate, and less when they are slow", _wd("slow", 2035) < _wd("fixed", 2035) < _wd("on", 2035), str([round(_wd(k, 2035), 1) for k in ("slow", "fixed", "on")]))
+ok("factories: a longer wait for new plants, or no response at all, means less wind in 2035", _wd("none", 2035) < _wd("late", 2035) < _wd("on", 2035), str([round(_wd(k, 2035), 1) for k in ("none", "late", "on")]))
+ok("factories: with no response, wind never passes what today's plants make when stretched", all(_wd("none", y) <= _mw["wind"]["start"] / 1000 * (1 + _mw["wind"]["stretch"]) + 1e-6 for y in range(2030, 2051)))
+ok("factories: current law doesn't move, because investors there want less wind than can be built", all(abs(_mr["cl"][y][k] - _mr[o][y][k]) < 1e-9 for o in ("clf", "clb") for y in range(2026, 2051) for k in ("cleanShare", "ghgNet")))
+ok("solar fills in: when factories are slow, solar takes up demand wind can't meet, and total building rises", all(_mr["slowfill"][y]["build"]["built"] > _mr["slow"][y]["build"]["built"] + 5 for y in (2033, 2035)) and _wd("slowfill", 2035) <= _wd("slow", 2035) + 0.1,
+   str([round(_mr[k][2035]["build"]["built"], 1) for k in ("slow", "slowfill")]))
+
+# --- line workers limit the grid, and building crews train from 2029 (0.8.0, memo 14)
+import line_workers as lw  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "delivery"))
+import delivery_model as _DM, demand_world as _DW  # noqa: E402
+_ad = lw.added(m.A); _lc = lw.world(m.A)
+ok("line workers: the training path reaches the goal in the goal year and holds there", abs(_ad[2036] - m.a("line_worker_goal")) < 1e-9 and abs(_ad[2045] - _ad[2036]) < 1e-9 and all(_ad[y] < _ad[y + 1] for y in range(2029, 2036)))
+_pt = 100 * (((lw.trend(2036) + _ad[2036]) / lw.trend(2028)) ** (1 / 8) - (145.5 / 131.9) ** 0.1)
+with _DW._Swap(_DM, params={"ceiling_pts_line_workers": ("value", _pt), "supply_start_line_workers": ("value", 2029)}):
+    _dmf = {y: _DM.feasible("line_workers", y, "central") for y in range(2029, 2037)}
+ok("line workers: the path is the delivery model's own at the same yearly growth", all(abs(_dmf[y] - _ad[y]) < 0.01 for y in _dmf), f"{_pt:.2f} points a year above trend")
+ok("line workers: today's grid spending is the delivery model's", m.a("line_worker_grid_bn") == _DW.TX_BASE_CAPEX_BN)
+_lr = _mrun(on=("decided", {}), free=("lines_free", {}), less=("lines_45", {}), late=("crews_2030", {}), cl=("cl", {}), cll=("cl", {"lineCrew": _lc}))
+ok("line workers: the grid never grows faster than they can build", all(_lr["on"][y]["build"]["tx"] <= _lc[str(y)] * _lr["on"][2026]["build"]["tx"] + 1e-6 for y in range(2030, 2051)))
+ok("line workers: fewer of them means less wind and solar and less clean power in 2035", _lr["less"][2035]["build"]["built"] < _lr["on"][2035]["build"]["built"] < _lr["free"][2035]["build"]["built"] and _lr["less"][2035]["cleanShare"] < _lr["on"][2035]["cleanShare"],
+   str([round(_lr[k][2035]["build"]["built"]) for k in ("less", "on", "free")]))
+ok("line workers: current law builds no more grid than the plan's workers could, so leaving the limit off it changes nothing", all(abs(_lr["cl"][y]["cleanShare"] - _lr["cll"][y]["cleanShare"]) < 1e-9 for y in range(2026, 2051)))
+ok("building crews: training from 2029 builds more by 2030 than training from 2030, and nothing changes before 2029", _lr["on"][2030]["build"]["built"] > _lr["late"][2030]["build"]["built"] + 1 and all(abs(_lr["on"][y]["build"]["built"] - _lr["late"][y]["build"]["built"]) < 1e-9 for y in range(2026, 2029)))
+
 # --- switching coal units to gas: its costs reach the owner's decision and yearly power costs (Codex on #798)
 def _drun(**w):
     return {x["year"]: x for x in m.run_engine(dict(cases=[_dcase], mcDraws=0, mcSeed=1, world=dict(m.config()["world"], **w), keep=["coalOwners"]))["cases"]["decided"]}
