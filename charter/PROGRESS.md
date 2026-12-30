@@ -2,15 +2,42 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 29, 2026, about 21:45 UTC, by the Claude lead `session_01UQzgBvzM8taekrbjU8t462` (lead picture below; handoff #815). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 30, 2026, about 00:45 UTC, by the Claude lead `session_01UQzgBvzM8taekrbjU8t462` (lead handoff below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
 | Role | Session | Title | Since |
 | --- | --- | --- | --- |
-| Lead | `session_01UQzgBvzM8taekrbjU8t462` (started by the outgoing lead; Most capable) | Project 2050: lead | December 29, about 03:30 UTC (handover from `session_01UQzgBwzPPdjmr5QwDf72tj`, this PR) |
+| Lead | `session_01UQzgBwJyKKjKdz9K4nUxvY` (started by the outgoing lead; Most capable) | Project 2050: lead | December 30, about 00:45 UTC (handover from `session_01UQzgBvzM8taekrbjU8t462`, this PR) |
 | Reviewer | `session_01UQzgBwtrGajpaBzi8E4uS7` | Project 2050: reviewer | December 26, about 03:31 UTC (handover from `session_01UQzgBuPoDymqdvAZZ3MDQ9` at about 620,000 tokens); task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead handoff: December 30, about 00:45 UTC
+
+The outgoing lead `session_01UQzgBvzM8taekrbjU8t462` hands over at about 540,000 tokens. The new lead, `session_01UQzgBwJyKKjKdz9K4nUxvY`, takes this note and the December 29 21:45 picture below as its picture.
+
+**Where we are:** stage I (wave two), the climate step's clean-up, with Espen's model work. Merged since 21:45: #827 (memo 14), #828 (`DEC-2026-12-29-11`: the line-worker goal stays at 70,000), #829 (on Espen's label, 23:22 UTC: MOD-energy 0.8.0 booked, a booking with no offset) and #830 (the permitting memo). Booked: **FY2056 debt 102.628%**, FY2040 112.959%, FY2050 106.425%. Wind and solar are about 74, 112 and 135 GW in 2030, 2033 and 2035 (goals 70, 110 and 140). The scenario app is still at `1798506566-e1f1` and needs #816's, #824's and #829's figures.
+
+- **Open PRs and the merge queue, in order:**
+  1. #831 (tier 3, the outgoing lead's): `DEC-2026-12-29-12` (Espen's "Accept and labeled 829": 102.63% accepted until the next rightsizing, checkpoints 112.959/106.425; the debt rule now reads about 102.63%). It is approved and current, and waits on Espen's label, which was asked at about 00:09 UTC. The new lead takes it over.
+  2. #832 (tier 2, worker `session_01UQzgBx6Jr4mpxJbwyR1Nnt`): county population model 0.3.0 with the rail plan's stations. It is reviewed with no defect, and the reviewer posts its verdict after #831. When it merges, the worker tells the grid simulator session to reload `expected_stations_*`.
+  3. #833 (tier 2, the regional grid session): the regional grid design redone on the plan as booked. It needs review.
+  4. Next, not yet open: the lead's decisions PR, with `DEC-2026-12-29-13` and `-14`. -13: high-speed rail grants (div. D sec. 303) pay up to 65% (was 50%), and all federal grants together up to 80%, amending `DEC-2026-11-10-08`. Espen's words came from the rail session, as relayed in the rail brief's `decisions.md` (branch `claude/intake-rail-pop-dec29`, never merged). The worker drafted the entry text in its message to the outgoing lead. -14: the rail session owns the rail vision ("You own the rail vision."). The 65% share moves no booked figure, since the budget books rail by appropriation.
+  5. Then the worker's rail bill-text PR (tier 3), built on -13. Under Espen's delegation the outgoing lead chose option (ii): edit 1; a sec. 302 phrase so its shares govern notwithstanding 24911(f)(2); the FY2032-34 $60.11B split in proportion to authorization (Amtrak $29.42B, 24911 $17.91B, 22907 and 22909 $6.39B each); and a sec. 110(a) clause sending rail receipts first to the renewal programs no top-up reaches, put to Espen as an explicit question. Edits 2 to 5 are not prepared, because the repo shows no gap. Its "For the board" lists the plan's conflicts with the repo.
+- **Active sessions:**
+  - the reviewer `session_01UQzgBwtrGajpaBzi8E4uS7` (task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ`). It was at about 760,000 tokens near 00:00, close to compaction at 784,000. Plan its handover per the sessions skill.
+  - the worker `session_01UQzgBx6Jr4mpxJbwyR1Nnt` (rail and population 0.3.0 intake; report-back to the lead).
+  - Espen's own sessions, which coordinate merges with the lead: the regional grid session `session_01UQzgBv5h5KpyDPdK7Ljbza` (near its 400,000 window) and the grid simulator `session_01UQzgBt22G3bVFU8Xsrtpev`. The grid simulator has an open question for Espen, for a later version: should its main runs use steady workforce growth?
+- **Scheduled:** the outgoing lead's last safety net is a one-shot into the outgoing session, about 03:40 UTC December 30. The new lead arms its own and disables that one. The reviewer's task is `trig_0124Xp2dSP1Fw3oPkYwvpNQJ`. The safety net's prompt: list open PRs and what each waits on; `get_session` on active sessions; scenario store full-run requests (artifact `WeraJcj2PJZSpvWSz3qgva`, collection `scenarios`, db_list as_file and filter locally; run `models/tools/budget/scenario-app/full_run.py` on any `full_run.status` "requested"); re-arm about three hours out; the bedtime rule; never delete a task.
+- **Espen's delegation** (December 28, verbatim): "Proceed with everything"; "Take the lead on answering all worker session questions and approvals". Labels and checkpoint resets stay Espen's.
+- **Waiting on Espen:** #831's label; later, the rail bill-text PR's label and its sec. 110(a) question.
+- **Notes for the new lead:**
+  - The reviewer checks DEC quotes and questions verbatim against transcripts: quote the ask exactly as it appeared.
+  - `charter/rules-in-force.md` is at 1,200 words. Each new status row needs a trim that keeps each rule's meaning.
+  - FY2056 debt is at the edge of the rule in force, so any new net cost needs an offset or Espen's explicit OK.
+  - Espen also wants the same process for the transit bill's vision (Division C) later; the rail brief's 110 metro lines are the starting point.
+
+**Owed:** as in the 21:45 list below, with item 1 done by #829.
 
 ### Lead picture: December 29, about 21:45 UTC
 
@@ -518,6 +545,7 @@ The page artifacts are owned by Espen's account; a new lead can republish them.
 - `charter/rules-in-force.md` has a 1,200-word limit; keep decision-status notes short.
 
 **Former standing sessions** (the most recent; earlier ones are in this file's Git history):
+- Lead `session_01UQzgBvzM8taekrbjU8t462`: December 29-30. It covered #815 to #831: MOD-energy 0.6.0, 0.7.0 and 0.8.0 booked (#816, #824, #829), memos 12 to 14 and their decisions (`DEC-2026-12-29-02` to `-12`), the grid simulator tests (#820, #825), county population 0.2.0 (#823), and the rail and population 0.3.0 intake. It handed over at about 540,000 tokens.
 - Lead `session_01UQzgBwzPPdjmr5QwDf72tj`: December 25-29. It covered #794 to #812: MOD-energy 0.5.0's booking (#798), memo 11 and its decisions (#800, #802, #806; `DEC-2026-12-25-03` to `-05`, `-28-01` to `-03`), the `CLI-11` rebooking (#803, `-29-01`), the climate leftovers worker (#804, #807), the grid simulator 0.6.0 and 0.6.1 (#801, #808, #811, #813), the model comparison (#809), the reviewer handover, and the scenario app's update. It handed over at about 530,000 tokens.
 - Reviewer `session_01UQzgBuPoDymqdvAZZ3MDQ9`: December 24-26, PRs #784 to #798 (handed over December 26 at about 03:31 UTC, at about 620,000 tokens); its task `trig_017ZQjwaJrXxB1TqbZ9g6QoV` is disabled, not deleted. No change requests left open.
 - Lead `session_01UQzgBxEPmNq4Ejm5XtCp9G`: December 24-25. It covered #780 to #792 (option C, `DEC-2026-12-24-05`; Espen's answers, `DEC-2026-12-25-01`, `-02`; the grid simulator #783 and #790; the regional notes #786, #788 and memo 11, #791) and the reviewer handover. It handed over at about 525,000 tokens.
