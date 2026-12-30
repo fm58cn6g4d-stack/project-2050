@@ -20,6 +20,12 @@ NAT = {2035: dict(load=5567 / 4429, wind=310.2, solar=820.6, stor=482.2, hours=5
 # Storage here includes the 23.1 GW of pumped storage, which the national model leaves out of its own total.
 FIX = {2035: dict(NAT[2035], load=5577 / 4429, wind=328.1, solar=802.7, stor=365.4 + 23.1, hours=5.4), 2040: dict(NAT[2040], load=6198 / 4429, wind=499.9, solar=1315.0, stor=590.2 + 23.1, hours=6.7)}
 FIXDR = {2040: dict(NAT[2040], load=6205 / 4429, wind=548.7, solar=1256.6, stor=517.9 + 23.1, hours=6.8)}
+# The plan as booked now: MOD-energy 0.8.0, case `decided` (December 29, 2026), pumped storage added. firm: capture and new nuclear, plus the hydrogen burned (59 and 133 TWh) as plants running
+# 85% of the time. coal: plants still open, mostly standing by. conv: coal plants switched to gas, counted as peaking plants where coal stands today.
+# room: how far the siting limits below are raised (working choice): the plan now has so much wind that they would otherwise decide the layout by themselves.
+NOW = {2035: dict(load=5532 / 4429, wind=391.8, solar=699.6, stor=246.3 + 23.1, hours=5.5, firm=25.0, co2=87.3, decay=9, coal=99.0, conv=29.0, room=1.25),
+       2040: dict(load=6177 / 4429, wind=663.5, solar=1084.1, stor=415.5 + 23.1, hours=6.8, firm=48.0, co2=125.3, decay=14, coal=0.0, conv=32.9, room=1.25)}
+NOW15 = {y: dict(v, room=1.5) for y, v in NOW.items()}
 G25 = 4429.0
 # NERC 2025 Long-Term Reliability Assessment, peak demand growth 2026-35, GW, by assessment area; ERCOT's counted at 60% (working choice:
 # its own table offsets most of the new load with demand response). Growth is added as a flat block, as data centers are.
@@ -105,10 +111,10 @@ def solve(name, year, ties='none', tie_total=None, weeks=None, load=1.0, fixed=N
     lb, ub, c = np.zeros(off), np.full(off, np.inf), np.zeros(off); dy = year - 2026
     cap = lambda k: F[('y25_' if backcast and 'y25_' + k in F else '') + k].values / 1000      # the backcast runs the plants of 2025, not today's
     def setc(k, lo, hi, cost): lb[idx[k]], ub[idx[k]], c[idx[k]] = lo, np.maximum(lo, hi), cost
-    up = (1.0 if year == 2035 else 1.6) * (1.25 if match else 1.0)
+    up = (1.0 if year == 2035 else 1.6) * (1.25 if match else 1.0) * n.get('room', 1.0)
     setc('Cs', cap('solar') + cap('uc_solar'), MXS * up, ann(1350 * .98 ** (dy * .7), 19)); setc('Cw', cap('wind') + cap('uc_wind'), np.where(MXW > 0, MXW * up, 0), ann(1900 * .993 ** (dy * .7), 33))
     setc('Co', cap('offshore') + cap('uc_offshore'), MXO.get(year, 0), ann(5000, 110)); setc('Cb', cap('battery') + cap('uc_battery') + cap('pumped'), np.inf, storcost * ann(.7 * 1300 / 4 * n['hours'] * .97 ** (dy * .7), 46))
-    exc, ext = cap('gas_cc') + cap('uc_gas_cc'), cap('gas_peak') + cap('uc_gas_peak')
+    exc, ext = cap('gas_cc') + cap('uc_gas_cc'), cap('gas_peak') + cap('uc_gas_peak') + cap('coal') / cap('coal').sum() * n.get('conv', 0)
     setc('Cc', exc, np.inf, ann(1400, 15)); setc('Ct', ext, np.inf, ann(1000, 9)); setc('Cf', 0, 8.0 * up, ann(3450, 34))
     for (r, k), gw in (more or {}).items():      # clean supply added in one region on top of the plan's national totals: k is Cs (solar), Co (offshore wind) or Cf (firm), GW
         m = {'Cs': 'solar', 'Co': 'wind', 'Cf': 'firm'}[k]; n = dict(n, **{m: n[m] + gw}); ub[idx[k][ix[r]]] += gw
@@ -120,7 +126,7 @@ def solve(name, year, ties='none', tie_total=None, weeks=None, load=1.0, fixed=N
     gp = 3.9 + GASADD; pm, std = (n['co2'] * .0531, 40.0) if law == 'plan' else (0.0, 0.0)      # current law has no carbon price or clean standard
     if backcast: gp, pm, std = 3.5 + GASADD, 0.0, 0.0
     def op(k, cost): c[idx[k]] = wt[:, None] * cost
-    op('coal', np.full(R, 27.)); ub[idx['coal']] = cap('coal') * .75 if backcast else cap('coal') / cap('coal').sum() * n.get('coal', 0) * .75      # coal is gone by 2035 in decided_L; the backcast needs it
+    op('coal', np.full(R, 27. + (n['co2'] + std if law == 'plan' and not backcast else 0.))); ub[idx['coal']] = cap('coal') * .75 if backcast else cap('coal') / cap('coal').sum() * n.get('coal', 0) * .75      # coal is gone by 2035 in decided_L; the backcast needs it. In the plan it pays the carbon price (about a ton a MWh) and the standard
     op('cc', 6.37 * (gp + pm) + 2.1 + std); op('ct', 10.5 * (gp + pm) + 5 + std); op('firm', np.full(R, 40.)); op('dis', np.full(R, 2.)); op('dr', np.full(R, float(DRC))); op('uns', np.full(R, float(VOLL)))
     for k in ('fp', 'fn'): c[idx[k]] = wt[:, None] * hurdle
     c[idx['Cs'][0]:idx['Cl'][-1] + 1] *= 1000; # everything in $ million: capacity $bn x1000; TWh x $/MWh = $ million
@@ -194,6 +200,8 @@ def solve(name, year, ties='none', tie_total=None, weeks=None, load=1.0, fixed=N
 
 # The energy model's current-law path with BAAJA (`cl_L`), its capacity count corrected; coal is national GW. No carbon price or clean standard.
 CL = {2035: dict(FIX[2035], load=5305 / 4429, wind=256.0, solar=414.0, stor=143 + 23.1, hours=5.1, firm=11.0, co2=0, coal=91.0), 2040: dict(FIX[2040], load=5644 / 4429, wind=309.0, solar=563.0, stor=209 + 23.1, hours=6.5, firm=12.0, co2=0, coal=58.0)}
+# Current law as MOD-energy 0.8.0 has it (case `cl`)
+CLNOW = {2035: dict(load=5306 / 4429, wind=260.2, solar=413.9, stor=139.0 + 23.1, hours=5.1, firm=12.0, co2=0, decay=9, coal=117.9, conv=6.4), 2040: dict(load=5645 / 4429, wind=330.9, solar=500.8, stor=176.8 + 23.1, hours=6.2, firm=12.6, co2=0, decay=14, coal=102.7, conv=8.0)}
 # More clean supply inside the Mid-Atlantic (PJM), on top of the plan's national totals, GW by 2035; twice as much by 2040 (working choices)
 PJM = dict(solar={('MIDA', 'Cs'): 25}, offshore={('MIDA', 'Co'): 5}, firm={('MIDA', 'Cf'): 5}); PJM['all'] = {**PJM['solar'], **PJM['offshore'], **PJM['firm']}
 HI = (6109 - 4429) / (5567 - 4429)      # growth in MOD-energy's high-demand case against decided_L's, 2035
@@ -216,6 +224,18 @@ CASES = {'2035_least_none': dict(year=2035), '2035_least_nerc': dict(year=2035, 
          '2035_plan_phase8_fix': dict(year=2035, ties='phase8', nat=FIX, **P),
          **{f'2035_plan_phase_fix_pjm_{k}': dict(year=2035, ties='phase', nat=FIX, more=v, **P) for k, v in PJM.items()},
          '2040_plan_policy35_fix_pjm_all': dict(year=2040, ties='policy35', nat=FIX, more={a: 2 * b for a, b in PJM['all'].items()}, **P),
+         **{f'2035_plan_{k}_now': dict(dict(year=2035, ties=k.split('_')[0], nat=NOW, **P), **v) for k, v in dict(none={}, none_flex=dict(flex=.5), nerc={}, phase={}, phase_flex=dict(flex=.5), best35=dict(ties='best', tie_total=35)).items()},
+         '2035_plan_best35_hi_now': dict(year=2035, ties='best', tie_total=35, load=HI, nat=NOW, **P),
+         **{f'2040_plan_{k}_now': dict(dict(year=2040, ties=k.split('_')[0], nat=NOW, **P), **v) for k, v in dict(none={}, nerc={}, policy35={}, policy50={}, best35=dict(ties='best', tie_total=35), best35_wire2=dict(ties='best', tie_total=35, wire=2.0), best70=dict(ties='best', tie_total=70)).items()},
+         '2035_plan_best35_now15': dict(year=2035, ties='best', tie_total=35, nat=NOW15, **P), '2040_plan_best35_now15': dict(year=2040, ties='best', tie_total=35, nat=NOW15, **P), '2040_plan_none_now15': dict(year=2040, nat=NOW15, **P), '2040_plan_policy35_now15': dict(year=2040, ties='policy35', nat=NOW15, **P),
+         '2035_plan_best35_hi_match_now': dict(year=2035, ties='best', tie_total=35, load=HI, match=.542, nat=NOW, **P),
+         '2035_plan_none_mild_now': dict(year=2035, soften=.5, nat=NOW, **P), '2035_plan_best35_mild_now': dict(year=2035, ties='best', tie_total=35, soften=.5, nat=NOW, **P),
+         '2035_plan_phase8_now': dict(year=2035, ties='phase8', nat=NOW, **P), **{f'2035_plan_phase_now_pjm_{k}': dict(year=2035, ties='phase', nat=NOW, more=v, **P) for k, v in PJM.items()},
+         '2040_plan_policy35_now_pjm_all': dict(year=2040, ties='policy35', nat=NOW, more={a: 2 * b for a, b in PJM['all'].items()}, **P),
+         **{f'2040_plan_{k}_move{h}_now': dict(year=2040, ties=k, hurdle=float(h), nat=NOW, **P) for k in ('none', 'policy35') for h in (5, 10)},
+         '2040_plan_best70_noTX_now': dict(year=2040, ties='best', tie_total=70, noTexas=True, nat=NOW, **P), '2035_least_none_now': dict(year=2035, nat=NOW), '2035_least_best35_now': dict(year=2035, ties='best', tie_total=35, nat=NOW),
+         '2035_least_cheapstor_now': dict(year=2035, storcost=.6, nat=NOW), '2035_plan_none_now15': dict(year=2035, nat=NOW15, **P),
+         '2035_law_none_now': dict(year=2035, nat=CLNOW, law='current', **P), '2040_law_none_now': dict(year=2040, nat=CLNOW, law='current', **P),
          '2040_plan_none_fixdr': dict(year=2040, nat=FIXDR, **P), '2040_plan_policy35_fixdr': dict(year=2040, ties='policy35', nat=FIXDR, **P)}
 # 2025's actual net imports from the other regions, TWh, added up from EIA-930's interchange files (Canada and Mexico left out)
 ACTUAL25 = vec(dict(CAL=41, NWP=-11, MTN=-13, SW=-13, TEX=1, CENT=-7, MIDW=19, MIDA=-30, NY=17, NE=4, CAR=3, SE=-14, TEN=8, FLA=3))
