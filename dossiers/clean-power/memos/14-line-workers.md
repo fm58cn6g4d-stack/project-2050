@@ -82,10 +82,33 @@ The grid simulator now limits building to the line workers available (its sessio
 
 - **In the simulator the larger goal matters in 2030:** 17 GW more that year, and almost nothing by 2035, when connection studies and wind turbine factories hold building back instead.
 - **In the energy model it matters from 2033:** 25 GW more in 2035.
-- **The likely cause is one number: how much transmission work a new GW needs.** The energy model uses about $1.15 billion a year for each GW added beyond the first 24 (26 GW for each 1% of grid growth, from Princeton's REPEAT project and DOE's Needs Study). The simulator uses about $0.32 billion, its own estimate, close to the 2014-2024 record.
-- **The test** (`../regional/grid_work_check.py`): with the energy model at $0.75 billion, a goal of 45,000 already gives 136 GW in 2035. At $0.60 billion or less, the limit no longer binds in those years with either goal.
+- **The likely cause is one input in the energy model: what 1% of grid growth costs.** The model uses $30 billion a year (`line_worker_grid_bn`). That is about what the country spends on all transmission today, replacing old lines included. The cost of added lines alone looks much lower: about $7-11 billion for each 1% in Princeton's Net-Zero America, in 2018 dollars (perhaps $9-14 billion today) [3]. If each 1% costs less, the same line workers can build more of it.
 
-**What it means.** The 70,000 goal is still worth having: it helps in both models, at different dates, for about $0.8 billion. But how much of 2035's building depends on it is less certain than this memo said. The next step is to find what the grid work per GW should be, from plans and records of real lines, before the energy model is next booked.
+The energy model rerun with only that input changed (`../regional/grid_work_check.py`), GW of wind and solar in 2030 / 2033 / 2035:
+
+| Cost of 1% of grid growth, a year | 70,000 line workers | 45,000 line workers |
+| ---: | ---: | ---: |
+| $30 billion (booked) | 74 / 112 / 135 | 74 / 95 / 110 |
+| $20 billion | 74 / 112 / 138 | 74 / 111 / 133 |
+| $12 billion | 74 / 112 / 138 | 74 / 112 / 138 |
+
+**Other evidence** on transmission cost for each GW connected:
+
+| Source | $ billion for each GW |
+| --- | ---: |
+| Net-Zero America: extra lines divided by extra wind and solar, between its scenarios (2018 dollars) [3] | 0.50 |
+| Texas's CREZ lines: $6.9 billion for 18.5 GW of wind (dollars of the time) [4] | 0.37 |
+| Midwest grid operator's two approved plans: $32.1 billion for 135.8 GW of all kinds, gas and storage included [5] | 0.24 |
+
+These support the simulator's $0.32 billion better than the energy model's figure, which works out to about $1.15 billion for each GW above the first 24.
+
+**What it means.**
+
+- **The booked wind and solar path isn't at risk from this:** a lower cost adds at most about 3 GW in 2035.
+- **The case for 70,000 over 45,000 is weaker than this memo said.** The 25 GW it was worth in 2035 shrinks to about 5 GW at $20 billion and to nothing at $12 billion. The simulator still finds it worth 17 GW in 2030. At about $0.8 billion, once, it is now better described as insurance than as a need.
+- **Reasons for caution:** line costs have risen since these studies, the plans' costs are estimates, and the share of today's $30 billion that adds lines isn't known here.
+
+Next: find that share from utilities' own reports, then propose a sourced figure for the energy model's next version.
 
 ## Sources
 
@@ -93,3 +116,6 @@ Read December 29, 2026. Not in the evidence register yet; they would be added if
 
 1. Bureau of Labor Statistics, Quarterly Census of Employment and Wages, private power and communication line construction (NAICS 23713), yearly averages: 173,706 jobs in 2016; 221,241 in 2021; 239,681 in 2024; 251,549 in 2025. <https://data.bls.gov/cew/>. It counts every job at these contractors, not only line workers.
 2. GridLab and UC Berkeley, *2035 Reconductoring Technical Report*. <https://leg.mt.gov/content/Committees/Interim/2023-2024/Energy-and-Telecommunications/Meetings/July-16-17-2024/GridLab_2035-Reconductoring-Technical-Report.pdf>
+3. Princeton University, *Net-Zero America*, final report summary, October 29, 2021 (2050 scenario tables). <https://netzeroamerica.princeton.edu/img/Princeton%20NZA%20FINAL%20REPORT%20SUMMARY%20%2829Oct2021%29.pdf>. Its transmission totals include replacing old lines; comparing scenarios is meant to take most of that out. The size of today's grid, about 200,000 GW-miles, is from REPEAT Project, September 2022. <https://doi.org/10.5281/zenodo.7106175>. Both read December 30, 2026.
+4. Cost: Texas Public Policy Foundation, <https://www.texaspolicy.com/an-economic-assessment-of-the-765-kv-strategic-transmission-expansion-plan/>. Capacity: Cambridge working paper EPRG 2616, <https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/eprg-wp2616.pdf>. Both seen December 30, 2026 in search summaries only, not read in full.
+5. Midcontinent Independent System Operator (MISO), *MTEP24 Report*, "Generation Enablement". <https://legalectric.org/f/2026/06/MTEP24-Full-Report658025-1.pdf> (a copy; excerpt read December 30, 2026). Costs: Tranche 1, $10.3 billion in 2022 dollars; Tranche 2.1, $21.8 billion in 2024 dollars.
