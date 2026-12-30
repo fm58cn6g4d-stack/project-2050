@@ -64,9 +64,28 @@ The energy model assumes the building workforce grows 10% a year until 2029, and
 
 - **How many line workers a given amount of grid work needs is a judgment:** 30% of the labor in power-line building, range 20% to 40%.
 - **The training money may not be enough.** It assumes about 5 apprenticeships started for every 3 workers added. Nobody has shown that federal grants can grow this trade so fast.
-- **The grid simulator can't check this.** It counts only the largest lines and has no limit on line workers. Its session calls this check the better evidence for 2035.
+- **The grid simulator can't check this.** It counts only the largest lines and has no limit on line workers. Its session calls this check the better evidence for 2035. *(December 30: it now has a limit on line workers; see the note below.)*
 - **Trade between states isn't counted,** nor are crews from Canada or from utilities' local lines.
 - **These are not full budget runs.** They apply the change in the energy model to the booked case.
+
+## Added December 30, 2026: the grid simulator's answer, and the number behind the difference
+
+*A note after the decision. It changes nothing decided or booked.*
+
+The grid simulator now limits building to the line workers available (its session's runs of December 30, not yet in the repository). Both models say the plan needs far more line workers than the trend, and that a slow start in training costs building. They disagree on when the 70,000 goal matters.
+
+| GW of wind and solar, 2030 / 2033 / 2035 | Grid simulator, middle case | Energy model, as booked (`MOD-energy` 0.8.0) |
+| --- | ---: | ---: |
+| Goal of about 70,000 met | 80 / 126 / 117 | 74 / 112 / 135 |
+| Goal of about 45,000 met | 63 / 123 / 118 | 74 / 95 / 110 |
+| No limit on line workers | 81 / 130 / 122 | 74 / 112 / 138 |
+
+- **In the simulator the larger goal matters in 2030:** 17 GW more that year, and almost nothing by 2035, when connection studies and wind turbine factories hold building back instead.
+- **In the energy model it matters from 2033:** 25 GW more in 2035.
+- **The likely cause is one number: how much transmission work a new GW needs.** The energy model uses about $1.15 billion a year for each GW added beyond the first 24 (26 GW for each 1% of grid growth, from Princeton's REPEAT project and DOE's Needs Study). The simulator uses about $0.32 billion, its own estimate, close to the 2014-2024 record.
+- **The test** (`../regional/grid_work_check.py`): with the energy model at $0.75 billion, a goal of 45,000 already gives 136 GW in 2035. At $0.60 billion or less, the limit no longer binds in those years with either goal.
+
+**What it means.** The 70,000 goal is still worth having: it helps in both models, at different dates, for about $0.8 billion. But how much of 2035's building depends on it is less certain than this memo said. The next step is to find what the grid work per GW should be, from plans and records of real lines, before the energy model is next booked.
 
 ## Sources
 
