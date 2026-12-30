@@ -21,7 +21,7 @@ def main():
         g, k, c = (y - x for x, y in zip(NZA[a], NZA[b]))
         print(f'Net-Zero America, {a} to {b}: ${c / g:.2f} billion for each GW of wind and solar; ${c / k * POINT:.1f} billion for each 1% of growth (2018 dollars)')
     cfg = m.config(); base = {x['id']: {k: v for k, v in x.items() if k not in ('mc', 'households')} for x in cfg['cases']}; A = m.A; todo = []
-    for bn in (30, 20, 12):
+    for bn in (30, 20, 15, 12):
         B = copy.deepcopy(A); B['line_worker_grid_bn']['value'] = bn
         for goal in (70, 45):
             x = copy.deepcopy(base['decided']); x['id'] = f'{bn}|{goal}'; x['world'] = dict(x.get('world') or {}, lineCrew=lw.world(B, goal)); todo.append(x)
