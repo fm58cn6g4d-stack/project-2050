@@ -1,0 +1,44 @@
+line,station,state,lat,lon
+blw,Rancho Cucamonga,CA,34.0919,-117.5599
+blw,Victorville,CA,34.536,-117.292
+blw,Las Vegas,NV,36.08,-115.16
+chsr1,Merced,CA,37.302,-120.483
+chsr1,Madera,CA,36.97,-120.07
+chsr1,Fresno,CA,36.737,-119.791
+chsr1,Kings-Tulare,CA,36.327,-119.645
+chsr1,Bakersfield,CA,35.374,-119.009
+gil,San Francisco Salesforce,CA,37.79,-122.396
+gil,Millbrae,CA,37.6,-122.387
+gil,San Jose,CA,37.33,-121.903
+gil,Gilroy,CA,37.004,-121.567
+gil,Merced,CA,37.302,-120.483
+palm,Bakersfield,CA,35.374,-119.009
+palm,Palmdale,CA,34.5908,-118.1193
+hdc,Palmdale,CA,34.5908,-118.1193
+hdc,Victorville,CA,34.536,-117.292
+dfwhou,Dallas Union Station,TX,32.776,-96.808
+dfwhou,Brazos Valley,TX,30.58,-96.0
+dfwhou,Houston Northwest,TX,29.8,-95.45
+dfwhou,Houston,TX,29.767,-95.367
+cltatl,Charlotte,NC,35.232,-80.851
+cltatl,Charlotte Airport,NC,35.214,-80.943
+cltatl,Spartanburg,SC,34.949,-81.932
+cltatl,Greenville,SC,34.852,-82.394
+cltatl,Atlanta,GA,33.754,-84.394
+seapdx,Seattle,WA,47.598,-122.33
+seapdx,Sea-Tac,WA,47.445,-122.297
+seapdx,Tacoma,WA,47.241,-122.428
+seapdx,Olympia,WA,46.992,-122.794
+seapdx,Kelso,WA,46.142,-122.908
+seapdx,Vancouver WA,WA,45.63,-122.685
+seapdx,Portland,OR,45.529,-122.677
+la,Palmdale,CA,34.5908,-118.1193
+la,Burbank Airport,CA,34.193,-118.354
+la,Los Angeles Union Station,CA,34.056,-118.235
+nhp,New Haven,CT,41.297,-72.927
+nhp,Wallingford,CT,41.457,-72.823
+nhp,Meriden,CT,41.536,-72.802
+nhp,Berlin,CT,41.622,-72.746
+nhp,Hartford,CT,41.768,-72.682
+nhp,Willimantic,CT,41.711,-72.208
+nhp,Providence,RI,41.829,-71.413
