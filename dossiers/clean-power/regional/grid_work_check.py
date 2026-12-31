@@ -2,7 +2,7 @@
 
 Role: a test beside MOD-energy, with the plan's cases as booked. It writes nothing and books nothing.
 The model's limit on grid growth (models/tools/energy/line_workers.py) says today's growth takes $30 billion a year (`line_worker_grid_bn`). That is all transmission spending
-today, replacing old lines included. Princeton's Net-Zero America puts the added lines alone at about $7-11 billion for each 1% (2018 dollars). Each test changes that one input.
+today, replacing old lines included. Princeton's Net-Zero America puts the added lines alone at about $7-8 billion for each 1% (2018 dollars). Each test changes that one input.
 Run: python3 dossiers/clean-power/regional/grid_work_check.py
 """
 import copy, os, sys

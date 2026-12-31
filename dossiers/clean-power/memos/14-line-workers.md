@@ -82,7 +82,7 @@ The grid simulator now limits building to the line workers available (its sessio
 
 - **In the simulator the larger goal matters in 2030:** 17 GW more that year, and almost nothing by 2035, when connection studies and wind turbine factories hold building back instead.
 - **In the energy model it matters from 2033:** 25 GW more in 2035.
-- **The likely cause is one input in the energy model: what 1% of grid growth costs.** The model uses $30 billion a year (`line_worker_grid_bn`). That is about what the country spends on all transmission today, replacing old lines included. The cost of added lines alone looks much lower: about $7-11 billion for each 1% in Princeton's Net-Zero America, in 2018 dollars (perhaps $9-14 billion today) [3]. If each 1% costs less, the same line workers can build more of it.
+- **The likely cause is one input in the energy model: what 1% of grid growth costs.** The model uses $30 billion a year (`line_worker_grid_bn`). That is about what the country spends on all transmission today, replacing old lines included. The cost of added lines alone looks much lower: about $7-8 billion for each 1% in Princeton's Net-Zero America, in 2018 dollars (perhaps $8-10 billion today) [3]. If each 1% costs less, the same line workers can build more of it.
 
 The energy model rerun with only that input changed (`../regional/grid_work_check.py`), GW of wind and solar in 2030 / 2033 / 2035:
 
@@ -106,7 +106,7 @@ These support the simulator's $0.32 billion better than the energy model's figur
 **What it means.**
 
 - **The booked wind and solar path isn't at risk from this:** a lower cost adds at most about 3 GW in 2035.
-- **The case for 70,000 over 45,000 is weaker than this memo said.** The 25 GW it was worth in 2035 shrinks to about 5 GW at $20 billion and to nothing at $15 billion. The simulator still finds it worth 17 GW in 2030. At about $0.8 billion, once, it is now better described as insurance than as a need.
+- **The case for 70,000 over 45,000 is weaker than this memo said.** The 25 GW it was worth in 2035 shrinks to about 5 GW at $20 billion and to nothing at $15 billion. The simulator still finds it worth 17 GW in 2030. At about $0.9 billion, once (as booked in #829), it is now better described as insurance than as a need.
 - **Reasons for caution:** line costs have risen faster than other prices since these studies, the plans' costs are estimates, and past plants partly used spare room on the grid that a faster plan would use up.
 
 **How much of today's spending adds lines:** 50% in the utilities' 2025 survey, 42% the year before [6]. Berkeley Lab, counting projects another way, puts new lines and stations at 31% of spending in 2023-25, plus 12% for projects that mix new and old, and 42% plus 14% in the plans for 2026-28 [7].
