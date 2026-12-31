@@ -47,7 +47,7 @@ The `plan` cases must build all the wind, solar and storage in the plan as booke
 | `2035_law_none` | 53.0% | 0.0 | 0 | 35 | 2,021 | 0.0% | 162 | 118.9 |
 | `2040_law_none` | 56.6% | 0.0 | 0 | 40 | 2,028 | 0.0% | 200 | 145.8 |
 
-Yearly cost counts new plants, storage, ties, fuel, the carbon price and the clean standard's $40 payment on gas power. It leaves out the fixed costs of plants standing or under construction and lines inside a region. Every case serves all load in the sampled weeks and in the replays of the February 2021, September 2022, December 2022 and June 2025 stress weeks with load 5% higher, because leaving load unserved is priced at $60,000 a MWh; that shows what adequacy takes, not that the lights are guaranteed.
+Yearly cost counts new plants, storage, ties, fuel, the carbon price and the clean standard's $40 payment on gas power. It leaves out the fixed costs of plants standing or under construction, the cost of coal plants switched to gas (the same in every plan case for a year) and lines inside a region. Every case serves all load in the sampled weeks and in the replays of the February 2021, September 2022, December 2022 and June 2025 stress weeks with load 5% higher, because leaving load unserved is priced at $60,000 a MWh; that shows what adequacy takes, not that the lights are guaranteed.
 
 ## Where the new ties go, GW
 
