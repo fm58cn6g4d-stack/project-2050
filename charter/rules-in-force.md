@@ -4,33 +4,33 @@ Role: the decisions in force now, one line each, by topic; a new session reads t
 
 ## Goals and tests
 
-- Debt held by the public is under 100% of GDP by FY2056, and the plan aims for under 95% (a 5-point margin; reserve trims are first backups for sized risks); 110% by FY2056 is a milestone; above 100% is accepted until the next rightsizing, up to about 102.6% with BAAJA's re-estimate, plus AI items. `DEC-2026-12-03-01`, `DEC-2026-12-05-11`, `DEC-2026-12-08-03`, `DEC-2026-12-18-02`, `DEC-2026-12-19-03`, `DEC-2026-12-20-02`, `DEC-2026-12-22-01`, `DEC-2026-12-22-15`, `DEC-2026-12-25-01`
-- Social Security keeps the 75-year actuarial test, with no dedicated-fund cushions; its surplus counts in the debt path as in law, invested in Treasury bonds. `DEC-2026-12-04-01`
+- Debt held by the public is under 100% of GDP by FY2056, and the plan aims for under 95% (a 5-point margin; reserve trims are first backups for sized risks); 110% by FY2056 is a milestone; above 100% is accepted until the next rightsizing, up to about 102.63% with BAAJA's re-estimate and #829, plus AI items. `DEC-2026-12-03-01`, `DEC-2026-12-05-11`, `DEC-2026-12-08-03`, `DEC-2026-12-18-02`, `DEC-2026-12-19-03`, `DEC-2026-12-20-02`, `DEC-2026-12-22-01`, `DEC-2026-12-22-15`, `DEC-2026-12-25-01`, `DEC-2026-12-29-12`
+- Social Security keeps the 75-year actuarial test, with no dedicated-fund cushions; its surplus, invested in Treasury bonds as in law, counts in the debt path. `DEC-2026-12-04-01`
 - The take-home headline, A2, is the share of bottom-four-fifths workers who come out ahead, employer side counted; the all-workers reading beside it is secondary. `DEC-2026-12-01-05`, `DEC-2026-12-03-06`
 - B3: by FY2035, at most 10% of working-age childless households in the bottom four fifths lose over 3% of income, every year or nearly. `DEC-2026-12-01-06`, `DEC-2026-12-04-08`, `DEC-2026-12-04-07`, `DEC-2026-12-08-02`
 - F2: every fifth below the top comes out ahead every year from FY2030. `DEC-2026-12-01-10`
-- Every booked household charge and benefit counts in both the household and take-home tests. `DEC-2026-12-01-09`
-- A goal change comes to Espen when A2 moves 1 point or more, B3 0.5 point or more, the 75-year balance 0.1% of payroll or more (or changes sign), FY2040 or FY2056 debt 0.05 point or more, an F2 fifth goes from ahead to behind, or a goal line is crossed. `DEC-2026-12-04-36`, `DEC-2026-12-04-06`
-- The numeric outcome targets in charter/outcomes.md are review triggers, not gates. `DEC-2026-12-03-08`, `DEC-2026-12-04-07`
+- Every booked household charge and benefit counts in the household and take-home tests. `DEC-2026-12-01-09`
+- A goal change comes to Espen if it moves A2 by ≥1 point, B3 by ≥0.5 point, the 75-year balance by ≥0.1% of payroll (or flips sign) or FY2040 or FY2056 debt by ≥0.05 point; turns an F2 fifth from ahead to behind; or crosses a goal line. `DEC-2026-12-04-36`, `DEC-2026-12-04-06`
+- The outcome targets in charter/outcomes.md are review triggers, not gates. `DEC-2026-12-03-08`, `DEC-2026-12-04-07`
 
 ## Booking and reporting
 
 - A booking that adds net cost names its offset in the same PR, or shows its debt cost and gets Espen's explicit OK, enforced by the debt account and cost line (charter/STANDARDS.md, "The debt goal"). `DEC-2026-12-03-02`
 - Every decided revenue source is booked wherever the models report it. `DEC-2026-11-28-01`
-- Dedicated trust-fund revenue is not permanently taken for other programs; standard internal lending and Treasury-securities investment are allowed. A fund's surplus beyond its uses goes to the general fund for now. The exception: the carbon fee's remainder after the 80% dividend and the transition need returns to the general fund. `DEC-2026-12-04-13`, `DEC-2026-12-04-04`
+- Dedicated trust-fund revenue is not permanently taken for other programs; standard internal lending and Treasury-securities investment are allowed. A fund's surplus beyond its uses goes to the general fund for now. The exception: the carbon fee's remainder after the 80% dividend and the transition need also goes there. `DEC-2026-12-04-13`, `DEC-2026-12-04-04`
 - The whole-budget report shows the debt path both as booked and without the dedicated funds' surplus. `DEC-2026-12-03-04`
 - Refundable credits are split on CBO's convention; nonrefundable credits booked as outlays become lower receipts at their next booking. `DEC-2026-12-02-03`, `DEC-2026-12-02-04`
 - Social Security's fallback rate rise stays at the full point booked. `DEC-2026-12-04-10`
 - Estimate what each goal costs, then choose priorities; booked costs, savings and revenue get a project-wide audit for estimation bias. `DEC-2026-12-03-09`
-- Specify commitments and make uncertainty explicit: ask what decision a different answer would change. `DEC-2026-11-10-07`
+- Specify commitments and make uncertainty explicit: what decision would a different answer change?. `DEC-2026-11-10-07`
 
 ## Risks and what-ifs
 
 - The Senate rules change is assumed. A failed VAT, half pass-through, the states' payment struck and a missed health budget cap are what-ifs, not forecasts. `DEC-2026-12-03-05`
 - A2's foundations are mapped with risks and backup plans (the risk register, dossiers/foundations/risk/). `DEC-2026-12-03-06`
-- The states' payment is an opt-in condition: one election per state for health and long-term care, about $771B in FY2040; states keep 10%. `DEC-2026-12-03-07`, `DEC-2026-12-04-09`
+- The states' payment is opt-in: one election per state for health and long-term care, about $771B in FY2040; states keep 10%. `DEC-2026-12-03-07`, `DEC-2026-12-04-09`
 - The workforce model, the scenario app and the risk register carry inflation risk. `DEC-2026-12-03-12`
-- A workforce and real-resource model sizes workers and agency staff by year across the plan. `DEC-2026-12-03-10`
+- A workforce and real-resource model sizes the plan's workers and agency staff by year. `DEC-2026-12-03-10`
 
 ## How sessions work
 
@@ -83,5 +83,6 @@ Role: the decisions in force now, one line each, by topic; a new session reads t
 | `DEC-2026-12-28-01` | changed | `DEC-2026-12-29-01` | Checkpoints (#803) |
 | `DEC-2026-12-29-01` | changed | `DEC-2026-12-29-02` | Checkpoints (#816) |
 | `DEC-2026-12-29-02` | changed | `DEC-2026-12-29-07` | Checkpoints (#824) |
+| `DEC-2026-12-29-07` | changed | `DEC-2026-12-29-12` | Checkpoints (#829) |
 
 A PR recording a changed decision adds a row to `charter/decision-status.csv`, and edits `charter/rules-in-force.csv` if a rule changes.
