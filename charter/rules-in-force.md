@@ -45,7 +45,7 @@ Role: the decisions in force now, one line each, by topic; a new session reads t
 
 | Decision | Status | Replaced or changed by | What changed |
 | --- | --- | --- | --- |
-| `DEC-2026-11-10-08` | changed | `DEC-2026-12-17-03` | Fuel-tax steps start January 1 |
+| `DEC-2026-11-10-08` | changed | `DEC-2026-12-17-03` | Fuel-tax dates; rail share -29-13 |
 | `DEC-2026-11-13-06` | changed | `DEC-2026-12-23-01` | Also -23-05, -28-03 |
 | `DEC-2026-11-13-07` | changed | `DEC-2026-12-23-04` | Data-center rule |
 | `DEC-2026-11-13-10` | changed | `DEC-2026-12-23-03` | ERCOT ties |
