@@ -1,0 +1,11 @@
+line,name,miles,opens,trips_opening,trips_later,later_year,trips_after_2046,raised_by,fire_miles,basis
+blw,Brightline West: Las Vegas-Rancho Cucamonga,218,2032,18,25,2040,25,,15,"Project 2050 rail plan, version 3 draft, December 29, 2026 (estimated)"
+chsr1,California high-speed: Merced-Bakersfield,171,2034,8,18,2042,24,2051,,"Project 2050 rail plan, version 3 draft, December 29, 2026 (estimated)"
+gil,"California high-speed: Gilroy-Madera, on to San Francisco",90,2042,18,30,2050,30,,25,"Project 2050 rail plan, version 3 draft, December 29, 2026 (estimated)"
+palm,California high-speed: Bakersfield-Palmdale,80,2044,14,24,2051,24,,15,"Project 2050 rail plan, version 3 draft, December 29, 2026 (estimated)"
+hdc,High Desert link: Palmdale-Victorville,50,2044,14,20,2051,20,,,"Project 2050 rail plan, version 3 draft, December 29, 2026 (estimated)"
+dfwhou,Dallas-Houston high-speed,240,2045,18,34,2051,34,,,"Project 2050 rail plan, version 3 draft, December 29, 2026 (estimated)"
+cltatl,Charlotte-Atlanta high-speed,250,2046,12,18,2052,18,,,"Project 2050 rail plan, version 3 draft, December 29, 2026 (estimated)"
+seapdx,Seattle-Portland high-speed,173,2047,18,24,2056,24,,,"Project 2050 rail plan, version 3 draft, December 29, 2026 (estimated)"
+la,California high-speed: Palmdale-Los Angeles,60,2051,18,30,2060,30,,12,"Project 2050 rail plan, version 3 draft, December 29, 2026 (estimated)"
+nhp,New Haven-Providence: new inland track,120,2053,30,40,2060,40,,,"Project 2050 rail plan, version 3 draft, December 29, 2026 (estimated)"

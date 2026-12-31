@@ -1,6 +1,7 @@
 """What wind and solar earn beside the average price of power, in the plan and today's law. Writes data/results/solar_value.json (2025 dollars). Books nothing.
   python3 tests/solar_value.py            # repeats the two runs, reading prices by hour and zone; checks each against the saved run
   python3 tests/solar_value.py batteries  # the finished systems of 2040 and 2050, run again with a quarter more or fewer batteries and nothing else changed
+  python3 tests/solar_value.py lines      # the same for the lines between zones, both directions: a quarter fewer, a quarter more, half more (2035, 2040, 2050). Lines inside a zone aren't in the model, so this can't speak for them
 Prices are what one more megawatt-hour is worth in a year in which the model both builds and runs the system. The average is a plant that runs all the time, zones weighted by demand."""
 import json, os, sys, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -42,14 +43,20 @@ def one(n):
 
 
 def batt(a):
-    n, y, f = a; d = json.load(open(f'{runs.OUT}/{n}.json')); sy = k.system(d, y); sy['batt'], sy['batt_mwh'] = sy['batt']*f, sy['batt_mwh']*f; sh = k.shapes('year'); q = k.inputs(sy, sh); o = k.solve(sy, q); r = {}; wa = np.maximum(q['vre']-o['vre'], 0)
+    n, y, f, what = a; d = json.load(open(f'{runs.OUT}/{n}.json')); sy = k.system(d, y)
+    if what == 'batteries': sy['batt'], sy['batt_mwh'] = sy['batt']*f, sy['batt_mwh']*f
+    else: a, b, l = LK.mw_fwd.values, LK.mw_rev.values, sy['link']; sy['link'], sy['link_rev'] = f*(a+l)-a, f*(b+l)-b
+    sh = k.shapes('year'); q = k.inputs(sy, sh); o = k.solve(sy, q); r = {}; wa = np.maximum(q['vre']-o['vre'], 0)
     for t in ('solar', 'wind'): v = sy['vre'][t][0][:, None]*sh['old'][t]+sy['vre'][t][1][:, None]*sh['new'][t]; r[t] = shares(o['price'], v, wa*v/np.maximum(q['vre'], 1e-6), q['load']@sh['wt'], sh['wt'])
     return n, y, f, r
 
 
 if __name__ == '__main__':
     D = json.load(open(F)) if os.path.exists(F) else {}
-    with get_context('spawn').Pool(4) as p:
-        if sys.argv[1:] == ['batteries']: D['batteries'] = [dict(run=n, year=y, batteries=f, **r) for n, y, f, r in p.map(batt, [(n, y, f) for n in ('plan', 'current') for y in (2040, 2050) for f in (.75, 1., 1.25)])]
+    with get_context('spawn').Pool(int(os.environ.get('GRID_PROCS', 4))) as p:
+        if sys.argv[1:] == ['lines']:
+            D['lines'] = [dict(run=n, year=y, lines=f, **r) for n, y, f, r in p.map(batt, [(n, y, f, 'lines') for n in ('plan', 'current') for y in (2035, 2040, 2050) for f in (.75, 1., 1.25, 1.5)], chunksize=1)]
+            D['line_gw'] = {n: {y: round(float(sum(o['linkcap']))/1e3, 1) for y, o in json.load(open(f'{runs.OUT}/{n}.json'))['out'].items()} for n in ('plan', 'plan-baaja', 'plan-baaja-gridlaw', 'current', 'prebaaja')}
+        elif sys.argv[1:] == ['batteries']: D['batteries'] = [dict(run=n, year=y, batteries=f, **r) for n, y, f, r in p.map(batt, [(n, y, f, 'batteries') for n in ('plan', 'current') for y in (2040, 2050) for f in (.75, 1., 1.25)])]
         else: D['runs'] = dict(p.map(one, ['plan', 'current']))
     json.dump(D, open(F, 'w'), indent=1); print('written')
