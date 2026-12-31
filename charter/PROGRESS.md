@@ -19,7 +19,7 @@ Updated December 31, 2026, about 21:00 UTC, by the Claude lead `session_01UQzgBw
 **Espen's workshop handover (December 31):** the workshop's rail and transit plans are sketches, not official plans; what they teach about law, strategy and goals can come in, each through the usual process. Asked "Should I go ahead with 1 to 3?", Espen answered "Do batches 1 to 3", then "but queue the rest for us to go through, too".
 
 - **Batch 1, #837** (tier 3, the lead's): the 65% high-speed rail share, and the sketches direction in place of the earlier rail-vision entry. Needs a fresh review, then Espen's label.
-- **Batch 2,** the lead's wording and fact fixes (branch `claude/workshop-sketch-labels`): sketch labels in the grid and population models, the BAAJA note, the Social Security wording and the highway extension (signed December 12, Public Law 119-163).
+- **Batch 2, #841** (the lead's), wording and fact fixes: sketch labels in the grid and population models, the BAAJA note, the Social Security wording and the highway extension (signed December 12, Public Law 119-163).
 - **Batch 3,** the rail bill-text PR (tier 3, worker `session_01UQzgBx6Jr4mpxJbwyR1Nnt`): early work, wildlife conditions, the hourly-train measure without targets, and the missing federal shares as choices. Espen reviews the wording before the label.
 - **The queue:** everything else, in six rounds, is in [`dossiers/foundations/notes/workshop-queue-2026-12-31.md`](../dossiers/foundations/notes/workshop-queue-2026-12-31.md). Nothing in it is adopted.
 - **No decision entry for the Snake River dams:** removal is a workshop scenario the simulator tested.

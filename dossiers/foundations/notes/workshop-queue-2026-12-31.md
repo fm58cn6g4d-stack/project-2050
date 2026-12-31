@@ -26,7 +26,7 @@ Role: the items from Espen's December 31, 2026 workshop handover that are still 
 | --- | --- | --- | --- |
 | E-1 | Start from local and regional plans; national totals are the sum of local plans | Chosen for the workshop | Yes for infrastructure; not for benefits |
 | E-2 | Show who pays, not just the federal cost; count each dollar once | Chosen for the workshop | Yes |
-| E-3 | Write programs and rules into law, not lists of projects | Espen's direction | Largely recorded by the sketches decision (`DEC-2026-12-31-01`, #837). The five terminals in section 310 are named projects: keep or change? |
+| E-3 | Write programs and rules into law, not lists of projects | Espen's direction | Largely recorded by the sketches decision in #837. The five terminals in section 310 are named projects: keep or change? |
 | E-4 | Let the first laws secure what is hard to undo: land, early design, reviews, crews, standing funds | Not chosen | Lean yes |
 | E-5 | Count faster permits and cheaper building separately, with today's prices beside any reformed price | Chosen for the workshop | Yes |
 | E-6 | Pay for upkeep and running costs, not just building | Not chosen as a general rule | Yes as a test each dossier answers; as a promise it has a cost |
