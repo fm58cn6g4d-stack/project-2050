@@ -15,7 +15,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 import runlog  # noqa: E402
 YEARS = [2030, 2040, 2050, 2060, 2070]
-MODEL_ID, VERSION, STATUS = "MOD-population", "0.2.0", "exploratory"
+MODEL_ID, VERSION, STATUS = "MOD-population", "0.3.0", "exploratory"
 INPUTS = [HERE / "parameters.csv"] + [HERE / "data" / f for f in ("counties.csv", "moves.csv", "people_per_home.csv", "states-source.json")]
 
 
@@ -89,7 +89,7 @@ def steer(C, M, P, cap, receive, source=None):
     st = C.index.str[:2]; trib = C.tribal_or_small.values == 1; D = {}
     for y in YEARS:
         e = receive[y].values & ~trib; grow = (P[y] - P[2024]).clip(lower=0)
-        src = grow.where((~e if source is None else source.values) & ~trib, 0); by = src.groupby(st).sum(); d = -src.copy()
+        src = grow.where((~e if source is None else source[y].values if isinstance(source, dict) else source.values) & ~trib, 0); by = src.groupby(st).sum(); d = -src.copy()
         for s, v in by.items():
             if v > 0: w = M.loc[s].values * e; d += v * w / w.sum()
         limit = (P[y] * cap).where(e, 0); add = d.clip(lower=0)
@@ -103,15 +103,23 @@ def steer(C, M, P, cap, receive, source=None):
     return pd.DataFrame(D)
 
 
-def served(C, net): return {y: C[f"served_{net}_{50 if y <= 2050 else 70}"] == 1 for y in YEARS}
+def served(C, net):
+    """Counties with local or at-least-hourly trains running by each year. The maximum network has only 2050 and 2070."""
+    return {y: C[f"served_plan_{y}" if net == "plan" else f"served_{net}_{50 if y <= 2050 else 70}"] == 1 for y in YEARS}
+
+
+def gives(C, net):
+    """Counties that give up growth: not served, and without even a few trains a day."""
+    s = served(C, net); return {y: ~s[y] & (C[f"few_plan_{y}" if net == "plan" else f"few_{net}_{50 if y <= 2050 else 70}"] == 0) for y in YEARS}
 
 
 def build(data=HERE / "data", states="uva"):
     C, M, S, H, p = load(data, states); P = trend(C, S, p); cap = p["receiving_limit", "none"]; high, low = danger(C, p)
     T = pd.DataFrame({y: whole(P[y], round(P[y].sum())) for y in YEARS})
-    net = {"stations": served(C, "official_draft"), "maxnetwork": served(C, "maximum"), "danger": {y: low for y in YEARS}}
+    source = {"stations": gives(C, "plan"), "maxnetwork": gives(C, "maximum"), "danger": high}
+    net = {"stations": served(C, "plan"), "maxnetwork": served(C, "maximum"), "danger": {y: low for y in YEARS}}
     def moved(k, extra):   # moves are worked out from each immigration level's own growth
-        d = steer(C, M, pd.DataFrame({2024: P[2024], **{y: P[y] + extra[y] for y in YEARS}}), cap, net[k], high if k == "danger" else None); return pd.DataFrame({y: whole(d[y], 0) for y in YEARS})
+        d = steer(C, M, pd.DataFrame({2024: P[2024], **{y: P[y] + extra[y] for y in YEARS}}), cap, net[k], source[k]); return pd.DataFrame({y: whole(d[y], 0) for y in YEARS})
     share = p["steered_share", "none"]; O = C[["name"]].copy(); O["state_fips"] = C.index.str[:2]; O["people_2024"] = C.people_2024.round().astype(int)
     for level in ("expected", "lower", "higher"):
         extra = {y: p[f"immigration_{level}", "none"] * (y - 2026) * C.arrivals_per_10m.values / 1e7 for y in YEARS}

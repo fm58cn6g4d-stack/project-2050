@@ -14,9 +14,10 @@ ST = dict(CAL=['California'], NWP=['Washington', 'Oregon', 'Idaho', 'Montana'], 
           CENT=['Kansas', 'Oklahoma', 'Nebraska', 'North Dakota', 'South Dakota'], MIDW=['Minnesota', 'Iowa', 'Wisconsin', 'Michigan', 'Indiana', 'Illinois', 'Missouri', 'Arkansas', 'Louisiana', 'Kentucky'],
           MIDA=['Pennsylvania', 'New Jersey', 'Maryland', 'Delaware', 'District of Columbia', 'Virginia', 'West Virginia', 'Ohio'], NY=['New York'], NE=['New England'],
           CAR=['North Carolina', 'South Carolina'], SE=['Georgia', 'Alabama', 'Mississippi'], TEN=['Tennessee'], FLA=['Florida'])
-NAT = {2035: 1.30, 2040: 1.10}        # cents a kWh, 2025 dollars: MOD-energy 0.4.0's retail price, the decided set less 2029 current law (results.json); 1.51 and 1.21 on 0.3.0
-COAL = {2035: 91, 2040: 58}           # GW of coal plants still open under current law (MOD-energy), shared by where today's are
-COAL_FOM = .05                        # their yearly upkeep, $bn per GW ($50 a kW, working choice). The plan closes them, so it is a saving; their fuel is already in `run`
+NAT = {2035: 1.15, 2040: .78}         # cents a kWh, 2025 dollars: MOD-energy 0.8.0's retail price, the decided set less current law (results.json); 1.30 and 1.10 on 0.4.0
+COAL = {2035: 117.9, 2040: 102.7}     # GW of coal plants still open under current law (MOD-energy 0.8.0), shared by where today's are
+KEPT = {2035: 99.0, 2040: 0}          # the same under the plan: most stand by until their closing dates
+COAL_FOM = .05                        # their yearly upkeep, $bn per GW ($50 a kW, working choice). What the plan closes is a saving; their fuel is already in `run`
 
 def pay(case, credit, coal=0):
     o = json.load(open(IN + f'out_{case}.json')); p = o['pay']
@@ -24,14 +25,14 @@ def pay(case, credit, coal=0):
     return [(credit * (p['Cs'][i] + p['Cw'][i] + p['Co'][i]) + sum(p[k][i] for k in ('Cc', 'Ct', 'Cf', 'Cb')) + p['run'][i] + coal * fl[r] / t * COAL_FOM + p['buy'][i], p['demand'][i]) for i, r in enumerate(REG)]
 
 def delta(year, plan, credit=.7, scale=False):
-    a, b = pay(plan, credit), pay(f'{year}_law_none_fix', 1.0, COAL[year])
+    a, b = pay(plan, credit, KEPT[year]), pay(f'{year}_law_none', 1.0, COAL[year])
     raw = [100 * (x[0] / x[1] - y[0] / y[1]) for x, y in zip(a, b)]; L = [x[1] for x in a]; m = sum(p * q for p, q in zip(raw, L)) / sum(L)
     return dict(zip(REG, [r * NAT[year] / m if scale else r - m + NAT[year] for r in raw])), m
 
 if __name__ == '__main__':
     d = pd.read_excel(XLS, header=None).dropna(); d = {str(r[0]).strip(): (float(r[1]), float(r[2]), float(r[4])) for r in d.values if str(r[1]).replace('.', '').isdigit()}
     n = {r: sum(d[s][0] for s in ST[r]) for r in REG}; kwh = {r: sum(d[s][0] * d[s][1] for s in ST[r]) / n[r] for r in REG}; bill = {r: sum(d[s][0] * d[s][2] for s in ST[r]) / n[r] for r in REG}
-    V = {'2035': (2035, '2035_plan_phase_fix'), '2035, scaled': (2035, '2035_plan_phase_fix', .7, True), '2035, no lines': (2035, '2035_plan_none_fix'), '2040': (2040, '2040_plan_policy35_fix'), '2040, scaled': (2040, '2040_plan_policy35_fix', .7, True), '2040, no lines': (2040, '2040_plan_none_fix')}
+    V = {'2035': (2035, '2035_plan_phase'), '2035, scaled': (2035, '2035_plan_phase', .7, True), '2035, no lines': (2035, '2035_plan_none'), '2040': (2040, '2040_plan_policy35'), '2040, scaled': (2040, '2040_plan_policy35', .7, True), '2040, no lines': (2040, '2040_plan_none')}
     D = {k: delta(*v) for k, v in V.items()}; print('average before the shift, cents a kWh:', {k: round(v[1], 2) for k, v in D.items()})
     out = {k: {r: v[0][r] * kwh[r] / 100 for r in REG} for k, v in D.items()}
     print('| Region | Use, kWh a month | Bill, 2024 | ' + ' | '.join(out) + ' |'); print('| --- |' + ' ---: |' * (2 + len(out)))
