@@ -13,7 +13,7 @@ How much grid work does a new plant bring? Nobody publishes one number, so three
            and yearly spending by $4 billion after inflation: $0.25 billion for each GW, against $0.32 billion here (tests/grid_work.py)
   'step'   all of it moves in step. Hard on the plan: a test
   'own'    only what this model costs out itself: each plant's own line and substation, upgrades that keep projects from quitting, and long lines. A low estimate
-A plant that opens where an old one closed uses its connection and needs neither.
+A plant that opens where an old one closed, in the same region, can use its connection and needs neither. Each connection is used once.
   python3 -m gridsim.drivers run [name ...] ; python3 -m gridsim.drivers_compare      # writes data/results/drivers.json"""
 import hashlib, itertools, json, os, sys, time, numpy as np, pandas as pd
 from .base import *
@@ -49,7 +49,7 @@ def connected():
     f = pd.read_pickle(RAW+'/fleet_zone.pkl'); f = f[(f.sheet == 'Operating') & f.y0.isin([2024, 2025])]; return float((f.mw*np.where(f.tech.eq('battery'), .5, 1)).sum()/2)
 
 
-START = f'{runs.OUT}/basis/drivers.npz'      # the middle case's solutions, once it has run: a quicker place to start for the runs with a line-worker limit. The optimum is the same
+START = f'{runs.OUT}/basis/drivers-reused.npz'      # the middle case's solutions, once it has run: a quicker place to start for the runs with a line-worker limit. The optimum is the same
 NOW = [None]      # the run being solved, so its extra row can be added just before the solver starts
 
 
@@ -58,7 +58,7 @@ class LP(lp.LP):
         S = NOW[0]
         if S is not None and S.add_k is not None and 'row:wires' not in s.names and 'row:conn' in s.names: S.wires(s)
         b = k.get('basis')
-        if b is not None and len(b[1]) == s.m-1 and 'row:wires' in s.names: k['basis'] = (b[0], np.r_[b[1], np.int8(1)])      # a start from a run without this row: the new row begins slack
+        if b is not None and 'row:wires' in s.names and len(b[1]) == s.m-1-w.NG: k['basis'] = (np.r_[b[0], np.zeros(w.NG, 'i1')], np.r_[b[1], np.ones(1+w.NG, 'i1')])      # a start from a run without these rows: they begin slack
         return super().solve(**k)
 
 
@@ -88,17 +88,20 @@ class Drivers(sim.Sim):
         return max(s.part*B30+more-max(s.line_work(y)-1500, 0.)*MILE, 0.)
 
     def wires(s, m):
-        y, step = s.now; own = s.c.get('reading') == 'own'; free = s.reuse.sum()*.8; s.cap = s.money(y, step)*step; V = m.names; co = {}
-        if own: s.first, s.free = s.came_own, free*65e3; co['n'] = np.maximum(w.BINS.adder_usd_kw.values, 0)*1e3; co['conn_more'] = s.a['conn_quit_cost']*1e3; co['n_bp'] = 0.
+        y, step = s.now; own = s.c.get('reading') == 'own'; s.pool = np.zeros(w.NG); np.add.at(s.pool, w.RI, s.reuse*.8); s.kept = s.reuse.copy(); s.cap = s.money(y, step)*step; V = m.names; co = {}
+        if own: s.first, u = s.came_own, 65e3; co['n'] = np.maximum(w.BINS.adder_usd_kw.values, 0)*1e3; co['conn_more'] = s.a['conn_quit_cost']*1e3; co['n_bp'] = 0.
         else:
-            u = s.part*B30/s.gw0; s.first, s.free = s.came*u, free*u; co['n'] = u; co['n_bp'] = .5*u; co.update({'n_'+t: sim.CONN_W[t]*u for t in ('gascc', 'gasct', 'gasccs', 'nuclear', 'geo', 'ldes')})
-        k = m.rows('wires', (1,), -np.inf, (max(s.cap-s.first, 0.)+s.free)/1e6)      # $ million, to keep the numbers near the others in size
+            u = s.part*B30/s.gw0; s.first = s.came*u; co['n'] = u; co['n_bp'] = .5*u; co.update({'n_'+t: sim.CONN_W[t]*u for t in ('gascc', 'gasct', 'gasccs', 'nuclear', 'geo', 'ldes')})
+        k = m.rows('wires', (1,), -np.inf, max(s.cap-s.first, 0.)/1e6)      # $ million, to keep the numbers near the others in size
         for v, c in co.items(): ix = V[v].ravel(); m.add(np.full(len(ix), k[0]), ix, np.broadcast_to(np.asarray(c)/1e6, ix.shape))
+        # connections of closed plants, reused region by region: no more than closed there, and no more than is built there
+        z = m.var('reused', (w.NG,), 0, s.pool, 0.); m.add(np.full(w.NG, k[0]), z, -u/1e6); q = m.rows('reused', (w.NG,), -np.inf, 0.); m.add(q, z, 1.); m.add(q[w.RI[w.BINS.z.values]], V['n'], -1.); m.add(q[w.RI], V['n_bp'], -.5); [m.add(q[w.RI], V['n_'+t], -sim.CONN_W[t]) for t in ('gascc', 'gasct', 'gasccs', 'nuclear', 'geo', 'ldes')]
 
     def year(s, y, step, probe=False):
         r = super().year(y, step, probe)
         if s.add_k is not None:
-            u = float(s.m.used('wires')[0])*1e6; s.wire_out[y] = dict(workers_k=round(float(np.mean([s.add_k[q] for q in range(y-step+1, y+1)])), 1), can_bn=round(s.cap/step/1e9, 1), used=round((s.first+max(u-s.free, 0.))/max(s.cap, 1.), 3))      # plants already listed count too, and can pass 100%
+            u = float(s.m.used('wires')[0])*1e6; z = np.maximum(s.m.val('reused'), 0); left = (s.kept*.85**step*(1-np.minimum(z/np.maximum(s.pool, 1e-6), 1))[w.RI]); s.reuse = np.minimum(s.reuse, left)      # a connection counted here is used up, even where the region's queue had room
+            s.wire_out[y] = dict(workers_k=round(float(np.mean([s.add_k[q] for q in range(y-step+1, y+1)])), 1), can_bn=round(s.cap/step/1e9, 1), used=round((s.first+max(u, 0.))/max(s.cap, 1.), 3), reused_gw=round(float(z.sum())/1e3, 1), closed_gw=round(float(s.pool.sum())/1e3, 1))      # plants already listed count too, and can pass 100%
         return r
 
 

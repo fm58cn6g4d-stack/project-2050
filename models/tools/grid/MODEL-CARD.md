@@ -193,19 +193,19 @@ PJM's own study (October 2026) has 2.7 GW short in 2029, 11.6 in 2030, 14.1 in 2
 
   | One change from the middle case | New wind and solar, 2030, GW a year | 2033 | 2035 | Clean, 2035 | Clean, 2040 |
   | --- | --: | --: | --: | --: | --: |
-  | The middle case | 80 | 126 | 117 | 72.2% | 88.2% |
-  | Line workers: 46,000 by 2036, the earlier goal | 63 | 123 | 118 | 72.0% | 88.1% |
-  | Line workers: 16,000, about their best past pace | 28 | 94 | 108 | 66.9% | 84.9% |
+  | The middle case | 80 | 126 | 117 | 72.1% | 88.2% |
+  | Line workers: 46,000 by 2036, the earlier goal | 63 | 121 | 115 | 72.1% | 88.2% |
+  | Line workers: 16,000, about their best past pace | 28 | 83 | 95 | 64.0% | 82.4% |
   | Line workers: no limit | 81 | 130 | 122 | 72.6% | 88.3% |
   | Crews: firms hire only when short | 56 | 126 | 122 | 71.9% | 88.0% |
-  | Crews: 7% a year, no added training | 80 | 126 | 117 | 72.2% | 88.2% |
+  | Crews: 7% a year, no added training | 80 | 126 | 117 | 72.1% | 88.2% |
   | The law had not passed | 80 | 110 | 111 | 71.6% | 87.8% |
-  | The law also lifts studies to Texas's rate | 80 | 139 | 156 | 74.5% | 89.1% |
+  | The law also lifts studies to Texas's rate | 80 | 139 | 155 | 74.6% | 89.1% |
   | 43% of agreements get built | 54 | 75 | 100 | 65.4% | 84.2% |
-  | New plants need twice the grid work | 61 | 122 | 117 | 72.1% | 88.1% |
+  | New plants need twice the grid work | 61 | 120 | 121 | 72.1% | 88.2% |
 
   With the goal met, line workers are full only in 2030, or in 2030 to 2033 if plants need twice the grid work. After that, connections and wind factories hold building back, so 2035 stays below the goal of 140. `MOD-energy` 0.8.0, which counts line workers too, has 74, 112 and 135 GW. Training building crews beyond the 7% trend changes nothing here, because crews aren't what is full.
-  **How much grid work a new plant brings is an estimate.** The middle reading moves half of today's $30 billion a year of transmission spending in step with the GW connected, $0.32 billion a GW; over the last ten years spending rose by about $0.25 billion for each added GW (`tests/grid_work.py`). That is a pattern, not proof of cause. If a plant needs only its own line and upgrades, the limit never binds. Long lines are assumed to get workers first, so when workers are short, the law's extra lines leave fewer for plants: with 16,000 or 46,000 more, 2030 is lower with the law than without it. Local lines and work across state borders aren't counted, and neither is the cost of training.
+  **How much grid work a new plant brings is an estimate.** The middle reading moves half of today's $30 billion a year of transmission spending in step with the GW connected, $0.32 billion a GW; over the last ten years spending rose by about $0.25 billion for each added GW (`tests/grid_work.py`). That is a pattern, not proof of cause. If a plant needs only its own line and upgrades, the limit never binds. A new plant can reuse the connection of one that closed in its region, and then needs no grid work; each connection counts once. Long lines are assumed to get workers first, so when workers are short, the law's extra lines leave fewer for plants: with 16,000 or 46,000 more, 2030 is lower with the law than without it. Local lines and work across state borders aren't counted, and neither is the cost of training.
 - **2028 is probably too low.** The main runs open 20 GW of wind and solar that year, by each listed plant's status. In EIA's November lists of 2021 to 2024, 1.15 GW of solar and 1.28 of wind opened for each GW listed two years ahead (`data/list_record.csv`). At that rate 2028 has 44 GW, and later years hardly change. The end of the tax credits could make 2028 differ from the record.
 - **The four lower Snake River dams are still in the main runs.** Their removal is settled for Project 2050 (Espen, December 30, 2026, through the Water 2050 work); the dates, two dams before August 2036 and two before August 2037, are a guess. `gridsim/dams.py` takes them out in a separate plan run and in one cold, dry January week on the grid the plan has in 2037 (`data/results/dams.json`, 2026 dollars, without tax credits).
   - *What they make when it is cold.* In the ten coldest five-day spells of 2016 to 2023, by the Army Corps' hourly record, they averaged 0.75 GW (0.57 to 1.53), and 0.67 in January 2024. The 2022 study for Bonneville counts 2.3 GW as dependable. The tests use both. The record shows how the dams were run, not the most they could have done in an emergency.
