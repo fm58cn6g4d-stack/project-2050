@@ -1,22 +1,24 @@
 # A regional design for the grid and energy system
 
-Role: where Project 2050's clean power plan gets built, region by region: the generation, the lines, the firm power, who builds, under which law, and when. Status: **draft, December 23, 2026. Espen answered its five questions the same day; `policy-changes.md` holds the exact policy text.** The rest is a proposal. It changes no booked figure or model of record, and the specification changes only when those answers are entered there. Written on the signed text of BAAJA (P.L. 119-155) [SRC-4622] and the plan as it starts on January 20, 2029.
+Role: where Project 2050's clean power plan gets built, region by region: the generation, the lines, the firm power, who builds, under which law, and when. Status: **draft, December 23, 2026; figures redone December 30 on the plan as booked in `MOD-energy` 0.8.0. Espen answered its five questions on December 23; `policy-changes.md` holds the exact policy text.** The rest is a proposal. It changes no booked figure or model of record, and the specification changes only when those answers are entered there. Written on the signed text of BAAJA (P.L. 119-155) [SRC-4622] and the plan as it starts on January 20, 2029.
 
 Files: `policy-changes.md` (the five decisions as exact changes), `results.md` (the siting check's output), `storage.md` and `storage_check.py` (why the national model builds so much storage), `solar-value.md`, `solar_value_check.py` and `solar_lines_check.py` (how well solar keeps its value in the energy model, and whether new lines help), `wind_factory_check.py` and `solar_fills_in_check.py` (what limits wind and solar building, for memos 12 and 13), `regional_check.py` and `build_inputs.py` (how it was made; a design aid, not a project model), `bills.md` and `regional_bills.py` (home electric bills by region, and more clean supply in the Mid-Atlantic), `baaja_debt_check.py` (what option C, BAAJA with the standard on sales, does to debt, line by line), `model-comparison.md` and `model_comparison.py` (the energy model and the grid simulator side by side, and why they differ), `energy_model_timing.py` (an earlier test of three of the energy model's rules, on its version 0.4.0), `coal-timing.md` and `coal_timing_check.py` (the transition guarantee if coal closes later), `coal_spread_cost.py`, `late-coal-units.csv` and `coal-dates/` (the arithmetic, the plant list and the simulator's results behind memo 11, `../memos/11-coal-closing-dates.md`).
 
+**What the update changed (December 30, 2026).** The first version used an energy model from December 23. The booked plan now has more wind (392 GW in 2035, not 310), less solar (700, not 821), about half the batteries, and coal plants that mostly stand by until closing dates that run to 2040. The design holds: the same places come first, and the 35 GW layout works better than before. Three findings moved. New gas needs are smaller, because the coal plants standing by and the ones that switched to gas help in storms. The layout no longer raises Texas's power prices. And the Mid-Atlantic needs little new gas in 2035 unless data centers grow at the high rate.
+
 ## 1. The design in brief
 
-1. **Keep the national goals.** Plan on 70% clean power in 2035, aim for 75%, and keep the standard at 80% by 2035 and 100% by 2040 (`CLI-3A.01`, `CLI-14.03`). The siting check, which gives each region its own weather, demand and limits, lands at about 71%, or 72-77% in other sets of weeks. That supports planning on 70%. In 2040 it reaches about 88% (89-94% in other weeks) against the national model's 95%. **The last tenth is the hard part.**
+1. **Keep the national goals.** Plan on 70% clean power in 2035, aim for 75%, and keep the standard at 80% by 2035 and 100% by 2040 (`CLI-3A.01`, `CLI-14.03`). The siting check, which gives each region its own weather, demand and limits, lands at about 72%, or 72-78% in other sets of weeks. That supports planning on 70%; the national model says 74%. In 2040 it reaches about 88% (89-94% in other weeks) against the national model's 94%. The connection goals are about 70 GW of wind and solar in 2030, 110 in 2033 and 140 from 2035; the booked plan reaches 74, 112 and 135 (`MOD-energy` 0.8.0). **The last tenth is the hard part.**
 2. **Three speeds of building.** First, get more out of the lines we have (2027-31). Second, build lines inside regions, most of them already planned (2029-35). Third, build new ties between regions (2032-42).
-3. **Put the first big ties on Texas's borders.** By 2035 about 20 of the 22 GW of new ties the check builds touch Texas. They cost about $34 billion and replace about 40 GW of new gas plants, nearly all of them in Texas.
-4. **Then connect the Midwest to the Mid-Atlantic and New York.** By 2040 this becomes the largest path: the check picks 11-16 GW from the Midwest into PJM.
-5. **Bridge the years before the lines exist with flexible data centers.** Only about 8 GW of ties can realistically be finished by 2035, and they replace just 5 GW of new gas. If half of the new large load can be turned down first, Texas needs 28 GW of new gas instead of 49.
+3. **Put the first big ties on Texas's borders.** By 2035 all 20 GW of the new ties the check builds touch Texas. They cost about $30 billion and replace about 34 GW of new gas plants, nearly all of them in Texas.
+4. **Then connect the Midwest to the Mid-Atlantic and New York.** By 2040 the check picks 8 GW from the Midwest into PJM, or 16 if up to 70 GW of ties can be built, when it is the largest path.
+5. **Bridge the years before the lines exist with flexible data centers.** Only about 8 GW of ties can realistically be finished by 2035, and they replace just 7 GW of new gas. If half of the new large load can be turned down first, Texas needs 12 GW of new gas instead of 32.
 6. **Bring firm clean power to the places lines help least:** PJM, New York City, New England and the Southeast.
 7. **Treat PJM as the emergency.** On December 22 its auction came up 16.3 GW short for 2029-30, more than double July's gap [SRC-4624]. That is the first year of the plan.
 
-**What ties do and don't do.** In the check, ties add 0.2 points of clean power in 2035 and about one point in 2040. They save about $0.6 billion a year in 2035 and $3 billion in 2040. Their main value is fewer new gas plants and surviving severe storms. The clean share itself depends on how fast wind, solar and storage get connected, so interconnection comes first.
+**What ties do and don't do.** In the check, ties add 0.4 points of clean power in 2035 and about 0.7 in 2040. They save about $2 billion a year in 2035 and $3.5 billion in 2040. Their main value is fewer new gas plants and surviving severe storms. The clean share itself depends on how fast wind, solar and storage get connected, so interconnection comes first.
 
-**Who gains.** In 2040 the 35 GW layout cuts PJM's wholesale energy price by about 5% and raises it by about 5% in Texas and the Midwest, which sell more power. Texas gets storm insurance and sales in return. The offer to Texas should say so openly, and exporting regions should share the savings.
+**Who gains.** In 2040 the 35 GW layout cuts PJM's wholesale energy price by about 5% and leaves Texas's and the Midwest's almost unchanged (about 1% higher in the Midwest). The first version of this page had both rising about 5%. Texas also gets storm insurance and sales. With the largest set of ties, 55 GW, Texas's price does rise, by about 8%, so the offer to Texas should still be open about it.
 
 ## 2. What the law now does, and the gaps it leaves
 
@@ -39,12 +41,12 @@ Emergency orders keeping old plants open need a clean end. In September 2026 the
 | --- | --- | --- | --- | --- |
 | **A. Finish what's started** | Southern Spirit, Texas-Southeast (3 GW, expected 2032 [SRC-4628]); Grain Belt Express, Kansas-Indiana (5 GW, federal permits expected January 2027 [SRC-4640]); TransWest Express (2029), SWIP-North, Cross-Tie (2030) [SRC-4639] | About 8 GW across the regions' borders, plus the western lines | Private, with DOE loans or capacity contracts where a project stalls | 2029-33 |
 | **B. Texas's borders** | North to the Plains, east to the Gulf states of the Midwest region, west to New Mexico and Arizona | To about 20 GW | $30-40B | From 2035 |
-| **C. Midwest to PJM to New York** | Converters and high-voltage lines joining MISO's 765 kV grid to PJM; PJM to New York | At least 8 GW into PJM, 12-20 where joint plans support it (the check picks 11-16); 2-5 GW into New York | $13-23B | 2036-42 |
+| **C. Midwest to PJM to New York** | Converters and high-voltage lines joining MISO's 765 kV grid to PJM; PJM to New York | At least 8 GW into PJM, 12-20 where joint plans support it (the check picks 8-16); 2-5 GW into New York | $13-23B | 2036-42 |
 | **D. Storm insurance** | Georgia-Florida, Georgia-Carolinas, Carolinas-PJM, Front Range-Plains, Utah-California | NERC's list, 0.3-2 GW each [SRC-4623] | About $5-10B | 2035-40 |
 
-**Goal (new):** about 10 GW of new ties in service by 2035, 35 GW by 2040 (NERC's figure, `CLI-6A.01`) and about 50 GW in the early 2040s. The check would build 22 GW by 2035 if it could. That isn't realistic: BAAJA's first joint plans arrive about 2030-31, and the standby builder's first lines carry power about 2037 (`CLI-10.03`). With only the 8 GW from stage A, the check still adds 41 GW of new gas in Texas by 2035. Flexible data centers cut that to 20 GW, which is why the data center rule comes first.
+**Goal (new):** about 10 GW of new ties in service by 2035, 35 GW by 2040 (NERC's figure, `CLI-6A.01`) and about 50 GW in the early 2040s. The check would build 20 GW by 2035 if it could. That isn't realistic: BAAJA's first joint plans arrive about 2030-31, and the standby builder's first lines carry power about 2037 (`CLI-10.03`). With only the 8 GW from stage A, the check still adds 26 GW of new gas in Texas by 2035. Flexible data centers cut that to 6 GW, which is why the data center rule comes first.
 
-**Espen's layout against NERC's list.** In 2040 the chosen 35 GW leaves 10 GW of new gas to build; NERC's list (27.6 GW between these regions) leaves 20 GW, and no ties leaves 44 GW. It performs as well as the check's own best placement.
+**Espen's layout against NERC's list.** In 2040 the chosen 35 GW leaves almost no new gas to build; NERC's list (27.6 GW between these regions) leaves 13 GW, and no ties leaves 38 GW. It avoids as much gas as the check's own best placement, for about $1 billion a year more.
 
 **Money.** The 2040 ties cost about $48-64 billion in all (35 to 50 GW). The first tranche alone has $25B in grants, $100B in loans and $20B in capacity contracts (`CLI-10G.01`), so the plan needs no new money for ties. Lines inside regions are larger, and mostly paid by the region's customers. The Midwest's current set is now estimated at $27.2 billion, up from $21.9 billion [SRC-4626].
 
@@ -52,24 +54,24 @@ Emergency orders keeping old plants open need a clean end. In September 2026 the
 
 ## 4. Region by region
 
-Shares are clean power as a share of the region's own generation: 2035 from the check with ties, 2040 with the 35 GW layout Espen chose. GW are totals including what stands today. The check places wind and solar where they are cheapest, so it understates what New York, New England and the Northwest will build under their own laws. Treat the figures as guides, not quotas.
+Shares are clean power as a share of the region's own generation: 2035 from the check with ties, 2040 with the 35 GW layout Espen chose. GW are totals including what stands today. The check places wind and solar where they are cheapest, so it understates what New York, New England and the Northwest will build under their own laws. Treat the figures as guides, not quotas. Two places sit at the check's siting limits in 2040 (wind in the Midwest and solar in the Mid-Atlantic, 250 GW), which says how much the plan leans on them, not that so much can be sited there.
 
 | Region | Clean, 2035 → 2040 | Solar, 2035 | Wind, 2035 | Storage, 2035 | First job |
 | --- | --- | --- | --- | --- | --- |
-| California | 84 → 93% | 80 | 14 | 38 | Trade midday solar across the West |
-| Northwest (WA, OR) | 79 → 86% | 3+ | 8+ | 2+ | Firm winter supply, one western market |
-| Mountain and Basin | 84 → 93% | 52 | 33 | 23 | Open wind and geothermal land |
-| Southwest (AZ, NM) | 86 → 90% | 65 | 5 | 43 | Storage at every solar site |
-| Texas (ERCOT) | 78 → 91% | 170 | 43 | 130 | Ties, winter hardening, flexible data centers |
-| Plains (SPP) | 88 → 94% | 26 | 81 | 31 | 765 kV out of the wind belt |
-| Midwest (MISO) | 76 → 91% | 122 | 85 | 78 | Finish the 765 kV grid; replace coal in place |
-| Mid-Atlantic (PJM) | 56 → 76% | 104 | 29 | 31 | Close the 16 GW gap without locking in gas |
-| New York | 62 → 89% | 4+ | 5+ | 2+ | Firm power for New York City by 2032 |
-| New England | 55 → 90% | 4+ | 8+ | 3+ | Winter energy: Maine and offshore wind |
-| Carolinas | 83 → 92% | 55 | 0 | 34 | Solar with storage; nuclear uprates |
-| Southeast (GA, AL, MS) | 65 → 85% | 60 | 0 | 38 | Real regional planning; fewer new gas plants |
-| Tennessee Valley | 73 → 88% | 19 | 0 | 5 | Change TVA's gas plan |
-| Florida | 49 → 90% | 58 | 0 | 23 | Solar and storage well above today's plans |
+| California | 89 → 94% | 93 | 14 | 41 | Trade midday solar across the West |
+| Northwest (WA, OR) | 79 → 87% | 3+ | 8+ | 2+ | Firm winter supply, one western market |
+| Mountain and Basin | 88 → 94% | 23 | 58 | 7 | Open wind and geothermal land |
+| Southwest (AZ, NM) | 80 → 91% | 40 | 11 | 16 | Storage at every solar site |
+| Texas (ERCOT) | 77 → 91% | 182 | 47 | 110 | Ties, winter hardening, flexible data centers |
+| Plains (SPP) | 88 → 92% | 12 | 90 | 7 | 765 kV out of the wind belt |
+| Midwest (MISO) | 73 → 88% | 77 | 106 | 26 | Finish the 765 kV grid; replace coal in place |
+| Mid-Atlantic (PJM) | 59 → 80% | 102 | 35 | 10 | Close the 16 GW gap without locking in gas |
+| New York | 67 → 90% | 4+ | 12+ | 2+ | Firm power for New York City by 2032 |
+| New England | 65 → 90% | 4+ | 9+ | 3+ | Winter energy: Maine and offshore wind |
+| Carolinas | 81 → 92% | 29 | 0 | 9 | Solar with storage; nuclear uprates |
+| Southeast (GA, AL, MS) | 65 → 84% | 65 | 0 | 26 | Real regional planning; fewer new gas plants |
+| Tennessee Valley | 66 → 86% | 19 | 0 | 2 | Change TVA's gas plan |
+| Florida | 42 → 88% | 48 | 0 | 8 | Solar well above today's plans, then storage |
 
 ### The West
 
@@ -83,7 +85,7 @@ Shares are clean power as a share of the region's own generation: 2035 from the 
 
 ### The center
 
-**Texas.** The most solar and storage of any region, and the place where isolation costs most. Without ties, the check needs about 49 GW of new gas by 2035 to ride out another February 2021; with them, about 6 GW. If storms knocked out only half as many extra gas plants as assumed, that need would fall to 26 GW. NERC found Texas still short in a repeat even after 14 GW of ties [SRC-4623], so ties go with winterized gas supply, storage and data centers that can turn down. Texas now makes large loads pay transmission charges on at least 85% of contracted peak for 15 years [SRC-4627]. Federal money comes with conditions, first that the ties run both ways, and ERCOT keeps its independence (`CLI-10.04`).
+**Texas.** The most solar and storage of any region, and the place where isolation costs most. Without ties, the check needs about 32 GW of new gas by 2035 to ride out another February 2021; with 20 GW of them, none. If storms knocked out only half as many extra gas plants as assumed, that need would fall to 15 GW. NERC found Texas still short in a repeat even after 14 GW of ties [SRC-4623], so ties go with winterized gas supply, storage and data centers that can turn down. Texas now makes large loads pay transmission charges on at least 85% of contracted peak for 15 years [SRC-4627]. Federal money comes with conditions, first that the ties run both ways, and ERCOT keeps its independence (`CLI-10.04`).
 
 **Plains.** The wind belt. Its 765 kV lines are being bid now (SPP bid list, December 11, 2026) [SRC-4648]. Extend them south to Texas and east to the Midwest. Rural co-ops get USDA financing and help upgrading existing lines.
 
@@ -94,9 +96,9 @@ Shares are clean power as a share of the region's own generation: 2035 from the 
 **Mid-Atlantic (PJM).** The hardest region: one-fifth of the country's demand, the most data centers, the least room. In order:
 1. *By 2029:* PJM's emergency purchase, now waiting on FERC until February 28, 2027 [SRC-4625], should count storage, demand response, nuclear uprates and surplus grid connections equally with gas. New data centers bring new clean supply or accept being turned down first. PJM tried a version of this; FERC rejected it on October 9, 2026, because it appeared to regulate retail customers [SRC-4649]. PJM plans to refile in January 2027. `CLI-6A.03` gives FERC the authority it lacked.
 2. *2029-33:* upgrade conductors, connect the backlog, and add storage at retiring plants.
-3. *2033-40:* 12-20 GW from the Midwest, more offshore wind, and about 8 GW of clean firm power by 2035 and 13 GW by 2040 (nuclear restarts and new units, gas with carbon capture, geothermal where possible).
+3. *2033-40:* 12-20 GW from the Midwest, more offshore wind, and about 8-10 GW of clean firm power by 2035 and 13-16 GW by 2040 (nuclear restarts and new units, gas with carbon capture, geothermal where possible).
 
-**Turning data centers down doesn't fix PJM.** In the check it saves no new gas there, because the new gas there is year-round plants, not storm backup as in Texas: PJM is short of energy, not only of peak supply. New clean supply is what helps: in the high-demand case it cuts PJM's new gas from 50 GW to 29.
+**Turning data centers down doesn't fix PJM.** In the check it saves no new gas there, because PJM is short of energy all year, not only of supply in storms. On the plan's main path it needs only about 3 GW of new gas by 2035, since its coal plants still stand by. If data centers grow at the high rate it needs 32 GW, and new clean supply cuts that to 13.
 
 Any new gas plant should be carbon-capture ready and priced to run less each year.
 
@@ -110,7 +112,7 @@ Any new gas plant should be carbon-capture ready and priced to run less each yea
 
 **Tennessee Valley.** The one utility the federal government owns. Its August plan adds 7-26 GW of gas by 2040 and keeps coal running [SRC-4630]. From 2029 a new board majority, as seats open, should redo that plan to meet the standard, using the $60B bond limit (`CLI-10.02`) for storage, nuclear, solar and lines to its neighbors.
 
-**Florida.** Almost an island: gas-heavy, hurricane-exposed and thinly tied. Florida Power & Light plans 20 GW of solar and 8 GW of storage by 2035, with gas still about 57% [SRC-4638]. The check builds 58 GW of solar and 23 GW of storage statewide (that utility serves roughly half the state). Add a second path to Georgia, and rooftop solar with batteries at shelters, clinics and water plants.
+**Florida.** Almost an island: gas-heavy, hurricane-exposed and thinly tied. Florida Power & Light plans 20 GW of solar and 8 GW of storage by 2035, with gas still about 57% [SRC-4638]. The check builds 47 GW of solar and 8 GW of storage statewide by 2035 (that utility serves roughly half the state) and 138 and 60 by 2040, so most of Florida's change comes late: it is only 42% clean in 2035. That one utility alone already plans as much storage as the check puts in the whole state, so read the storage figure as low. Add a second path to Georgia, and rooftop solar with batteries at shelters, clinics and water plants.
 
 ### Outside the lower 48
 
@@ -134,14 +136,14 @@ Any new gas plant should be carbon-capture ready and priced to run less each yea
 
 | When | Do |
 | --- | --- |
-| **2027-28** (preparation; needs others to act) | Comment on FERC's planning and data center rules. Press for pooled transformer orders and line-worker training. Urge states to join joint plans before the December 2028 filings |
+| **2027-28** (preparation; needs others to act) | Comment on FERC's planning and data center rules. Press for pooled transformer orders and for states and unions to start line-worker training; the plan's own training money starts in FY2029, toward about 70,000 more line workers by 2036 (`DEC-2026-12-29-08`, `-10`). Urge states to join joint plans before the December 2028 filings |
 | **January 20, 2029** (executive) | End unneeded emergency orders; release obligated money; name FERC and TVA nominees as seats open; direct Bonneville and WAPA toward shared western planning; publish the list of priority lines |
 | **February 2029** (R1) | Restore wind, solar and storage credits; bill credit and protection; worker guarantee; methane fee |
 | **2029-30** (clean power and climate act) | The standard; transfer minimums; interconnection reform for non-RTO regions; fixes to the permit damages; the standby builder |
 | **October 2029 - summer 2030** (R2, R3) | First grid tranche; then the second tranche and public builders' borrowing |
 | **2030-31** | First joint interregional plans; year-long listing clock starts for the standby builder |
-| **2032-35** | Southern Spirit, Grain Belt, Midwest and Plains 765 kV, Maine line; 70-140 GW a year of wind and solar; coal power ends |
-| **2035-42** | Texas border ties, Midwest-PJM-New York, new nuclear and geothermal; the last tenth |
+| **2032-35** | Southern Spirit, Grain Belt, Midwest and Plains 765 kV, Maine line; 110-140 GW a year of wind and solar. From the end of 2033, coal plants that took a refinancing loan reach their closing dates, a group each year through 2039 (`CLI-11.07`) |
+| **2035-42** | Texas border ties, Midwest-PJM-New York, new nuclear and geothermal; the last tenth. Coal power without carbon capture ends by 2040 |
 
 ## 7. What Espen decided
 
@@ -156,14 +158,14 @@ On December 23, 2026 Espen said yes to all five. `policy-changes.md` gives the c
 ## 8. How sure this is
 
 - **The check is a sketch.** 14 regions, 13 weeks of 2025 in 3-hour steps, plus four stress weeks (February 2021, September 2022, December 2022 and June 2025) with load 5% higher as a margin. It has no limits inside a region and no 2050 climate. Unserved power is priced very high, so every case kept the lights on in those weeks; that shows what it takes, not a guarantee. With the 2035 plants, and then the 2040 plants, held fixed, it also served all load in 25 other weeks of 2025.
-- **It was tested against 2025,** with the plants in service that year. At first it moved power far too freely (90 TWh into California, against 41 in fact). A $7 a MWh cost of moving power between regions cut the average miss from 13.0 to 7.2 TWh a region. It still understates flows into New York, the Midwest and Tennessee. The cost was fitted to the same year, so this isn't an independent test, and the fit sits on an edge: at $5, California's imports nearly double. **The design doesn't depend on it.** At $5 or $10, the 35 GW layout still reaches 88% clean in 2040 and saves $2.9-3.5 billion a year.
-- **Line costs matter a lot.** At twice the assumed cost, the cheapest plan builds 18 GW of ties by 2040, not 35. The 35 GW minimum is worth having for reliability, but FERC should test each line's cost, as `CLI-10.03` already requires for public ones.
-- **Many inputs are working choices,** labeled in `regional_check.py`: siting limits by region, line costs ($3,000 per MW-mile), storm outage rates and Texas's growth (60% of NERC's). Texas's result depends heavily on the storm rates.
-- **High demand breaks the 2035 goal.** If data centers grow as fast as the national model's high case, the check gets 66% clean in 2035, not 71%, and 88 GW of new gas. If the extra data centers bring their own wind and solar, it gets 73% and 46 GW. That takes about 200 GW more wind and solar than an already steep plan, so treat it as the direction, not a forecast.
+- **It was tested against 2025,** with the plants in service that year. At first it moved power far too freely (90 TWh into California, against 41 in fact). A $7 a MWh cost of moving power between regions cut the average miss from 13.0 to 7.2 TWh a region. It still understates flows into New York, the Midwest and Tennessee. The cost was fitted to the same year, so this isn't an independent test, and the fit sits on an edge: at $5, California's imports nearly double. **The design doesn't depend on it.** At $5 or $10, the 35 GW layout still reaches 88% clean in 2040 and saves $3.3-3.7 billion a year.
+- **Line costs matter a lot.** At twice the assumed cost, the cheapest plan builds 20 GW of ties by 2040, not 35. The 35 GW minimum is worth having for reliability, but FERC should test each line's cost, as `CLI-10.03` already requires for public ones.
+- **Many inputs are working choices,** labeled in `regional_check.py`: siting limits by region (raised by a quarter in this update, new clean firm plants included, because the plan now has more wind), line costs ($3,000 per MW-mile), storm outage rates and Texas's growth (60% of NERC's). Raising the siting limits by another fifth moves the clean share by 0.1-0.2 points and doesn't change the layout. Texas's result depends heavily on the storm rates.
+- **Coal plants standing by do some of the work.** The plan still has 99 GW of coal in 2035 that hardly runs, and 29 GW that switched to gas. The check lets them run in storms. If they closed sooner, more new gas or storage would be needed in 2035. In 2040 no coal is left, and the layout still avoids nearly all new gas.
+- **High demand breaks the 2035 goal.** If data centers grow as fast as the national model's high case, the check gets 66% clean in 2035, not 72%, and 41 GW of new gas. If the extra data centers bring their own wind and solar, it gets 73% and 13 GW. That takes about 200 GW more wind and solar than an already steep plan, so treat it as the direction, not a forecast.
 - **Flexible means able to shut off.** A 2026 EPRI-led study finds such sites would lose under 0.1% of their yearly energy at 50 GW nationally, but in most regions must drop by more than 90% for at least an hour [SRC-4650].
-- **Without Texas's agreement,** the 2040 design still works: 32 GW of ties, 88.1% clean instead of 88.5%, about $2 billion a year more, and Texas builds about 43 GW of its own new gas for storms.
-- **The national model builds too much storage, mostly because it misses plants that exist** (`storage.md`; this corrects the first version of this page, which blamed its solar rule for most of it). MOD-energy leaves out about 59 GW: hydro's extra output at peak, pumped storage and oil-fired plants. So it starts 2025 short of capacity and fills the gap with batteries, reaching 154-167 GW at the end of 2026 in the plan's runs, when the real figure is about 63. With those plants counted, it gets 59-68 GW in 2026, and 365 GW in 2035 instead of 482. Its rule of 0.35 GW of storage per GW of new solar accounts for about 130-140 GW of the 2035 figure.
-- **The design holds with that corrected.** The plan still gets 73.5% clean power in 2035 in the national model. In 2040 the 35 GW layout reaches 88% clean, cuts new gas from 45 GW to 12 and saves about $3.5 billion a year. The storage column in part 4 still comes from the larger total, so read it as an upper guide. The smaller storage fleet costs about $10 billion a year less in 2035 and $13 billion less in 2040.
-- **How much storage is right is still open.** Left free to choose, the check builds only 106-117 GW by 2035, or 166 if storage costs 40% less, and those figures include 23 GW of pumped storage. Its three-hour steps and few weeks understate storage's value. Builders do pair storage with solar today: 2025 added 17 GW of batteries. The national model's version 0.3.0 counts the missing plants (finding `RF-053`); the solar rule itself is unchanged.
-- **Bills by region are a rough estimate** (`bills.md`): about $12 a month more for a typical home in 2035 than under current law, before the dividend, and most in Florida, the Southeast and the Mid-Atlantic. They leave out lines inside a region and how each utility sets rates.
+- **Without Texas's agreement,** the 2040 design still works: 38 GW of ties, 88.0% clean instead of 88.6%, about $3 billion a year more, and Texas builds about 35 GW of its own new gas for storms.
+- **How much storage is right is still open.** The plan has 246 GW of batteries in 2035, down from 482 GW in the model this page first used, which missed plants that exist (`storage.md`). Left free to choose, the check builds only 106 GW by 2035, or 138 if storage costs 40% less; those include 23 GW of pumped storage. Its three-hour steps and few weeks understate storage's value. Builders do pair storage with solar today: 2025 added 17 GW of batteries.
+- **The check is less hopeful than the national model for 2040:** 88% clean against 94%. Part of that is that it sees weather and lines region by region; the gap hasn't been fully traced. The budget uses the national model.
+- **Bills by region are a rough estimate** (`bills.md`): about $10 a month more for a typical home in 2035 than under current law, before the dividend, and most in Florida, the Southeast and the Mid-Atlantic. They leave out lines inside a region and how each utility sets rates.
 - **Sources.** Many were read as search extracts, noted in `library/catalog.csv`. BAAJA was read in its enrolled text and FERC's October order in extract. The Hawaii and territories part now has sources, but no modeling. No entries were added to `evidence.json`; that comes with entering the decisions in the specification.
