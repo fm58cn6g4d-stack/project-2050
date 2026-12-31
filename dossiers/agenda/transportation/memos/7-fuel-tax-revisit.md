@@ -80,7 +80,7 @@ Every fifth below the top still comes out ahead with it counted (Q1 +$14,836 to 
 - **The plan's own polling, from before the war.** 75% supported a 10-cent increase dedicated to maintenance, against 38% for one spent on "transportation" in general (Mineta Transportation Institute, fielded February 2025) [EV-MOV-134]. No later edition was found, so whether that support survived the war is unknown.
 
 **Congress and the trust fund.**
-- **Extended, not reauthorized.** Congress extended the highway program in September, without touching fuel-tax rates or the 2028 step-down (Public Law 119-103, division C) [EV-MOV-031]. A December stopgap, passed by both chambers, carries it to March 19, 2027 (AASHTO Journal, 2026; its signing was not yet confirmed when read) [EV-MOV-032].
+- **Extended, not reauthorized.** Congress extended the highway program in September, without touching fuel-tax rates or the 2028 step-down (Public Law 119-103, division C) [EV-MOV-031]. A December stopgap (signed December 12, 2026, as [Public Law 119-163](https://www.congress.gov/bill/119th-congress/house-bill/1520/all-info)) carries it to March 19, 2027 (AASHTO Journal, 2026) [EV-MOV-032].
 - **The cliff.** The highway account approaches zero in FY2028 (Congressional Research Service, restating CBO, 2026) [EV-MOV-035].
 - **What the new Congress inherits.** Reauthorization and the 2028 cliff, both before the plan's first year.
 - **Charges on electric vehicles are contested within the Democratic coalition.**

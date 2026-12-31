@@ -1,4 +1,4 @@
-"""The four lower Snake River dams: what the Northwest needs when they go. Asked by the Water 2050 work, December 30, 2026; their removal is settled, the dates are adjustable (OUT). Not part of any main run; books nothing.
+"""The four lower Snake River dams: what the Northwest needs when they go. Asked by the Water 2050 work, December 30, 2026; their removal is a workshop scenario, not adopted policy, and the dates are adjustable (OUT). Not part of any main run; books nothing.
 Three parts:
   1. what the dams really make in cold, dry weeks (Army Corps hourly record, etl/x5_snake_hourly.py);
   2. one cold, still January week in a dry year, hour by hour in three-hour steps, on the grid the plan has built by 2037, with the dams and without, for several limits on how much power neighbors can send;

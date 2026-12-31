@@ -6,7 +6,7 @@ Role: a working note on the Bipartisan American Affordability and Jobs Act (BAAJ
 
 ## What the law changes
 
-- **NEPA.** Federal grant or loan money alone no longer triggers review. Repairing "lifeline infrastructure" (roads, bridges, water, sewer, power, pipelines) is exempt if it adds at most 20% capacity and no lanes. Assessments get one year, impact statements two [SRC-6204] [SRC-6205]. Suits: within 150 days, only by commenters, in appeals courts. Courts generally cannot vacate or halt; they send the review back [SRC-6200, §1110] [SRC-6206].
+- **NEPA.** Federal money alone triggers review less often: grants don't when the agency lacks "predominant control" of how the money is used, and loans don't when they are the only federal involvement. **Transportation is the main exception:** a project that gets more than $10 million from the Transportation Department still counts as federally controlled, and TIFIA and federal rail (RRIF) loans are outside the loan exemption, so most large rail and transit projects still need review (*corrected December 31 on the enrolled text; this note first said money alone no longer triggers review*) [SRC-4622, §1102, para. (18)(B)-(C)]. Repairing "lifeline infrastructure" (roads, bridges, water, sewer, power, pipelines) is exempt if it adds at most 20% capacity and no lanes. Assessments get one year, impact statements two [SRC-6204] [SRC-6205]. Suits: within 150 days, only by commenters, in appeals courts. Courts generally cannot vacate or halt; they send the review back [SRC-6200, §1110] [SRC-6206].
 - **Clean Water Act.** Section 401 state review is limited to water quality and one year (nine months for interstate lines and pipelines); some permits run 10 years, not 5 [SRC-6204].
 - **Endangered Species Act.** Consultation deadlines are shorter, and states can take over Section 7 consultation. Challenges must be filed within 150 days in the D.C. Circuit [SRC-6200, §§1302-1305] [SRC-6202].
 - **Historic preservation (NHPA Section 106).** Fewer projects reviewed, deadlines at each step, narrower remedies; $200 million a year for the Historic Preservation Fund [SRC-6200, §§2301-2302] [SRC-6204].
@@ -18,9 +18,9 @@ Role: a working note on the Bipartisan American Affordability and Jobs Act (BAAJ
 ## Plan areas it touches
 
 - **Clean power and the grid.** Rhodium: 17-249 GW more clean capacity by 2040, bills $50-78 lower, LNG exports 8-15% higher [SRC-4788]. RFF: 30% more transmission by 2041 and 1.8 Gt less CO2 [SRC-4789]. Both modelled the introduced bill.
-- **Housing.** The sources mention it only through the general NEPA changes, such as grant money no longer triggering review [SRC-6204] [SRC-6205]. None addresses HUD.
+- **Housing.** The sources mention it only through the general NEPA changes, such as grant money triggering review less often [SRC-6204] [SRC-6205]. None addresses HUD.
 - **Transportation.** Road and bridge repair is exempt; some highway projects in existing rights-of-way skip separate ESA review [SRC-6204] [SRC-6202].
-- **Water projects.** Water and sewer repair is exempt, and Army Corps water projects under $50 million in federal funds are excluded [SRC-6204].
+- **Water projects.** Water and sewer repair is exempt, and projects with a federal share of at most $50 million are excluded if they are under a Corps continuing-authority program or an environmental infrastructure program, not Corps projects in general (*corrected December 31 on the enrolled text*) [SRC-4622, §1102, para. (18)(B)(xv)].
 - **Also** data centers, public lands, broadband and tribal consultation (above) [SRC-6205] [SRC-6206].
 
 ## Where each source stands

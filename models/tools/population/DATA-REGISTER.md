@@ -12,7 +12,7 @@ Role: every outside source behind `data/`, with its terms. Status: current; term
 | `counties.csv`: `wildfire_top_tenth` | Forest Service, [Wildfire Risk to Communities](https://wildfirerisk.org) | Federal data |
 | `counties.csv`: `days_over_95f` | [Climate Mapping for Resilience and Adaptation](https://resilience.climate.gov/), 2036-2065 | Federal data |
 | `counties.csv`: `gulf_atlantic_coast` | Ours: within about 25 miles of a hand-drawn shore, Texas to North Carolina | CC0 |
-| `counties.csv`: `served_plan_*`, `few_plan_*`; `rail_plan_stations.csv` | Project 2050 rail plan, version 3, December 29, 2026, from the rail session. Today's stops are from the Bureau of Transportation Statistics. Years and service levels of new lines are estimates. The columns also count today's subway and light-rail stops, which the station file doesn't list | Federal data and CC0 |
+| `counties.csv`: `served_plan_*`, `few_plan_*`; `rail_plan_stations.csv` | An illustrative rail network (workshop sketch, version 3, December 29, 2026), from the rail session. Today's stops are from the Bureau of Transportation Statistics. Years and service levels of new lines are estimates. The columns also count today's subway and light-rail stops, which the station file doesn't list | Federal data and CC0 |
 | `counties.csv`: `served_maximum_*`, `few_maximum_*` | The trip planner's maximum network, a hypothetical and not a recommendation | Project's own |
 | `counties.csv`: `arrivals_per_10m`; `moves.csv` | Census survey, state-to-county moves, 2018-2022 | Federal data |
 | `counties.csv`: `tribal_or_small` | Ours: 27 counties left out of steering, mostly tribal land and Alaska | CC0 |

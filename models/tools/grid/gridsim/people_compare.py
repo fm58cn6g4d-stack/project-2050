@@ -1,5 +1,5 @@
 """Reads the finished runs of gridsim/people.py and compares them by region: demand, shortages in the worst storm hours, new lines, prices and cost. Money comes out in 2026 dollars.
-'stations' tests whether access to trains would change where people choose to live, on an early draft of Project 2050's rail plan. '_full' versions move all the growth that could be steered: an upper limit, not a forecast.
+'stations' tests whether access to trains would change where people choose to live, on an early draft of an illustrative rail network (workshop sketch). '_full' versions move all the growth that could be steered: an upper limit, not a forecast.
   python3 -m gridsim.people_compare          # writes data/results/people_runs.json and the page's web/data/people.json (just the second: add the word page)"""
 import json, os, sys, numpy as np
 from multiprocessing import get_context

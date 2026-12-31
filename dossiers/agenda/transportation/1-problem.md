@@ -25,7 +25,7 @@ Outcomes this section bears on:
   - reaching $45,189 million and $86,010 million by 2031 [EV-MOV-002].
 
   Under the House committee's bill the 2031 shortfalls grow to $99.5 billion and $48.2 billion [EV-MOV-015]. These are CBO's projections (analysis); section 2 adds an independent projection.
-- **Programs.** The 2021 authorization, extended by the Continuing Appropriations and Extensions Act, 2027, expires on December 11, 2026 [EV-MOV-001]. The House committee approved a five-year bill, H.R. 8870 (BUILD America 250), 62 to 2 on May 22, 2026 [EV-MOV-003]. It provides $470.7 billion of contract authority over 2027-2031 and authorizes $109 billion more [EV-MOV-001].
+- **Programs.** The 2021 authorization, extended by the Continuing Appropriations and Extensions Act, 2027, was due to expire on December 11, 2026 [EV-MOV-001]; a second stopgap (signed December 12, 2026, as [Public Law 119-163](https://www.congress.gov/bill/119th-congress/house-bill/1520/all-info)) carries highway funding to March 19, 2027 [EV-MOV-032]. The House committee approved a five-year bill, H.R. 8870 (BUILD America 250), 62 to 2 on May 22, 2026 [EV-MOV-003]. It provides $470.7 billion of contract authority over 2027-2031 and authorizes $109 billion more [EV-MOV-001].
   - It has not passed the House, and the Senate has no bill (`3-design.md`, "The baseline in 2029").
 - **Who it hurts** (judgment, not yet evidenced). A lapse would stop reimbursements to states and transit agencies for work under way, so contractors and workers would feel it first, and riders and drivers later, as projects slow.
 

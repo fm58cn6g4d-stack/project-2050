@@ -30,7 +30,7 @@ The legacy design rests on one principle and four laws.
 ## The baseline in 2029
 
 What current law will be in 2029 is not settled, and the plan should not assume it.
-- **Programs.** The 2021 authorization expired on September 30, 2026 and was extended to December 11, 2026. The House committee's five-year bill (H.R. 8870, BUILD America 250, about $580 billion over FY2027-31) was reported 62-2 on May 22, 2026, but has not passed the House, and the Senate has no bill (section 1).
+- **Programs.** The 2021 authorization expired on September 30, 2026 and was extended to December 11, 2026, then to March 19, 2027 by a second stopgap (signed December 12, 2026, as [Public Law 119-163](https://www.congress.gov/bill/119th-congress/house-bill/1520/all-info)) [EV-MOV-032]. The House committee's five-year bill (H.R. 8870, BUILD America 250, about $580 billion over FY2027-31) was reported 62-2 on May 22, 2026, but has not passed the House, and the Senate has no bill (section 1).
 - **Taxes.** Whatever happens to programs, current law stops crediting fuel and truck taxes to the trust fund after September 30, 2028, when most of the rates fall (section 1). That date is a fixed cliff.
 - **The legacy assumption.** Draft 2 assumed H.R. 8870 is enacted in the 2026 lame duck and called it "this project's forecast, not law". The scenario dossier puts a multi-year bill by the end of 2028 at 40-55% (`dossiers/scenario/2027-28-playbook.md`, surface transportation row).
 - **Working assumption.** Three cases are plausible in 2029:
