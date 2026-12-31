@@ -23,15 +23,15 @@ Change in the monthly bill of an average home, plan against current law, 2025 do
 | Mid-Atlantic | $143 | +$15 to +$21 | +$11 to +$18 |
 | Tennessee Valley | $143 | +$15 to +$16 | +$10 to +$13 |
 | Carolinas | $146 | +$11 | +$10 to +$13 |
-| New England | $166 | +$8 to +$10 | +$5 to +$6 |
-| Midwest and mid-South | $121 | +$8 to +$9 | +$4 to +$5 |
+| New England | $166 | +$8 to +$9 | +$5 to +$6 |
+| Midwest and mid-South | $121 | +$9 | +$4 to +$5 |
 | New York | $140 | +$7 to +$8 | +$5 to +$6 |
 | Northwest | $117 | +$6 to +$9 | +$2 to +$5 |
 | Texas | $164 | +$4 to +$9 | −$9 to +$2 |
 | Southwest | $145 | +$3 to +$8 | −$3 to +$4 |
 | Plains | $124 | −$1 to +$6 | +$1 to +$5 |
 | California | $161 | −$2 to +$2 | −$4 to +$1 |
-| Mountain | $109 | −$8 to +$1 | −$7 to +$1 |
+| Mountain | $109 | −$8 to +$1 | −$6 to +$1 |
 | **All** | **$142** | **+$10 to +$11** | **+$7 to +$8** |
 
 The two ends are two ways of fitting the regions to the national figure (part 3), not a full range of what could happen.
@@ -65,6 +65,7 @@ This is the region with the most new data center load, and it is only 58% clean 
 - **The regional check runs high.** On its own it gives a rise of 2.6 cents a kWh in 2035 and 2.0 in 2040. The national model (`MOD-energy` 0.8.0) gives 1.15 and 0.8. Part of the 2035 gap is that the check charges the standard's $40 on all gas power, not only on the shortfall. Each region is moved by the same amount, or scaled, to match the national figure. Those are the two ends in the table.
 - **Coal under current law is close to the national model's.** Both have 118 GW of plants in 2035 and 103 in 2040. The check runs them for 477 and 429 TWh a year; the national model, for 448 and 357.
 - **Closing coal plants counts as a saving:** the upkeep of the coal plants that current law keeps open and the plan closes (19 GW in 2035, 103 in 2040), at $50 a kW a year (a working choice). Without it, no region's bill moves by more than about $1 a month.
+- **Coal plants switched to gas count at what they cost:** about $73 a kW a year for the switch and upkeep, from the national model, for the 23 GW more that switch under the plan by 2035 and 25 by 2040. *Added December 31, 2026, after an automated review found it missing; three figures in the table moved by $1.*
 - **It leaves out** lines and wires inside a region, lines between regions, state programs, and how each utility sets rates. Regulated and market regions pass costs on differently.
 - **Whole states stand in for grid regions.** Ohio counts as Mid-Atlantic, and Arkansas and Louisiana as Midwest.
 - **New Mid-Atlantic supply is tested, not priced against alternatives.** The amounts are working choices.

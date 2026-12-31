@@ -53,3 +53,9 @@ Asked for by Espen's December 4 decisions. Each books nothing until the R07-R17 
 | Memo | Recommended | Quick estimate |
 | --- | --- | --- |
 | [14. Training enough line workers for the 2035 goal](14-line-workers.md) | **1 B** (70,000 line workers above trend by 2036, not 45,000), **2 yes** (the energy model counts line workers), **3 yes** (building-crew apprenticeships start in 2029) | all three about +0.07 point of FY2056 debt against #824; training about $1.8 billion, once (corrected December 29; $1.2 billion when Espen decided) |
+
+**From the checks on line workers and on solar's value; waiting for Espen.** It books nothing.
+
+| Memo | Recommended | Quick estimate |
+| --- | --- | --- |
+| [15. Three corrections to the energy model](15-energy-model-corrections.md) | **A**: take all three together in the model's next version (what grid growth costs, how much new lines help solar and wind, how scarce crews are shared) | about −0.01 point of FY2056 debt; +0.13 in the slow case |
