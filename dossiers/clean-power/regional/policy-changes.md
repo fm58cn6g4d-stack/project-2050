@@ -28,7 +28,7 @@ They are changes to policy. In short:
 
 - **Working choices:** the 2040 date, the 8 GW Midwest-PJM floor, and FERC's reassignment.
 - **Why a statute is still needed.** BAAJA requires joint planning but sets no minimum. If regions don't file, it lets FERC grant up to six more months and provides no backup planner [SRC-4622, §2103, new FPA 225(j)].
-- **Tested.** In the regional check for 2040, this layout leaves 10 GW of new gas plants to build, against 20 GW with NERC's list (27.6 GW of it falls between the check's regions, so it is also smaller) and 44 GW with no new lines. It saves about $3 billion a year. If lines cost twice as much, the check would build only 18 GW, so FERC should test each line's cost (`results.md`).
+- **Tested.** In the regional check for 2040, this layout leaves 10 GW of new gas plants to build, against 20 GW with NERC's list (27.6 GW of it falls between the check's regions, so it is also smaller) and 44 GW with no new lines. It saves about $3 billion a year. If lines cost twice as much, the check would build only 18 GW, so FERC should test each line's cost (`results.md`). *(December 30, 2026, on the plan as booked in `MOD-energy` 0.8.0: almost none, 13 GW and 38 GW; it saves about $3.5 billion a year. See `results.md`.)*
 - **What is given up.** NERC's own list has about 15 GW on Texas's borders and about 20 elsewhere. Moving 5 GW means some smaller pairs on it lose their guaranteed minimum.
 - **Agency:** FERC; NERC. **Vehicle:** the act. **Cost:** none booked; FERC is fee-funded.
 
@@ -54,7 +54,7 @@ They are changes to policy. In short:
 - **Legal footing.** Current law already says that obeying FERC interconnection and wheeling orders doesn't make a utility subject to FERC for anything else (16 U.S.C. 824(b)(2)). BAAJA leaves ERCOT out of federal siting and planning. The act would state the same promise for these lines.
 - **`CLI-10.03`, amended:** "ties between ERCOT and its neighbors stay on the list, sited in Texas under Texas law" gains "and only on the terms of CLI-10.04". Lines wholly inside ERCOT stay off the list, as now (`DEC-2026-11-13-10`).
 - **`CLI-6A.03`, amended:** the act no longer "directs" Texas's utility commission. Applying the rule becomes a condition Texas accepts with the money (part 4).
-- **Say openly:** in the check, the lines raise Texas's wholesale energy price by about 5% in 2040 because it sells more, and cut its new gas plants from 44 GW to 10. If Texas refuses, the national clean share barely changes (88.1% against 88.5%) and costs rise about $2 billion a year.
+- **Say openly:** in the check, the lines raise Texas's wholesale energy price by about 5% in 2040 because it sells more, and cut its new gas plants from 44 GW to 10. If Texas refuses, the national clean share barely changes (88.1% against 88.5%) and costs rise about $2 billion a year. *(December 30, 2026, on the plan as booked: the lines no longer raise Texas's price at 35 GW, and cut its new gas plants from 38 GW to almost none; if Texas refuses, 88.0% against 88.6%.)*
 - **Agency:** DOE; the Public Utility Commission of Texas. **Vehicle:** the act. **Cost:** none new; it uses money already booked.
 
 ## 4. Data centers bring clean power or go first (`CLI-6A.03`, amended)
