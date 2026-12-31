@@ -72,12 +72,12 @@ The energy model assumes the building workforce grows 10% a year until 2029, and
 
 *A note after the decision. It changes nothing decided or booked.*
 
-The grid simulator now limits building to the line workers available (its session's runs of December 30, not yet in the repository). Both models say the plan needs far more line workers than the trend, and that a slow start in training costs building. They disagree on when the 70,000 goal matters.
+The grid simulator now limits building to the line workers available (its session's runs of December 30, corrected December 31; they come with #835). Both models say the plan needs far more line workers than the trend, and that a slow start in training costs building. They disagree on when the 70,000 goal matters.
 
 | GW of wind and solar, 2030 / 2033 / 2035 | Grid simulator, middle case | Energy model, as booked (`MOD-energy` 0.8.0) |
 | --- | ---: | ---: |
 | Goal of about 70,000 met | 80 / 126 / 117 | 74 / 112 / 135 |
-| Goal of about 45,000 met | 63 / 123 / 118 | 74 / 95 / 110 |
+| Goal of about 45,000 met | 63 / 121 / 115 | 74 / 95 / 110 |
 | No limit on line workers | 81 / 130 / 122 | 74 / 112 / 138 |
 
 - **In the simulator the larger goal matters in 2030:** 17 GW more that year, and almost nothing by 2035, when connection studies and wind turbine factories hold building back instead.
