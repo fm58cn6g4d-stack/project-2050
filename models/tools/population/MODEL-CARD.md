@@ -1,6 +1,6 @@
 # County population model: model card
 
-Role: the model card of `MOD-population` (proposed ID), which gives every other Project 2050 model one count of people in each U.S. county from 2024 to 2070. Status: **exploratory** (not reviewed for release). It books nothing: no budget figure or result of record comes from it. Owner: the Project 2050 lead session (Claude Code), through GitHub issues on this repository. Version: 0.2.0, see [`CHANGELOG.md`](CHANGELOG.md). Every output is analysis of the evidence, not an official score or a benefit determination.
+Role: the model card of `MOD-population` (proposed ID), which gives every other Project 2050 model one count of people in each U.S. county from 2024 to 2070. Status: **exploratory** (not reviewed for release). It books nothing: no budget figure or result of record comes from it. Owner: the Project 2050 lead session (Claude Code), through GitHub issues on this repository. Version: 0.3.0, see [`CHANGELOG.md`](CHANGELOG.md). Every output is analysis of the evidence, not an official score or a benefit determination.
 
 License: the code is Apache 2.0, this card and the model's other writing are CC BY 4.0, and its parameter and data files are CC0 (see [`LICENSES.md`](../../../LICENSES.md); `DEC-2026-11-25-33`), except data from others, which keeps the terms in [`DATA-REGISTER.md`](DATA-REGISTER.md). Hauer's county projections are CC BY 4.0 and need credit. UVA's state projections have no license, so they aren't in the repository.
 
@@ -50,26 +50,23 @@ Evidence still needed: any study of how much growth a station or a building rule
 2. **States.** Each state's share comes from UVA's Weldon Cooper Center (2026) to 2050. After that, shares keep shifting at half their 2040s pace (assumption).
 3. **Counties.** Inside each state, people are spread by the average of two published county projections: Hauer (2019) and Wear and Prestemon (2019) for the Forest Service. They are averaged because the pair beat EPA's projections and "no change" in the look-back below. Growth already seen by 2024 is taken as four tenths of each source's 2020-30 growth (assumption).
 4. **Steering.** Growth after 2024 leaves some counties and goes where people leaving that state already move (Census survey, 2018-2022). Counties can't take more than a set share of their size. Each immigration level has its own growth, so its own moves.
-5. **Stations.** Growth leaves every county with no hourly train and no local rail, and goes to counties that have one. A county counts from 2030 if its trains open by 2050. The network is **an early draft and a placeholder**, not a plan.
+5. **Stations.** Growth leaves counties with no trains and goes to counties with local or at-least-hourly trains. Counties with only a few trains a day keep their own growth and receive none. Each decade counts only the trains running by then. The network is the Project 2050 rail plan, version 3 (December 29, 2026). Its long-term lines have no money set and aren't counted.
 6. **Danger.** Growth leaves counties whose FEMA losses per person are at least 1.5 times average. It goes only to counties below average that are off the coast from Texas to North Carolina, outside the top tenth for wildfire, and under 90 days a year above 95F.
 7. **Immigration.** Lower and higher cases follow a Brookings paper (Sheiner and Weil, 2026): net migration settling at 0.5 million or 2 million a year, against about 1.2 million in CBO's projection. Its change in the 2056 population is spread evenly over the years, and among counties by where arrivals from abroad settle now.
 
 ## Limits
 
 - **State totals rest on one source, and it matters more than anything else in the trend.** If state totals came from the two county projections instead of UVA, about 8.6 million people would be in a different state by 2050, more than half of all the growth from 2024 to 2050 (15.5 million). California would have several million more, and Texas and Florida about two million fewer each. UVA is newer: it has seen 2020 to 2024, and the county projections haven't. So UVA is the better choice, but state results are less certain than one number suggests.
-- **The stations result depends on which lines count as hourly.** Tested on December 28, 2026, at 100%, change by 2050 in millions of people:
+- **The stations result depends on which lines count as hourly.** The rail plan sets service levels by judgment. Change by 2050 at 100%, in millions of people:
 
-| Lines counted as hourly | North Carolina | South Carolina | Georgia | Virginia |
+| Trains counted | North Carolina | South Carolina | Georgia | Virginia |
 | --- | --- | --- | --- | --- |
-| Draft as published | -0.92 | -1.09 | -0.79 | +0.31 |
-| Adding Raleigh-Charlotte | +0.24 | -1.09 | -0.79 | +0.22 |
-| Adding Charlotte-Atlanta | -0.92 | -0.62 | -0.79 | +0.27 |
-| Adding Washington-Richmond | -0.92 | -1.09 | -0.79 | +0.39 |
-| Adding all three, and Raleigh-Richmond | +0.13 | -0.62 | -0.79 | +0.31 |
-| Adding Atlanta-Savannah as well | +0.11 | -0.62 | -0.60 | +0.30 |
+| Only today's | -0.24 | -0.67 | -0.70 | +0.28 |
+| The rail plan | +0.09 | -0.36 | -0.53 | +0.14 |
+| The rail plan, with every new line frequent | +0.08 | -0.24 | -0.40 | +0.08 |
 
-- The draft treats a line as hourly at about 12 round trips a day. By that rule Washington-Richmond should count from about 2030 and doesn't yet. Two new Raleigh-Richmond towns, Wake Forest and Henderson, are missing. They don't change the people columns while that line isn't hourly.
-- Georgia's result comes from Atlanta's suburbs. Gwinnett and Cobb have no rail in the draft, and no line above changes that.
+- **Letting few-train counties keep their growth is a choice, not a finding.** Without that rule, about half again as many people would move.
+- Local rail counts as frequent even where trains are thin outside rush hour.
 - FEMA's losses are per person, so they can miss poorer places where homes are worth less. Its flood records stop in 2023, before Hurricane Helene.
 - The coast rule stops at North Carolina. From Virginia to Maine, coastal counties with low FEMA losses can receive growth in the danger setting; Virginia Beach, Norfolk, Brooklyn and Boston do.
 - Connecticut is missing from the moves file and borrows its neighbors' pattern. Ketchikan, Alaska has no heat figure and is treated as cool enough.
@@ -98,7 +95,7 @@ Hauer and the Forest Service were chosen after seeing this test, so it flatters 
 | Hauer | 0.74 | 0.38 |
 | Forest Service | 0.74 | 0.40 |
 
-**Reproduction.** `run.py` gives the published `people.csv` (sha256 `20d818d6...`) and `grid_inputs.csv` (`bb85bda2...`) byte for byte.
+**Reproduction.** `run.py` gives the published `people.csv` (sha256 `43840053...`) and `grid_inputs.csv` (`28624c12...`) byte for byte.
 
 **Ranges.** From `test_population.py --sweep`, by 2070 for trend and 2050 for steering at 100%:
 
@@ -107,7 +104,7 @@ Hauer and the Forest Service were chosen after seeing this test, so it flatters 
 | National total in 2070 | 350 to 364 (CBO's measure) | 344 to 357 million residents |
 | State shift after 2050 | 0 to 1 times | about 8 million people placed differently by 2070 |
 | Growth already seen by 2024 | 0.3 to 0.5 of 2020-30 growth | about 0.6 million people placed differently by 2070 |
-| Share of growth moved (invented) | 10% to 100% | stations 1.5 to 15.5 million people, danger 0.4 to 4.0 million |
+| Share of growth moved (invented) | 10% to 100% | stations 0.9 to 9.0 million people, danger 0.4 to 4.0 million |
 | Danger cutoff | 1.25 to 2 times average | 7.5 to 1.6 million moved, against 4.0 |
 | Heat guard | 75 to 105 days | changes who receives growth, not how much moves |
 | Receiving limit | 15% to 40% | same |
@@ -119,6 +116,7 @@ Hauer and the Forest Service were chosen after seeing this test, so it flatters 
 - The model stops if UVA revises or moves its file, because the numbers would no longer match. `--states counties` still runs, with different numbers.
 - `people_per_home.csv` is an input here; its own model isn't in the package.
 - `people.csv` and `grid_inputs.csv` aren't in the repository, because their state totals follow UVA's (see `DATA-REGISTER.md`). Their fingerprints are in `results.json`.
+- `etl/extract.py` and `etl/session/official_*.py` made the old draft network's columns. The plan's columns come from the page session's own scripts, which aren't here yet.
 - Hauer's numbers were checked against the housing study's copy, not against his original file.
 - The project's checks run only `test_files.py`. The tests that run the model are run by hand, since they need numpy, pandas and the UVA download.
 - Not reviewed by anyone outside the session that built it.

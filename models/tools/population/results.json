@@ -12,19 +12,19 @@
  "header": {
   "baseline_vintage": "Census: counties July 2024, nation July 2025; CBO, Demographic Outlook, January 2026; UVA Weldon Cooper Center, July 2026",
   "code": {
-   "models/tools/population/run.py": "61980bfbe9f39687fa142b5d4aaa7c98798bff22443e5433d1aea519718af81d"
+   "models/tools/population/run.py": "1d6afea80d94c2218db9c80d11ae799acb12130edd6d13f71b8f01dfcb6a17aa"
   },
   "commit": null,
   "disclaimer": "Project 2050 analysis of the evidence: not an official score or a benefit determination. It never stands in for a CBO or JCT estimate or for an agency's decision on an individual case.",
   "inputs": {
-   "models/tools/population/data/counties.csv": "bec7111e87c4b78543558c824fe3889bce38405b78d01c05be59114983021cf1",
+   "models/tools/population/data/counties.csv": "217a347e744389d97a3559408769d947672dc31edcd3554c0bbc4a6dcc591bb0",
    "models/tools/population/data/moves.csv": "bb07df4e516b2b4e27155714693501128e2d2139f713aa522851065a5074f11c",
    "models/tools/population/data/people_per_home.csv": "898aee964095aec83eaadc5cf44b59fc4ef84482ad13a0f61f92e27e9f616f23",
    "models/tools/population/data/states-source.json": "201ccf92da800ceb54dbe6496c095732af71f552cc1d4164d64eaa768e83cb4a",
    "models/tools/population/parameters.csv": "956638b5d07de5908907e8a478ede9b52ab9a3f4661bfb9aab2ebb94ed995d7d"
   },
   "model_id": "MOD-population",
-  "model_version": "0.2.0",
+  "model_version": "0.3.0",
   "price_basis": "none: no money in this model",
   "scenarios": [
    "trend",
@@ -39,8 +39,8 @@
   "year_type": "calendar"
  },
  "output_sha256": {
-  "grid_inputs.csv": "bb85bda2fdf1f27c7b0707536a914bb575cfa9fb7b6c8837fc5c517de71a9ea5",
-  "people.csv": "20d818d64879011262163088243185600b848c30f29207f36d81b59f9d5efb65"
+  "grid_inputs.csv": "28624c125cb0ec7d5b2431f62e425420518a6bf8c4e16ec8ec545bc131b22235",
+  "people.csv": "43840053a1a42d781e92e06047240210f0658d0db8666a403d6de5c96b2f4e7e"
  },
  "people_million": {
   "2024": 340.11,
@@ -76,11 +76,11 @@
     "2070": 1.37
    },
    "stations": {
-    "2030": 1.16,
-    "2040": 2.68,
-    "2050": 3.87,
-    "2060": 4.54,
-    "2070": 5.14
+    "2030": 0.98,
+    "2040": 2.03,
+    "2050": 2.25,
+    "2060": 2.67,
+    "2070": 3.01
    }
   },
   "higher": {
@@ -92,11 +92,11 @@
     "2070": 1.85
    },
    "stations": {
-    "2030": 1.38,
-    "2040": 3.4,
-    "2050": 5.06,
-    "2060": 6.15,
-    "2070": 7.2
+    "2030": 1.13,
+    "2040": 2.5,
+    "2050": 2.83,
+    "2060": 3.48,
+    "2070": 4.04
    }
   },
   "lower": {
@@ -108,11 +108,11 @@
     "2070": 1.03
    },
    "stations": {
-    "2030": 1.0,
-    "2040": 2.16,
-    "2050": 3.03,
-    "2060": 3.43,
-    "2070": 3.76
+    "2030": 0.85,
+    "2040": 1.69,
+    "2050": 1.84,
+    "2060": 2.1,
+    "2070": 2.3
    }
   }
  },
@@ -133,16 +133,16 @@
   },
   "stations": {
    "share_0.25": {
-    "2030": 1.16,
-    "2040": 2.68,
-    "2050": 3.87,
-    "2060": 4.54,
-    "2070": 5.14
+    "2030": 0.98,
+    "2040": 2.03,
+    "2050": 2.25,
+    "2060": 2.67,
+    "2070": 3.01
    },
    "share_1": {
-    "2030": 4.66,
-    "2040": 10.7,
-    "2050": 15.48
+    "2030": 3.9,
+    "2040": 8.12,
+    "2050": 9.02
    }
   }
  }
