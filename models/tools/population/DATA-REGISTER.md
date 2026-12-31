@@ -12,15 +12,15 @@ Role: every outside source behind `data/`, with its terms. Status: current; term
 | `counties.csv`: `wildfire_top_tenth` | Forest Service, [Wildfire Risk to Communities](https://wildfirerisk.org) | Federal data |
 | `counties.csv`: `days_over_95f` | [Climate Mapping for Resilience and Adaptation](https://resilience.climate.gov/), 2036-2065 | Federal data |
 | `counties.csv`: `gulf_atlantic_coast` | Ours: within about 25 miles of a hand-drawn shore, Texas to North Carolina | CC0 |
-| `counties.csv`: `served_official_draft_*`, `official_draft_stations.csv` | Today's Amtrak and local stops from the Bureau of Transportation Statistics; new lines and dates from this repository's older corridor files; town choices are ours. The columns also count today's subway and light-rail stops, which the station file doesn't list, so the file alone gives 167 counties by 2050 where the column has 192 | Federal data and CC0 |
-| `counties.csv`: `served_maximum_*` | The trip planner's maximum network, a hypothetical and not a recommendation | Project's own |
+| `counties.csv`: `served_plan_*`, `few_plan_*`; `rail_plan_stations.csv` | Project 2050 rail plan, version 3, December 29, 2026, from the rail session. Today's stops are from the Bureau of Transportation Statistics. Years and service levels of new lines are estimates. The columns also count today's subway and light-rail stops, which the station file doesn't list | Federal data and CC0 |
+| `counties.csv`: `served_maximum_*`, `few_maximum_*` | The trip planner's maximum network, a hypothetical and not a recommendation | Project's own |
 | `counties.csv`: `arrivals_per_10m`; `moves.csv` | Census survey, state-to-county moves, 2018-2022 | Federal data |
 | `counties.csv`: `tribal_or_small` | Ours: 27 counties left out of steering, mostly tribal land and Alaska | CC0 |
 | `states.csv`, **not in the repository** | [UVA Weldon Cooper Center, 2026](https://www.coopercenter.org/national-population-projections). Citation: University of Virginia, Weldon Cooper Center for Public Service. (2026). National and 50-State Population Projections | A citation is given but no license, and the site is under UVA's copyright. `etl/get_states.py` downloads each person's own copy; git ignores it |
 | `states-source.json` | Ours: where that file is, and the fingerprint that shows a copy is the right one | CC0 |
 | `people_per_home.csv` | Ours, from Census data, CBO's age projections (September 2025) and this model's county totals, so later years rest partly on UVA | CC0 |
 
-`stations` in `counties.csv` come in two versions, `_50` (open by 2050, used for 2030 to 2050) and `_70`.
+The plan's columns have one version per decade, counting only trains running by that year. `served_` means local or at-least-hourly trains, and `few_` means only a few trains a day. The maximum network has two versions, `_50` (used for 2030 to 2050) and `_70`.
 
 ## Credit and changes: Hauer's projections
 
