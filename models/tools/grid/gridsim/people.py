@@ -11,7 +11,7 @@ from . import world as w, policy as PO, runs, sim, adequacy as AD
 PV = hashlib.sha256(b''.join(open(f, 'rb').read() for f in (os.path.abspath(__file__), DATA+'/people_zone.csv', DATA+'/sector_sales_2025.csv', DATA+'/vehicle_miles_2024.csv'))).hexdigest()[:10]
 PZ = pd.read_csv(DATA+'/people_zone.csv').set_index('zone').reindex(ZS); SALES = pd.read_csv(DATA+'/sector_sales_2025.csv').set_index('State'); MILES = pd.read_csv(DATA+'/vehicle_miles_2024.csv').set_index('state').million_vehicle_miles
 STZ = np.array([ST[z] for z in ZS]); GROSS = 1.05      # sales to power delivered to the zone, as in etl/s3_demand.py
-SETTINGS = ('trend', 'stations', 'danger', 'stations_full', 'danger_full')      # stations: an early draft of the project's rail plan. Both move 25% of the growth that could be steered, and _full moves 100%; both shares are invented, and 100% is an upper limit, not a forecast
+SETTINGS = ('trend', 'stations', 'danger', 'stations_full', 'danger_full')      # stations: an early draft of an illustrative rail network (workshop sketch). Both move 25% of the growth that could be steered, and _full moves 100%; both shares are invented, and 100% is an upper limit, not a forecast
 LEVELS = ('expected', 'lower', 'higher')
 
 

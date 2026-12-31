@@ -50,20 +50,20 @@ Evidence still needed: any study of how much growth a station or a building rule
 2. **States.** Each state's share comes from UVA's Weldon Cooper Center (2026) to 2050. After that, shares keep shifting at half their 2040s pace (assumption).
 3. **Counties.** Inside each state, people are spread by the average of two published county projections: Hauer (2019) and Wear and Prestemon (2019) for the Forest Service. They are averaged because the pair beat EPA's projections and "no change" in the look-back below. Growth already seen by 2024 is taken as four tenths of each source's 2020-30 growth (assumption).
 4. **Steering.** Growth after 2024 leaves some counties and goes where people leaving that state already move (Census survey, 2018-2022). Counties can't take more than a set share of their size. Each immigration level has its own growth, so its own moves.
-5. **Stations.** Growth leaves counties with no trains and goes to counties with local or at-least-hourly trains. Counties with only a few trains a day keep their own growth and receive none. Each decade counts only the trains running by then. The network is the Project 2050 rail plan, version 3 (December 29, 2026). Its long-term lines have no money set and aren't counted.
+5. **Stations.** Growth leaves counties with no trains and goes to counties with local or at-least-hourly trains. Counties with only a few trains a day keep their own growth and receive none. Each decade counts only the trains running by then. The network is an illustrative rail network (workshop sketch, version 3, December 29, 2026), not an official plan. Its long-term lines have no money set and aren't counted.
 6. **Danger.** Growth leaves counties whose FEMA losses per person are at least 1.5 times average. It goes only to counties below average that are off the coast from Texas to North Carolina, outside the top tenth for wildfire, and under 90 days a year above 95F.
 7. **Immigration.** Lower and higher cases follow a Brookings paper (Sheiner and Weil, 2026): net migration settling at 0.5 million or 2 million a year, against about 1.2 million in CBO's projection. Its change in the 2056 population is spread evenly over the years, and among counties by where arrivals from abroad settle now.
 
 ## Limits
 
 - **State totals rest on one source, and it matters more than anything else in the trend.** If state totals came from the two county projections instead of UVA, about 8.6 million people would be in a different state by 2050, more than half of all the growth from 2024 to 2050 (15.5 million). California would have several million more, and Texas and Florida about two million fewer each. UVA is newer: it has seen 2020 to 2024, and the county projections haven't. So UVA is the better choice, but state results are less certain than one number suggests.
-- **The stations result depends on which lines count as hourly.** The rail plan sets service levels by judgment. Change by 2050 at 100%, in millions of people:
+- **The stations result depends on which lines count as hourly.** The rail sketch sets service levels by judgment. Change by 2050 at 100%, in millions of people:
 
 | Trains counted | North Carolina | South Carolina | Georgia | Virginia |
 | --- | --- | --- | --- | --- |
 | Only today's | -0.24 | -0.67 | -0.70 | +0.28 |
-| The rail plan | +0.09 | -0.36 | -0.53 | +0.14 |
-| The rail plan, with every new line frequent | +0.08 | -0.24 | -0.40 | +0.08 |
+| The rail sketch | +0.09 | -0.36 | -0.53 | +0.14 |
+| The rail sketch, with every new line frequent | +0.08 | -0.24 | -0.40 | +0.08 |
 
 - **Letting few-train counties keep their growth is a choice, not a finding.** Without that rule, about half again as many people would move.
 - Local rail counts as frequent even where trains are thin outside rush hour.

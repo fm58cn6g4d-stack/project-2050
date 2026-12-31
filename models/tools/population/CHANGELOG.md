@@ -2,7 +2,7 @@
 
 ## 0.3.0 (2026-12-29)
 
-Replaces the placeholder network with the Project 2050 rail plan, version 3.
+Replaces the placeholder network with an illustrative rail network (workshop sketch, version 3).
 
 - Each decade counts only the trains running by then. Before, every station due by 2050 counted from 2030.
 - Counties with only a few trains a day keep their own growth and still receive none (Espen's decision, December 29, 2026). This applies to the maximum network too.
