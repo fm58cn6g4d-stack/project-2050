@@ -95,7 +95,8 @@ class Drivers(sim.Sim):
         k = m.rows('wires', (1,), -np.inf, max(s.cap-s.first, 0.)/1e6)      # $ million, to keep the numbers near the others in size
         for v, c in co.items(): ix = V[v].ravel(); m.add(np.full(len(ix), k[0]), ix, np.broadcast_to(np.asarray(c)/1e6, ix.shape))
         # connections of closed plants, reused region by region: no more than closed there, and no more than is built there
-        z = m.var('reused', (w.NG,), 0, s.pool, 0.); m.add(np.full(w.NG, k[0]), z, -u/1e6); q = m.rows('reused', (w.NG,), -np.inf, 0.); m.add(q, z, 1.); m.add(q[w.RI[w.BINS.z.values]], V['n'], -1.); m.add(q[w.RI], V['n_bp'], -.5); [m.add(q[w.RI], V['n_'+t], -sim.CONN_W[t]) for t in ('gascc', 'gasct', 'gasccs', 'nuclear', 'geo', 'ldes')]
+        z = m.var('reused', (w.NG,), 0, s.pool, 0.); m.add(np.full(w.NG, k[0]), z, -u/1e6); q = m.rows('reused', (w.NG,), -np.inf, 0.); m.add(q, z, 1.); m.add(q[w.RI[w.BINS.z.values]], V['n'], -(co['n']/u if own else 1.))
+        if not own: m.add(q[w.RI], V['n_bp'], -.5); [m.add(q[w.RI], V['n_'+t], -sim.CONN_W[t]) for t in ('gascc', 'gasct', 'gasccs', 'nuclear', 'geo', 'ldes')]      # 'own' charges only wind and solar hookups, so only those can be saved, and no more than they'd cost
 
     def year(s, y, step, probe=False):
         r = super().year(y, step, probe)
