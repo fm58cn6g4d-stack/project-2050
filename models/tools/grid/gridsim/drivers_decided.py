@@ -9,7 +9,7 @@ BASE = V.DV; V.WIRES['raised'] = (5.0, 2029); V.CREWS['plan29'] = V.CREWS['plan'
 CASES = {V.key(*k): dict(zip(('crews', 'wires', 'permits', 'built'), k)) for k in itertools.product(('plan29', 'short', 'trend', 'low'), V.WIRES, V.PERMITS, ('65', '43')) if k[0] == 'plan29' or k[1] == 'raised'}
 ONE = {k: {a: b for a, b in v.items() if not (a == 'wires' and b == 'booked')} for k, v in V.ONE.items() if not k.endswith('_booked')}; ONE['own'] = dict(reading='own'); ONE['step'] = ONE.pop('step_goal')
 CASES.update({f'plan~drivers=two.{k}': {**MID, **v} for k, v in ONE.items()}); V.CASES.update(CASES)
-DV = hashlib.sha256(open(os.path.abspath(__file__), 'rb').read()+BASE.encode()).hexdigest()[:10]
+DV = hashlib.sha256(open(os.path.abspath(__file__), 'rb').read()+BASE.encode()+V.inputs_used().encode()).hexdigest()[:10]
 
 
 class Decided(V.Drivers):

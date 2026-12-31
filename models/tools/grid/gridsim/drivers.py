@@ -27,7 +27,7 @@ CASES.update({f'plan~drivers=one.{k}': {**MID, **v} for k, v in ONE.items()})
 # GW that opened over GW listed in EIA's November lists of 2021 to 2024, one year ahead (2027) and two (2028): averages of data/list_record.csv, written by etl/x4_list_record.py
 _l = pd.read_csv(DATA+'/list_record.csv'); LIST = {2026+k: g.groupby('tech').ratio.mean().round(2).to_dict() for k, g in _l.groupby('years_ahead')}; _p = pd.read_csv(DATA+'/planned.csv'); LISTED = _p.groupby(['tech', 'yp']).mw.sum()
 B30, PER_K, MILE = 30e9, 1e9/(2.5*.3), 4e6      # $ a year of transmission today; $ a year that 1,000 line workers build; $ a mile of long line
-ME = open(os.path.abspath(__file__), 'rb').read(); DV = hashlib.sha256(ME+F.RV.encode()).hexdigest()[:10]
+ME = open(os.path.abspath(__file__), 'rb').read()
 
 
 def workers(how):
@@ -36,6 +36,12 @@ def workers(how):
     with W._Swap(D, params={'ceiling_pts_line_workers': ('value', how[0]), 'supply_start_line_workers': ('value', how[1])}):
         for y in range(2026, 2051): o[y] = max(0., D.feasible('line_workers', min(y, 2036), 'central')) if y >= how[1] else 0.
     return o
+
+
+def inputs_used(): return json.dumps([{k: {y: round(x, 3) for y, x in workers(v).items()} for k, v in WIRES.items() if v}, LIST], sort_keys=True)      # the numbers read from other models and files, so a change there makes old runs stale
+
+
+DV = hashlib.sha256(ME+F.RV.encode()+inputs_used().encode()).hexdigest()[:10]
 
 
 def connected():

@@ -66,7 +66,7 @@ def solve(sy, q, imports=np.inf, add=None, limit=None, energy=0., fix=None):
     T = q['load'].shape[1]; L = EXT; got = {}
 
     def hook(s):
-        N = s.names; B = N['row:bal']; a_, b_ = N['a'][L], N['b'][L]; sign = np.where(np.isin(LK.ib.values[L], NW), 1., -1.)[:, None]; imp = s.rows('imp', (T,), -np.inf, imports)
+        N = s.names; B = N['row:bal']; a_, b_ = N['a'][L], N['b'][L]; sign = np.where(np.isin(LK.ib.values[L], NW), 1., -1.)[:, None]; imp = s.rows('imp', (T,), -np.inf, imports-w.IMP[NW][:, q['sh']['month']].sum(0))      # the limit counts Canada too, whose power is already in the region's fixed supply
         s.add(imp[None], a_, sign); s.add(imp[None], b_, -sign)
         if add or fix:
             c, ln = costs(); sh = q['sh']; kinds = add or (); zr = np.arange(4); nz = np.array(NW); one = lambda k: (0. if k not in kinds else np.inf)
