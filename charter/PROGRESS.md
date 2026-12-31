@@ -2,7 +2,7 @@
 
 Role: the live status of the plan (`charter/PLAN.md`, section 6): who is working, what is in motion, where each dossier stands, what comes next, known gaps and open questions for Espen. Only the lead edits it, folding in the "For the board" notes from workers' PRs (`DEC-2026-11-12-03`). Status: current. It holds no history: finished work is in Git and the PRs, decisions are in `charter/decisions.md`, and rules are in `charter/STANDARDS.md`.
 
-Updated December 30, 2026, about 00:45 UTC, by the Claude lead `session_01UQzgBvzM8taekrbjU8t462` (lead handoff below). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
+Updated December 31, 2026, about 21:00 UTC, by the Claude lead `session_01UQzgBwJyKKjKdz9K4nUxvY` (lead picture below; handoff #834). The [strategic review register](../dossiers/foundations/fair-financing/strategy-review.md) tracks proposals R01–R24; no policy alternative in it is adopted. **Nothing owed lives only in a chat:** every open item is in "Owed" below or in the review-findings ledger (`dossiers/foundations/notes/review-findings-ledger.md`).
 
 ## Standing sessions
 
@@ -11,6 +11,26 @@ Updated December 30, 2026, about 00:45 UTC, by the Claude lead `session_01UQzgBv
 | Lead | `session_01UQzgBwJyKKjKdz9K4nUxvY` (started by the outgoing lead; Most capable) | Project 2050: lead | December 30, about 00:45 UTC (handover from `session_01UQzgBvzM8taekrbjU8t462`, this PR) |
 | Reviewer | `session_01UQzgBwtrGajpaBzi8E4uS7` | Project 2050: reviewer | December 26, about 03:31 UTC (handover from `session_01UQzgBuPoDymqdvAZZ3MDQ9` at about 620,000 tokens); task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ` (minute 32, every three hours) |
 | Strategy | none live (`session_01UQzgBuA3EdnR7Dx4kUq1un` is archived) | | |
+
+### Lead picture: December 31, about 21:00 UTC
+
+**Where we are:** stage I (wave two), the climate step's clean-up, with Espen's model work. Merged since the handoff below: #834, #831 (on Espen's label: `DEC-2026-12-29-12`), #832 (county population model 0.3.0), #833, #836, #838 and #840 (regional grid notes, bills and memo 14's corrected figures), #839 (memo 15) and #835 (grid simulator: hiring, line workers, permitting, rail power and the Northwest without four dams). Booked, unchanged: **FY2056 debt 102.628%**, FY2040 112.959%, FY2050 106.425%.
+
+**Espen's workshop handover (December 31):** the workshop's rail and transit plans are sketches, not official plans; what they teach about law, strategy and goals can come in, each through the usual process. Asked "Should I go ahead with 1 to 3?", Espen answered "Do batches 1 to 3", then "but queue the rest for us to go through, too".
+
+- **Batch 1, #837** (tier 3, the lead's): the 65% high-speed rail share, and the sketches direction in place of the earlier rail-vision entry. Needs a fresh review, then Espen's label.
+- **Batch 2,** the lead's wording and fact fixes (branch `claude/workshop-sketch-labels`): sketch labels in the grid and population models, the BAAJA note, the Social Security wording and the highway extension (signed December 12, Public Law 119-163).
+- **Batch 3,** the rail bill-text PR (tier 3, worker `session_01UQzgBx6Jr4mpxJbwyR1Nnt`): early work, wildlife conditions, the hourly-train measure without targets, and the missing federal shares as choices. Espen reviews the wording before the label.
+- **The queue:** everything else, in six rounds, is in [`dossiers/foundations/notes/workshop-queue-2026-12-31.md`](../dossiers/foundations/notes/workshop-queue-2026-12-31.md). Nothing in it is adopted.
+- **No decision entry for the Snake River dams:** removal is a workshop scenario the simulator tested.
+- **Merge order:** #837 first once labeled; the wording PR and this one as they are approved; the rail bill-text PR last.
+- **Active sessions:** the lead; the reviewer `session_01UQzgBwtrGajpaBzi8E4uS7` (compacted December 30; about 439,000 tokens December 31, 11:45 UTC); the worker above. Espen's own: the regional grid session `session_01UQzgBv5h5KpyDPdK7Ljbza` and the grid simulator `session_01UQzgBt22G3bVFU8Xsrtpev`.
+- **Scheduled:** the lead's safety net (one-shot, re-armed every three hours); the reviewer's task `trig_0124Xp2dSP1Fw3oPkYwvpNQJ`.
+- **Waiting on Espen:** #837's label once re-reviewed; the queue's rounds; memo 15's three corrections (#839, asked in the regional grid session); whether the grid simulator's main runs should use steady workforce growth.
+
+**Owed:** as in the December 29 21:45 list below, less item 1 (done, #829), plus:
+- the next MOD-energy version takes up `line_worker_grid_bn` (proposed $15B, from $30B; range $10-30B) with the solar and wind value changes; Espen decides at that booking (the regional grid session);
+- the next specification update corrects CLI-10.04's last sentence, stale since #833.
 
 ### Lead handoff: December 30, about 00:45 UTC
 
@@ -730,5 +750,7 @@ Moved here from older board notes so they are not lost; each is also acted on in
 0p. Answered: #716's three outcome questions (`DEC-2026-12-17-05` to `-07`).
 
 0q. **Climate policy review and schedule rearrangement** (Espen, December 17): discuss Espen's separate climate analysis at the next natural stopping point in the stages; see the lead picture's owed item 7.
+
+0r. **The workshop queue** (Espen, December 31: "queue the rest for us to go through, too"): six rounds in `dossiers/foundations/notes/workshop-queue-2026-12-31.md`, rounds 1 and 2 first.
 
 Optional: HUD's *2025 Annual Homelessness Assessment Report*, Part 1 (May 2026), would raise housing's 2025 homelessness figures from grade C to A.
